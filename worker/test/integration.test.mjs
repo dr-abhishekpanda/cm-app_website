@@ -61,8 +61,44 @@ test('static site still served; unknown paths still 404', async () => {
   assert.equal((await fetch(`${BASE}/no-such-page-xyz`)).status, 404);
   assert.equal((await fetch(`${BASE}/worker/index.js`)).status, 404, 'server code is not public');
   assert.equal((await fetch(`${BASE}/wrangler.jsonc`)).status, 404, 'config is not public');
-  const kbFile = await fetch(`${BASE}/assistant/kb/clinic-kb.md`);
+  const kbFile = await fetch(`${BASE}/clinic-assistant/kb/clinic-kb.md`);
   assert.equal(kbFile.status, 200);
+});
+
+test('Clinic Assistant at /clinic-assistant/; the old /assistant/ address redirects', async () => {
+  const app = await fetch(`${BASE}/clinic-assistant/`);
+  assert.equal(app.status, 200);
+  assert.match(await app.text(), /Clinic Assistant/);
+  const manifest = await (await fetch(`${BASE}/clinic-assistant/manifest.webmanifest`)).json();
+  assert.equal(manifest.id, '/clinic-assistant/');
+  const moves = {
+    '/assistant': '/clinic-assistant/',
+    '/assistant/': '/clinic-assistant/',
+    '/assistant/?q=chatgpt': '/clinic-assistant/?q=chatgpt',
+    '/assistant/notes': '/clinic-assistant/notes/',
+    '/assistant/notes/': '/clinic-assistant/notes/',
+    '/assistant/privacy/': '/clinic-assistant/privacy/',
+    '/assistant/widget.js': '/clinic-assistant/widget.js',
+    '/assistant/kb/clinic-kb.md': '/clinic-assistant/kb/clinic-kb.md',
+  };
+  for (const [from, to] of Object.entries(moves)) {
+    const r = await fetch(BASE + from, { redirect: 'manual' });
+    assert.equal(r.status, 301, from);
+    assert.equal(r.headers.get('location'), BASE + to, from);
+  }
+  // Each new address really exists (the notes page is the Worker's; the rest are files).
+  for (const to of new Set(Object.values(moves))) assert.equal((await fetch(BASE + to)).status, 200, to);
+  // The old service worker gets a replacement that clears the old copy and removes itself, never a redirect.
+  const sw = await fetch(`${BASE}/assistant/sw.js`, { redirect: 'manual' });
+  assert.equal(sw.status, 200);
+  assert.match(sw.headers.get('content-type'), /javascript/);
+  const swText = await sw.text();
+  assert.match(swText, /caches\.delete\('clinic-assistant-1\.0\.0'\)/);
+  assert.match(swText, /registration\.unregister\(\)/);
+  assert.equal((await fetch(`${BASE}/assistants`, { redirect: 'manual' })).status, 404, 'only the old folder redirects');
+  // Notes links that the Worker writes use the new address.
+  const s = await (await fetch(`${BASE}/api/assistant/search?q=notebooklm`)).json();
+  assert.match(s.results[0].url, /\/clinic-assistant\/notes\/#notebooklm$/);
 });
 
 test('AMR Tools Compendium: page served, other capitalisations redirect, source not public', async () => {
@@ -176,7 +212,7 @@ test('code check, note search and feedback', async () => {
   assert.equal((await post('/api/assistant/verify', { code: 'nope-1234' })).status, 401);
   const s = await (await fetch(`${BASE}/api/assistant/search?q=notebooklm%20sharing`)).json();
   assert.equal(s.results[0].title.startsWith('NotebookLM'), true);
-  assert.match(s.results[0].url, /^http:\/\/127\.0\.0\.1:\d+\/assistant\/notes\/#notebooklm$/);
+  assert.match(s.results[0].url, /^http:\/\/127\.0\.0\.1:\d+\/clinic-assistant\/notes\/#notebooklm$/);
   const none = await (await fetch(`${BASE}/api/assistant/search?q=capital%20of%20france`)).json();
   assert.equal(none.found, 0);
   const fb = await post('/api/assistant/feedback', { rating: 'down', question: 'q1', answer: 'a1', note: 'call 98765 43210', channel: 'pwa' });
@@ -184,14 +220,14 @@ test('code check, note search and feedback', async () => {
 });
 
 test('notes page, plain-text export, placeholders hidden', async () => {
-  const r = await fetch(`${BASE}/assistant/notes/`);
+  const r = await fetch(`${BASE}/clinic-assistant/notes/`);
   assert.equal(r.status, 200);
   const page = await r.text();
   assert.match(page, /Setting up ChatGPT safely/);
   assert.match(page, /id="access-codes"/);
   assert.ok(!page.includes('[INSERT:'), 'placeholders never shown');
   assert.ok(!page.includes('HOW TO EDIT'), 'editor comment never shown');
-  const redirect = await fetch(`${BASE}/assistant/notes`, { redirect: 'manual' });
+  const redirect = await fetch(`${BASE}/clinic-assistant/notes`, { redirect: 'manual' });
   assert.equal(redirect.status, 301);
   const txt = await (await fetch(`${BASE}/api/assistant/kb.txt`)).text();
   assert.match(txt, /Disclosing AI use in papers/);
@@ -246,7 +282,7 @@ test('Telegram: members unlock with a code, then chat with memory', async () => 
   assert.equal(reply.parse_mode, 'HTML');
   assert.match(reply.text, /<b>Answer<\/b>/);
   assert.match(reply.text, /• point one/);
-  assert.match(reply.text, /href="http:\/\/127\.0\.0\.1:\d+\/assistant\/notes\/"/);
+  assert.match(reply.text, /href="http:\/\/127\.0\.0\.1:\d+\/clinic-assistant\/notes\/"/);
   assert.ok(mock.calls.telegram.some((c) => c.method === 'sendChatAction'));
 
   await tgPost(tgMsg('and for MCQs?'));

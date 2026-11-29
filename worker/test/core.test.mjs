@@ -4,11 +4,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { parseKB, loadKB, tokenize, stem, plainText, absoluteLinks } from '../../assistant/lib/kb-core.js';
-import { renderMarkdown, renderInline, splitForTelegram } from '../../assistant/lib/markdown.js';
-import { findIdentifiers } from '../../assistant/lib/guard.js';
+import { parseKB, loadKB, tokenize, stem, plainText, absoluteLinks } from '../../clinic-assistant/lib/kb-core.js';
+import { renderMarkdown, renderInline, splitForTelegram } from '../../clinic-assistant/lib/markdown.js';
+import { findIdentifiers } from '../../clinic-assistant/lib/guard.js';
 
-const KB_TEXT = readFileSync(fileURLToPath(new URL('../../assistant/kb/clinic-kb.md', import.meta.url)), 'utf8');
+const KB_TEXT = readFileSync(fileURLToPath(new URL('../../clinic-assistant/kb/clinic-kb.md', import.meta.url)), 'utf8');
 const kb = loadKB(KB_TEXT);
 
 test('the knowledge base parses into notes with unique ids', () => {
@@ -98,10 +98,10 @@ test('markdown: lists, tables, code and headings', () => {
 });
 
 test('markdown: Telegram flavour uses only Telegram tags and absolute links', () => {
-  const tg = renderMarkdown('## Head\n\n- **bold** item\n- see [notes](/assistant/notes/)\n\n| a | b |\n|---|---|\n| 1 | 2 |', { flavour: 'telegram', baseUrl: 'https://s.app' });
+  const tg = renderMarkdown('## Head\n\n- **bold** item\n- see [notes](/clinic-assistant/notes/)\n\n| a | b |\n|---|---|\n| 1 | 2 |', { flavour: 'telegram', baseUrl: 'https://s.app' });
   assert.ok(tg.includes('<b>Head</b>'));
   assert.ok(tg.includes('• <b>bold</b> item'));
-  assert.ok(tg.includes('<a href="https://s.app/assistant/notes/">notes</a>'));
+  assert.ok(tg.includes('<a href="https://s.app/clinic-assistant/notes/">notes</a>'));
   assert.ok(tg.includes('<pre>a | b\n1 | 2</pre>'));
   assert.ok(!/<(strong|em|ul|li|p|h\d|table)\b/.test(tg));
   const parts = splitForTelegram('a'.repeat(3000) + '\n\n' + 'b'.repeat(3000), 3500);

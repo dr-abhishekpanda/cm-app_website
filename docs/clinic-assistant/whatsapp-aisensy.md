@@ -11,7 +11,7 @@ AiSensy's screen names below come from AiSensy's help pages, checked on 26 Novem
 | A phone number for the Clinic Assistant | A new SIM that is not on WhatsApp, or your existing WhatsApp Business app number through Coexistence (WhatsApp Business app version 2.24.17 or later). A personal WhatsApp number cannot be used. |
 | A Meta business portfolio | AiSensy's sign-up walks you through it. Business verification lifts messaging limits; replies to people who message you first work before verification. |
 | A display name | Meta reviews it; it should match the name you verify, for example "Digital & AI Fluency Clinic". Avoid "Dr AI" style names. |
-| The privacy notice link | https://dr-abhishekpanda-cm.app/assistant/privacy/ (WhatsApp's Business Messaging Policy asks businesses to publish one). |
+| The privacy notice link | https://dr-abhishekpanda-cm.app/clinic-assistant/privacy/ (WhatsApp's Business Messaging Policy asks businesses to publish one). |
 | A budget | Going live needs a paid plan plus an AI Messages pack. The research (secondary sources, November 2026) found Basic ₹1,500 a month and the AI agent add-on ₹1,350 a month for 1,000 AI messages, before GST. Confirm the prices in your AiSensy account before paying. |
 
 ### Why the WhatsApp Assistant Answers Only Clinic Topics
@@ -22,7 +22,7 @@ Since 15 January 2026 Meta's WhatsApp Business Solution Terms bar general-purpos
 
 1. Sign up at aisensy.com (the Free Forever plan is enough for building and testing).
 2. In the left sidebar click **Agents**. Agent Studio opens; click **Set up** on the Chat agent card.
-3. **Website URL:** `https://dr-abhishekpanda-cm.app/assistant/notes/`
+3. **Website URL:** `https://dr-abhishekpanda-cm.app/clinic-assistant/notes/`
    Give the notes page, not the home page, so the agent learns only from the checked notes.
 4. **WhatsApp number:** your own number for testing (country code and digits only, for example 917008909595).
 5. Click **Train Agent**. The crawl runs in the background and the agent starts answering on the test number.
@@ -48,7 +48,7 @@ Since 15 January 2026 Meta's WhatsApp Business Solution Terms bar general-purpos
 |---|---|
 | Agent or Business Name | `Clinic Assistant` |
 | What Your Business Does | `The Digital & AI Fluency Clinic for Healthcare Professionals is a WhatsApp community run by Dr. Abhishek Panda, Assistant Professor of Community Medicine, GMCH Sundaragada, Odisha. It helps doctors, nurses, faculty and students use AI and digital tools safely in their work, through tips, ready-reckoner cards, live sessions and this assistant.` |
-| Greeting Message | `Namaskar. I am the Clinic Assistant of the Digital & AI Fluency Clinic, an AI that answers from Dr. Abhishek Panda's checked notes. Ask me about the Clinic or about using AI and digital tools safely at work. Please never share patient details. Type "human" to reach the Clinic team. Privacy: https://dr-abhishekpanda-cm.app/assistant/privacy/` |
+| Greeting Message | `Namaskar. I am the Clinic Assistant of the Digital & AI Fluency Clinic, an AI that answers from Dr. Abhishek Panda's checked notes. Ask me about the Clinic or about using AI and digital tools safely at work. Please never share patient details. Type "human" to reach the Clinic team. Privacy: https://dr-abhishekpanda-cm.app/clinic-assistant/privacy/` |
 
 ## Step 4: Voice
 
@@ -62,9 +62,9 @@ Keep **FAQ/Support** and **Human Handoff** on. No other skill is needed.
 
 ## Step 6: Knowledge
 
-Use one source of truth: the notes in `assistant/kb/clinic-kb.md`, published at https://dr-abhishekpanda-cm.app/assistant/notes/.
+Use one source of truth: the notes in `clinic-assistant/kb/clinic-kb.md`, published at https://dr-abhishekpanda-cm.app/clinic-assistant/notes/.
 
-- **Crawl a Page:** add `https://dr-abhishekpanda-cm.app/assistant/notes/` if Step 1 did not already add it.
+- **Crawl a Page:** add `https://dr-abhishekpanda-cm.app/clinic-assistant/notes/` if Step 1 did not already add it.
 - **Upload Files** (alternative): download https://dr-abhishekpanda-cm.app/api/assistant/kb.txt and upload it as a TXT file.
 - **Do not** add the home page or other pages. Mixed sources make the agent less predictable.
 

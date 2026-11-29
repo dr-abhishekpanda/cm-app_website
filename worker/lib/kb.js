@@ -1,7 +1,7 @@
 /* The knowledge base, bundled into the Worker at deploy time from the same file the app downloads,
  * so every channel answers from the same notes. Parsed and indexed once per Worker instance. */
-import KB_TEXT from '../../assistant/kb/clinic-kb.md';
-import { loadKB, absoluteLinks } from '../../assistant/lib/kb-core.js';
+import KB_TEXT from '../../clinic-assistant/kb/clinic-kb.md';
+import { loadKB, absoluteLinks } from '../../clinic-assistant/lib/kb-core.js';
 
 // Parsed once when the Worker starts (start-up time), not inside a request, so requests stay well
 // within the CPU limit of Cloudflare's free plan.
@@ -25,11 +25,11 @@ export function notesForPrompt(hits, origin, { maxChars = 9000 } = {}) {
     if (room < 400) return;
     if (body.length > room) body = body.slice(0, room).replace(/\s+\S*$/, '') + ' [...]';
     used += body.length;
-    blocks.push(`[Note ${i + 1}] "${h.title}"\nUpdated: ${h.updated || 'not stated'}\nLink: ${origin}/assistant/notes/#${h.id}\n${body}`);
+    blocks.push(`[Note ${i + 1}] "${h.title}"\nUpdated: ${h.updated || 'not stated'}\nLink: ${origin}/clinic-assistant/notes/#${h.id}\n${body}`);
   });
   return blocks.join('\n\n---\n\n');
 }
 
 export function sourcesFor(hits) {
-  return hits.map((h) => ({ id: h.id, title: h.title, updated: h.updated, url: `/assistant/notes/#${h.id}` }));
+  return hits.map((h) => ({ id: h.id, title: h.title, updated: h.updated, url: `/clinic-assistant/notes/#${h.id}` }));
 }

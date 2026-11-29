@@ -3,8 +3,8 @@
 import { html, text, escapeHtml, siteOrigin, istDay } from './util.js';
 import { config } from './config.js';
 import { kb } from './kb.js';
-import { absoluteLinks, plainText } from '../../assistant/lib/kb-core.js';
-import { renderMarkdown } from '../../assistant/lib/markdown.js';
+import { absoluteLinks, plainText } from '../../clinic-assistant/lib/kb-core.js';
+import { renderMarkdown } from '../../clinic-assistant/lib/markdown.js';
 import { store } from '../store.js';
 
 const CREDIT = `<footer class="foot"><div class="in">
@@ -26,10 +26,10 @@ function shell({ title, description, body, robots = 'index,follow' }) {
 <meta name="description" content="${escapeHtml(description)}">
 <meta name="robots" content="${robots}">
 <meta name="theme-color" content="#0C5E4E">
-<link rel="icon" href="/assistant/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assistant/fonts/fonts.css">
+<link rel="icon" href="/clinic-assistant/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/clinic-assistant/fonts/fonts.css">
 <link rel="stylesheet" href="/brand/ews.css">
-<link rel="stylesheet" href="/assistant/assistant.css">
+<link rel="stylesheet" href="/clinic-assistant/assistant.css">
 </head>
 <body>
 <div class="app">
@@ -37,9 +37,9 @@ function shell({ title, description, body, robots = 'index,follow' }) {
 <div class="grid-bg" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 <header class="top"><div class="in">
-  <a class="brand" href="/assistant/" aria-label="Clinic Assistant home"><span class="mark" aria-hidden="true">C</span><span class="nm">CLINIC ASSISTANT</span></a>
+  <a class="brand" href="/clinic-assistant/" aria-label="Clinic Assistant home"><span class="mark" aria-hidden="true">C</span><span class="nm">CLINIC ASSISTANT</span></a>
   <span class="sp"></span>
-  <a class="btn ghost small" href="/assistant/">Open the app</a>
+  <a class="btn ghost small" href="/clinic-assistant/">Open the app</a>
 </div></header>
 <main class="page" id="main" tabindex="-1">
 ${body}
@@ -64,7 +64,7 @@ export function notesPage(request, env) {
   const body = `
 <h1 class="pg-title" id="top">Clinic Assistant <em>notes</em></h1>
 <p class="lede">Checked notes for members of the Digital &amp; AI Fluency Clinic for Healthcare Professionals, written by Dr. Abhishek Panda. ${data.entries.length} notes${data.meta.updated ? `, last updated ${escapeHtml(data.meta.updated)}` : ''}.</p>
-<p class="small">The <a href="/assistant/">Clinic Assistant app</a> answers from these notes and keeps them on your phone for offline use.</p>
+<p class="small">The <a href="/clinic-assistant/">Clinic Assistant app</a> answers from these notes and keeps them on your phone for offline use.</p>
 <div class="field notes-filter"><label for="filter">Find a note</label><input id="filter" type="search" placeholder="For example: disclosure, NotebookLM, access code" autocomplete="off"></div>
 <nav aria-label="Notes" class="toc"><ol>${list}</ol></nav>
 <div class="notes">${notes}</div>
@@ -85,10 +85,10 @@ export function kbPlainText(request, env) {
   const parts = [
     `${data.meta.title}`,
     `Digital & AI Fluency Clinic for Healthcare Professionals. Written by Dr. Abhishek Panda. Updated ${data.meta.updated}.`,
-    `Online: ${origin}/assistant/notes/`,
+    `Online: ${origin}/clinic-assistant/notes/`,
   ];
   for (const e of data.entries) {
-    parts.push(['='.repeat(60), e.title, e.updated ? `Updated: ${e.updated}` : '', `Link: ${origin}/assistant/notes/#${e.id}`, '',
+    parts.push(['='.repeat(60), e.title, e.updated ? `Updated: ${e.updated}` : '', `Link: ${origin}/clinic-assistant/notes/#${e.id}`, '',
       plainText(absoluteLinks(e.body, origin))].filter((l) => l !== null).join('\n'));
   }
   return text(parts.join('\n\n') + '\n', 200, { 'cache-control': 'public, max-age=300' });
@@ -138,7 +138,7 @@ export async function adminRecords(request, env) {
     ? '<tr><th>When (IST)</th><th>Where</th><th>Rating</th><th>Question</th><th>Answer</th><th>Comment</th></tr>'
     : '<tr><th>When (IST)</th><th>Where</th><th>Question with no matching note</th></tr>';
   const body = `<h1 class="pg-title">${kind === 'feedback' ? 'Feedback on answers' : 'Questions the notes could not answer'}</h1>
-<p class="lede">Use these to add or correct notes in <span class="mono">assistant/kb/clinic-kb.md</span>. Records are deleted automatically after ${config(env).keepDays} days.</p>
+<p class="lede">Use these to add or correct notes in <span class="mono">clinic-assistant/kb/clinic-kb.md</span>. Records are deleted automatically after ${config(env).keepDays} days.</p>
 <p class="small"><a href="?kind=unanswered&amp;key=${key}">Unanswered questions</a> · <a href="?kind=feedback&amp;key=${key}">Feedback</a></p>
 <div class="table"><table><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
   return html(adminShell('Clinic Assistant records', body), 200, { 'cache-control': 'no-store' });

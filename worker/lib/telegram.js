@@ -12,8 +12,8 @@ import { checkCode, codeHashValid, quotaChecks, limitMessage } from './access.js
 import { askClaude, friendlyError } from './claude.js';
 import { systemPrompt } from './prompts.js';
 import { kb } from './kb.js';
-import { renderMarkdown, splitForTelegram } from '../../assistant/lib/markdown.js';
-import { findIdentifiers, identifierMessage } from '../../assistant/lib/guard.js';
+import { renderMarkdown, splitForTelegram } from '../../clinic-assistant/lib/markdown.js';
+import { findIdentifiers, identifierMessage } from '../../clinic-assistant/lib/guard.js';
 import { store } from '../store.js';
 
 const DAY = 86400;
@@ -66,7 +66,7 @@ function welcome(C, origin, authorised) {
   } else {
     lines.push('', 'Just type your question. /new starts a fresh conversation; /help lists the commands.');
   }
-  lines.push('', `Never share patient-identifiable details. I am an AI and can make mistakes. Privacy: ${origin}/assistant/privacy/`);
+  lines.push('', `Never share patient-identifiable details. I am an AI and can make mistakes. Privacy: ${origin}/clinic-assistant/privacy/`);
   return lines.join('\n');
 }
 
@@ -88,7 +88,7 @@ function privacyText(C, origin) {
     '- A daily count of your messages, for the daily limit. Kept two days.',
     '- What you send with /feedback, to improve the notes. Kept up to ' + C.keepDays + ' days.',
     'Questions go to Anthropic\'s Claude to write the answer. Telegram also processes messages under its own policy.',
-    `Full notice: ${origin}/assistant/privacy/ . Questions: ${C.contactEmail}`,
+    `Full notice: ${origin}/clinic-assistant/privacy/ . Questions: ${C.contactEmail}`,
   ].join('\n');
 }
 

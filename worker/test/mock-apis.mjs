@@ -22,7 +22,7 @@ export function startMockApis(port) {
         return res.end(JSON.stringify({ type: 'error', error: { type: 'overloaded_error', message: 'busy' } }));
       }
       const tag = `MOCK[model=${body.model};notes=${/CLINIC NOTES \(written/.test(system)};grounded=${/notes-only answers/.test(system)};turns=${body.messages.length}]`;
-      const answer = `${tag} **Answer** to: ${question}\n\n- point one\n- see [the notes](/assistant/notes/)`;
+      const answer = `${tag} **Answer** to: ${question}\n\n- point one\n- see [the notes](/clinic-assistant/notes/)`;
       if (body.stream) {
         res.writeHead(200, { 'content-type': 'text/event-stream' });
         const send = (ev) => res.write(`event: ${ev.type}\ndata: ${JSON.stringify(ev)}\n\n`);

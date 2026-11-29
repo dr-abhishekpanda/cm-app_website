@@ -18,7 +18,7 @@ HOW TO EDIT THESE NOTES (this comment is never shown to users or sent to the AI)
   replace the whole placeholder with your own details (or delete the line).
 - Save on GitHub. The site, the website chat and the Telegram bot use the new notes after the next
   deployment (a few minutes). The installed app downloads them the next time it opens online.
-- WhatsApp (AiSensy) reads these notes from https://dr-abhishekpanda-cm.app/assistant/notes/ :
+- WhatsApp (AiSensy) reads these notes from https://dr-abhishekpanda-cm.app/clinic-assistant/notes/ :
   after a big change, open the AiSensy agent's Knowledge section and re-sync that page.
 -->
 # Clinic Assistant Notes
@@ -33,7 +33,7 @@ source: Dr. Abhishek Panda
 
 The Clinic Assistant answers questions for members of the Digital & AI Fluency Clinic for Healthcare Professionals. You can reach it in four places:
 
-- **Clinic Assistant app** at [dr-abhishekpanda-cm.app/assistant/](/assistant/). Install it on your phone ("Add to Home screen"). The checked notes open even without internet. Clinic members also get AI answers built from the notes when they are online.
+- **Clinic Assistant app** at [dr-abhishekpanda-cm.app/clinic-assistant/](/clinic-assistant/). Install it on your phone ("Add to Home screen"). The checked notes open even without internet. Clinic members also get AI answers built from the notes when they are online.
 - **Website chat** on the home page of [dr-abhishekpanda-cm.app](/). A general AI assistant that anyone can use, with a small daily limit.
 - **Telegram bot** for Clinic members with an access code. [INSERT: Telegram bot link, for example https://t.me/your_bot_name]
 - **WhatsApp** for questions about the Clinic and its topics. [INSERT: WhatsApp click-to-chat link, for example https://wa.me/91XXXXXXXXXX]
@@ -304,7 +304,7 @@ Dr. Abhishek Panda builds free web tools under the **#CM-APP** label at dr-abhis
 
 - [#RESEARCH-APP](/research-app/): a research methodology assistant with tested statistical and epidemiological tools. Works offline.
 - [IMNCI Case Assistant](/imnci/): digital IMNCI case-recording forms with classification from the MoHFW IMNCI Chart Booklet. Works offline.
-- [Clinic Assistant](/assistant/): this assistant.
+- [Clinic Assistant](/clinic-assistant/): this assistant.
 
 More tools are listed on the [home page](/#apps). [INSERT: other live tool links as they go online]
 

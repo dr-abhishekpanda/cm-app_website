@@ -6,8 +6,8 @@ import { checkCode, parseCodes, quotaChecks, limitMessage } from './access.js';
 import { cleanMessages, askClaude, streamClaude, friendlyError } from './claude.js';
 import { systemPrompt } from './prompts.js';
 import { kb, sourcesFor } from './kb.js';
-import { absoluteLinks, plainText } from '../../assistant/lib/kb-core.js';
-import { findIdentifiers, identifierMessage } from '../../assistant/lib/guard.js';
+import { absoluteLinks, plainText } from '../../clinic-assistant/lib/kb-core.js';
+import { findIdentifiers, identifierMessage } from '../../clinic-assistant/lib/guard.js';
 import { store } from '../store.js';
 
 const DEVICE_RE = /^[A-Za-z0-9_-]{8,64}$/;
@@ -161,7 +161,7 @@ export async function handleSearch(request, env) {
   const origin = siteOrigin(request, env);
   const results = kb().search(q, { limit, minConfidence: 'medium', relative: 0.5 }).map((h) => ({
     title: h.title,
-    url: `${origin}/assistant/notes/#${h.id}`,
+    url: `${origin}/clinic-assistant/notes/#${h.id}`,
     updated: h.updated,
     confidence: h.confidence,
     text: plainText(absoluteLinks(h.body, origin)).slice(0, 1500),
