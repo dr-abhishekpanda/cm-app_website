@@ -2,7 +2,7 @@
  * One file, shared by the installable app (runs in the browser, offline) and the Worker (server), so a
  * question finds the same notes everywhere. Pure functions only: no DOM, no network, no dependencies.
  *
- * The knowledge base is one Markdown file (assistant/kb/clinic-kb.md):
+ * The knowledge base is one Markdown file (clinic-assistant/kb/clinic-kb.md):
  *   ## Note title
  *   id: short-id                (optional; made from the title if missing)
  *   tags: words, people, may type

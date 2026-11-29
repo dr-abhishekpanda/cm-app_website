@@ -4,7 +4,7 @@
  * saved copy is used. AI answers (/api/) always need the network and are never cached.
  * Change VERSION when the app's code changes; the notes update by themselves.
  * Saved responses are never redirects (Safari refuses a redirected response for a page load). */
-const VERSION = '1.0.0';
+const VERSION = '1.1.0'; // 1.1.0: the app moved from /assistant/ to /clinic-assistant/
 const CACHE = 'clinic-assistant-' + VERSION;
 const ROOT = new URL('./', self.location).href;
 const KB = new URL('./kb/clinic-kb.md', self.location).href;

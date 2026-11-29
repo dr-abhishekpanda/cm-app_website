@@ -3,7 +3,7 @@
   "short_name": "Clinic AI",
   "description": "Checked notes and AI answers for the Digital & AI Fluency Clinic for Healthcare Professionals. The notes work offline. #CM-APP",
   "lang": "en-IN",
-  "id": "/assistant/",
+  "id": "/clinic-assistant/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

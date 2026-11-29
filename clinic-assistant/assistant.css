@@ -1,5 +1,5 @@
 /* Clinic Assistant: app layer on top of brand/ews.css (EWS v1.0 tokens only).
- * Used by the app (/assistant/), the notes page and the privacy notice. The dark theme derives from
+ * Used by the app (/clinic-assistant/), the notes page and the privacy notice. The dark theme derives from
  * the brand tokens exactly as in apps-src/ui/css/app.css, and follows the phone's setting unless the
  * user picks Light or Dark in Settings. */
 

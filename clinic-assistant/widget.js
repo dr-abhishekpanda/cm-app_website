@@ -1,6 +1,6 @@
 /* Clinic Assistant: website chat.
  * Add one line before </body> on any page of dr-abhishekpanda-cm.app:
- *   <script type="module" src="/assistant/widget.js"></script>
+ *   <script type="module" src="/clinic-assistant/widget.js"></script>
  * A button appears at the bottom right; it opens a general-purpose AI chat with the Clinic's custom
  * instructions and checked notes. Visitors get a small daily allowance; Clinic members can enter their
  * access code (shared with the Clinic Assistant app) for more. Everything is drawn inside a shadow root,
@@ -15,7 +15,7 @@ import { findIdentifiers, identifierMessage } from './lib/guard.js';
   window.__clinicAssistantWidget = true;
 
   const API = '/api/assistant/';
-  const script = document.currentScript || document.querySelector('script[src*="/assistant/widget.js"]');
+  const script = document.currentScript || document.querySelector('script[src*="assistant/widget.js"]');
   const LABEL = (script && script.dataset.label) || 'Ask the Clinic Assistant';
   const store = {
     get(k, d) { try { const v = localStorage.getItem('cma:' + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
@@ -158,7 +158,7 @@ import { findIdentifiers, identifierMessage } from './lib/guard.js';
           <button type="button" data-act="save-code">Save</button>
         </div>
         <p class="fine"><span>AI can make mistakes. Never type patient details.</span>
-          <a href="/assistant/privacy/">Privacy</a>
+          <a href="/clinic-assistant/privacy/">Privacy</a>
           <button class="lk" type="button" data-act="code">Member code</button>
           <span class="left"></span></p>
       </footer>
@@ -191,7 +191,7 @@ import { findIdentifiers, identifierMessage } from './lib/guard.js';
     if (m.status === 'loading' && !m.content) return '<div class="msg a"><span class="wait">Writing</span></div>';
     if (m.status === 'error') return `<div class="msg a err">${escapeHtml(m.error || 'Something went wrong.')}</div>`;
     const src = (m.sources || []).length
-      ? `<span>Clinic notes: ${m.sources.map((s) => `<a href="/assistant/notes/#${encodeURIComponent(s.id)}" target="_blank" rel="noopener">${escapeHtml(s.title)}</a>`).join('; ')}</span>` : '';
+      ? `<span>Clinic notes: ${m.sources.map((s) => `<a href="/clinic-assistant/notes/#${encodeURIComponent(s.id)}" target="_blank" rel="noopener">${escapeHtml(s.title)}</a>`).join('; ')}</span>` : '';
     const fb = m.status === 'done'
       ? `<span class="fb" role="group" aria-label="Was this answer right?"><button type="button" data-act="fb" data-r="up" data-id="${m.id}" aria-pressed="${m.fb === 'up'}">Helpful</button><button type="button" data-act="fb" data-r="down" data-id="${m.id}" aria-pressed="${m.fb === 'down'}">Not right</button></span>` : '';
     return `<div class="msg a" data-id="${m.id}"><div class="md">${renderMarkdown(m.content)}</div>${src || fb ? `<div class="meta">${src}${fb}</div>` : ''}</div>`;

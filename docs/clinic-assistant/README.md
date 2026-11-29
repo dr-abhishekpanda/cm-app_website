@@ -1,19 +1,19 @@
 # Clinic Assistant: Set-Up and Running Guide
 
-The Clinic Assistant serves members of the Digital & AI Fluency Clinic for Healthcare Professionals in four places, all fed by one set of checked notes (`assistant/kb/clinic-kb.md`).
+The Clinic Assistant serves members of the Digital & AI Fluency Clinic for Healthcare Professionals in four places, all fed by one set of checked notes (`clinic-assistant/kb/clinic-kb.md`).
 
 | Channel | Who can use it | What it does | Where it lives |
 |---|---|---|---|
-| **App** (installable, works offline) | Notes: everyone. AI answers: members with a code | Searches the notes on the phone, even offline; members also get AI answers written only from the notes. Questions asked offline wait and are answered when the phone is back online. | `/assistant/` |
-| **Website chat** | Every visitor (small daily limit); members get more with their code | A general-purpose assistant with detailed custom instructions, using the notes when a question is about the Clinic | Button on the home page (`assistant/widget.js`) |
+| **App** (installable, works offline) | Notes: everyone. AI answers: members with a code | Searches the notes on the phone, even offline; members also get AI answers written only from the notes. Questions asked offline wait and are answered when the phone is back online. | `/clinic-assistant/` |
+| **Website chat** | Every visitor (small daily limit); members get more with their code | A general-purpose assistant with detailed custom instructions, using the notes when a question is about the Clinic | Button on the home page (`clinic-assistant/widget.js`) |
 | **Telegram bot** | Members, after sending their code once | The website chat's assistant, in Telegram, with short-term memory; works in groups with `/ask` | `/api/assistant/telegram` |
 | **WhatsApp** | Anyone who messages the number | AiSensy's AI agent answering Clinic topics from the same notes | AiSensy; see [whatsapp-aisensy.md](whatsapp-aisensy.md) |
 
 ```mermaid
 flowchart LR
-  KB["assistant/kb/clinic-kb.md<br/>checked notes"] --> APP["App /assistant/<br/>offline search on the phone"]
+  KB["clinic-assistant/kb/clinic-kb.md<br/>checked notes"] --> APP["App /clinic-assistant/<br/>offline search on the phone"]
   KB --> W["Worker (worker/index.js)<br/>notes bundled at deploy"]
-  KB --> NP["/assistant/notes/<br/>notes page"]
+  KB --> NP["/clinic-assistant/notes/<br/>notes page"]
   APP -->|members, online| W
   SITE["Website chat button"] --> W
   TG["Telegram"] --> W
@@ -26,15 +26,17 @@ flowchart LR
 
 | Path | Holds |
 |---|---|
-| `assistant/kb/clinic-kb.md` | **The notes.** Edit this to change what every channel knows. |
+| `clinic-assistant/kb/clinic-kb.md` | **The notes.** Edit this to change what every channel knows. |
 | `worker/prompts/general.md` | Custom instructions for the website chat and Telegram |
 | `worker/prompts/grounded.md` | Instructions for notes-only answers in the app |
-| `assistant/index.html`, `assistant/sw.js`, `assistant/manifest.webmanifest` | The installable app and its offline copy |
-| `assistant/widget.js` | The website chat (one `<script>` line on any page) |
-| `assistant/lib/` | Shared code for the browser and the Worker: note search, safe Markdown, identifier check |
-| `assistant/privacy/` | Privacy notice (also needed for WhatsApp) |
+| `clinic-assistant/index.html`, `clinic-assistant/sw.js`, `clinic-assistant/manifest.webmanifest` | The installable app and its offline copy |
+| `clinic-assistant/widget.js` | The website chat (one `<script>` line on any page) |
+| `clinic-assistant/lib/` | Shared code for the browser and the Worker: note search, safe Markdown, identifier check |
+| `clinic-assistant/privacy/` | Privacy notice (also needed for WhatsApp) |
 | `worker/` | Server routes (not served as files) |
 | `wrangler.jsonc` | Adds the Worker, its storage and the settings you may tune |
+
+The app's address is **https://dr-abhishekpanda-cm.app/clinic-assistant/**. For its first day it was `/assistant/`; the Worker sends every old `/assistant/...` link to the same page under `/clinic-assistant/`, and a phone that installed the old address loses its old offline copy the next time it opens it online (it then needs **Add to Home screen** once more from the new address). The server address `/api/assistant/` did not change.
 
 ## One-Time Set-Up
 
@@ -59,7 +61,7 @@ Check: open https://dr-abhishekpanda-cm.app/api/assistant/status. It should show
 
 ### 3. Fill the Placeholders in the Notes
 
-Open `assistant/kb/clinic-kb.md` on GitHub (the pencil icon works on a phone). Lines containing `[INSERT: ...]` stay hidden from users and from the AI until you replace them: the group and channel links, how members get a code, the Telegram and WhatsApp links, the ready-reckoner and session links.
+Open `clinic-assistant/kb/clinic-kb.md` on GitHub (the pencil icon works on a phone). Lines containing `[INSERT: ...]` stay hidden from users and from the AI until you replace them: the group and channel links, how members get a code, the Telegram and WhatsApp links, the ready-reckoner and session links.
 
 ### 4. Telegram
 
@@ -67,7 +69,7 @@ Open `assistant/kb/clinic-kb.md` on GitHub (the pencil icon works on a phone). L
 2. Copy the token BotFather sends and add it as the secret `TELEGRAM_BOT_TOKEN`.
 3. Open `https://dr-abhishekpanda-cm.app/api/assistant/admin/telegram-setup?key=YOUR_ADMIN_KEY` once. It connects the bot to the site (with a secret header so only Telegram can call it), and sets the bot's commands and description. The reply shows the bot's link.
 4. Share the link with members. A start link that carries the code saves them a step: `https://t.me/YourBot?start=CLINIC-2026`.
-5. Optional, in BotFather: `/setuserpic` for the icon (`assistant/icon-512.png`).
+5. Optional, in BotFather: `/setuserpic` for the icon (`clinic-assistant/icon-512.png`).
 
 Members send `/code THEIR-CODE` once; after that every message in a private chat is a question. In a group, the bot answers `/ask question` and replies to its own messages, and ignores everything else.
 
@@ -79,9 +81,9 @@ Follow [whatsapp-aisensy.md](whatsapp-aisensy.md). It needs no code: AiSensy's a
 
 ### Editing Notes and Instructions
 
-- **Notes:** edit `assistant/kb/clinic-kb.md`. One `## Title` per note, optional `tags:` with words people may type, `status: draft` to hide a note. After the next deployment (a few minutes) the website chat and Telegram use the new notes, and the app downloads them the next time it opens online. Re-sync the notes page in AiSensy after big changes.
+- **Notes:** edit `clinic-assistant/kb/clinic-kb.md`. One `## Title` per note, optional `tags:` with words people may type, `status: draft` to hide a note. After the next deployment (a few minutes) the website chat and Telegram use the new notes, and the app downloads them the next time it opens online. Re-sync the notes page in AiSensy after big changes.
 - **Custom instructions:** edit `worker/prompts/general.md` (website and Telegram) or `worker/prompts/grounded.md` (app).
-- **App code:** if you change `assistant/index.html` or the files in `assistant/lib/`, change `VERSION` in `assistant/sw.js` so installed apps pick up the new code. Notes do not need this.
+- **App code:** if you change `clinic-assistant/index.html` or the files in `clinic-assistant/lib/`, change `VERSION` in `clinic-assistant/sw.js` so installed apps pick up the new code. Notes do not need this.
 
 ### Limits and Models
 
@@ -132,7 +134,7 @@ Change `ASSISTANT_CODES` to add or withdraw codes; it takes effect at once. Tele
 - The Worker keeps no message text except questions the notes could not answer (app) and "Not right" reports, both deleted after 60 days. Devices, networks and Telegram accounts are stored only as salted one-way hashes. Telegram conversation context is kept for 6 hours.
 - The app keeps the user's questions on their own phone only.
 - The WhatsApp agent is limited to Clinic topics, as Meta's terms require.
-- `assistant/privacy/` explains all of this to users. Update it if you change what is kept.
+- `clinic-assistant/privacy/` explains all of this to users. Update it if you change what is kept.
 - The pull request also stops `.git`, `wrangler.jsonc` and other repository files from being uploaded as public website files.
 
 ## Testing
@@ -155,5 +157,5 @@ The last two start `wrangler dev` (through `npx wrangler`, or set `WRANGLER` to 
 | "The assistant is not set up correctly yet (AI key)" | The key is wrong or has no credit |
 | "The AI service could not process this message" | A model name in `MODEL_GENERAL` or `MODEL_GROUNDED` is wrong |
 | Telegram bot silent | Run the telegram-setup page again; it re-registers the webhook |
-| Old app screens after an update | Change `VERSION` in `assistant/sw.js` |
+| Old app screens after an update | Change `VERSION` in `clinic-assistant/sw.js` |
 | Deploy fails mentioning Durable Objects | Workers Free supports SQLite-backed Durable Objects; check the account's Workers plan and the `migrations` block |

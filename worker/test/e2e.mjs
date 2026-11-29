@@ -1,4 +1,4 @@
-/* Browser test of the Clinic Assistant app (/assistant/) and the website chat, against `wrangler dev`
+/* Browser test of the Clinic Assistant app (/clinic-assistant/) and the website chat, against `wrangler dev`
  * and stand-in APIs. Uses the Playwright installed on the machine (deliberately not a dependency of
  * this repository, as in apps-src) and Chrome or Chromium.
  *   node worker/test/e2e.mjs [--shots <folder>]
@@ -34,7 +34,7 @@ try {
   const ctx = await browser.newContext({ viewport: { width: 360, height: 780 }, serviceWorkers: 'allow' });
   const page = await ctx.newPage();
   watch(page);
-  await page.goto(`${server.base}/assistant/`);
+  await page.goto(`${server.base}/clinic-assistant/`);
   await page.waitForFunction(() => /notes, updated/.test(document.getElementById('foot-notes').textContent));
   check(true, 'app: notes downloaded and indexed');
   await page.evaluate(() => navigator.serviceWorker.ready);
@@ -174,23 +174,61 @@ try {
   const ctx3 = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const p3 = await ctx3.newPage();
   watch(p3);
-  await p3.goto(`${server.base}/assistant/notes/`);
+  await p3.goto(`${server.base}/clinic-assistant/notes/`);
   check(await noSideScroll(p3), 'notes page: no sideways scroll at 390 px');
   await p3.fill('#filter', 'telegram');
   const visible = await p3.locator('.note:visible').count();
   check(visible > 0 && visible < 10, 'notes page: the filter narrows the list');
   await shot(p3, 'notes-page-390', false);
-  await p3.goto(`${server.base}/assistant/privacy/`);
+  await p3.goto(`${server.base}/clinic-assistant/privacy/`);
   check(await noSideScroll(p3), 'privacy page: no sideways scroll at 390 px');
   await shot(p3, 'privacy-390', false);
   await ctx3.close();
+
+  /* ------------------------------------------------------------ old address --------- */
+  const ctx4 = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'allow' });
+  const p4 = await ctx4.newPage();
+  watch(p4);
+  await p4.goto(`${server.base}/assistant/`);
+  check(new URL(p4.url()).pathname === '/clinic-assistant/', 'old address: /assistant/ opens the app at /clinic-assistant/');
+  await p4.waitForFunction(() => /notes, updated/.test(document.getElementById('foot-notes').textContent));
+  await p4.evaluate(() => navigator.serviceWorker.ready);
+  // A phone that installed the old address has its service worker at /assistant/ and cache 1.0.0.
+  const swResult = await p4.evaluate(async () => {
+    // Wait until the new worker has finished its own clean-up, so only the old address's replacement
+    // worker can remove the cache made below.
+    for (let i = 0; i < 50; i++) {
+      const reg = await navigator.serviceWorker.getRegistration('/clinic-assistant/');
+      if (reg && reg.active && reg.active.state === 'activated') break;
+      await new Promise((r) => setTimeout(r, 100));
+    }
+    const old = await caches.open('clinic-assistant-1.0.0');
+    await old.put('/assistant/', new Response('old copy'));
+    await navigator.serviceWorker.register('/assistant/sw.js', { scope: '/assistant/' });
+    const scopeOf = (r) => new URL(r.scope).pathname;
+    for (let i = 0; i < 50; i++) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      if (!regs.some((r) => scopeOf(r) === '/assistant/') && !(await caches.has('clinic-assistant-1.0.0'))) break;
+      await new Promise((r) => setTimeout(r, 100));
+    }
+    const regs = await navigator.serviceWorker.getRegistrations();
+    return {
+      oldWorker: regs.some((r) => scopeOf(r) === '/assistant/'),
+      newWorker: regs.some((r) => scopeOf(r) === '/clinic-assistant/'),
+      oldCache: await caches.has('clinic-assistant-1.0.0'),
+      newCache: await caches.has('clinic-assistant-1.1.0'),
+    };
+  });
+  check(!swResult.oldWorker && !swResult.oldCache, 'old address: the old service worker removes itself and the old offline copy');
+  check(swResult.newWorker && swResult.newCache, 'old address: the new app and its offline copy are untouched');
+  await ctx4.close();
 
   /* ------------------------------------------------------------ truly offline -------- */
   server.stop();
   await new Promise((r) => setTimeout(r, 1500));
   const page2 = await ctx.newPage();
   watch(page2);
-  await page2.goto(`${server.base}/assistant/`, { timeout: 20000 });
+  await page2.goto(`${server.base}/clinic-assistant/`, { timeout: 20000 });
   await page2.waitForFunction(() => /notes, updated/.test(document.getElementById('foot-notes').textContent), null, { timeout: 20000 });
   check(true, 'app: with the server gone, the app still opens from its saved copy with all notes');
   await page2.click('#tab-notes');
