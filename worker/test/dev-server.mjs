@@ -1,6 +1,6 @@
 /* Starts the stand-in APIs and `wrangler dev` with test settings, for the integration and browser tests. */
 import { spawn } from 'node:child_process';
-import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -19,7 +19,22 @@ export async function startDevServer({ port = 8790, mockPort = 8788, vars = {} }
   const mock = await startMockApis(mockPort);
   const tmp = mkdtempSync(join(tmpdir(), 'cma-'));
   const envFile = join(tmp, 'test.env');
+  // wrangler dev cannot run the Workers AI binding without a Cloudflare login, so the tests use a copy
+  // of wrangler.jsonc without it, and the Worker reaches a stand-in through WORKERS_AI_TEST_URL.
+  const original = readFileSync(join(root, 'wrangler.jsonc'), 'utf8');
+  const testConfig = original
+    .replace(/^\s*"ai":\s*\{[^}]*\},?[ \t]*$/m, '')
+    .replace('"main": "worker/index.js"', `"main": ${JSON.stringify(join(root, 'worker/index.js'))}`)
+    .replace('"directory": "."', `"directory": ${JSON.stringify(root)}`);
+  if (/"ai":/.test(testConfig) || !testConfig.includes(JSON.stringify(join(root, 'worker/index.js')))) {
+    throw new Error('dev-server.mjs could not adapt wrangler.jsonc for the tests; update the patterns above.');
+  }
+  const configFile = join(tmp, 'wrangler.jsonc');
+  writeFileSync(configFile, testConfig);
   const settings = {
+    WORKERS_AI_TEST_URL: `http://127.0.0.1:${mockPort}/workers-ai`,
+    GROQ_API_KEY: 'test-groq-key',
+    GROQ_API_BASE: `http://127.0.0.1:${mockPort}/openai/v1`,
     ANTHROPIC_API_KEY: 'test-key',
     ANTHROPIC_BASE_URL: `http://127.0.0.1:${mockPort}`,
     TELEGRAM_API_BASE: `http://127.0.0.1:${mockPort}`,
@@ -32,7 +47,7 @@ export async function startDevServer({ port = 8790, mockPort = 8788, vars = {} }
   };
   writeFileSync(envFile, Object.entries(settings).map(([k, v]) => `${k}="${v}"`).join('\n'));
   const [cmd, ...args] = (process.env.WRANGLER || 'npx wrangler').split(' ');
-  const dev = spawn(cmd, [...args, 'dev', '--port', String(port), '--ip', '127.0.0.1', '--env-file', envFile,
+  const dev = spawn(cmd, [...args, 'dev', '--config', configFile, '--port', String(port), '--ip', '127.0.0.1', '--env-file', envFile,
     '--persist-to', join(tmp, 'state'), '--show-interactive-dev-session=false', '--log-level', 'warn'],
   { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, WRANGLER_SEND_METRICS: 'false' } });
   let log = '';

@@ -3,7 +3,7 @@
 import { json, clientIp, hashId, originAllowed, siteOrigin, istDay } from './util.js';
 import { config } from './config.js';
 import { checkCode, parseCodes, quotaChecks, limitMessage } from './access.js';
-import { cleanMessages, askClaude, streamClaude, friendlyError } from './claude.js';
+import { cleanMessages, askAI, streamAnswer, friendlyError, aiReady, aiChain } from './ai.js';
 import { systemPrompt } from './prompts.js';
 import { kb, sourcesFor } from './kb.js';
 import { absoluteLinks, plainText } from '../../clinic-assistant/lib/kb-core.js';
@@ -56,7 +56,7 @@ export async function handleChat(request, env, ctx) {
   if (!member && (channel === 'pwa' || !C.websiteOpen)) {
     return json({ error: 'code_required', message: 'AI answers here are for Clinic members. Enter your access code in Settings. The notes work for everyone.' }, 401);
   }
-  if (!env.ANTHROPIC_API_KEY) return json({ error: 'not_configured', message: 'AI answers are not switched on yet. The notes still work.' }, 503);
+  if (!aiReady(env)) return json({ error: 'not_configured', message: 'AI answers are not switched on yet. The notes still work.' }, 503);
 
   const device = DEVICE_RE.test(body.device || '') ? body.device : '';
   const ipKey = await hashId(env, 'ip', clientIp(request));
@@ -84,24 +84,23 @@ export async function handleChat(request, env, ctx) {
 
   const origin = siteOrigin(request, env);
   const args = {
-    model: mode === 'grounded' ? C.modelGrounded : C.modelGeneral,
+    mode,
     system: systemPrompt({ mode, channel, hits, origin, member: !!member }),
     messages: msgs.list,
     maxTokens: mode === 'grounded' ? C.maxTokensGrounded : C.maxTokensGeneral,
   };
   const day = istDay();
-  const recordUsage = (u = {}) => Promise.all([
-    st.add(`s:${day}:tok_in`, (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0), 100 * DAY),
-    st.add(`s:${day}:tok_out`, u.output_tokens || 0, 100 * DAY),
-  ]);
+  const recordUsage = ({ provider, usage = {} }) => recordAnswer(st, day, provider, usage);
+  const onFailover = (provider) => st.add(`s:${day}:fail:${provider}`, 1, 100 * DAY);
   const meta = { sources, remaining: quota.remaining, mode, member: !!member, answered: true };
 
   if (body.stream) {
-    const { readable, pump } = streamClaude(env, args, {
+    const { readable, pump } = streamAnswer(env, args, {
       meta,
-      onDone: ({ usage }) => recordUsage(usage),
+      onFailover,
+      onDone: recordUsage,
       onError: (err, { partial }) => {
-        console.error('chat stream failed', err.status || '', err.detail || err.message);
+        console.error('chat stream failed', err.kind, err.message);
         return partial ? null : refund();
       },
     });
@@ -111,14 +110,24 @@ export async function handleChat(request, env, ctx) {
     });
   }
   try {
-    const out = await askClaude(env, args);
-    ctx.waitUntil(recordUsage(out.usage));
+    const out = await askAI(env, args, { onFailover });
+    ctx.waitUntil(recordUsage(out));
     return json({ ...meta, reply: out.text });
   } catch (err) {
-    console.error('chat failed', err.status || '', err.detail || err.message);
+    console.error('chat failed', err.kind, err.message);
     ctx.waitUntil(refund());
+    if (err.kind === 'used_up') return json({ error: 'ai_used_up', message: friendlyError(err) }, 503);
     return json({ error: 'upstream', message: friendlyError(err) }, 502);
   }
+}
+
+/* Daily totals for the admin usage page: answers per AI service, and tokens. */
+export function recordAnswer(st, day, provider, usage = {}) {
+  return Promise.all([
+    st.add(`s:${day}:ai:${provider}`, 1, 100 * DAY),
+    st.add(`s:${day}:tok_in`, usage.in || 0, 100 * DAY),
+    st.add(`s:${day}:tok_out`, usage.out || 0, 100 * DAY),
+  ]);
 }
 
 export async function handleVerify(request, env) {
@@ -139,7 +148,8 @@ export async function handleStatus(request, env) {
   const k = kb();
   return json({
     ok: true,
-    ai: Boolean(env.ANTHROPIC_API_KEY),
+    ai: aiReady(env),
+    aiServices: aiChain(env).map((s) => s.id),
     websiteOpen: C.websiteOpen,
     membersEnabled: parseCodes(env).size > 0,
     telegram: Boolean(env.TELEGRAM_BOT_TOKEN),

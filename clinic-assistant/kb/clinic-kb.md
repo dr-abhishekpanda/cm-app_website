@@ -1,6 +1,6 @@
 ---
 title: Clinic Assistant Notes
-updated: 2026-11-26
+updated: 2026-11-30
 owner: Dr. Abhishek Panda
 ---
 <!--
@@ -27,8 +27,8 @@ Checked notes for members of the Digital & AI Fluency Clinic for Healthcare Prof
 
 ## What is the Clinic Assistant?
 id: about-assistant
-tags: assistant, chatbot, bot, help, channels, website chat, app, telegram, whatsapp, pwa, install, offline
-updated: 2026-11-26
+tags: assistant, chatbot, bot, help, channels, website chat, app, telegram, whatsapp, pwa, install, offline, which ai, model, gemma, groq, cloudflare
+updated: 2026-11-30
 source: Dr. Abhishek Panda
 
 The Clinic Assistant answers questions for members of the Digital & AI Fluency Clinic for Healthcare Professionals. You can reach it in four places:
@@ -39,6 +39,8 @@ The Clinic Assistant answers questions for members of the Digital & AI Fluency C
 - **WhatsApp** for questions about the Clinic and its topics. [INSERT: WhatsApp click-to-chat link, for example https://wa.me/91XXXXXXXXXX]
 
 It is an AI assistant, not Dr. Panda. It can make mistakes, so check anything important before you act on it.
+
+Which AI writes the answers: Google's open model Gemma 4, run on Cloudflare Workers AI. When the day's free Cloudflare allowance is used up, OpenAI's open model gpt-oss-120b, run on Groq, takes over. Neither service may use your messages to train AI models. The WhatsApp assistant uses AiSensy's own AI.
 
 ## The Digital & AI Fluency Clinic
 id: about-clinic

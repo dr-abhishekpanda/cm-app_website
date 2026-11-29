@@ -17,7 +17,8 @@ flowchart LR
   APP -->|members, online| W
   SITE["Website chat button"] --> W
   TG["Telegram"] --> W
-  W --> C["Anthropic Claude"]
+  W --> WAI["Cloudflare Workers AI<br/>Gemma 4, free daily Neurons"]
+  W -.->|"when the day's Neurons run out"| GQ["Groq<br/>gpt-oss-120b, free plan"]
   W --> DO["AssistantStore<br/>(limits, Telegram sign-ins, feedback)"]
   NP --> AIS["AiSensy AI agent"] --> WA["WhatsApp"]
 ```
@@ -46,18 +47,20 @@ Merging the pull request deploys as usual through Workers Builds. The first depl
 
 ### 2. Add the Secrets
 
+The AI needs no key: Cloudflare Workers AI is part of the Cloudflare account (the `ai` binding in `wrangler.jsonc`), so the website chat starts answering as soon as this is deployed.
+
 Cloudflare dashboard > **Workers & Pages** > **cm-app-website** > **Settings** > **Variables and Secrets** > **Add**, type **Secret**:
 
 | Name | Value |
 |---|---|
-| `ANTHROPIC_API_KEY` | Your Anthropic API key (the one your other tools use is fine) |
+| `GROQ_API_KEY` | Optional, and can wait: the back-up AI for when Workers AI has used up the day's free Neurons. Sign in at https://console.groq.com (free plan, no card), open **API Keys** > **Create API Key**, and paste the key here. Until it is added, Groq is simply skipped. |
 | `ASSISTANT_CODES` | Member codes, separated by commas: `CLINIC-2026` for one shared code, or labelled codes such as `batch1=AB12-CD34, faculty=EF56-GH78` |
-| `ADMIN_KEY` | A long random string (for example 32 letters and digits). It opens the admin pages and also salts the stored hashes, so changing it later signs Telegram members out (they send their code again). |
+| `ADMIN_KEY` | A long random string (for example 32 letters and digits). It opens the admin pages and also salts the stored hashes, so changing it later signs Telegram members out (they send their code again). Add it straight away: until it is set, the hashes use a built-in salt that anyone can read in this repository. |
 | `TELEGRAM_BOT_TOKEN` | Added in step 4 |
 
-Secrets survive every deploy. Do not put them in `wrangler.jsonc` or any file. From a terminal, `npx wrangler secret put ANTHROPIC_API_KEY` does the same.
+Secrets survive every deploy. Do not put them in `wrangler.jsonc` or any file. From a terminal, `npx wrangler secret put GROQ_API_KEY` does the same.
 
-Check: open https://dr-abhishekpanda-cm.app/api/assistant/status. It should show `"ai": true` and `"membersEnabled": true`.
+Check: open https://dr-abhishekpanda-cm.app/api/assistant/status. It should show `"ai": true`, `"aiServices": ["workers-ai", "groq"]` once the Groq key is in (only `"workers-ai"` before that) and `"membersEnabled": true`.
 
 ### 3. Fill the Placeholders in the Notes
 
@@ -91,12 +94,14 @@ Change these in `wrangler.jsonc` under `"vars"`:
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `MODEL_GENERAL` | `claude-haiku-5-5` | Model for the website chat and Telegram |
-| `MODEL_GROUNDED` | `claude-haiku-5-5` | Model for notes-only answers in the app |
+| `AI_PROVIDERS` | `workers-ai,groq` | The AI services, tried in this order. The next one takes over when one has used up its free daily allowance, is busy or fails, before any text reaches the user. `anthropic` adds Claude (needs the `ANTHROPIC_API_KEY` secret, paid by tokens). |
+| `WORKERS_AI_MODEL` | `@cf/google/gemma-4-26b-a4b-it` | The Workers AI model (it must be one the Workers Free plan allows) |
+| `GROQ_MODEL` | `openai/gpt-oss-120b` | The Groq model |
+| `CLAUDE_MODEL` | `claude-haiku-5-5` | The Claude model, if `anthropic` is listed |
 | `WEBSITE_OPEN` | `true` | `false` makes the website chat members-only |
 | `OPEN_DAILY_PER_DEVICE` | 15 | Free messages a visitor's device gets each day |
 | `OPEN_DAILY_PER_IP` | 60 | Free messages one network (for example a college Wi-Fi) gets each day |
-| `OPEN_DAILY_TOTAL` | 300 | Free messages all visitors together get each day: your cost ceiling for the open chat |
+| `OPEN_DAILY_TOTAL` | 150 | Messages all visitors together get each day, so that visitors cannot use up the whole free AI allowance before members ask |
 | `MEMBER_DAILY_PER_USER` | 40 | AI messages a member gets each day (per device, or per Telegram account) |
 | `MEMBER_DAILY_TOTAL` | 2000 | AI messages all members together get each day |
 | `KEEP_DAYS` | 60 | Days to keep unanswered questions and feedback |
@@ -105,12 +110,13 @@ Days run on Indian Standard Time; limits reset at midnight.
 
 ### Cost
 
-You pay Anthropic for tokens; Cloudflare's free plan covers the Worker and its storage at this scale.
+Nothing, with the defaults. Cloudflare's free plan covers the Worker, its storage and Workers AI; Groq's free plan covers the back-up.
 
-- A typical answer uses about 2,000 to 3,500 input tokens (instructions plus matching notes plus the question) and 200 to 400 output tokens. The fixed instructions are marked for prompt caching, which lowers the input cost of repeated requests.
-- So 1,000 answers use roughly 2.5 to 3.5 million input tokens and 0.3 million output tokens. Multiply by the model's price per million tokens on Anthropic's pricing page.
-- The daily totals above put a ceiling on spending. With the defaults, the open website chat can never exceed 300 answers a day.
-- The admin usage page (below) shows the tokens used each day.
+- **Workers AI:** 10,000 free Neurons a day for the whole Cloudflare account, reset at 00:00 UTC (5:30 am IST). A typical answer uses about 2,000 to 3,500 input tokens (instructions, matching notes and the question) and 200 to 600 output tokens. At Gemma 4 26B's rate ($0.10 per million input tokens and $0.30 per million output tokens; 1,000 Neurons cost $0.011), that is roughly 230 to 275 answers a day; long conversations use more. On the Workers Free plan, Workers AI then stops until the reset, and Groq answers.
+- **Groq:** the free plan gives gpt-oss-120b 1,000 requests and 200,000 tokens a day, at most 8,000 tokens a minute: roughly 55 to 60 more answers. Requests are shortened to fit the per-minute limit (`GROQ_MAX_REQUEST_TOKENS`).
+- When both are used up, people see "Today's free AI answers have run out. Please try again after 5:30 am (India time)." The checked notes in the app keep working.
+- **To get more:** the Workers Paid plan ($5 a month) keeps the 10,000 free Neurons and charges $0.011 per 1,000 Neurons beyond them; or add `anthropic` to `AI_PROVIDERS` with a Claude key.
+- The admin usage page (below) shows which service answered each day. Workers AI's own Neuron count is in the Cloudflare dashboard under **AI** > **Workers AI**.
 
 ### Admin Pages
 
@@ -118,7 +124,7 @@ Bookmark these on your phone (replace `KEY` with your `ADMIN_KEY`):
 
 | Page | Shows |
 |---|---|
-| `/api/assistant/admin/stats?key=KEY` | Answers per day by channel, and tokens used |
+| `/api/assistant/admin/stats?key=KEY` | Answers per day by channel and by AI service (with how often a service failed and the next took over), and tokens used |
 | `/api/assistant/admin/records?kind=unanswered&key=KEY` | Questions in the app that no note could answer: your list of notes to write |
 | `/api/assistant/admin/records?kind=feedback&key=KEY` | Answers marked "Not right", and Telegram `/feedback` |
 
@@ -133,6 +139,7 @@ Change `ASSISTANT_CODES` to add or withdraw codes; it takes effect at once. Tele
 - No patient-identifiable numbers reach the AI: the app, the website chat, the Worker and the Telegram bot all refuse messages that look like mobile, Aadhaar, ABHA or hospital record numbers. Names cannot be detected, so every channel also tells people not to share them.
 - The Worker keeps no message text except questions the notes could not answer (app) and "Not right" reports, both deleted after 60 days. Devices, networks and Telegram accounts are stored only as salted one-way hashes. Telegram conversation context is kept for 6 hours.
 - The app keeps the user's questions on their own phone only.
+- The AI services keep no copy for training: Cloudflare keeps Workers AI prompts only while it answers and does not train on them; Groq's terms do not allow it to train on what it is sent. The privacy notice names both. If you change `AI_PROVIDERS`, update the notice too.
 - The WhatsApp agent is limited to Clinic topics, as Meta's terms require.
 - `clinic-assistant/privacy/` explains all of this to users. Update it if you change what is kept.
 - The pull request also stops `.git`, `wrangler.jsonc` and other repository files from being uploaded as public website files.
@@ -144,18 +151,22 @@ From the repository root (Node 22; no packages to install in the repository):
 | Test | Command |
 |---|---|
 | Notes, search, Markdown and identifier check | `node --test worker/test/core.test.mjs` |
-| Every server route, with stand-in Claude and Telegram | `node --test worker/test/integration.test.mjs` |
+| The AI services and their order: Workers AI, Groq, Claude, used-up allowances, time-outs | `node --test worker/test/ai.test.mjs` |
+| Every server route, with stand-in Workers AI, Groq and Telegram | `node --test worker/test/integration.test.mjs` |
+| Used-up allowances end to end | `node --test worker/test/fallback.test.mjs` |
 | The app and the website chat in a real browser, including offline | `node worker/test/e2e.mjs --shots /tmp/shots` |
 
-The last two start `wrangler dev` (through `npx wrangler`, or set `WRANGLER` to a wrangler binary) and need no keys. The browser test uses the Playwright installed on the machine (set `PLAYWRIGHT` and `CHROME` if needed), as the apps-src tests do.
+The last three start `wrangler dev` (through `npx wrangler`, or set `WRANGLER` to a wrangler binary) and need no keys. `wrangler dev` cannot run Workers AI without a Cloudflare login, so these tests use a copy of `wrangler.jsonc` without the `ai` binding and a stand-in reached through `WORKERS_AI_TEST_URL`. The browser test uses the Playwright installed on the machine (set `PLAYWRIGHT` and `CHROME` if needed), as the apps-src tests do.
 
 ## If Something Goes Wrong
 
 | Symptom | Check |
 |---|---|
-| "AI answers are not switched on yet" | `ANTHROPIC_API_KEY` secret missing; `/api/assistant/status` shows `"ai": false` |
-| "The assistant is not set up correctly yet (AI key)" | The key is wrong or has no credit |
-| "The AI service could not process this message" | A model name in `MODEL_GENERAL` or `MODEL_GROUNDED` is wrong |
+| "AI answers are not switched on yet" | `/api/assistant/status` shows `"ai": false`: the `ai` binding is missing from `wrangler.jsonc`, or `AI_PROVIDERS` names no service that is set up |
+| "Today's free AI answers have run out" | Workers AI's 10,000 Neurons and Groq's daily tokens are both used up. They come back by themselves (Workers AI at 5:30 am IST); add `GROQ_API_KEY` if it is missing, or see "To get more" above |
+| Most answers come from Groq | The usage page shows Workers AI "failed" often. Open the Worker's **Logs** in the Cloudflare dashboard and look for "AI service workers-ai failed"; a wrong `WORKERS_AI_MODEL` or a model the Free plan does not allow shows there |
+| "The assistant is not set up correctly yet" | A key is wrong (Groq or Claude), or the model named in `WORKERS_AI_MODEL`, `GROQ_MODEL` or `CLAUDE_MODEL` does not exist |
+| "The AI service could not process this message" | A service refused the request; the Worker's logs say why |
 | Telegram bot silent | Run the telegram-setup page again; it re-registers the webhook |
 | Old app screens after an update | Change `VERSION` in `clinic-assistant/sw.js` |
 | Deploy fails mentioning Durable Objects | Workers Free supports SQLite-backed Durable Objects; check the account's Workers plan and the `migrations` block |

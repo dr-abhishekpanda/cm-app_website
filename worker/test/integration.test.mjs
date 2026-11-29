@@ -1,5 +1,5 @@
-/* End-to-end tests of the Clinic Assistant Worker, run locally with `wrangler dev` against stand-in
- * Anthropic and Telegram APIs (no keys, no cost). From the repository root:
+/* End-to-end tests of the Clinic Assistant Worker, run locally with `wrangler dev` against stand-ins
+ * for Workers AI, Groq, Anthropic and Telegram (no keys, no cost). From the repository root:
  *   node --test worker/test/integration.test.mjs
  * Set WRANGLER to a wrangler binary if `npx wrangler` should not be used. */
 import test, { before, after } from 'node:test';
@@ -48,6 +48,7 @@ async function readSse(res) {
 test('status reports what is switched on', async () => {
   const s = await (await fetch(`${BASE}/api/assistant/status`)).json();
   assert.equal(s.ai, true);
+  assert.deepEqual(s.aiServices, ['workers-ai', 'groq']);
   assert.equal(s.membersEnabled, true);
   assert.equal(s.telegram, true);
   assert.ok(s.notes.count >= 20);
@@ -119,13 +120,14 @@ test('website chat: open to visitors, general mode, counts down the daily limit'
   const r = await ask({ channel: 'web', device: 'device-aaaa-0001', messages: [{ role: 'user', content: 'Explain p values simply' }] });
   assert.equal(r.status, 200);
   const j = await r.json();
-  assert.match(j.reply, /MOCK\[model=claude-haiku-5-5;notes=false;grounded=false;turns=1\]/);
+  assert.match(j.reply, /MOCK\[provider=workers-ai;model=@cf\/google\/gemma-4-26b-a4b-it;notes=false;grounded=false;turns=1\]/);
   assert.equal(j.mode, 'general');
   assert.equal(j.remaining, 2);
-  const call = mock.calls.claude.at(-1);
-  assert.equal(call.headers['anthropic-version'], '2023-06-01');
-  assert.equal(call.body.system[0].cache_control.type, 'ephemeral');
-  assert.match(call.body.system[0].text, /Clinic Assistant: custom instructions for the open chats/);
+  const { input } = mock.calls.workersAi.at(-1);
+  assert.equal(input.messages[0].role, 'system');
+  assert.match(input.messages[0].content, /Clinic Assistant: custom instructions for the open chats/);
+  assert.match(input.messages[0].content, /AI SERVICE: This answer is written by Google's open model Gemma 4/);
+  assert.equal(input.max_completion_tokens, 1200);
 });
 
 test('website chat: Clinic questions bring in matching notes; streaming works', async () => {
@@ -170,7 +172,7 @@ test('app (PWA): AI answers need a valid code', async () => {
 });
 
 test('app (PWA): no matching note means no AI call and no quota used', async () => {
-  const before = mock.calls.claude.length;
+  const before = mock.calls.workersAi.length;
   const r = await ask({ channel: 'pwa', code: 'FAC-7788', device: 'device-pwa-0002',
     messages: [{ role: 'user', content: 'What is the capital of France?' }] });
   const j = await r.json();
@@ -178,15 +180,15 @@ test('app (PWA): no matching note means no AI call and no quota used', async () 
   assert.equal(j.answered, false);
   assert.match(j.reply, /I don't have a checked note on that yet/);
   assert.equal(j.remaining, 40);
-  assert.equal(mock.calls.claude.length, before);
+  assert.equal(mock.calls.workersAi.length, before);
 });
 
 test('identifiers are refused before anything is sent to the AI', async () => {
-  const before = mock.calls.claude.length;
+  const before = mock.calls.workersAi.length + mock.calls.groq.length;
   const r = await ask({ channel: 'web', device: 'device-aaaa-0003', messages: [{ role: 'user', content: 'Patient UHID: GMCH/2026/45678 has fever' }] });
   assert.equal(r.status, 422);
   assert.match((await r.json()).message, /hospital record number/);
-  assert.equal(mock.calls.claude.length, before);
+  assert.equal(mock.calls.workersAi.length + mock.calls.groq.length, before);
 });
 
 test('other websites cannot use the chat; bad requests are refused', async () => {
@@ -202,7 +204,7 @@ test('AI errors are explained and the message is given back', async () => {
   const body = { channel: 'pwa', code: 'CLINIC-2026', device: 'device-err-0001', messages: [{ role: 'user', content: 'Setting up ChatGPT safely FORCE_ERROR' }] };
   const r = await ask(body);
   assert.equal(r.status, 502);
-  assert.match((await r.json()).message, /busy/);
+  assert.match((await r.json()).message, /busy/, 'Workers AI busy, then Groq busy: try again in a minute');
   const again = await ask({ ...body, messages: [{ role: 'user', content: 'how do I set up chatgpt' }] });
   assert.equal((await again.json()).remaining, 39, 'the failed message was not counted');
 });
@@ -274,10 +276,10 @@ test('Telegram: members unlock with a code, then chat with memory', async () => 
   await wait(400);
   assert.match(sent().at(-1).body.text, /Code accepted/);
 
-  n = mock.calls.claude.length;
+  n = mock.calls.workersAi.length;
   await tgPost(tgMsg('How do I write a good prompt?'));
   await wait(600);
-  assert.equal(mock.calls.claude.length, n + 1);
+  assert.equal(mock.calls.workersAi.length, n + 1);
   const reply = sent().at(-1).body;
   assert.equal(reply.parse_mode, 'HTML');
   assert.match(reply.text, /<b>Answer<\/b>/);
@@ -287,13 +289,14 @@ test('Telegram: members unlock with a code, then chat with memory', async () => 
 
   await tgPost(tgMsg('and for MCQs?'));
   await wait(600);
-  assert.match(mock.calls.claude.at(-1).body.messages.length.toString(), /^3$/, 'follow-up carries the earlier turn');
+  const turnsSent = () => mock.calls.workersAi.at(-1).input.messages.filter((m) => m.role !== 'system').length;
+  assert.equal(turnsSent(), 3, 'follow-up carries the earlier turn');
 
   await tgPost(tgMsg('/new'));
   await wait(400);
   await tgPost(tgMsg('Fresh question about NotebookLM'));
   await wait(600);
-  assert.equal(mock.calls.claude.at(-1).body.messages.length, 1);
+  assert.equal(turnsSent(), 1);
 });
 
 test('Telegram: groups answer /ask and replies only; codes never in groups', async () => {
