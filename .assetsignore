@@ -1,6 +1,9 @@
 # Files Cloudflare does not upload (same format as .gitignore).
 # apps-src holds the shared source, tests and notes; only the built app folders are served.
 apps-src
+# amr-tools-compendium-src holds the AMR Tools Compendium's build scripts, data, checks and tests;
+# only the built page in amr-tools-compendium/ is served.
+amr-tools-compendium-src
 # worker holds the Clinic Assistant's server code (bundled into the Worker, not served as files);
 # docs holds set-up guides.
 worker

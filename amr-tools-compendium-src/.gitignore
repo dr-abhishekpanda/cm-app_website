@@ -1,0 +1,8 @@
+# Build and test output
+out/
+tests/output/
+__pycache__/
+# Intermediate TrACSS parse (parsers/tracss_struct.py makes it from tracss_raw.json)
+tracss_blocks.json
+# The publishers' PDFs and workbooks, and the text made from them, stay on your own computer
+sources/

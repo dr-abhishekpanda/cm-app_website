@@ -7,5 +7,9 @@
 # on their next online visit (the app keeps its own offline copy through imnci/sw.js).
 /imnci/*
   Cache-Control: no-cache
+# AMR Tools Compendium (one HTML file, no service worker): browsers re-check the page on every visit,
+# so a new version reaches users on their next visit.
+/amr-tools-compendium/*
+  Cache-Control: no-cache
 /research-app/*
   Cache-Control: no-cache
