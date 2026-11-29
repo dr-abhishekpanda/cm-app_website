@@ -1,0 +1,4877 @@
+[
+{
+"n": "2.1",
+"section": "Section II Multi-sector questions",
+"textParts": [
+"Multi-sector and One Health collaboration/coordination {fn:4} *"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"No formal multi-sectoral governance or coordination mechanism on AMR exists."
+],
+"x": 0,
+"t": "No formal multi-sectoral governance or coordination mechanism on AMR exists."
+},
+{
+"lab": "B",
+"parts": [
+"Multi-sectoral coordination mechanism on AMR established with government leadership."
+],
+"x": 0,
+"t": "Multi-sectoral coordination mechanism on AMR established with government leadership."
+},
+{
+"lab": "C",
+"parts": [
+"Formalized multisector coordination mechanism with technical working groups developed with clear terms of",
+"reference, regular meetings, and funding for working group(s) with activities and reporting/accountability",
+"arrangements defined."
+],
+"x": 0,
+"t": "Formalized multisector coordination mechanism with technical working groups developed with clear terms of reference, regular meetings, and funding for working group(s) with activities and reporting/accountability arrangements defined."
+},
+{
+"lab": "D",
+"parts": [
+"Joint working on issues including agreement on common objectives."
+],
+"x": 0,
+"t": "Joint working on issues including agreement on common objectives."
+},
+{
+"lab": "E",
+"parts": [
+"Integrated approaches used to implement some activities of the national action plan on AMR with relevant data",
+"and lessons learned from all sectors used to adapt implementation of the action plan."
+],
+"x": 0,
+"t": "Integrated approaches used to implement some activities of the national action plan on AMR with relevant data and lessons learned from all sectors used to adapt implementation of the action plan."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Multi-sector and One Health collaboration/coordination *",
+"fn": [
+"4"
+]
+},
+{
+"n": "2.2",
+"section": "Section II Multi-sector questions",
+"textParts": [
+"Which sectors are members of the AMR multisector coordination mechanism? (please select all that apply) *"
+],
+"opts": [],
+"mopts": [
+{
+"parts": [
+"Human Health"
+],
+"x": 61,
+"t": "Human Health"
+},
+{
+"parts": [
+"Terrestrial Animal Health"
+],
+"x": 61,
+"t": "Terrestrial Animal Health"
+},
+{
+"parts": [
+"Aquatic Animal Health"
+],
+"x": 61,
+"t": "Aquatic Animal Health"
+},
+{
+"parts": [
+"Plant Health"
+],
+"x": 61,
+"t": "Plant Health"
+},
+{
+"parts": [
+"Food Production"
+],
+"x": 61,
+"t": "Food Production"
+},
+{
+"parts": [
+"Food Safety"
+],
+"x": 61,
+"t": "Food Safety"
+},
+{
+"parts": [
+"Environment"
+],
+"x": 61,
+"t": "Environment"
+},
+{
+"parts": [
+"Other, please specify ………………………………………………….."
+],
+"x": 61,
+"t": "Other, please specify ………………………………………………….."
+},
+{
+"parts": [
+"Other, please specify ………………………………………………….."
+],
+"x": 61,
+"t": "Other, please specify ………………………………………………….."
+},
+{
+"parts": [
+"Other, please specify ………………………………………………….."
+],
+"x": 61,
+"t": "Other, please specify ………………………………………………….."
+}
+],
+"notes": [],
+"follow": null,
+"tail": [
+"Country progress with development of a national action plan on antimicrobial resistance (AMR)",
+"Please select one rating that most closely matches the country situation."
+],
+"text": "Which sectors are members of the AMR multisector coordination mechanism? (please select all that apply) *",
+"fn": []
+},
+{
+"n": "2.3",
+"section": "Section II Multi-sector questions",
+"textParts": [
+"Status of current national action plan on AMR? *"
+],
+"opts": [
+{
+"parts": [
+"National action plan on AMR exists (developed, being implemented, has expired, or being revised)."
+],
+"x": 52,
+"t": "National action plan on AMR exists (developed, being implemented, has expired, or being revised)."
+},
+{
+"parts": [
+"No plan exists."
+],
+"x": 52,
+"t": "No plan exists."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [
+"If yes, please answer 2.3.a below"
+],
+"text": "Status of current national action plan on AMR? *",
+"fn": []
+},
+{
+"n": "2.3.a",
+"section": "Section II Multi-sector questions",
+"textParts": [
+"Country progress with implementation and monitoring of a national action plan on AMR* {fn:5}"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"National action plan on AMR exists but is not endorsed by government and is not being implemented."
+],
+"x": 0,
+"t": "National action plan on AMR exists but is not endorsed by government and is not being implemented."
+},
+{
+"lab": "B",
+"parts": [
+"National action plan on AMR endorsed by government."
+],
+"x": 0,
+"t": "National action plan on AMR endorsed by government."
+},
+{
+"lab": "C",
+"parts": [
+"The endorsed national action plan on AMR is being partially implemented with limited resources."
+],
+"x": 0,
+"t": "The endorsed national action plan on AMR is being partially implemented with limited resources."
+},
+{
+"lab": "D",
+"parts": [
+"Full implementation and monitoring of the national action plan on AMR with necessary financing available."
+],
+"x": 0,
+"t": "Full implementation and monitoring of the national action plan on AMR with necessary financing available."
+},
+{
+"lab": "E",
+"parts": [
+"Progress of the implementation of the nation action plan on AMR is evaluated periodically and the results",
+"and lessons-learned are communicated to facilitate decision and policy making."
+],
+"x": 0,
+"t": "Progress of the implementation of the nation action plan on AMR is evaluated periodically and the results and lessons-learned are communicated to facilitate decision and policy making."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Country progress with implementation and monitoring of a national action plan on AMR*",
+"fn": [
+"5"
+]
+},
+{
+"n": "2.4",
+"section": "Section II Multi-sector questions",
+"textParts": [
+"Which sectors and/or sub-sectors are addressed in the national action plan on AMR or any other national",
+"response to AMR (select all that apply)"
+],
+"opts": [],
+"mopts": [
+{
+"parts": [
+"Human health"
+],
+"x": 61,
+"t": "Human health"
+},
+{
+"parts": [
+"Terrestrial animal health/food-producing animals"
+],
+"x": 61,
+"t": "Terrestrial animal health/food-producing animals"
+},
+{
+"parts": [
+"Terrestrial animal health/companion animals"
+],
+"x": 61,
+"t": "Terrestrial animal health/companion animals"
+},
+{
+"parts": [
+"Aquatic animal health"
+],
+"x": 61,
+"t": "Aquatic animal health"
+},
+{
+"parts": [
+"Plant health"
+],
+"x": 61,
+"t": "Plant health"
+},
+{
+"parts": [
+"Food production"
+],
+"x": 61,
+"t": "Food production"
+},
+{
+"parts": [
+"Food safety"
+],
+"x": 61,
+"t": "Food safety"
+},
+{
+"parts": [
+"Environment"
+],
+"x": 61,
+"t": "Environment"
+},
+{
+"parts": [
+"Other sectors, please specify ………………………………"
+],
+"x": 61,
+"t": "Other sectors, please specify ………………………………"
+}
+],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Which sectors and/or sub-sectors are addressed in the national action plan on AMR or any other national response to AMR (select all that apply)",
+"fn": []
+},
+{
+"n": "2.5",
+"section": "Section II Multi-sector questions",
+"textParts": [
+"Which stakeholders are actively involved in the development, implementation, and monitoring of the national",
+"action plan on AMR (please select all that apply)?"
+],
+"opts": [],
+"mopts": [
+{
+"parts": [
+"Civil society organizations"
+],
+"x": 61,
+"t": "Civil society organizations"
+},
+{
+"parts": [
+"Local communities"
+],
+"x": 61,
+"t": "Local communities"
+},
+{
+"parts": [
+"Academia"
+],
+"x": 61,
+"t": "Academia"
+},
+{
+"parts": [
+"Professional associations (health, agriculture, veterinary, environment)"
+],
+"x": 61,
+"t": "Professional associations (health, agriculture, veterinary, environment)"
+},
+{
+"parts": [
+"Private sector"
+],
+"x": 61,
+"t": "Private sector"
+},
+{
+"parts": [
+"UN/ other Inter-governmental organizations"
+],
+"x": 61,
+"t": "UN/ other Inter-governmental organizations"
+},
+{
+"parts": [
+"Other, please specify ………………………………"
+],
+"x": 61,
+"t": "Other, please specify ………………………………"
+}
+],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Which stakeholders are actively involved in the development, implementation, and monitoring of the national action plan on AMR (please select all that apply)?",
+"fn": []
+},
+{
+"n": "2.6",
+"section": "Section II Multi-sector questions",
+"textParts": [
+"Is a research component included in the national action plan on AMR? {fn:6}"
+],
+"opts": [
+{
+"parts": [
+"Yes"
+],
+"x": 56,
+"t": "Yes"
+},
+{
+"parts": [
+"No"
+],
+"x": 56,
+"t": "No"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [
+"If yes, please answer 2.6.a below."
+],
+"text": "Is a research component included in the national action plan on AMR?",
+"fn": [
+"6"
+]
+},
+{
+"n": "2.6.a",
+"section": "Section II Multi-sector questions",
+"textParts": [
+"Research is included in which sectors in the national action plan on AMR (please select all that apply):"
+],
+"opts": [],
+"mopts": [
+{
+"parts": [
+"Human"
+],
+"x": 66,
+"t": "Human"
+},
+{
+"parts": [
+"Animal"
+],
+"x": 66,
+"t": "Animal"
+},
+{
+"parts": [
+"Plant"
+],
+"x": 66,
+"t": "Plant"
+},
+{
+"parts": [
+"Environment"
+],
+"x": 66,
+"t": "Environment"
+},
+{
+"parts": [
+"Multisectoral/One Health"
+],
+"x": 66,
+"t": "Multisectoral/One Health"
+}
+],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Research is included in which sectors in the national action plan on AMR (please select all that apply):",
+"fn": []
+},
+{
+"n": "2.7",
+"section": "Section II Multi-sector questions",
+"textParts": [
+"Has your country developed an investment/economic case for implementing the national action plan on AMR",
+"to support resource mobilization (domestic and external funding) and advocacy?"
+],
+"opts": [
+{
+"parts": [
+"Yes"
+],
+"x": 51,
+"t": "Yes"
+},
+{
+"parts": [
+"No"
+],
+"x": 51,
+"t": "No"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [
+"If you wish to provide additional information, for example what tools and methods were used, status of development,",
+"etc., please send to tracss@who.int or upload documents here:"
+],
+"text": "Has your country developed an investment/economic case for implementing the national action plan on AMR to support resource mobilization (domestic and external funding) and advocacy?",
+"fn": []
+},
+{
+"n": "2.8",
+"section": "Section II Multi-sector questions",
+"textParts": [
+"To what extent do AMR policies and interventions in the national action plan on AMR take into account",
+"equity considerations, such as gender, social stratifiers, etc. {fn:7}"
+],
+"opts": [
+{
+"parts": [
+"AMR policies and interventions in the national action plan on AMR do not include equity considerations."
+],
+"x": 56,
+"t": "AMR policies and interventions in the national action plan on AMR do not include equity considerations."
+},
+{
+"parts": [
+"AMR policies and interventions consider inequities impacting AMR policies and interventions based on",
+"national or international evidence."
+],
+"x": 56,
+"t": "AMR policies and interventions consider inequities impacting AMR policies and interventions based on national or international evidence."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [
+"If you wish to provide additional information, please send to tracss@who.int"
+],
+"text": "To what extent do AMR policies and interventions in the national action plan on AMR take into account equity considerations, such as gender, social stratifiers, etc.",
+"fn": [
+"7"
+]
+},
+{
+"n": "2.9",
+"section": "Section II Multi-sector questions",
+"textParts": [
+"Do you have adequate monitoring and evaluation technical capacity, resources and mechanisms in the",
+"country to collect monitoring and evaluation data across all relevant sectors?"
+],
+"opts": [
+{
+"parts": [
+"Yes"
+],
+"x": 56,
+"t": "Yes"
+},
+{
+"parts": [
+"No"
+],
+"x": 56,
+"t": "No"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Do you have adequate monitoring and evaluation technical capacity, resources and mechanisms in the country to collect monitoring and evaluation data across all relevant sectors?",
+"fn": []
+},
+{
+"n": "2.10",
+"section": "Section II Multi-sector questions",
+"textParts": [
+"Are relevant data disaggregated by gender, geographic location, income, etc.?"
+],
+"opts": [
+{
+"parts": [
+"Yes"
+],
+"x": 56,
+"t": "Yes"
+},
+{
+"parts": [
+"No"
+],
+"x": 56,
+"t": "No"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Are relevant data disaggregated by gender, geographic location, income, etc.?",
+"fn": []
+},
+{
+"n": "2.11",
+"section": "Section II Multi-sector questions",
+"textParts": [
+"Is your country’s national planning and budgeting on AMR integrated with other existing action plans or,",
+"strategies and budgets? *"
+],
+"opts": [
+{
+"parts": [
+"Yes"
+],
+"x": 56,
+"t": "Yes"
+},
+{
+"parts": [
+"No"
+],
+"x": 56,
+"t": "No"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": {
+"text": "If yes, please select the relevant item (please select all that apply)?",
+"opts": [
+{
+"parts": [
+"One Health Strategy or One Health mechanism"
+],
+"x": 133,
+"t": "One Health Strategy or One Health mechanism"
+},
+{
+"parts": [
+"Water, Sanitation and Hygiene (WASH)"
+],
+"x": 133,
+"t": "Water, Sanitation and Hygiene (WASH)"
+},
+{
+"parts": [
+"National health sector plan"
+],
+"x": 133,
+"t": "National health sector plan"
+},
+{
+"parts": [
+"National immunization strategy for human health"
+],
+"x": 133,
+"t": "National immunization strategy for human health"
+},
+{
+"parts": [
+"National action plan on health security"
+],
+"x": 133,
+"t": "National action plan on health security"
+},
+{
+"parts": [
+"Climate change, pollution or other environmental planning"
+],
+"x": 133,
+"t": "Climate change, pollution or other environmental planning"
+},
+{
+"parts": [
+"National development plans; United Nations Sustainable",
+"Development Cooperation Framework (UNSDCF)"
+],
+"x": 133,
+"t": "National development plans; United Nations Sustainable Development Cooperation Framework (UNSDCF)"
+},
+{
+"parts": [
+"National Food Safety strategy and policies"
+],
+"x": 133,
+"t": "National Food Safety strategy and policies"
+},
+{
+"parts": [
+"National Agriculture development plans and policies"
+],
+"x": 133,
+"t": "National Agriculture development plans and policies"
+},
+{
+"parts": [
+"Other, please specify …………………….."
+],
+"x": 133,
+"t": "Other, please specify …………………….."
+}
+]
+},
+"tail": [
+"If you have published your AMR national action plan, please upload here…..………….....................................",
+"If you wish to share a link to the AMR national action plan, please insert here……………………………………………",
+"Or, if you wish to share via email, please send to tracss@who.int.",
+"AMR relevant country legislations and regulations"
+],
+"text": "Is your country’s national planning and budgeting on AMR integrated with other existing action plans or, strategies and budgets? *",
+"fn": []
+},
+{
+"n": "2.12",
+"section": "Section II Multi-sector questions",
+"textParts": [
+"Country has laws or regulations on prescription and sale of antimicrobials for human use. *"
+],
+"opts": [
+{
+"parts": [
+"Yes"
+],
+"x": 56,
+"t": "Yes"
+},
+{
+"parts": [
+"No"
+],
+"x": 56,
+"t": "No"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Country has laws or regulations on prescription and sale of antimicrobials for human use. *",
+"fn": []
+},
+{
+"n": "2.13",
+"section": "Section II Multi-sector questions",
+"textParts": [
+"Country has laws or regulations that prohibit the use and sale of substandard and falsified medicines",
+"for human health. *"
+],
+"opts": [
+{
+"parts": [
+"Yes"
+],
+"x": 56,
+"t": "Yes"
+},
+{
+"parts": [
+"No"
+],
+"x": 56,
+"t": "No"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Country has laws or regulations that prohibit the use and sale of substandard and falsified medicines for human health. *",
+"fn": []
+},
+{
+"n": "2.14",
+"section": "Section II Multi-sector questions",
+"textParts": [
+"Country has laws or regulations on prescription and sale of antimicrobials for terrestrial animal use. *"
+],
+"opts": [
+{
+"parts": [
+"Yes"
+],
+"x": 56,
+"t": "Yes"
+},
+{
+"parts": [
+"No"
+],
+"x": 56,
+"t": "No"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Country has laws or regulations on prescription and sale of antimicrobials for terrestrial animal use. *",
+"fn": []
+},
+{
+"n": "2.15",
+"section": "Section II Multi-sector questions",
+"textParts": [
+"Country has laws or regulations on prescription and sale of antimicrobials for aquatic animals. *"
+],
+"opts": [
+{
+"parts": [
+"Yes"
+],
+"x": 56,
+"t": "Yes"
+},
+{
+"parts": [
+"No"
+],
+"x": 56,
+"t": "No"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Country has laws or regulations on prescription and sale of antimicrobials for aquatic animals. *",
+"fn": []
+},
+{
+"n": "2.16",
+"section": "Section II Multi-sector questions",
+"textParts": [
+"Country has laws or regulations on prescription and sale of medicated feed. *"
+],
+"opts": [
+{
+"parts": [
+"Yes for terrestrial animals only"
+],
+"x": 56,
+"t": "Yes for terrestrial animals only"
+},
+{
+"parts": [
+"Yes for aquatic animals only"
+],
+"x": 56,
+"t": "Yes for aquatic animals only"
+},
+{
+"parts": [
+"Yes for both terrestrial and aquatic animals"
+],
+"x": 56,
+"t": "Yes for both terrestrial and aquatic animals"
+},
+{
+"parts": [
+"No"
+],
+"x": 56,
+"t": "No"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Country has laws or regulations on prescription and sale of medicated feed. *",
+"fn": []
+},
+{
+"n": "2.17",
+"section": "Section II Multi-sector questions",
+"textParts": [
+"Country has laws or regulations that prohibits the use of antibiotics for growth promotion in",
+"terrestrial animals in the absence of risk analysis. *"
+],
+"opts": [
+{
+"parts": [
+"Yes"
+],
+"x": 56,
+"t": "Yes"
+},
+{
+"parts": [
+"No"
+],
+"x": 56,
+"t": "No"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Country has laws or regulations that prohibits the use of antibiotics for growth promotion in terrestrial animals in the absence of risk analysis. *",
+"fn": []
+},
+{
+"n": "2.18",
+"section": "Section II Multi-sector questions",
+"textParts": [
+"Country has legislation on the registration and use of applicable pesticides with antimicrobial effects,",
+"such as bactericides and fungicides used in plant production. *"
+],
+"opts": [
+{
+"parts": [
+"Yes"
+],
+"x": 56,
+"t": "Yes"
+},
+{
+"parts": [
+"No"
+],
+"x": 56,
+"t": "No"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Country has legislation on the registration and use of applicable pesticides with antimicrobial effects, such as bactericides and fungicides used in plant production. *",
+"fn": []
+},
+{
+"n": "2.19",
+"section": "Section II Multi-sector questions",
+"textParts": [
+"Country has legislation on waste management {fn:8} to prevent and reduce the emergence and spread of",
+"AMR and antimicrobial residues in the environment. *"
+],
+"opts": [
+{
+"parts": [
+"Yes"
+],
+"x": 56,
+"t": "Yes"
+},
+{
+"parts": [
+"No"
+],
+"x": 56,
+"t": "No"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Country has legislation on waste management to prevent and reduce the emergence and spread of AMR and antimicrobial residues in the environment. *",
+"fn": [
+"8"
+]
+},
+{
+"n": "2.20",
+"section": "Section II Multi-sector questions",
+"textParts": [
+"Country has legislation on wastewater management {fn:9} to prevent and reduce the emergence and spread",
+"of AMR and antimicrobial residues in the environment. *"
+],
+"opts": [
+{
+"parts": [
+"Yes"
+],
+"x": 56,
+"t": "Yes"
+},
+{
+"parts": [
+"No"
+],
+"x": 56,
+"t": "No"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [
+"If you wish to share the relevant legislation, please upload here………………………………………………………………….",
+"If you wish to share a link to the relevant legislation, please insert here………………………………………………………",
+"Or, if you wish to share via email, please send to tracss@who.int.",
+"Country progress on Strategic Objective 1: Improve awareness and understanding of AMR through effective",
+"communication, education, and training.",
+"Please select one rating that most closely matches the country situation."
+],
+"text": "Country has legislation on wastewater management to prevent and reduce the emergence and spread of AMR and antimicrobial residues in the environment. *",
+"fn": [
+"9"
+]
+},
+{
+"n": "2.21",
+"section": "Section II Multi-sector questions",
+"textParts": [
+"To what extent does the national action plan on AMR incorporate",
+"evidence-based {fn:10} behaviour change strategies?"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"The national action plan on AMR does not incorporate any behaviour change strategy."
+],
+"x": 0,
+"t": "The national action plan on AMR does not incorporate any behaviour change strategy."
+},
+{
+"lab": "B",
+"parts": [
+"The national action plan on AMR includes behaviour change strategies, but they are not evidence-based."
+],
+"x": 0,
+"t": "The national action plan on AMR includes behaviour change strategies, but they are not evidence-based."
+},
+{
+"lab": "C",
+"parts": [
+"The national action plan on AMR includes some evidence-based behaviour change strategies for some",
+"sectors, however, they are not systematically applied across all sectors."
+],
+"x": 0,
+"t": "The national action plan on AMR includes some evidence-based behaviour change strategies for some sectors, however, they are not systematically applied across all sectors."
+},
+{
+"lab": "D",
+"parts": [
+"The national action plan on AMR systematically incorporates evidence-based behaviour change strategies,",
+"across all sectors to address key barriers and enablers of behaviour influencing the emergence and spread of",
+"AMR."
+],
+"x": 0,
+"t": "The national action plan on AMR systematically incorporates evidence-based behaviour change strategies, across all sectors to address key barriers and enablers of behaviour influencing the emergence and spread of AMR."
+},
+{
+"lab": "E",
+"parts": [
+"The national action plan on AMR systematically incorporates evidence-based behaviour change strategies,",
+"across all sectors to address key barriers and enablers of behaviour influencing the emergence and spread of",
+"AMR, with mechanism for monitoring and evaluation."
+],
+"x": 0,
+"t": "The national action plan on AMR systematically incorporates evidence-based behaviour change strategies, across all sectors to address key barriers and enablers of behaviour influencing the emergence and spread of AMR, with mechanism for monitoring and evaluation."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "To what extent does the national action plan on AMR incorporate evidence-based behaviour change strategies?",
+"fn": [
+"10"
+]
+},
+{
+"n": "2.22",
+"section": "Section II Multi-sector questions",
+"textParts": [
+"Country capacity to support evidence-based behaviour change",
+"strategies?"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"There are no trained personnel in the country to support development and implementation of evidence-",
+"based behaviour change strategies, including public engagement, across all sectors."
+],
+"x": 0,
+"t": "There are no trained personnel in the country to support development and implementation of evidence-based behaviour change strategies, including public engagement, across all sectors."
+},
+{
+"lab": "B",
+"parts": [
+"Small number of trained personnel in the country and no dedicated team to support development and"
+],
+"x": 0,
+"t": "Small number of trained personnel in the country and no dedicated team to support development and"
+},
+{
+"lab": "C",
+"parts": [
+"implementation of evidence-based behaviour change strategies, including public engagement, across all",
+"sectors",
+"Trained personnel are available in some specific sectors, and small-scale initiatives are being launched in",
+"limited sites or communities."
+],
+"x": 0,
+"t": "implementation of evidence-based behaviour change strategies, including public engagement, across all sectors Trained personnel are available in some specific sectors, and small-scale initiatives are being launched in limited sites or communities."
+},
+{
+"lab": "D",
+"parts": [
+"Adequate number of trained personnel are available in all sectors, but no dedicated team of technical experts",
+"or nation-wide initiatives to support evidence-based behaviour change, including public engagement, across",
+"all sectors."
+],
+"x": 0,
+"t": "Adequate number of trained personnel are available in all sectors, but no dedicated team of technical experts or nation-wide initiatives to support evidence-based behaviour change, including public engagement, across all sectors."
+},
+{
+"lab": "E",
+"parts": [
+"All sectors have trained personnel and a dedicated team of technical experts, and there are nation-wide",
+"public engagement initiatives to support development and implementation of evidence-based behaviour",
+"change strategies across all sectors ."
+],
+"x": 0,
+"t": "All sectors have trained personnel and a dedicated team of technical experts, and there are nation-wide public engagement initiatives to support development and implementation of evidence-based behaviour change strategies across all sectors."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Country capacity to support evidence-based behaviour change strategies?",
+"fn": []
+},
+{
+"n": "2.23",
+"section": "Section II Multi-sector questions",
+"textParts": [
+"Raising awareness and understanding of AMR risks and response",
+"* {fn:11}"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"No awareness-raising activities on risks of antimicrobial resistance."
+],
+"x": 0,
+"t": "No awareness-raising activities on risks of antimicrobial resistance."
+},
+{
+"lab": "B",
+"parts": [
+"Some awareness-raising activities on AMR and actions to mitigate it."
+],
+"x": 0,
+"t": "Some awareness-raising activities on AMR and actions to mitigate it."
+},
+{
+"lab": "C",
+"parts": [
+"Some government-supported awareness activities on AMR and actions to mitigate it, targeting priority",
+"stakeholders, based on stakeholder analysis."
+],
+"x": 0,
+"t": "Some government-supported awareness activities on AMR and actions to mitigate it, targeting priority stakeholders, based on stakeholder analysis."
+},
+{
+"lab": "D",
+"parts": [
+"Nationwide, government-supported antimicrobial resistance awareness raising campaign targeting",
+"priority stakeholder groups, utilizing targeted messaging accordingly within and across sectors."
+],
+"x": 0,
+"t": "Nationwide, government-supported antimicrobial resistance awareness raising campaign targeting priority stakeholder groups, utilizing targeted messaging accordingly within and across sectors."
+},
+{
+"lab": "E",
+"parts": [
+"Routine targeted, nationwide government-supported campaign implemented to raise awareness of",
+"priority stakeholders across sectors, with monitoring of outcomes and impact."
+],
+"x": 0,
+"t": "Routine targeted, nationwide government-supported campaign implemented to raise awareness of priority stakeholders across sectors, with monitoring of outcomes and impact."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Raising awareness and understanding of AMR risks and response *",
+"fn": [
+"11"
+]
+},
+{
+"n": "2.24",
+"section": "Section II Multi-sector questions",
+"textParts": [
+"Please indicate the extent of involvement of the sectors in AMR awareness activities below."
+],
+"opts": [],
+"mopts": [
+{
+"parts": [
+"Human Health:",
+"this sector is a main focus of campaign",
+"some activities done in this sector",
+"this sector not involved"
+],
+"x": 61,
+"t": "Human Health: this sector is a main focus of campaign some activities done in this sector this sector not involved"
+},
+{
+"parts": [
+"Terrestrial Animal Health:",
+"this sector is a main focus of campaign,",
+"some activities done in this sector",
+"this sector not involved"
+],
+"x": 61,
+"t": "Terrestrial Animal Health: this sector is a main focus of campaign, some activities done in this sector this sector not involved"
+},
+{
+"parts": [
+"Aquatic Animal Health:",
+"this sector is a main focus of campaign,",
+"some activities done in this sector",
+"this sector not involved"
+],
+"x": 61,
+"t": "Aquatic Animal Health: this sector is a main focus of campaign, some activities done in this sector this sector not involved"
+},
+{
+"parts": [
+"Plant Health:",
+"this sector is a main focus of campaign,",
+"some activities done in this sector",
+"this sector not involved"
+],
+"x": 61,
+"t": "Plant Health: this sector is a main focus of campaign, some activities done in this sector this sector not involved"
+},
+{
+"parts": [
+"Food Production:",
+"this sector is a main focus of campaign,",
+"some activities done in this sector",
+"this sector not involved"
+],
+"x": 61,
+"t": "Food Production: this sector is a main focus of campaign, some activities done in this sector this sector not involved"
+},
+{
+"parts": [
+"Food Safety:",
+"this sector is a main focus of campaign,",
+"some activities done in this sector",
+"this sector not involved"
+],
+"x": 61,
+"t": "Food Safety: this sector is a main focus of campaign, some activities done in this sector this sector not involved"
+},
+{
+"parts": [
+"Environment:",
+"this sector is a main focus of campaign,",
+"some activities done in this sector",
+"this sector not involved"
+],
+"x": 61,
+"t": "Environment: this sector is a main focus of campaign, some activities done in this sector this sector not involved"
+}
+],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Please indicate the extent of involvement of the sectors in AMR awareness activities below.",
+"fn": []
+},
+{
+"n": "2.25",
+"section": "Section II Multi-sector questions",
+"textParts": [
+"Youth education and AMR: Do school-going children and youth (primary and secondary) receive",
+"education on antimicrobial resistance, as a long-term investment in mitigating AMR? *"
+],
+"opts": [
+{
+"parts": [
+"Yes"
+],
+"x": 56,
+"t": "Yes"
+},
+{
+"parts": [
+"No"
+],
+"x": 56,
+"t": "No"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Youth education and AMR: Do school-going children and youth (primary and secondary) receive education on antimicrobial resistance, as a long-term investment in mitigating AMR? *",
+"fn": []
+},
+{
+"n": "2.26",
+"section": "Section II Multi-sector questions",
+"textParts": [
+"Is the ministry of education involved in the implementation of the national action plan on AMR, such as",
+"awareness raising, capacity building, curriculum improvement and/or pre-service training on AMR? *"
+],
+"opts": [
+{
+"parts": [
+"Yes"
+],
+"x": 56,
+"t": "Yes"
+},
+{
+"parts": [
+"No"
+],
+"x": 56,
+"t": "No"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [
+"Country progress on Strategic Objective 2: Strengthen the knowledge and evidence base through surveillance and",
+"research."
+],
+"text": "Is the ministry of education involved in the implementation of the national action plan on AMR, such as awareness raising, capacity building, curriculum improvement and/or pre-service training on AMR? *",
+"fn": []
+},
+{
+"n": "2.27",
+"section": "Section II Multi-sector questions",
+"textParts": [
+"Is the country using relevant antimicrobial consumption/use data",
+"to inform operational decision making and amend policies?"
+],
+"opts": [
+{
+"parts": [
+"Yes"
+],
+"x": 54,
+"t": "Yes"
+},
+{
+"parts": [
+"No"
+],
+"x": 54,
+"t": "No"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Is the country using relevant antimicrobial consumption/use data to inform operational decision making and amend policies?",
+"fn": []
+},
+{
+"n": "2.27.a",
+"section": "Section II Multi-sector questions",
+"textParts": [
+"If yes, for which sector/s (select all that apply)"
+],
+"opts": [],
+"mopts": [
+{
+"parts": [
+"Human health"
+],
+"x": 61,
+"t": "Human health"
+},
+{
+"parts": [
+"Terrestrial animal health"
+],
+"x": 61,
+"t": "Terrestrial animal health"
+},
+{
+"parts": [
+"Aquatic animal health"
+],
+"x": 61,
+"t": "Aquatic animal health"
+},
+{
+"parts": [
+"Plant health"
+],
+"x": 61,
+"t": "Plant health"
+},
+{
+"parts": [
+"Food production"
+],
+"x": 61,
+"t": "Food production"
+},
+{
+"parts": [
+"Food safety"
+],
+"x": 61,
+"t": "Food safety"
+},
+{
+"parts": [
+"Environment"
+],
+"x": 61,
+"t": "Environment"
+}
+],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "If yes, for which sector/s (select all that apply)",
+"fn": []
+},
+{
+"n": "2.28",
+"section": "Section II Multi-sector questions",
+"textParts": [
+"Is the country using relevant antimicrobial resistance surveillance",
+"data to inform operational decision making and amend policies?"
+],
+"opts": [
+{
+"parts": [
+"Yes"
+],
+"x": 54,
+"t": "Yes"
+},
+{
+"parts": [
+"No"
+],
+"x": 54,
+"t": "No"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Is the country using relevant antimicrobial resistance surveillance data to inform operational decision making and amend policies?",
+"fn": []
+},
+{
+"n": "2.28.a",
+"section": "Section II Multi-sector questions",
+"textParts": [
+"If yes, for which sector/s (select all that apply)"
+],
+"opts": [],
+"mopts": [
+{
+"parts": [
+"Human health"
+],
+"x": 61,
+"t": "Human health"
+},
+{
+"parts": [
+"Terrestrial animal health"
+],
+"x": 61,
+"t": "Terrestrial animal health"
+},
+{
+"parts": [
+"Aquatic animal health"
+],
+"x": 61,
+"t": "Aquatic animal health"
+},
+{
+"parts": [
+"Plant health"
+],
+"x": 61,
+"t": "Plant health"
+},
+{
+"parts": [
+"Food production"
+],
+"x": 61,
+"t": "Food production"
+},
+{
+"parts": [
+"Food safety"
+],
+"x": 61,
+"t": "Food safety"
+},
+{
+"parts": [
+"Environment"
+],
+"x": 61,
+"t": "Environment"
+}
+],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "If yes, for which sector/s (select all that apply)",
+"fn": []
+},
+{
+"n": "2.29",
+"section": "Section II Multi-sector questions",
+"textParts": [
+"Has the country established or starting the implementation of an",
+"Integrated Surveillance System for Antimicrobial Resistance {fn:12}"
+],
+"opts": [
+{
+"parts": [
+"Yes"
+],
+"x": 54,
+"t": "Yes"
+},
+{
+"parts": [
+"No"
+],
+"x": 54,
+"t": "No"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Has the country established or starting the implementation of an Integrated Surveillance System for Antimicrobial Resistance",
+"fn": [
+"12"
+]
+},
+{
+"n": "2.29.a",
+"section": "Section II Multi-sector questions",
+"textParts": [
+"If yes, involving which sector/s - Must select at least two"
+],
+"opts": [],
+"mopts": [
+{
+"parts": [
+"Human health"
+],
+"x": 61,
+"t": "Human health"
+},
+{
+"parts": [
+"Terrestrial animal health"
+],
+"x": 61,
+"t": "Terrestrial animal health"
+},
+{
+"parts": [
+"Aquatic animal health"
+],
+"x": 61,
+"t": "Aquatic animal health"
+},
+{
+"parts": [
+"Plant health"
+],
+"x": 61,
+"t": "Plant health"
+},
+{
+"parts": [
+"Food production"
+],
+"x": 61,
+"t": "Food production"
+},
+{
+"parts": [
+"Food safety"
+],
+"x": 61,
+"t": "Food safety"
+},
+{
+"parts": [
+"Environment"
+],
+"x": 61,
+"t": "Environment"
+}
+],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "If yes, involving which sector/s - Must select at least two",
+"fn": []
+},
+{
+"n": "3.1",
+"section": "Section III: Questions specific to the Human Health sector",
+"textParts": [
+"Training and professional education on AMR in the human health sector {fn:13} *"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"No training for human health workers on AMR."
+],
+"x": 0,
+"t": "No training for human health workers on AMR."
+},
+{
+"lab": "B",
+"parts": [
+"Ad hoc AMR training courses in some human health related disciplines."
+],
+"x": 0,
+"t": "Ad hoc AMR training courses in some human health related disciplines."
+},
+{
+"lab": "C",
+"parts": [
+"AMR is covered in 1) some pre-service training and in 2) some in-service training or other continuing",
+"professional development (CPD) for human health workers."
+],
+"x": 0,
+"t": "AMR is covered in 1) some pre-service training and in 2) some in-service training or other continuing professional development (CPD) for human health workers."
+},
+{
+"lab": "D",
+"parts": [
+"AMR is covered in pre-service training for all relevant cadres. In-service training or other CPD covering AMR",
+"is available for all types of human health workers nationwide."
+],
+"x": 0,
+"t": "AMR is covered in pre-service training for all relevant cadres. In-service training or other CPD covering AMR is available for all types of human health workers nationwide."
+},
+{
+"lab": "E",
+"parts": [
+"AMR is systematically and formally incorporated in pre-service training curricula for all relevant human",
+"health cadres. In-service training or other CPD on AMR is taken up by relevant groups for human health",
+"nationwide, in public and private sectors."
+],
+"x": 0,
+"t": "AMR is systematically and formally incorporated in pre-service training curricula for all relevant human health cadres. In-service training or other CPD on AMR is taken up by relevant groups for human health nationwide, in public and private sectors."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [
+"Country progress on Strategic Objective 2: Strengthen the knowledge and evidence base through surveillance and",
+"research.",
+"Please select one rating for each question that most closely matches the country situation."
+],
+"text": "Training and professional education on AMR in the human health sector *",
+"fn": [
+"13"
+]
+},
+{
+"n": "3.2",
+"section": "Section III: Questions specific to the Human Health sector",
+"textParts": [
+"National system for national antimicrobial use {fn:14} in humans"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"No national plan or system for monitoring use of antimicrobials."
+],
+"x": 0,
+"t": "No national plan or system for monitoring use of antimicrobials."
+},
+{
+"lab": "B",
+"parts": [
+"System for monitoring national antimicrobial use in place but no regular collection and reporting of data."
+],
+"x": 0,
+"t": "System for monitoring national antimicrobial use in place but no regular collection and reporting of data."
+},
+{
+"lab": "C",
+"parts": [
+"Data on national antimicrobial use, including data by AWaRe categories, are regularly (at least every 2 years)",
+"collected but not publicly reported."
+],
+"x": 0,
+"t": "Data on national antimicrobial use, including data by AWaRe categories, are regularly (at least every 2 years) collected but not publicly reported."
+},
+{
+"lab": "D",
+"parts": [
+"Data on national antimicrobial use, including data by AWaRe categories, are regularly (at least every 2 years)",
+"collected and publicly reported, including through WHO GLASS AMU."
+],
+"x": 0,
+"t": "Data on national antimicrobial use, including data by AWaRe categories, are regularly (at least every 2 years) collected and publicly reported, including through WHO GLASS AMU."
+},
+{
+"lab": "E",
+"parts": [
+"Data on national antimicrobial use, including data by AWaRe categories, are regularly (at least every 2 years)",
+"collected, publicly reported, including WHO GLASS AMU, and used for specific interventions to improve",
+"antimicrobial use."
+],
+"x": 0,
+"t": "Data on national antimicrobial use, including data by AWaRe categories, are regularly (at least every 2 years) collected, publicly reported, including WHO GLASS AMU, and used for specific interventions to improve antimicrobial use."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "National system for national antimicrobial use in humans",
+"fn": [
+"14"
+]
+},
+{
+"n": "3.3",
+"section": "Section III: Questions specific to the Human Health sector",
+"textParts": [
+"Monitoring system for facility-level / hospital antimicrobial use {fn:15} in human health"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"No national system for monitoring hospital antimicrobial use in place and no data collected even at individual",
+"hospitals."
+],
+"x": 0,
+"t": "No national system for monitoring hospital antimicrobial use in place and no data collected even at individual hospitals."
+},
+{
+"lab": "B",
+"parts": [
+"No national system for monitoring hospital antimicrobial use in place but data collected in individual",
+"hospitals as part of ad hoc local initiatives."
+],
+"x": 0,
+"t": "No national system for monitoring hospital antimicrobial use in place but data collected in individual hospitals as part of ad hoc local initiatives."
+},
+{
+"lab": "C",
+"parts": [
+"National system for monitoring medicine-level hospital antimicrobial use in place and medicine-level data",
+"systematically collected in a few select hospitals."
+],
+"x": 0,
+"t": "National system for monitoring medicine-level hospital antimicrobial use in place and medicine-level data systematically collected in a few select hospitals."
+},
+{
+"lab": "D",
+"parts": [
+"In addition to C, clinical-level {fn:16} antimicrobial use data are regularly (at least every 2 years) collected in a",
+"defined network of hospitals to assess appropriateness of prescribing."
+],
+"x": 0,
+"t": "In addition to C, clinical-level antimicrobial use data are regularly (at least every 2 years) collected in a defined network of hospitals to assess appropriateness of prescribing."
+},
+{
+"lab": "E",
+"parts": [
+"In addition to D, data are regularly (at least every 2 years) and publicly reported and used for specific",
+"interventions to improve antimicrobial use."
+],
+"x": 0,
+"t": "In addition to D, data are regularly (at least every 2 years) and publicly reported and used for specific interventions to improve antimicrobial use."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Monitoring system for facility-level / hospital antimicrobial use in human health",
+"fn": [
+"15",
+"16"
+]
+},
+{
+"n": "3.4",
+"section": "Section III: Questions specific to the Human Health sector",
+"textParts": [
+"National monitoring and reporting system for substandard and falsified antimicrobials in humans"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"No national system for monitoring and reporting substandard and falsified antimicrobials."
+],
+"x": 0,
+"t": "No national system for monitoring and reporting substandard and falsified antimicrobials."
+},
+{
+"lab": "B",
+"parts": [
+"A system has been designed for monitoring and reporting substandard and falsified antimicrobials."
+],
+"x": 0,
+"t": "A system has been designed for monitoring and reporting substandard and falsified antimicrobials."
+},
+{
+"lab": "C",
+"parts": [
+"Substandard and falsified antimicrobials are actively monitored and reported at the national level."
+],
+"x": 0,
+"t": "Substandard and falsified antimicrobials are actively monitored and reported at the national level."
+},
+{
+"lab": "D",
+"parts": [
+"Regular surveys are conducted to assess the quality of antimicrobials in the country."
+],
+"x": 0,
+"t": "Regular surveys are conducted to assess the quality of antimicrobials in the country."
+},
+{
+"lab": "E",
+"parts": [
+"A standardized national survey is in place for collecting data on the prevalence of substandard and falsified",
+"antimicrobials and country reports to WHO on sub-standard and falsified antimicrobials."
+],
+"x": 0,
+"t": "A standardized national survey is in place for collecting data on the prevalence of substandard and falsified antimicrobials and country reports to WHO on sub-standard and falsified antimicrobials."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "National monitoring and reporting system for substandard and falsified antimicrobials in humans",
+"fn": []
+},
+{
+"n": "3.5",
+"section": "Section III: Questions specific to the Human Health sector",
+"textParts": [
+"National surveillance system for antimicrobial resistance (AMR) in humans"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"No capacity for generating data (antimicrobial susceptibility testing and accompanying clinical and",
+"epidemiological data) and reporting on antibiotic resistance."
+],
+"x": 0,
+"t": "No capacity for generating data (antimicrobial susceptibility testing and accompanying clinical and epidemiological data) and reporting on antibiotic resistance."
+},
+{
+"lab": "B",
+"parts": [
+"AMR data is collected locally for common {fn:17} bacterial infections in hospitalized and community patients {fn:18} ,",
+"but data collection may not use a standardized approach and national coordination and/or quality",
+"management are lacking."
+],
+"x": 0,
+"t": "AMR data is collected locally for common bacterial infections in hospitalized and community patients, but data collection may not use a standardized approach and national coordination and/or quality management are lacking."
+},
+{
+"lab": "C",
+"parts": [
+"AMR data are collected nationally for common bacterial infections in hospitalized and community patients,",
+"but data collection may not use a standardized approach and lacks national coordination and/or quality",
+"management are lacking."
+],
+"x": 0,
+"t": "AMR data are collected nationally for common bacterial infections in hospitalized and community patients, but data collection may not use a standardized approach and lacks national coordination and/or quality management are lacking."
+},
+{
+"lab": "D",
+"parts": [
+"There is a standardized national AMR surveillance system collecting data on common bacterial infections in",
+"hospitalized and community patients, with established network of surveillance sites, designated national",
+"reference laboratory for AMR, and a national coordinating centre producing reports on AMR."
+],
+"x": 0,
+"t": "There is a standardized national AMR surveillance system collecting data on common bacterial infections in hospitalized and community patients, with established network of surveillance sites, designated national reference laboratory for AMR, and a national coordinating centre producing reports on AMR."
+},
+{
+"lab": "E",
+"parts": [
+"The national AMR surveillance system links AMR surveillance with antimicrobial consumption and/or",
+"use data for human health {fn:19} .",
+"Assessment of capacities related to clinical laboratory services (for patient management)"
+],
+"x": 0,
+"t": "The national AMR surveillance system links AMR surveillance with antimicrobial consumption and/or use data for human health. Assessment of capacities related to clinical laboratory services (for patient management)"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [
+"Coverage and capacity of clinical microbiology laboratories for the routine clinical diagnosis of common bacteria and critical",
+"fungi (TB/TBDR diagnosis is excluded from this assessment)"
+],
+"text": "National surveillance system for antimicrobial resistance (AMR) in humans",
+"fn": [
+"17",
+"18",
+"19"
+]
+},
+{
+"n": "3.6",
+"section": "Section III: Questions specific to the Human Health sector",
+"textParts": [
+"Coverage of bacteriology lab services",
+"How many clinical bacteriology laboratories perform phenotypic (culture-based) isolation, identification and",
+"antimicrobial susceptibility testing (AST) of common bacteria in the public and private sector? {fn:20}"
+],
+"opts": [
+{
+"parts": [
+"Total number of clinical laboratories in the country:"
+],
+"x": 49,
+"t": "Total number of clinical laboratories in the country:"
+},
+{
+"parts": [
+"Number of clinical laboratories performing culture and AST (both public and private sectors):"
+],
+"x": 49,
+"t": "Number of clinical laboratories performing culture and AST (both public and private sectors):"
+},
+{
+"parts": [
+"Total number of clinical laboratories in the public sector:"
+],
+"x": 51,
+"t": "Total number of clinical laboratories in the public sector:"
+},
+{
+"parts": [
+"Number of clinical laboratories performing culture and AST (public sector only):"
+],
+"x": 51,
+"t": "Number of clinical laboratories performing culture and AST (public sector only):"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [
+"Please provide absolute number."
+],
+"text": "Coverage of bacteriology lab services How many clinical bacteriology laboratories perform phenotypic (culture-based) isolation, identification and antimicrobial susceptibility testing (AST) of common bacteria in the public and private sector?",
+"fn": [
+"20"
+]
+},
+{
+"n": "3.7",
+"section": "Section III: Questions specific to the Human Health sector",
+"textParts": [
+"Capacity to perform antimicrobial susceptibility testing (AST) for critically important bacteria",
+"Does the country have one or more national bacteriology/AMR reference laboratory/s for AMR performing",
+"antimicrobial susceptibility testing (AST) for:",
+"1. Acinetobacter baumannii",
+"2. Pseudomonas aeruginosa",
+"3. Enterobacterales (E. coli, Klebsiella spp., Proteus spp.)",
+"4. Enterococcus faecium",
+"5. Staphylococcus aureus",
+"6. Campylobacter spp.",
+"7. Neisseria gonorrhoeae",
+"8. Streptococcus pneumoniae",
+"9. Haemophilus influenzae",
+"10. Shigella spp",
+"11. Non-typhoidal Salmonella spp.",
+"12. Salmonella enterica serovar Typhi and Salmonella enterica serovar Paratyphi A"
+],
+"opts": [
+{
+"parts": [
+"Yes, the country has one or more national bacteriology/AMR reference laboratory/s for AMR performing AST",
+"for all the 12 bacteria listed."
+],
+"x": 49,
+"t": "Yes, the country has one or more national bacteriology/AMR reference laboratory/s for AMR performing AST for all the 12 bacteria listed."
+},
+{
+"parts": [
+"Yes, the country has one or more national bacteriology/AMR reference laboratory/s for AMR performing AST",
+"for some of the bacteria listed."
+],
+"x": 49,
+"t": "Yes, the country has one or more national bacteriology/AMR reference laboratory/s for AMR performing AST for some of the bacteria listed."
+},
+{
+"parts": [
+"No, the country does not have a national bacteriology/AMR reference laboratory performing AST for any of",
+"the bacteria"
+],
+"x": 49,
+"t": "No, the country does not have a national bacteriology/AMR reference laboratory performing AST for any of the bacteria"
+},
+{
+"parts": [
+"Unknown"
+],
+"x": 49,
+"t": "Unknown"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": {
+"text": "If yes, select all that apply",
+"opts": []
+},
+"tail": [
+"1. Acinetobacter baumannii",
+"2. Pseudomonas aeruginosa",
+"3. Enterobacterales (E. coli, Klebsiella spp., Proteus spp.)",
+"4. Enterococcus faecium",
+"5. Staphylococcus aureus",
+"6. Campylobacter spp.",
+"7. Neisseria gonorrhoeae",
+"8. Streptococcus pneumoniae",
+"9. Haemophilus influenzae",
+"10. Shigella spp",
+"11. Non-typhoidal Salmonella spp.",
+"12. Salmonella enterica serovar Typhi and Salmonella enterica serovar Paratyphi A"
+],
+"text": "Capacity to perform antimicrobial susceptibility testing (AST) for critically important bacteria Does the country have one or more national bacteriology/AMR reference laboratory/s for AMR performing antimicrobial susceptibility testing (AST) for: 1. Acinetobacter baumannii 2. Pseudomonas aeruginosa 3. Enterobacterales (E. coli, Klebsiella spp., Proteus spp.) 4. Enterococcus faecium 5. Staphylococcus aureus 6. Campylobacter spp. 7. Neisseria gonorrhoeae 8. Streptococcus pneumoniae 9. Haemophilus influenzae 10. Shigella spp 11. Non-typhoidal Salmonella spp. 12. Salmonella enterica serovar Typhi and Salmonella enterica serovar Paratyphi A",
+"fn": []
+},
+{
+"n": "3.8",
+"section": "Section III: Questions specific to the Human Health sector",
+"textParts": [
+"Capacity to perform antifungal susceptibility testing for important fungi",
+"Does the country have one or more national mycology reference laboratory/s to perform identification AND",
+"susceptibility testing of Candida and/or Aspergillus spp.?"
+],
+"opts": [
+{
+"parts": [
+"No"
+],
+"x": 49,
+"t": "No"
+},
+{
+"parts": [
+"Yes only for Candida spp."
+],
+"x": 49,
+"t": "Yes only for Candida spp."
+},
+{
+"parts": [
+"Yes only for Aspergillus spp."
+],
+"x": 49,
+"t": "Yes only for Aspergillus spp."
+},
+{
+"parts": [
+"Yes for both Candida and Aspergillus spp."
+],
+"x": 49,
+"t": "Yes for both Candida and Aspergillus spp."
+},
+{
+"parts": [
+"Unknown"
+],
+"x": 49,
+"t": "Unknown"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Capacity to perform antifungal susceptibility testing for important fungi Does the country have one or more national mycology reference laboratory/s to perform identification AND susceptibility testing of Candida and/or Aspergillus spp.?",
+"fn": []
+},
+{
+"n": "3.9",
+"section": "Section III: Questions specific to the Human Health sector",
+"textParts": [
+"Continuity of services for National Bacteriology /AMR reference laboratory/s",
+"Please indicate number of days with disruptions in laboratory services at the national bacteriology/AMR reference",
+"laboratory/s due to stock-outs over the last 3 months",
+"Number of days with disruptions in laboratory services due to stock-outs (e.g., lack of reagents, consumables,",
+"media) over the last 3 months:",
+"Unknown",
+"Please provide absolute number."
+],
+"opts": [],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Continuity of services for National Bacteriology /AMR reference laboratory/s Please indicate number of days with disruptions in laboratory services at the national bacteriology/AMR reference laboratory/s due to stock-outs over the last 3 months Number of days with disruptions in laboratory services due to stock-outs (e.g., lack of reagents, consumables, media) over the last 3 months: Unknown Please provide absolute number.",
+"fn": []
+},
+{
+"n": "3.10",
+"section": "Section III: Questions specific to the Human Health sector",
+"textParts": [
+"Continuity of services for clinical bacteriology laboratories",
+"In your country, is there a mechanism in place to monitor stock status and report stock-outs of",
+"reagents/consumables for bacterial detection, identification, and antimicrobial susceptibility testing in clinical",
+"bacteriology laboratories in the public health sector?"
+],
+"opts": [
+{
+"parts": [
+"Yes, all laboratories regularly report stock-status at the national level."
+],
+"x": 49,
+"t": "Yes, all laboratories regularly report stock-status at the national level."
+},
+{
+"parts": [
+"Yes, some laboratories regularly report stock-status at the national level."
+],
+"x": 49,
+"t": "Yes, some laboratories regularly report stock-status at the national level."
+},
+{
+"parts": [
+"No, each bacteriology laboratory manages stock status without compulsory reporting."
+],
+"x": 49,
+"t": "No, each bacteriology laboratory manages stock status without compulsory reporting."
+},
+{
+"parts": [
+"Unknown"
+],
+"x": 49,
+"t": "Unknown"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Continuity of services for clinical bacteriology laboratories In your country, is there a mechanism in place to monitor stock status and report stock-outs of reagents/consumables for bacterial detection, identification, and antimicrobial susceptibility testing in clinical bacteriology laboratories in the public health sector?",
+"fn": []
+},
+{
+"n": "3.11",
+"section": "Section III: Questions specific to the Human Health sector",
+"textParts": [
+"Adherence to standardized AST guidelines.",
+"To what extent do the national bacteriology/AMR reference laboratory/s and clinical bacteriology laboratories at all",
+"levels of the public health system adhere to standardized antimicrobial susceptibility testing (AST) guidelines (e.g.",
+"CLSI, EUCAST)?"
+],
+"opts": [
+{
+"parts": [
+"The national bacteriology/AMR reference laboratory/s and all clinical bacteriology laboratories adhere to",
+"standardized AST guidelines."
+],
+"x": 49,
+"t": "The national bacteriology/AMR reference laboratory/s and all clinical bacteriology laboratories adhere to standardized AST guidelines."
+},
+{
+"parts": [
+"The national bacteriology/AMR reference laboratory/s and some clinical bacteriology laboratories use",
+"standardized AST guidelines."
+],
+"x": 49,
+"t": "The national bacteriology/AMR reference laboratory/s and some clinical bacteriology laboratories use standardized AST guidelines."
+},
+{
+"parts": [
+"The national bacteriology/AMR reference laboratory/s use standardized AST guidelines but information about",
+"the clinical laboratories is unknown."
+],
+"x": 49,
+"t": "The national bacteriology/AMR reference laboratory/s use standardized AST guidelines but information about the clinical laboratories is unknown."
+},
+{
+"parts": [
+"Only the national bacteriology/AMR reference laboratory/s uses standardized AST guidelines."
+],
+"x": 49,
+"t": "Only the national bacteriology/AMR reference laboratory/s uses standardized AST guidelines."
+},
+{
+"parts": [
+"Neither the national bacteriology/AMR reference laboratory/s nor the clinical bacteriology labs use",
+"standardized AST guidelines."
+],
+"x": 49,
+"t": "Neither the national bacteriology/AMR reference laboratory/s nor the clinical bacteriology labs use standardized AST guidelines."
+},
+{
+"parts": [
+"Unknown"
+],
+"x": 49,
+"t": "Unknown"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Adherence to standardized AST guidelines. To what extent do the national bacteriology/AMR reference laboratory/s and clinical bacteriology laboratories at all levels of the public health system adhere to standardized antimicrobial susceptibility testing (AST) guidelines (e.g. CLSI, EUCAST)?",
+"fn": []
+},
+{
+"n": "3.12",
+"section": "Section III: Questions specific to the Human Health sector",
+"textParts": [
+"External quality-assurance for AMR in bacteriology laboratory services",
+"To what extent is an external quality assurance (EQA) programme for AMR implemented in bacteriology",
+"laboratories within the country?"
+],
+"opts": [
+{
+"parts": [
+"No EQA programme is in place for AMR in any bacteriology laboratory."
+],
+"x": 49,
+"t": "No EQA programme is in place for AMR in any bacteriology laboratory."
+},
+{
+"parts": [
+"EQA programme is in place only for the national bacteriology/AMR reference laboratory/s."
+],
+"x": 49,
+"t": "EQA programme is in place only for the national bacteriology/AMR reference laboratory/s."
+},
+{
+"parts": [
+"EQA programme is in place for some bacteriology labs (e.g. those enrolled in the national AMR surveillance",
+"system), including the national bacteriology/AMR reference laboratory/s."
+],
+"x": 49,
+"t": "EQA programme is in place for some bacteriology labs (e.g. those enrolled in the national AMR surveillance system), including the national bacteriology/AMR reference laboratory/s."
+},
+{
+"parts": [
+"EQA programme is in place for all bacteriology laboratories in the country, including the national",
+"bacteriology/AMR reference laboratory/s."
+],
+"x": 49,
+"t": "EQA programme is in place for all bacteriology laboratories in the country, including the national bacteriology/AMR reference laboratory/s."
+},
+{
+"parts": [
+"Unknown"
+],
+"x": 49,
+"t": "Unknown"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "External quality-assurance for AMR in bacteriology laboratory services To what extent is an external quality assurance (EQA) programme for AMR implemented in bacteriology laboratories within the country?",
+"fn": []
+},
+{
+"n": "3.13",
+"section": "Section III: Questions specific to the Human Health sector",
+"textParts": [
+"Does the country have a national list of essential in-vitro diagnostics (IVDs) that includes all essential",
+"diagnostic tests for AMR (microscopy, bacterial culture including blood culture and antimicrobial susceptibility",
+"testing)?"
+],
+"opts": [
+{
+"parts": [
+"No national list of essential IVDs exists."
+],
+"x": 49,
+"t": "No national list of essential IVDs exists."
+},
+{
+"parts": [
+"A national list of essential IVDs exists, but it does not include all essential AMR diagnostics."
+],
+"x": 49,
+"t": "A national list of essential IVDs exists, but it does not include all essential AMR diagnostics."
+},
+{
+"parts": [
+"A national list of essential IVDs exists and includes all essential AMR diagnostics."
+],
+"x": 49,
+"t": "A national list of essential IVDs exists and includes all essential AMR diagnostics."
+},
+{
+"parts": [
+"Unknown"
+],
+"x": 49,
+"t": "Unknown"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [
+"Country progress on Strategic Objective 3: Reduce the incidence of infection through effective sanitation, hygiene,",
+"and infection prevention measures.",
+"Please select one rating for each question that most closely matches the country situation."
+],
+"text": "Does the country have a national list of essential in-vitro diagnostics (IVDs) that includes all essential diagnostic tests for AMR (microscopy, bacterial culture including blood culture and antimicrobial susceptibility testing)?",
+"fn": []
+},
+{
+"n": "3.14",
+"section": "Section III: Questions specific to the Human Health sector",
+"textParts": [
+"Infection Prevention and Control (IPC) in human health care"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"No national IPC programme or operational plan is available."
+],
+"x": 0,
+"t": "No national IPC programme or operational plan is available."
+},
+{
+"lab": "B",
+"parts": [
+"A national IPC programme or operational plan is available. National IPC and water, sanitation and hygiene",
+"(WASH) and environmental health standards exist but are not fully implemented."
+],
+"x": 0,
+"t": "A national IPC programme or operational plan is available. National IPC and water, sanitation and hygiene (WASH) and environmental health standards exist but are not fully implemented."
+},
+{
+"lab": "C",
+"parts": [
+"A national IPC programme and operational plan are available and national guidelines for health care IPC are",
+"available and disseminated. Selected health facilities are implementing the guidelines, with monitoring and",
+"feedback in place."
+],
+"x": 0,
+"t": "A national IPC programme and operational plan are available and national guidelines for health care IPC are available and disseminated. Selected health facilities are implementing the guidelines, with monitoring and feedback in place."
+},
+{
+"lab": "D",
+"parts": [
+"National IPC programme available according to the WHO IPC core components guidelines {fn:21} and IPC plans",
+"and guidelines implemented nationwide. All health care facilities have a functional built environment",
+"(including water and sanitation), and necessary materials and equipment to perform IPC, per national",
+"standards."
+],
+"x": 0,
+"t": "National IPC programme available according to the WHO IPC core components guidelines and IPC plans and guidelines implemented nationwide. All health care facilities have a functional built environment (including water and sanitation), and necessary materials and equipment to perform IPC, per national standards."
+},
+{
+"lab": "E",
+"parts": [
+"IPC programmes are in place and functioning at national and health facility levels according to the WHO IPC",
+"core components guidelines. Compliance and effectiveness are regularly evaluated and published. Plans and",
+"guidance are updated in response to monitoring."
+],
+"x": 0,
+"t": "IPC programmes are in place and functioning at national and health facility levels according to the WHO IPC core components guidelines. Compliance and effectiveness are regularly evaluated and published. Plans and guidance are updated in response to monitoring."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [
+"Country progress on Strategic Objective 4: Optimize the use of antimicrobials.",
+"Please select one rating for each question that most closely matches the country situation."
+],
+"text": "Infection Prevention and Control (IPC) in human health care",
+"fn": [
+"21"
+]
+},
+{
+"n": "3.15",
+"section": "Section III: Questions specific to the Human Health sector",
+"textParts": [
+"Optimizing antimicrobial use in hospitals"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"No/weak national policies for appropriate antimicrobial use including availability, quality, and disposal of",
+"antimicrobials."
+],
+"x": 0,
+"t": "No/weak national policies for appropriate antimicrobial use including availability, quality, and disposal of antimicrobials."
+},
+{
+"lab": "B",
+"parts": [
+"National policies promoting appropriate antimicrobial use/antimicrobial stewardship activities developed",
+"for the community and health care settings."
+],
+"x": 0,
+"t": "National policies promoting appropriate antimicrobial use/antimicrobial stewardship activities developed for the community and health care settings."
+},
+{
+"lab": "C",
+"parts": [
+"National guidelines for appropriate use of antimicrobials are available and antimicrobial stewardship",
+"programmes are being implemented in some healthcare facilities."
+],
+"x": 0,
+"t": "National guidelines for appropriate use of antimicrobials are available and antimicrobial stewardship programmes are being implemented in some healthcare facilities."
+},
+{
+"lab": "D",
+"parts": [
+"National guidelines for appropriate use of antimicrobials are available and antimicrobial stewardship",
+"programmes are being implemented in most health care facilities nationwide. Monitoring and surveillance",
+"results are used to inform action and to update treatment guidelines and essential medicines lists."
+],
+"x": 0,
+"t": "National guidelines for appropriate use of antimicrobials are available and antimicrobial stewardship programmes are being implemented in most health care facilities nationwide. Monitoring and surveillance results are used to inform action and to update treatment guidelines and essential medicines lists."
+},
+{
+"lab": "E",
+"parts": [
+"National guidelines on optimizing antibiotic use are implemented for all major syndromes and data on use",
+"is systematically fed back to prescribers."
+],
+"x": 0,
+"t": "National guidelines on optimizing antibiotic use are implemented for all major syndromes and data on use is systematically fed back to prescribers."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [
+"† Broad or overarching directives administered by relevant government authorities, such as medicines registration requirements or national",
+"essential medicines lists.",
+"‡ Practical guidance on the prevention, diagnosis, severity scoring, epidemiology and/or treatment of infectious diseases, such as prescribing,",
+"clinical practice or treatment guidelines.",
+"§ Data on antimicrobial resistance, use and impact of antimicrobial stewardship activities."
+],
+"text": "Optimizing antimicrobial use in hospitals",
+"fn": []
+},
+{
+"n": "3.16",
+"section": "Section III: Questions specific to the Human Health sector",
+"textParts": [
+"Optimizing antimicrobial use in primary care"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"No national policies or guidelines to optimize antimicrobial use in primary care in place."
+],
+"x": 0,
+"t": "No national policies or guidelines to optimize antimicrobial use in primary care in place."
+},
+{
+"lab": "B",
+"parts": [
+"Basic national policies and /or treatment guidelines to optimize antimicrobial use in primary care are being",
+"developed but have not yet been implemented and /or disseminated."
+],
+"x": 0,
+"t": "Basic national policies and /or treatment guidelines to optimize antimicrobial use in primary care are being developed but have not yet been implemented and /or disseminated."
+},
+{
+"lab": "C",
+"parts": [
+"National policies and treatment guidelines (no older than 5 years and integrating AWaRe and stewardship",
+"principles) to optimize antimicrobial use in primary care, covering at least respiratory and urinary tract",
+"infections, are officially adopted and disseminated to primary care providers."
+],
+"x": 0,
+"t": "National policies and treatment guidelines (no older than 5 years and integrating AWaRe and stewardship principles) to optimize antimicrobial use in primary care, covering at least respiratory and urinary tract infections, are officially adopted and disseminated to primary care providers."
+},
+{
+"lab": "D",
+"parts": [
+"National policies and treatment guidelines (no older than 5 years and integrating AWaRe and stewardship",
+"principles) to optimize antimicrobial use in primary care covering a comprehensive list of infections",
+"encountered in primary care officially adopted and disseminated to all primary care providers."
+],
+"x": 0,
+"t": "National policies and treatment guidelines (no older than 5 years and integrating AWaRe and stewardship principles) to optimize antimicrobial use in primary care covering a comprehensive list of infections encountered in primary care officially adopted and disseminated to all primary care providers."
+},
+{
+"lab": "E",
+"parts": [
+"Comprehensive national policies and treatment guidelines to optimize antimicrobial use in primary care are",
+"fully implemented, with systems in place for continuous quality improvement based on data."
+],
+"x": 0,
+"t": "Comprehensive national policies and treatment guidelines to optimize antimicrobial use in primary care are fully implemented, with systems in place for continuous quality improvement based on data."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [
+"Treatment guidelines provide clinical advice on how to diagnose, treat and prevent specific infections in patients while national",
+"policies refer to a more general framework for optimizing antimicrobial use at the population level including regulation,",
+"education, research etc.",
+"The availability of legislation / regulations regarding over-the-counter use of antimicrobials should not be considered here"
+],
+"text": "Optimizing antimicrobial use in primary care",
+"fn": []
+},
+{
+"n": "3.17",
+"section": "Section III: Questions specific to the Human Health sector",
+"textParts": [
+"Adoption of “AWaRe” classification of antibiotics {fn:22} in the National Essential Medicines List"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"Country has no knowledge or information about the AWaRe classification of antibiotics."
+],
+"x": 0,
+"t": "Country has no knowledge or information about the AWaRe classification of antibiotics."
+},
+{
+"lab": "B",
+"parts": [
+"Country has knowledge about the AWaRe classification of antibiotics but has not yet adopted it."
+],
+"x": 0,
+"t": "Country has knowledge about the AWaRe classification of antibiotics but has not yet adopted it."
+},
+{
+"lab": "C",
+"parts": [
+"Country has adopted the AWaRe classification of antibiotics in their National Essential Medicines List."
+],
+"x": 0,
+"t": "Country has adopted the AWaRe classification of antibiotics in their National Essential Medicines List."
+},
+{
+"lab": "D",
+"parts": [
+"Country has adopted the AWaRe classification of antibiotics in their National Essential Medicines List and is",
+"monitoring its antibiotic use and reporting it according to the AWaRe classification."
+],
+"x": 0,
+"t": "Country has adopted the AWaRe classification of antibiotics in their National Essential Medicines List and is monitoring its antibiotic use and reporting it according to the AWaRe classification."
+},
+{
+"lab": "E",
+"parts": [
+"Country has adopted the AWaRe classification of antibiotics in their National Essential Medicines List, is",
+"monitoring its antibiotic use and reporting it according to the AWaRe classification and has incorporated",
+"AWaRe into its antimicrobial stewardship strategies (e.g. treatment guidelines)."
+],
+"x": 0,
+"t": "Country has adopted the AWaRe classification of antibiotics in their National Essential Medicines List, is monitoring its antibiotic use and reporting it according to the AWaRe classification and has incorporated AWaRe into its antimicrobial stewardship strategies (e.g. treatment guidelines)."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [
+"If you wish to provide additional information on either the adoption of the AWaRe classification or your country’s",
+"antibiotic stewardship strategies for human health, please insert here:",
+"If you wish to share a copy of the National Essential Medicines List that includes the AWaRe classification of",
+"antibiotics, please upload here……………………………………",
+"If you wish to share a link to the National Essential Medicines List that includes the AWaRe classification of",
+"antibiotics, please insert here………………………………………",
+"Or, if you wish to share via email, please send to tracss@who.int."
+],
+"text": "Adoption of “AWaRe” classification of antibiotics in the National Essential Medicines List",
+"fn": [
+"22"
+]
+},
+{
+"n": "4.1",
+"section": "Section IV: Questions specific to the Animal Health sector",
+"textParts": [
+"Training and professional education on AMR and AMU in the veterinary sector {fn:23} *"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"No training of veterinary related professionals (veterinarians, veterinary paraprofessionals, and Community",
+"Animal Health Workers (CAHW)) related to AMR."
+],
+"x": 0,
+"t": "No training of veterinary related professionals (veterinarians, veterinary paraprofessionals, and Community Animal Health Workers (CAHW)) related to AMR."
+},
+{
+"lab": "B",
+"parts": [
+"Ad hoc AMR and AMU training courses available for veterinary related professionals."
+],
+"x": 0,
+"t": "Ad hoc AMR and AMU training courses available for veterinary related professionals."
+},
+{
+"lab": "C",
+"parts": [
+"AMR and prudent use of antimicrobial agents are covered in core curricula for graduating veterinarians and",
+"for veterinary paraprofessionals in some educational institutions."
+],
+"x": 0,
+"t": "AMR and prudent use of antimicrobial agents are covered in core curricula for graduating veterinarians and for veterinary paraprofessionals in some educational institutions."
+},
+{
+"lab": "D",
+"parts": [
+"Continuing professional training on antimicrobial resistance and antimicrobial use is available nationwide for",
+"veterinary related professionals."
+],
+"x": 0,
+"t": "Continuing professional training on antimicrobial resistance and antimicrobial use is available nationwide for veterinary related professionals."
+},
+{
+"lab": "E",
+"parts": [
+"AMR and AMU are systematically and formally incorporated in curricula for graduating veterinarians and",
+"veterinary paraprofessionals and continuing professional training is a formal requirement."
+],
+"x": 0,
+"t": "AMR and AMU are systematically and formally incorporated in curricula for graduating veterinarians and veterinary paraprofessionals and continuing professional training is a formal requirement."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Training and professional education on AMR and AMU in the veterinary sector *",
+"fn": [
+"23"
+]
+},
+{
+"n": "4.2",
+"section": "Section IV: Questions specific to the Animal Health sector",
+"textParts": [
+"Training and professional education on AMR in the aquatic animal health sector {fn:24} *"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"No training of aquatic animal health professionals related to AMR."
+],
+"x": 0,
+"t": "No training of aquatic animal health professionals related to AMR."
+},
+{
+"lab": "B",
+"parts": [
+"Ad hoc AMR training courses available for aquatic animal health professionals."
+],
+"x": 0,
+"t": "Ad hoc AMR training courses available for aquatic animal health professionals."
+},
+{
+"lab": "C",
+"parts": [
+"AMR and prudent use of antimicrobial agents are covered in core curricula for graduating aquatic animal",
+"health professionals in some educational institutions."
+],
+"x": 0,
+"t": "AMR and prudent use of antimicrobial agents are covered in core curricula for graduating aquatic animal health professionals in some educational institutions."
+},
+{
+"lab": "D",
+"parts": [
+"Continuing professional training on antimicrobial resistance and antimicrobial use is available nationwide for",
+"aquatic animal health professionals."
+],
+"x": 0,
+"t": "Continuing professional training on antimicrobial resistance and antimicrobial use is available nationwide for aquatic animal health professionals."
+},
+{
+"lab": "E",
+"parts": [
+"AMR is systematically and formally incorporated in curricula for aquatic animal health professionals and",
+"continuing professional training is a formal requirement."
+],
+"x": 0,
+"t": "AMR is systematically and formally incorporated in curricula for aquatic animal health professionals and continuing professional training is a formal requirement."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Training and professional education on AMR in the aquatic animal health sector *",
+"fn": [
+"24"
+]
+},
+{
+"n": "4.3",
+"section": "Section IV: Questions specific to the Animal Health sector",
+"textParts": [
+"Progress with strengthening veterinary services"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"No systematic approach at national level to strengthening Veterinary Services."
+],
+"x": 0,
+"t": "No systematic approach at national level to strengthening Veterinary Services."
+},
+{
+"lab": "B",
+"parts": [
+"Veterinary services assessed and plans developed to improve capacity, through a structured approach such",
+"as WOAH Performance of Veterinary Services (PVS) Evaluation and PVS Gap Analysis missions."
+],
+"x": 0,
+"t": "Veterinary services assessed and plans developed to improve capacity, through a structured approach such as WOAH Performance of Veterinary Services (PVS) Evaluation and PVS Gap Analysis missions."
+},
+{
+"lab": "C",
+"parts": [
+"Implementation of plan to strengthen capacity gaps in Veterinary Services underway."
+],
+"x": 0,
+"t": "Implementation of plan to strengthen capacity gaps in Veterinary Services underway."
+},
+{
+"lab": "D",
+"parts": [
+"Monitoring of Veterinary Services performance carried out regularly, e.g. through PVS Evaluation Follow Up",
+"missions."
+],
+"x": 0,
+"t": "Monitoring of Veterinary Services performance carried out regularly, e.g. through PVS Evaluation Follow Up missions."
+},
+{
+"lab": "E",
+"parts": [
+"Documented evidence of strong capacity in compliance with WOAH standards on the quality of Veterinary",
+"{fn:25}",
+"Services ."
+],
+"x": 0,
+"t": "Documented evidence of strong capacity in compliance with WOAH standards on the quality of Veterinary Services."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Progress with strengthening veterinary services",
+"fn": [
+"25"
+]
+},
+{
+"n": "4.4",
+"section": "Section IV: Questions specific to the Animal Health sector",
+"textParts": [
+"Progress with strengthening aquatic animal health services"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"No systematic approach at national level to strengthening aquatic animal health services."
+],
+"x": 0,
+"t": "No systematic approach at national level to strengthening aquatic animal health services."
+},
+{
+"lab": "B",
+"parts": [
+"Aquatic animal health services assessed, and plans developed to improve capacity, through a structured",
+"approach such as Evaluation of Performance of Aquatic Animal Health Services (PVS Evaluation (Aquatic)) {fn:26}",
+"and PVS Gap Analysis (Aquatic) missions."
+],
+"x": 0,
+"t": "Aquatic animal health services assessed, and plans developed to improve capacity, through a structured approach such as Evaluation of Performance of Aquatic Animal Health Services (PVS Evaluation (Aquatic)) and PVS Gap Analysis (Aquatic) missions."
+},
+{
+"lab": "C",
+"parts": [
+"Implementation of plan to strengthen capacity gaps in aquatic animal health services underway."
+],
+"x": 0,
+"t": "Implementation of plan to strengthen capacity gaps in aquatic animal health services underway."
+},
+{
+"lab": "D",
+"parts": [
+"Monitoring of aquatic animal health services performance carried out regularly, e.g. through PVS Evaluation",
+"Follow Up (Aquatic) missions."
+],
+"x": 0,
+"t": "Monitoring of aquatic animal health services performance carried out regularly, e.g. through PVS Evaluation Follow Up (Aquatic) missions."
+},
+{
+"lab": "E",
+"parts": [
+"Documented evidence of strong capacity in compliance with WOAH standards on the quality of aquatic",
+"{fn:27}",
+"animal health services ."
+],
+"x": 0,
+"t": "Documented evidence of strong capacity in compliance with WOAH standards on the quality of aquatic animal health services."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [
+"Country progress on Strategic Objective 2: Strengthen the knowledge and evidence base through surveillance and",
+"research.",
+"Please select one rating for each question that most closely matches the country situation."
+],
+"text": "Progress with strengthening aquatic animal health services",
+"fn": [
+"26",
+"27"
+]
+},
+{
+"n": "4.5",
+"section": "Section IV: Questions specific to the Animal Health sector",
+"textParts": [
+"National monitoring system for antimicrobials intended to be used in animals (terrestrial and aquatic)",
+"(sales/use)"
+],
+"opts": [],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "National monitoring system for antimicrobials intended to be used in animals (terrestrial and aquatic) (sales/use)",
+"fn": []
+},
+{
+"n": "4.5.a",
+"section": "Section IV: Questions specific to the Animal Health sector",
+"textParts": [
+"Do you have a national plan or system in place for monitoring sales/use  Yes, terrestrial animals only",
+"Yes, aquatic animals only",
+"of antimicrobials in animals?",
+"Yes, both aquatic and terrestrial",
+"No"
+],
+"opts": [],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Do you have a national plan or system in place for monitoring sales/use Yes, terrestrial animals only Yes, aquatic animals only of antimicrobials in animals? Yes, both aquatic and terrestrial No",
+"fn": []
+},
+{
+"n": "4.5.b",
+"section": "Section IV: Questions specific to the Animal Health sector",
+"textParts": [
+"Do you submit AMU data to the WOAH Database on Antimicrobial  Yes",
+"{fn:28}  No",
+"agents intended for use in animals?",
+"don’t know",
+"If yes to question 4.5. b, then answer 4.6."
+],
+"opts": [],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Do you submit AMU data to the WOAH Database on Antimicrobial Yes No agents intended for use in animals? don’t know If yes to question 4.5. b, then answer 4.6.",
+"fn": [
+"28"
+]
+},
+{
+"n": "4.6",
+"section": "Section IV: Questions specific to the Animal Health sector",
+"textParts": [
+"WOAH Reporting Options for the antimicrobial use database"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"WOAH Reporting Option: Baseline information"
+],
+"x": 0,
+"t": "WOAH Reporting Option: Baseline information"
+},
+{
+"lab": "B",
+"parts": [
+"On a regular basis, only baseline information is reported to the WOAH",
+"WOAH Reporting option 1",
+"On a regular basis, data is collected and reported to the WOAH on the overall amount sold for use/used in",
+"animals by antimicrobial class, with the possibility to separate by type of use."
+],
+"x": 0,
+"t": "On a regular basis, only baseline information is reported to the WOAH WOAH Reporting option 1 On a regular basis, data is collected and reported to the WOAH on the overall amount sold for use/used in animals by antimicrobial class, with the possibility to separate by type of use."
+},
+{
+"lab": "C",
+"parts": [
+"WOAH Reporting option 2",
+"On a regular basis, data is collected and reported to the WOAH on the overall amount sold for use/used in",
+"animals by antimicrobial class, with the possibility to separate by type of use and animal group."
+],
+"x": 0,
+"t": "WOAH Reporting option 2 On a regular basis, data is collected and reported to the WOAH on the overall amount sold for use/used in animals by antimicrobial class, with the possibility to separate by type of use and animal group."
+},
+{
+"lab": "D",
+"parts": [
+"WOAH Reporting option 3",
+"On a regular basis, data is collected and reported to the WOAH on the overall amount sold for use/used in",
+"animals by antimicrobial class, with the possibility to separate by type of use, animal group and route of",
+"administration."
+],
+"x": 0,
+"t": "WOAH Reporting option 3 On a regular basis, data is collected and reported to the WOAH on the overall amount sold for use/used in animals by antimicrobial class, with the possibility to separate by type of use, animal group and route of administration."
+},
+{
+"lab": "E",
+"parts": [
+"Data on antimicrobials used under veterinary supervision in animals are available for individual animal",
+"species."
+],
+"x": 0,
+"t": "Data on antimicrobials used under veterinary supervision in animals are available for individual animal species."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "WOAH Reporting Options for the antimicrobial use database",
+"fn": []
+},
+{
+"n": "4.7",
+"section": "Section IV: Questions specific to the Animal Health sector",
+"textParts": [
+"National surveillance system for antimicrobial resistance (AMR) in live terrestrial",
+"animals"
+],
+"opts": [
+{
+"parts": [
+"There are no local or national strategies/plans for generating AMR surveillance data from",
+"A",
+"animals for an AMR surveillance system."
+],
+"x": 50,
+"t": "There are no local or national strategies/plans for generating AMR surveillance data from A animals for an AMR surveillance system."
+},
+{
+"parts": [
+"National plan for AMR surveillance in place but laboratory and epidemiology capacities for",
+"B",
+"generating, analysing and reporting data are lacking."
+],
+"x": 50,
+"t": "National plan for AMR surveillance in place but laboratory and epidemiology capacities for B generating, analysing and reporting data are lacking."
+},
+{
+"parts": [
+"Some AMR data is collected at local levels, but a nationally standardized approach is not used.",
+"C",
+"National coordination and/or quality management is lacking."
+],
+"x": 50,
+"t": "Some AMR data is collected at local levels, but a nationally standardized approach is not used. C National coordination and/or quality management is lacking."
+},
+{
+"parts": [
+"Priority pathogenic/ commensal bacterial species have been identified for surveillance.",
+"D",
+"Data systematically collected and reported on levels of resistance in at least one of those",
+"(if selected D,",
+"bacterial species, involving a laboratory that follows quality management processes e.g.",
+"move to 4.7.1)",
+"proficiency testing."
+],
+"x": 50,
+"t": "Priority pathogenic/ commensal bacterial species have been identified for surveillance. D Data systematically collected and reported on levels of resistance in at least one of those (if selected D, bacterial species, involving a laboratory that follows quality management processes e.g. move to 4.7.1) proficiency testing."
+},
+{
+"parts": [
+"National system of AMR surveillance established for priority animal pathogens, zoonotic and",
+"E",
+"commensal bacterial isolates which follows quality assurance processes in line with",
+"(if selected E,",
+"intergovernmental standards. Laboratories that report for AMR surveillance follow quality",
+"move to 4.7.1)",
+"assurance processes."
+],
+"x": 50,
+"t": "National system of AMR surveillance established for priority animal pathogens, zoonotic and E commensal bacterial isolates which follows quality assurance processes in line with (if selected E, intergovernmental standards. Laboratories that report for AMR surveillance follow quality move to 4.7.1) assurance processes."
+},
+{
+"parts": [
+"Terrestrial animal isolates linked to animal disease."
+],
+"x": 50,
+"t": "Terrestrial animal isolates linked to animal disease."
+},
+{
+"parts": [
+"Zoonotic pathogenic bacteria (e.g. Salmonella spp. in terrestrial animals)"
+],
+"x": 50,
+"t": "Zoonotic pathogenic bacteria (e.g. Salmonella spp. in terrestrial animals)"
+},
+{
+"parts": [
+"Commensal isolates (e.g. E. coli for terrestrial animals)",
+"Specific resistance phenotypes (e.g. ESBL producing indicator E. coli obtained from healthy animals in key food"
+],
+"x": 51,
+"t": "Commensal isolates (e.g. E. coli for terrestrial animals) Specific resistance phenotypes (e.g. ESBL producing indicator E. coli obtained from healthy animals in key food"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [
+"Please answer this next question only if you have selected either D or E to 4.7 (check all that apply)",
+"4.7.1 AMR surveillance is routinely undertaken in live terrestrial animals for the following categories:",
+"O",
+"producing species). Please specify below",
+"If specific resistance phenotype is checked then, please specify,",
+"O",
+"…………………….."
+],
+"text": "National surveillance system for antimicrobial resistance (AMR) in live terrestrial animals",
+"fn": []
+},
+{
+"n": "4.8",
+"section": "Section IV: Questions specific to the Animal Health sector",
+"textParts": [
+"National surveillance system for antimicrobial resistance (AMR) in aquatic animals"
+],
+"opts": [
+{
+"parts": [
+"There are no local or national strategies/plans for generating AMR surveillance data from aquatic",
+"A",
+"animals for an AMR surveillance system."
+],
+"x": 50,
+"t": "There are no local or national strategies/plans for generating AMR surveillance data from aquatic A animals for an AMR surveillance system."
+},
+{
+"parts": [
+"National plan for AMR surveillance in place but laboratory and epidemiology capacities for generating,",
+"B",
+"analysing and reporting data are lacking."
+],
+"x": 50,
+"t": "National plan for AMR surveillance in place but laboratory and epidemiology capacities for generating, B analysing and reporting data are lacking."
+},
+{
+"parts": [
+"Some AMR data is collected at local levels, but a nationally standardized approach is not used. National",
+"C",
+"coordination and/or quality management is lacking."
+],
+"x": 50,
+"t": "Some AMR data is collected at local levels, but a nationally standardized approach is not used. National C coordination and/or quality management is lacking."
+},
+{
+"parts": [
+"D  Priority pathogenic/ commensal bacterial species have been identified for surveillance. Data",
+"(if selected D,  systematically collected and reported on levels of resistance in at least one of those bacterial",
+"move to 4.8.1)  species, involving a laboratory that follows quality management processes e.g. proficiency testing."
+],
+"x": 50,
+"t": "D Priority pathogenic/ commensal bacterial species have been identified for surveillance. Data (if selected D, systematically collected and reported on levels of resistance in at least one of those bacterial move to 4.8.1) species, involving a laboratory that follows quality management processes e.g. proficiency testing."
+},
+{
+"parts": [
+"E  National system of AMR surveillance established for priority animal pathogens, zoonotic and",
+"(if selected E,  commensal bacterial isolates which follows quality assurance processes in line with intergovernmental",
+"move to 4.8.1)  standards. Laboratories that report for AMR surveillance follow quality assurance processes."
+],
+"x": 50,
+"t": "E National system of AMR surveillance established for priority animal pathogens, zoonotic and (if selected E, commensal bacterial isolates which follows quality assurance processes in line with intergovernmental move to 4.8.1) standards. Laboratories that report for AMR surveillance follow quality assurance processes."
+},
+{
+"parts": [
+"Aquatic animal isolates linked to animal disease (e.g. Aeromonas spp.)."
+],
+"x": 51,
+"t": "Aquatic animal isolates linked to animal disease (e.g. Aeromonas spp.)."
+},
+{
+"parts": [
+"Zoonotic pathogenic bacteria (e.g. Vibrio parahaemolyticus)"
+],
+"x": 51,
+"t": "Zoonotic pathogenic bacteria (e.g. Vibrio parahaemolyticus)"
+},
+{
+"parts": [
+"Commensal isolates (e.g. non-pathogenic Aeromonas hydrophila)",
+"Specific resistance phenotypes. Please specify:"
+],
+"x": 51,
+"t": "Commensal isolates (e.g. non-pathogenic Aeromonas hydrophila) Specific resistance phenotypes. Please specify:"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [
+"Please answer this next question only if you have selected either D or E to 4.8 (check all that apply)",
+"4.8.1 AMR surveillance is routinely undertaken in live aquatic animals for the following categories:",
+"O",
+"…………………………..",
+"Country progress on Strategic Objective 3: Reduce the incidence of infection through effective sanitation, hygiene,",
+"and infection prevention measures."
+],
+"text": "National surveillance system for antimicrobial resistance (AMR) in aquatic animals",
+"fn": []
+},
+{
+"n": "4.9",
+"section": "Section IV: Questions specific to the Animal Health sector",
+"textParts": [
+"Biosecurity {fn:29,30} and good animal husbandry practices {fn:31,32} to reduce the use of antimicrobials and",
+"minimize development and transmission of AMR in terrestrial animal production"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"No systematic efforts to improve good animal husbandry and biosecurity practices."
+],
+"x": 0,
+"t": "No systematic efforts to improve good animal husbandry and biosecurity practices."
+},
+{
+"lab": "B",
+"parts": [
+"Some activities in place to develop and promote good animal husbandry and biosecurity practices."
+],
+"x": 0,
+"t": "Some activities in place to develop and promote good animal husbandry and biosecurity practices."
+},
+{
+"lab": "C",
+"parts": [
+"National plan to ensure good animal husbandry and biosecurity practices developed in line with",
+"international standards (e.g. WOAH Terrestrial Codes, Codex Alimentarius)."
+],
+"x": 0,
+"t": "National plan to ensure good animal husbandry and biosecurity practices developed in line with international standards (e.g. WOAH Terrestrial Codes, Codex Alimentarius)."
+},
+{
+"lab": "D",
+"parts": [
+"National plan to ensure good animal husbandry and biosecurity practices implemented at local farm",
+"and food production level."
+],
+"x": 0,
+"t": "National plan to ensure good animal husbandry and biosecurity practices implemented at local farm and food production level."
+},
+{
+"lab": "E",
+"parts": [
+"Implementation of the nation-wide plan is monitored periodically."
+],
+"x": 0,
+"t": "Implementation of the nation-wide plan is monitored periodically."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Biosecurity and good animal husbandry practices to reduce the use of antimicrobials and minimize development and transmission of AMR in terrestrial animal production",
+"fn": [
+"29",
+"30",
+"31",
+"32"
+]
+},
+{
+"n": "4.10",
+"section": "Section IV: Questions specific to the Animal Health sector",
+"textParts": [
+"Biosecurity {fn:33} and good animal husbandry practices to reduce the use of antimicrobials and",
+"minimize development and transmission of AMR in aquatic animal production"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"No systematic efforts to improve good animal husbandry and biosecurity practices."
+],
+"x": 0,
+"t": "No systematic efforts to improve good animal husbandry and biosecurity practices."
+},
+{
+"lab": "B",
+"parts": [
+"Some activities in place to develop and promote good animal husbandry and biosecurity practices."
+],
+"x": 0,
+"t": "Some activities in place to develop and promote good animal husbandry and biosecurity practices."
+},
+{
+"lab": "C",
+"parts": [
+"National plan agreed to ensure good animal husbandry and biosecurity practices in line with",
+"international standards (e.g. WOAH Aquatic Code, Codex Alimentarius). Nationally agreed guidance for",
+"good practices developed, adapted for implementation at local farm and food production level."
+],
+"x": 0,
+"t": "National plan agreed to ensure good animal husbandry and biosecurity practices in line with international standards (e.g. WOAH Aquatic Code, Codex Alimentarius). Nationally agreed guidance for good practices developed, adapted for implementation at local farm and food production level."
+},
+{
+"lab": "D",
+"parts": [
+"Nationwide implementation of plan to ensure good animal husbandry and biosecurity practices. and",
+"national guidance published and disseminated."
+],
+"x": 0,
+"t": "Nationwide implementation of plan to ensure good animal husbandry and biosecurity practices. and national guidance published and disseminated."
+},
+{
+"lab": "E",
+"parts": [
+"Implementation of the nation-wide plan is monitored periodically."
+],
+"x": 0,
+"t": "Implementation of the nation-wide plan is monitored periodically."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [
+"Country progress on Strategic Objective 4: Optimize the use of antimicrobials.",
+"Please select one rating for each question that most closely matches the country situation."
+],
+"text": "Biosecurity and good animal husbandry practices to reduce the use of antimicrobials and minimize development and transmission of AMR in aquatic animal production",
+"fn": [
+"33"
+]
+},
+{
+"n": "4.11",
+"section": "Section IV: Questions specific to the Animal Health sector",
+"textParts": [
+"Optimizing antimicrobial use in terrestrial animal health"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"No national policy or legislation regarding the quality, safety and efficacy of antimicrobial products",
+"(veterinary medicines and medicated feed containing antimicrobials), and their distribution, sale or",
+"use."
+],
+"x": 0,
+"t": "No national policy or legislation regarding the quality, safety and efficacy of antimicrobial products (veterinary medicines and medicated feed containing antimicrobials), and their distribution, sale or use."
+},
+{
+"lab": "B",
+"parts": [
+"National legislation covers some aspects of national manufacture, import, marketing authorization,",
+"control of safety, quality and efficacy and distribution of antimicrobial products."
+],
+"x": 0,
+"t": "National legislation covers some aspects of national manufacture, import, marketing authorization, control of safety, quality and efficacy and distribution of antimicrobial products."
+},
+{
+"lab": "C",
+"parts": [
+"National legislation covers all aspects of national manufacture, import, marketing authorization,",
+"control of safety, quality and efficacy and distribution of antimicrobial products."
+],
+"x": 0,
+"t": "National legislation covers all aspects of national manufacture, import, marketing authorization, control of safety, quality and efficacy and distribution of antimicrobial products."
+},
+{
+"lab": "D",
+"parts": [
+"The national regulatory framework {fn:34} for antimicrobial products incorporates all the elements",
+"included in the related international standards on responsible and prudent use of antimicrobials"
+],
+"x": 0,
+"t": "The national regulatory framework for antimicrobial products incorporates all the elements included in the related international standards on responsible and prudent use of antimicrobials"
+},
+{
+"lab": "E",
+"parts": [
+"(e.g. WOAH Terrestrial Animal Health Codes, Codex Alimentarius) according to animal species",
+"and/or production sector. {fn:35}",
+"Enforcement processes and control are in place to ensure compliance with legislation."
+],
+"x": 0,
+"t": "(e.g. WOAH Terrestrial Animal Health Codes, Codex Alimentarius) according to animal species and/or production sector. Enforcement processes and control are in place to ensure compliance with legislation."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Optimizing antimicrobial use in terrestrial animal health",
+"fn": [
+"34",
+"35"
+]
+},
+{
+"n": "4.12",
+"section": "Section IV: Questions specific to the Animal Health sector",
+"textParts": [
+"Optimizing antimicrobial use in aquatic animal health"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"No national policy or legislation regarding the quality, safety and efficacy of antimicrobial products",
+"(veterinary medicines and medicated feed containing antimicrobials), and their distribution, sale or",
+"use."
+],
+"x": 0,
+"t": "No national policy or legislation regarding the quality, safety and efficacy of antimicrobial products (veterinary medicines and medicated feed containing antimicrobials), and their distribution, sale or use."
+},
+{
+"lab": "B",
+"parts": [
+"National legislation covers some aspects of national manufacture, import, marketing authorization,",
+"control of safety, quality and efficacy and distribution of antimicrobial products."
+],
+"x": 0,
+"t": "National legislation covers some aspects of national manufacture, import, marketing authorization, control of safety, quality and efficacy and distribution of antimicrobial products."
+},
+{
+"lab": "C",
+"parts": [
+"National legislation covers all aspects of national manufacture, import, marketing authorization,",
+"control of safety, quality and efficacy and distribution of antimicrobial products."
+],
+"x": 0,
+"t": "National legislation covers all aspects of national manufacture, import, marketing authorization, control of safety, quality and efficacy and distribution of antimicrobial products."
+},
+{
+"lab": "D",
+"parts": [
+"The national regulatory framework {fn:36} for antimicrobial products incorporates all the elements",
+"included in the related international standards on responsible and prudent use of antimicrobials {fn:37}",
+"(e.g. WOAH Aquatic Animal Health Code, Codex Alimentarius) according to animal species and/or",
+"production sector."
+],
+"x": 0,
+"t": "The national regulatory framework for antimicrobial products incorporates all the elements included in the related international standards on responsible and prudent use of antimicrobials (e.g. WOAH Aquatic Animal Health Code, Codex Alimentarius) according to animal species and/or production sector."
+},
+{
+"lab": "E",
+"parts": [
+"Enforcement processes and control are in place to ensure compliance with legislation."
+],
+"x": 0,
+"t": "Enforcement processes and control are in place to ensure compliance with legislation."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Optimizing antimicrobial use in aquatic animal health",
+"fn": [
+"36",
+"37"
+]
+},
+{
+"n": "4.13",
+"section": "Section IV: Questions specific to the Animal Health sector",
+"textParts": [
+"Legislations to monitor and address substandard and falsified antimicrobials for animals"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"No legislation to monitor and address substandard and falsified antimicrobials for animals in place."
+],
+"x": 0,
+"t": "No legislation to monitor and address substandard and falsified antimicrobials for animals in place."
+},
+{
+"lab": "B",
+"parts": [
+"Legislation is under development or drafted but not yet approved."
+],
+"x": 0,
+"t": "Legislation is under development or drafted but not yet approved."
+},
+{
+"lab": "C",
+"parts": [
+"Legislation has been developed and approved, but not implemented for sale, recall, storage and",
+"custody, destruction, and disposal."
+],
+"x": 0,
+"t": "Legislation has been developed and approved, but not implemented for sale, recall, storage and custody, destruction, and disposal."
+},
+{
+"lab": "D",
+"parts": [
+"Legislation is being implemented, and the sale, recall, storage and custody, destruction and disposal",
+"of sub-standard and falsified antimicrobials are being regulated with some monitoring of progress",
+"and outcomes."
+],
+"x": 0,
+"t": "Legislation is being implemented, and the sale, recall, storage and custody, destruction and disposal of sub-standard and falsified antimicrobials are being regulated with some monitoring of progress and outcomes."
+},
+{
+"lab": "E",
+"parts": [
+"Fully implemented legislation with regular monitoring and demonstrated presence of high quality",
+"of antimicrobials and evidence of reduction of sub-standard or falsified antimicrobials in the",
+"country."
+],
+"x": 0,
+"t": "Fully implemented legislation with regular monitoring and demonstrated presence of high quality of antimicrobials and evidence of reduction of sub-standard or falsified antimicrobials in the country."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Legislations to monitor and address substandard and falsified antimicrobials for animals",
+"fn": []
+},
+{
+"n": "4.14",
+"section": "Section IV: Questions specific to the Animal Health sector",
+"textParts": [
+"Does your country have a defined vaccination strategy(ies), with an implementation plan,",
+"against any of the WOAH-defined priority animal diseases for which vaccines can reduce antimicrobial use",
+"(AMU)? Select the level that most closely matches your country’s situation? {fn:38}"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"No vaccination strategy has been defined/ developed."
+],
+"x": 0,
+"t": "No vaccination strategy has been defined/ developed."
+},
+{
+"lab": "B",
+"parts": [
+"Vaccination strategy(ies) is under development or drafted but has not yet been approved."
+],
+"x": 0,
+"t": "Vaccination strategy(ies) is under development or drafted but has not yet been approved."
+},
+{
+"lab": "C",
+"parts": [
+"The vaccination strategy(ies) was approved with an implementation plan but has not yet been",
+"funded or rolled out."
+],
+"x": 0,
+"t": "The vaccination strategy(ies) was approved with an implementation plan but has not yet been funded or rolled out."
+},
+{
+"lab": "D",
+"parts": [
+"Vaccination strategy(ies) is being implemented with some monitoring of progress and outcomes."
+],
+"x": 0,
+"t": "Vaccination strategy(ies) is being implemented with some monitoring of progress and outcomes."
+},
+{
+"lab": "E",
+"parts": [
+"Fully implemented vaccination strategy (ies) with funding secured, regular monitoring, and",
+"demonstrated reductions in AMU."
+],
+"x": 0,
+"t": "Fully implemented vaccination strategy (ies) with funding secured, regular monitoring, and demonstrated reductions in AMU."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Does your country have a defined vaccination strategy(ies), with an implementation plan, against any of the WOAH-defined priority animal diseases for which vaccines can reduce antimicrobial use (AMU)? Select the level that most closely matches your country’s situation?",
+"fn": [
+"38"
+]
+},
+{
+"n": "4.15",
+"section": "Section IV: Questions specific to the Animal Health sector",
+"textParts": [
+"Antimicrobial stewardship programme in the animal health sector"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"No national stewardship programme in the animal health sector exists."
+],
+"x": 0,
+"t": "No national stewardship programme in the animal health sector exists."
+},
+{
+"lab": "B",
+"parts": [
+"National stewardship programme exists, but only in pilot projects."
+],
+"x": 0,
+"t": "National stewardship programme exists, but only in pilot projects."
+},
+{
+"lab": "C",
+"parts": [
+"Nationwide implementation of stewardship programme exists but limited to priority animal health",
+"sectors (e.g. poultry, cattle, pets)."
+],
+"x": 0,
+"t": "Nationwide implementation of stewardship programme exists but limited to priority animal health sectors (e.g. poultry, cattle, pets)."
+},
+{
+"lab": "D",
+"parts": [
+"Nationwide implementation of National stewardship programme (all relevant terrestrial and",
+"aquatic animals) with national guidance published and disseminated."
+],
+"x": 0,
+"t": "Nationwide implementation of National stewardship programme (all relevant terrestrial and aquatic animals) with national guidance published and disseminated."
+},
+{
+"lab": "E",
+"parts": [
+"Nationwide implementation, of National stewardship programme (all relevant terrestrial and",
+"aquatic animals) exists with periodic monitoring systems in place."
+],
+"x": 0,
+"t": "Nationwide implementation, of National stewardship programme (all relevant terrestrial and aquatic animals) exists with periodic monitoring systems in place."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Antimicrobial stewardship programme in the animal health sector",
+"fn": []
+},
+{
+"n": "5.1",
+"section": "Section V: Questions specific to the food and agriculture sectors",
+"textParts": [
+"Training and professional education on AMR provided to the agriculture (animal"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"and plant), food production, food safety and the environment sectors*",
+"No training provision on AMR for key stakeholders, e.g. agricultural extension workers, farmers, food safety",
+"officers, food and feed processors and retailers, environmental specialists."
+],
+"x": 0,
+"t": "and plant), food production, food safety and the environment sectors* No training provision on AMR for key stakeholders, e.g. agricultural extension workers, farmers, food safety officers, food and feed processors and retailers, environmental specialists."
+},
+{
+"lab": "B",
+"parts": [
+"Tailored ad hoc AMR training courses available for at least two groups of key stakeholders."
+],
+"x": 0,
+"t": "Tailored ad hoc AMR training courses available for at least two groups of key stakeholders."
+},
+{
+"lab": "C",
+"parts": [
+"Tailored ad hoc AMR training courses are available for all or the majority of key stakeholders."
+],
+"x": 0,
+"t": "Tailored ad hoc AMR training courses are available for all or the majority of key stakeholders."
+},
+{
+"lab": "D",
+"parts": [
+"Tailored AMR training courses are routinely available nationwide for all key stakeholders and completion",
+"of training is a formal requirement for at least two groups of key stakeholders."
+],
+"x": 0,
+"t": "Tailored AMR training courses are routinely available nationwide for all key stakeholders and completion of training is a formal requirement for at least two groups of key stakeholders."
+},
+{
+"lab": "E",
+"parts": [
+"Tailored AMR training courses are routinely available nationwide and completion of training is a formal",
+"requirement for all key stakeholders."
+],
+"x": 0,
+"t": "Tailored AMR training courses are routinely available nationwide and completion of training is a formal requirement for all key stakeholders."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [
+"If you wish to add additional comments on training/professional education for specific sectors",
+"(agriculture, food production, food safety, environment), please insert here:",
+"…….",
+"Country progress on Strategic Objective 2: Strengthen the knowledge and evidence base through surveillance and",
+"research.",
+"Please select one rating for each question that most closely matches the country situation."
+],
+"text": "Training and professional education on AMR provided to the agriculture (animal",
+"fn": []
+},
+{
+"n": "5.2",
+"section": "Section V: Questions specific to the food and agriculture sectors",
+"textParts": [
+"National monitoring system for antimicrobial-pesticide use in plant production including bactericides",
+"and fungicides",
+"No national plan or system for monitoring use of pesticides including antimicrobial pesticides such as"
+],
+"opts": [
+{
+"parts": [
+"{fn:39}",
+"bactericides and fungicides .",
+"National plan or system under development for monitoring amount of pesticides used including antimicrobial"
+],
+"x": 50,
+"t": "bactericides and fungicides. National plan or system under development for monitoring amount of pesticides used including antimicrobial"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [
+"O",
+"pesticides applied such as bactericides and fungicides.",
+"National plan or system in place to collect data {fn:40} and report on the amount of pesticides sold/used nationally,",
+"O",
+"including antimicrobial pesticides such as bactericides and fungicides.",
+"If you have additional comments, please insert here",
+"………………………."
+],
+"text": "National monitoring system for antimicrobial-pesticide use in plant production including bactericides and fungicides No national plan or system for monitoring use of pesticides including antimicrobial pesticides such as",
+"fn": [
+"39",
+"40"
+]
+},
+{
+"n": "5.3",
+"section": "Section V: Questions specific to the food and agriculture sectors",
+"textParts": [
+"National surveillance system for antimicrobial resistance (AMR) in food (terrestrial and",
+"aquatic animal and plant origin)"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"No national plan for an AMR surveillance system."
+],
+"x": 0,
+"t": "No national plan for an AMR surveillance system."
+},
+{
+"lab": "B",
+"parts": [
+"National plan for AMR surveillance in place but capacity (including laboratory and",
+"reporting) is lacking."
+],
+"x": 0,
+"t": "National plan for AMR surveillance in place but capacity (including laboratory and reporting) is lacking."
+},
+{
+"lab": "C",
+"parts": [
+"Some AMR data is collected - but a standardized approach is not used. National",
+"coordination and/or quality management is lacking."
+],
+"x": 0,
+"t": "Some AMR data is collected - but a standardized approach is not used. National coordination and/or quality management is lacking."
+},
+{
+"lab": "D",
+"parts": [
+"Priority food borne pathogenic/ indicator bacterial species have been identified for",
+"[If selected move  surveillance. Data systematically collected and reported on levels of resistance in at",
+"to 5.3.1]  least one of those bacterial species, involving a laboratory that follows quality",
+"management processes e.g. proficiency testing."
+],
+"x": 0,
+"t": "Priority food borne pathogenic/ indicator bacterial species have been identified for [If selected move surveillance. Data systematically collected and reported on levels of resistance in at to 5.3.1] least one of those bacterial species, involving a laboratory that follows quality management processes e.g. proficiency testing."
+},
+{
+"lab": "E",
+"parts": [
+"National system of AMR surveillance established for priority foodborne pathogens and/or"
+],
+"x": 0,
+"t": "National system of AMR surveillance established for priority foodborne pathogens and/or"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [
+"[If selected move  relevant indicator bacteria which follows quality assurance processes in line with",
+"to 5.3.1]  intergovernmental standards. Laboratories that report for AMR surveillance follow quality",
+"assurance processes.",
+"Please answer this next question only if you have selected either D or E to 5.3",
+"5.3.1 AMR surveillance is systematically undertaken in food (terrestrial and aquatic animal",
+"and plant origin) in the following categories:",
+"Terrestrial animal origin:",
+"yes",
+"no",
+"Aquatic animal origin:",
+"Food borne pathogenic bacteria (e.g.  yes",
+"A  Salmonella spp., Campylobacter spp.,  no",
+"Vibrio spp.)",
+"Plant origin:",
+"yes",
+"no",
+"Terrestrial animal origin:",
+"yes",
+"no",
+"Aquatic animal origin:",
+"yes",
+"Indicator bacteria (e.g. E.coli,",
+"B  no",
+"Enterococcus spp.)",
+"Plant origin:",
+"yes",
+"no"
+],
+"text": "National surveillance system for antimicrobial resistance (AMR) in food (terrestrial and aquatic animal and plant origin)",
+"fn": []
+},
+{
+"n": "5.4",
+"section": "Section V: Questions specific to the food and agriculture sectors",
+"textParts": [
+"National AMR Laboratory network in animal health and food safety sectors+",
+"+includes laboratories that process samples from food producing terrestrial and aquatic animals and from food; countries which also have",
+"a national programme for AMR surveillance in plant health and/or the environment should include these laboratories too.",
+"a) Effective integration of laboratories in the AMR surveillance in the animal health and food safety sectors"
+],
+"opts": [
+{
+"parts": [
+"A  Information not available.",
+"Laboratories perform antimicrobial susceptibility testing (AST) for own purposes and are not included in"
+],
+"x": 49,
+"t": "A Information not available. Laboratories perform antimicrobial susceptibility testing (AST) for own purposes and are not included in"
+},
+{
+"parts": [
+"B",
+"the national AMR surveillance system."
+],
+"x": 49,
+"t": "B the national AMR surveillance system."
+},
+{
+"parts": [
+"C  Some laboratories performing AST are integrated in the national AMR surveillance system.",
+"All laboratories performing AST are integrated in the AMR surveillance system but the role should be"
+],
+"x": 49,
+"t": "C Some laboratories performing AST are integrated in the national AMR surveillance system. All laboratories performing AST are integrated in the AMR surveillance system but the role should be"
+},
+{
+"parts": [
+"D",
+"better formalized and the network better developed.",
+"All laboratories performing AST are integrated in the national AMR surveillance system, have a clear"
+],
+"x": 49,
+"t": "D better formalized and the network better developed. All laboratories performing AST are integrated in the national AMR surveillance system, have a clear"
+},
+{
+"parts": [
+"E",
+"position, and are linked to a national network coordinated by a National Reference Laboratory."
+],
+"x": 49,
+"t": "E position, and are linked to a national network coordinated by a National Reference Laboratory."
+},
+{
+"parts": [
+"A  Information not available.",
+"No standardized national AST guidelines are in place or less than 30% laboratories follow the same AST"
+],
+"x": 49,
+"t": "A Information not available. No standardized national AST guidelines are in place or less than 30% laboratories follow the same AST"
+},
+{
+"parts": [
+"B",
+"guidelines."
+],
+"x": 49,
+"t": "B guidelines."
+},
+{
+"parts": [
+"C  Between 30% to 79% of laboratories follow the same AST guidelines."
+],
+"x": 49,
+"t": "C Between 30% to 79% of laboratories follow the same AST guidelines."
+},
+{
+"parts": [
+"D  Between 80% and < 100% of laboratories use the same AST guidelines."
+],
+"x": 49,
+"t": "D Between 80% and < 100% of laboratories use the same AST guidelines."
+},
+{
+"parts": [
+"E  100% of laboratories use the same AST guidelines."
+],
+"x": 49,
+"t": "E 100% of laboratories use the same AST guidelines."
+},
+{
+"parts": [
+"A  Information not available.",
+"AST, bacterial isolation and identification protocols are not relevant considering the national AMR"
+],
+"x": 49,
+"t": "A Information not available. AST, bacterial isolation and identification protocols are not relevant considering the national AMR"
+},
+{
+"parts": [
+"B",
+"surveillance objectives.",
+"Major modifications in the AST, bacterial isolation and identification protocols used are required to"
+],
+"x": 49,
+"t": "B surveillance objectives. Major modifications in the AST, bacterial isolation and identification protocols used are required to"
+},
+{
+"parts": [
+"C",
+"improve their adaptation to national AMR surveillance objectives.",
+"Minor modifications in the AST, bacterial isolation and identification protocols used would improve their"
+],
+"x": 49,
+"t": "C improve their adaptation to national AMR surveillance objectives. Minor modifications in the AST, bacterial isolation and identification protocols used would improve their"
+},
+{
+"parts": [
+"D",
+"adaptation to the national AMR surveillance objectives.",
+"AST, bacterial isolation and identification protocols are perfectly suited to the national AMR surveillance"
+],
+"x": 49,
+"t": "D adaptation to the national AMR surveillance objectives. AST, bacterial isolation and identification protocols are perfectly suited to the national AMR surveillance"
+},
+{
+"parts": [
+"E",
+"objectives."
+],
+"x": 49,
+"t": "E objectives."
+},
+{
+"parts": [
+"A  Information not available.",
+"AST data are handled manually, or AST data management is not computerized in all laboratories of the"
+],
+"x": 50,
+"t": "A Information not available. AST data are handled manually, or AST data management is not computerized in all laboratories of the"
+},
+{
+"parts": [
+"B  network and/or there are problems in the recording of the samples and their traceability along the",
+"analysis chain.",
+"Most laboratories of the network use computers to manage part of their data but important"
+],
+"x": 50,
+"t": "B network and/or there are problems in the recording of the samples and their traceability along the analysis chain. Most laboratories of the network use computers to manage part of their data but important"
+},
+{
+"parts": [
+"C",
+"improvements in the system are required.",
+"Some minor improvements are required in some laboratories of the network to improve the"
+],
+"x": 50,
+"t": "C improvements in the system are required. Some minor improvements are required in some laboratories of the network to improve the"
+},
+{
+"parts": [
+"D  computerized management of AMR laboratory data (sample input procedures, sample storage",
+"information, computerized transmission of data, etc.…).",
+"All laboratories use ongoing optimal data management (e.g. samples and test results are identified using"
+],
+"x": 50,
+"t": "D computerized management of AMR laboratory data (sample input procedures, sample storage information, computerized transmission of data, etc.…). All laboratories use ongoing optimal data management (e.g. samples and test results are identified using"
+},
+{
+"parts": [
+"E  a complete computerized management system covering each step in the analysis chain, including the",
+"storage of epidemiological information, data validation protocol and the computerized transmission of",
+"results, conforming perfectly to the requirements of the national AMR surveillance system).",
+"National monitoring and surveillance system for AMR in animals and food {fn:41}"
+],
+"x": 50,
+"t": "E a complete computerized management system covering each step in the analysis chain, including the storage of epidemiological information, data validation protocol and the computerized transmission of results, conforming perfectly to the requirements of the national AMR surveillance system). National monitoring and surveillance system for AMR in animals and food"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [
+"b) Level of the standardization and harmonization of procedures among laboratories included in the AMR",
+"surveillance system in the animal health and food safety sectors",
+"c) Relevance of diagnostic (bacteriology) techniques used by laboratories included in the AMR surveillance system",
+"in the animal health and food safety sectors",
+"d) Technical level of data management of the laboratory network in the AMR surveillance system in the animal",
+"health and food safety sectors"
+],
+"text": "National AMR Laboratory network in animal health and food safety sectors+ +includes laboratories that process samples from food producing terrestrial and aquatic animals and from food; countries which also have a national programme for AMR surveillance in plant health and/or the environment should include these laboratories too. a) Effective integration of laboratories in the AMR surveillance in the animal health and food safety sectors",
+"fn": [
+"41"
+]
+},
+{
+"n": "5.5",
+"section": "Section V: Questions specific to the food and agriculture sectors",
+"textParts": [
+"Country has a national plan or system in place for AMR monitoring and surveillance in animals and food?",
+"Please select all that apply"
+],
+"opts": [
+{
+"parts": [
+"Yes, for healthy terrestrial animals"
+],
+"x": 54,
+"t": "Yes, for healthy terrestrial animals"
+},
+{
+"parts": [
+"Yes, for diseased terrestrial animals"
+],
+"x": 54,
+"t": "Yes, for diseased terrestrial animals"
+},
+{
+"parts": [
+"Yes, for healthy aquatic animals"
+],
+"x": 54,
+"t": "Yes, for healthy aquatic animals"
+},
+{
+"parts": [
+"Yes, for diseased aquatic animals"
+],
+"x": 54,
+"t": "Yes, for diseased aquatic animals"
+},
+{
+"parts": [
+"Yes, for food (animal or plant origin)"
+],
+"x": 54,
+"t": "Yes, for food (animal or plant origin)"
+},
+{
+"parts": [
+"No"
+],
+"x": 54,
+"t": "No"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Country has a national plan or system in place for AMR monitoring and surveillance in animals and food? Please select all that apply",
+"fn": []
+},
+{
+"n": "5.6",
+"section": "Section V: Questions specific to the food and agriculture sectors",
+"textParts": [
+"Do you submit AMR data in animals and food to FAO InFARM system? {fn:42}",
+"O",
+"Yes",
+"O",
+"No",
+"If Yes to 5.6, please respond to question 5.6.a below"
+],
+"opts": [],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Do you submit AMR data in animals and food to FAO InFARM system? O Yes O No If Yes to 5.6, please respond to question 5.6.a below",
+"fn": [
+"42"
+]
+},
+{
+"n": "5.6.a",
+"section": "Section V: Questions specific to the food and agriculture sectors",
+"textParts": [
+"Reporting Options for information and AMR data in the FAO InFARM system {fn:43}"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"Only information on status of implementation of AMR surveillance activities in animals and food through",
+"the InFARM surveillance questionnaire is submitted."
+],
+"x": 0,
+"t": "Only information on status of implementation of AMR surveillance activities in animals and food through the InFARM surveillance questionnaire is submitted."
+},
+{
+"lab": "B",
+"parts": [
+"Information on status of implementation of AMR surveillance activities in animals and food through the",
+"InFARM surveillance questionnaire, and AMR data - in only one surveillance programme as per the",
+"InFARMframework is submitted."
+],
+"x": 0,
+"t": "Information on status of implementation of AMR surveillance activities in animals and food through the InFARM surveillance questionnaire, and AMR data - in only one surveillance programme as per the InFARMframework is submitted."
+},
+{
+"lab": "C",
+"parts": [
+"Information on status of implementation of AMR surveillance activities in animals and food through the",
+"InFARM surveillance questionnaire, and AMR data - in two or more surveillance programmes as per the",
+"InFARM framework is submitted."
+],
+"x": 0,
+"t": "Information on status of implementation of AMR surveillance activities in animals and food through the InFARM surveillance questionnaire, and AMR data - in two or more surveillance programmes as per the InFARM framework is submitted."
+},
+{
+"lab": "D",
+"parts": [
+"Information on status of implementation of AMR surveillance activities in animals and food through the",
+"InFARM surveillance questionnaire, and AMR data in - three or more surveillance programmes as per the",
+"InFARM framework is submitted, covering the entire food chain (from primary production to consumption)."
+],
+"x": 0,
+"t": "Information on status of implementation of AMR surveillance activities in animals and food through the InFARM surveillance questionnaire, and AMR data in - three or more surveillance programmes as per the InFARM framework is submitted, covering the entire food chain (from primary production to consumption)."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Reporting Options for information and AMR data in the FAO InFARM system",
+"fn": [
+"43"
+]
+},
+{
+"n": "5.7",
+"section": "Section V: Questions specific to the food and agriculture sectors",
+"textParts": [
+"Does the country undergo assessment of AMR surveillance systems and laboratory networks in",
+"food and agriculture sectors"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"No capacity assessments have been done for AMR laboratories and national surveillance systems."
+],
+"x": 0,
+"t": "No capacity assessments have been done for AMR laboratories and national surveillance systems."
+},
+{
+"lab": "B",
+"parts": [
+"Yes, but only in laboratories processing samples from some sectors (terrestrial or aquatic animals or food",
+"{fn:44}",
+"safety) (i.e. no assessment of coordinated surveillance system capacities)."
+],
+"x": 0,
+"t": "Yes, but only in laboratories processing samples from some sectors (terrestrial or aquatic animals or food safety) (i.e. no assessment of coordinated surveillance system capacities)."
+},
+{
+"lab": "C",
+"parts": [
+"Yes, for the laboratories processing samples and for the coordinated functions of the surveillance system in",
+"some specific sectors (terrestrial or aquatic animals, plant health or food safety)"
+],
+"x": 0,
+"t": "Yes, for the laboratories processing samples and for the coordinated functions of the surveillance system in some specific sectors (terrestrial or aquatic animals, plant health or food safety)"
+},
+{
+"lab": "D",
+"parts": [
+"Yes, for both the laboratory networks and the coordinated functions of the surveillance system including all",
+"food and agriculture sectors (terrestrial and aquatic animal health, plant health, public health and food",
+"safety) using systematic methods such as FAO-Assessment Tool for Laboratories and AMR Surveillance",
+"Systems (ATLASS) {fn:45}"
+],
+"x": 0,
+"t": "Yes, for both the laboratory networks and the coordinated functions of the surveillance system including all food and agriculture sectors (terrestrial and aquatic animal health, plant health, public health and food safety) using systematic methods such as FAO-Assessment Tool for Laboratories and AMR Surveillance Systems (ATLASS)"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [
+"Country progress on Strategic Objective 3: Reduce the incidence of infection through effective sanitation, hygiene",
+"and infection prevention measures.",
+"Please select one rating for each question that most closely matches the country situation."
+],
+"text": "Does the country undergo assessment of AMR surveillance systems and laboratory networks in food and agriculture sectors",
+"fn": [
+"44",
+"45"
+]
+},
+{
+"n": "5.8",
+"section": "Section V: Questions specific to the food and agriculture sectors",
+"textParts": [
+"Good manufacturing and hygiene practices to reduce the development and transmission of AMR in",
+"food processing"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"No systematic efforts to improve good manufacturing (GMP) and hygiene practices (GHP)."
+],
+"x": 0,
+"t": "No systematic efforts to improve good manufacturing (GMP) and hygiene practices (GHP)."
+},
+{
+"lab": "B",
+"parts": [
+"Some activities in place to develop and promote good manufacturing (GMP) and hygiene practices (GHP)."
+],
+"x": 0,
+"t": "Some activities in place to develop and promote good manufacturing (GMP) and hygiene practices (GHP)."
+},
+{
+"lab": "C",
+"parts": [
+"National plan agreed to ensure good manufacturing (GMP) and hygiene practices (GHP) in line with",
+"international standards (e.g. Codex Alimentarius). Nationally agreed guidance for good practices developed",
+"and adapted for implementation according to local food processing approaches."
+],
+"x": 0,
+"t": "National plan agreed to ensure good manufacturing (GMP) and hygiene practices (GHP) in line with international standards (e.g. Codex Alimentarius). Nationally agreed guidance for good practices developed and adapted for implementation according to local food processing approaches."
+},
+{
+"lab": "D",
+"parts": [
+"Nationwide implementation of plan to ensure good manufacturing (GMP) and hygiene practices (GHP) and",
+"national guidance published and disseminated."
+],
+"x": 0,
+"t": "Nationwide implementation of plan to ensure good manufacturing (GMP) and hygiene practices (GHP) and national guidance published and disseminated."
+},
+{
+"lab": "E",
+"parts": [
+"Implementation of the nation-wide plan is monitored periodically."
+],
+"x": 0,
+"t": "Implementation of the nation-wide plan is monitored periodically."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Good manufacturing and hygiene practices to reduce the development and transmission of AMR in food processing",
+"fn": []
+},
+{
+"n": "5.9",
+"section": "Section V: Questions specific to the food and agriculture sectors",
+"textParts": [
+"Has your country developed and implemented specific policies or measures to monitor and reduce the",
+"release of antimicrobial-resistant bacteria, genes, and residues into the environment from food and agricultural",
+"activities? For example, such measures might include improved manure management, wastewater treatment, or",
+"reduced antimicrobial use in plant and animal production."
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"No policies or measures to monitor and reduce the release of antimicrobial-resistant bacteria, genes,",
+"and residues into the environment from food and agricultural activities developed."
+],
+"x": 0,
+"t": "No policies or measures to monitor and reduce the release of antimicrobial-resistant bacteria, genes, and residues into the environment from food and agricultural activities developed."
+},
+{
+"lab": "B",
+"parts": [
+"Policies or measures to monitor and reduce the release of antimicrobial-resistant bacteria, genes, and",
+"residues into the environment from food and agricultural activities in development."
+],
+"x": 0,
+"t": "Policies or measures to monitor and reduce the release of antimicrobial-resistant bacteria, genes, and residues into the environment from food and agricultural activities in development."
+},
+{
+"lab": "C",
+"parts": [
+"Policies or measures to monitor and reduce the release of antimicrobial-resistant bacteria, genes, and",
+"residues into the environment from food and agricultural activities in place."
+],
+"x": 0,
+"t": "Policies or measures to monitor and reduce the release of antimicrobial-resistant bacteria, genes, and residues into the environment from food and agricultural activities in place."
+},
+{
+"lab": "D",
+"parts": [
+"Policies or measures to monitor and reduce the release of antimicrobial-resistant bacteria, genes, and",
+"residues into the environment from food and agricultural activities are being implemented."
+],
+"x": 0,
+"t": "Policies or measures to monitor and reduce the release of antimicrobial-resistant bacteria, genes, and residues into the environment from food and agricultural activities are being implemented."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [
+"Country progress on Strategic Objective 4: Optimize the use of antimicrobials.",
+"Please select one rating for each question that most closely matches the country situation."
+],
+"text": "Has your country developed and implemented specific policies or measures to monitor and reduce the release of antimicrobial-resistant bacteria, genes, and residues into the environment from food and agricultural activities? For example, such measures might include improved manure management, wastewater treatment, or reduced antimicrobial use in plant and animal production.",
+"fn": []
+},
+{
+"n": "5.10",
+"section": "Section V: Questions specific to the food and agriculture sectors",
+"textParts": [
+"Optimizing antimicrobial pesticide such as bactericides and fungicides use in plant production {fn:46}"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"No national policy or legislation regarding the quality, safety and efficacy of pesticides including",
+"antimicrobial pesticides such as bactericides and fungicides and their distribution, sale or use."
+],
+"x": 0,
+"t": "No national policy or legislation regarding the quality, safety and efficacy of pesticides including antimicrobial pesticides such as bactericides and fungicides and their distribution, sale or use."
+},
+{
+"lab": "B",
+"parts": [
+"National legislation covers some aspects of national manufacture, import, marketing authorization,",
+"control of safety, quality and efficacy and distribution of pesticides including antimicrobial pesticides",
+"such as bactericides and fungicides."
+],
+"x": 0,
+"t": "National legislation covers some aspects of national manufacture, import, marketing authorization, control of safety, quality and efficacy and distribution of pesticides including antimicrobial pesticides such as bactericides and fungicides."
+},
+{
+"lab": "C",
+"parts": [
+"National legislation covers all aspects of national manufacture, import, marketing authorization, control",
+"of safety, quality and efficacy and distribution of pesticides including antimicrobial pesticides such as",
+"bactericides and fungicides."
+],
+"x": 0,
+"t": "National legislation covers all aspects of national manufacture, import, marketing authorization, control of safety, quality and efficacy and distribution of pesticides including antimicrobial pesticides such as bactericides and fungicides."
+},
+{
+"lab": "D",
+"parts": [
+"The national regulatory framework for antimicrobial pesticides such as bactericides and fungicides",
+"incorporate all the elements in the related international standards on responsible and prudent use",
+"according to plant type/species."
+],
+"x": 0,
+"t": "The national regulatory framework for antimicrobial pesticides such as bactericides and fungicides incorporate all the elements in the related international standards on responsible and prudent use according to plant type/species."
+},
+{
+"lab": "E",
+"parts": [
+"Enforcement processes and control are in place to ensure compliance with legislation on use of",
+"antimicrobial pesticides such as bactericides and fungicides."
+],
+"x": 0,
+"t": "Enforcement processes and control are in place to ensure compliance with legislation on use of antimicrobial pesticides such as bactericides and fungicides."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Optimizing antimicrobial pesticide such as bactericides and fungicides use in plant production",
+"fn": [
+"46"
+]
+},
+{
+"n": "5.11",
+"section": "Section V: Questions specific to the food and agriculture sectors",
+"textParts": [
+"National regulation for the manufacture, distribution, and use of antimicrobials in plant health? {fn:47,48}"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"No national policy or legislation regarding the quality, safety and efficacy of antimicrobial pesticides and",
+"their distribution, sale or use."
+],
+"x": 0,
+"t": "No national policy or legislation regarding the quality, safety and efficacy of antimicrobial pesticides and their distribution, sale or use."
+},
+{
+"lab": "B",
+"parts": [
+"National legislation covers some aspects of national manufacture, import, marketing authorization,",
+"control of safety, quality and efficacy and distribution of antimicrobial pesticides."
+],
+"x": 0,
+"t": "National legislation covers some aspects of national manufacture, import, marketing authorization, control of safety, quality and efficacy and distribution of antimicrobial pesticides."
+},
+{
+"lab": "C",
+"parts": [
+"National legislation covers all aspects of national manufacture, import, marketing authorization, control",
+"of safety, quality and efficacy and distribution of antimicrobial pesticides."
+],
+"x": 0,
+"t": "National legislation covers all aspects of national manufacture, import, marketing authorization, control of safety, quality and efficacy and distribution of antimicrobial pesticides."
+},
+{
+"lab": "D",
+"parts": [
+"The national regulatory framework for antimicrobial pesticides incorporates all the elements included",
+"in the related international standards on safe, responsible, and prudent use of antimicrobials",
+"(International Code of Conduct on Pesticide Management, International Plant Protection Convention)."
+],
+"x": 0,
+"t": "The national regulatory framework for antimicrobial pesticides incorporates all the elements included in the related international standards on safe, responsible, and prudent use of antimicrobials (International Code of Conduct on Pesticide Management, International Plant Protection Convention)."
+},
+{
+"lab": "E",
+"parts": [
+"Enforcement processes and control are in place to ensure compliance with legislation."
+],
+"x": 0,
+"t": "Enforcement processes and control are in place to ensure compliance with legislation."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [
+"+Including legislation, standards, guidelines and other regulatory instruments."
+],
+"text": "National regulation for the manufacture, distribution, and use of antimicrobials in plant health?",
+"fn": [
+"47",
+"48"
+]
+},
+{
+"n": "6.1",
+"section": "Section VI: Questions specific to the environment",
+"textParts": [
+"Training and professional education on environmental dimensions of antimicrobial resistance (AMR)*"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"No training is available for professionals on environmental dimensions of AMR (e.g., environmental",
+"scientists, healthcare professionals, veterinarians)."
+],
+"x": 0,
+"t": "No training is available for professionals on environmental dimensions of AMR (e.g., environmental scientists, healthcare professionals, veterinarians)."
+},
+{
+"lab": "B",
+"parts": [
+"Environmental dimensions of AMR training courses are being developed and available on an ad hoc basis for",
+"professionals."
+],
+"x": 0,
+"t": "Environmental dimensions of AMR training courses are being developed and available on an ad hoc basis for professionals."
+},
+{
+"lab": "C",
+"parts": [
+"Environmental dimensions of AMR are included in the core curricula of some environmental science",
+"programmes (e.g., microbiology, environmental engineering) or in other educational institutions (e.g.,",
+"medical schools)."
+],
+"x": 0,
+"t": "Environmental dimensions of AMR are included in the core curricula of some environmental science programmes (e.g., microbiology, environmental engineering) or in other educational institutions (e.g., medical schools)."
+},
+{
+"lab": "D",
+"parts": [
+"Continuing professional training on environmental dimensions of AMR is available nationwide for",
+"professionals."
+],
+"x": 0,
+"t": "Continuing professional training on environmental dimensions of AMR is available nationwide for professionals."
+},
+{
+"lab": "E",
+"parts": [
+"Environmental dimensions of AMR are systematically incorporated into core curricula for graduating",
+"professionals, and continuing professional education on environmental dimensions of AMR is a formal",
+"requirement."
+],
+"x": 0,
+"t": "Environmental dimensions of AMR are systematically incorporated into core curricula for graduating professionals, and continuing professional education on environmental dimensions of AMR is a formal requirement."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [
+"Country progress on Strategic Objective 2: Strengthen the knowledge and evidence base through surveillance and",
+"research.",
+"Please select one rating for each question that most closely matches the country situation."
+],
+"text": "Training and professional education on environmental dimensions of antimicrobial resistance (AMR)*",
+"fn": []
+},
+{
+"n": "6.2",
+"section": "Section VI: Questions specific to the environment",
+"textParts": [
+"National surveillance system for antimicrobial resistance (AMR) in the environment"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"No capacity to generate data on AMR in the environment and no systems for reporting on AMR in the",
+"environment (e.g., wastewater, solid waste, drinking water, rivers, soil, air)."
+],
+"x": 0,
+"t": "No capacity to generate data on AMR in the environment and no systems for reporting on AMR in the environment (e.g., wastewater, solid waste, drinking water, rivers, soil, air)."
+},
+{
+"lab": "B",
+"parts": [
+"Data on AMR in the environment is collected locally, but coordination and standardization are lacking."
+],
+"x": 0,
+"t": "Data on AMR in the environment is collected locally, but coordination and standardization are lacking."
+},
+{
+"lab": "C",
+"parts": [
+"Data on AMR in the environment is collected nationally, but national coordination and standardization are",
+"lacking."
+],
+"x": 0,
+"t": "Data on AMR in the environment is collected nationally, but national coordination and standardization are lacking."
+},
+{
+"lab": "D",
+"parts": [
+"A national surveillance system for AMR in the environment is in place, featuring standardized methods, an",
+"established network of sampling sites, a national reference laboratory, and a coordinating center generating",
+"reports on AMR in the environment."
+],
+"x": 0,
+"t": "A national surveillance system for AMR in the environment is in place, featuring standardized methods, an established network of sampling sites, a national reference laboratory, and a coordinating center generating reports on AMR in the environment."
+},
+{
+"lab": "E",
+"parts": [
+"The national surveillance system for AMR in the environment integrates environmental AMR data with data",
+"on antimicrobial residues in the environment, as well as antimicrobial use and AMR in humans, animals, and",
+"plants."
+],
+"x": 0,
+"t": "The national surveillance system for AMR in the environment integrates environmental AMR data with data on antimicrobial residues in the environment, as well as antimicrobial use and AMR in humans, animals, and plants."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [
+"Country progress on Strategic Objective 3: Reduce the incidence of infection through effective sanitation, hygiene",
+"and infection prevention measures.",
+"Please select one rating for each question that most closely matches the country situation."
+],
+"text": "National surveillance system for antimicrobial resistance (AMR) in the environment",
+"fn": []
+},
+{
+"n": "6.3",
+"section": "Section VI: Questions specific to the environment",
+"textParts": [
+"Initiatives (e.g., regulations, policies, and/or standards) for preventing and reducing the emergence",
+"and spread of AMR and antimicrobial residues in wastewater and waste from key sectors, including the",
+"pharmaceutical industry, healthcare facilities, animal production, plant production, and municipal/household",
+"into the environment {fn:49}"
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"No preventive and management initiatives."
+],
+"x": 0,
+"t": "No preventive and management initiatives."
+},
+{
+"lab": "B",
+"parts": [
+"Some ad hoc preventive and management initiatives exist in limited sectors but there is no national",
+"coordination or systematic approach."
+],
+"x": 0,
+"t": "Some ad hoc preventive and management initiatives exist in limited sectors but there is no national coordination or systematic approach."
+},
+{
+"lab": "C",
+"parts": [
+"National preventive and management initiatives have been developed for all sectors, but adoption is",
+"inconsistent."
+],
+"x": 0,
+"t": "National preventive and management initiatives have been developed for all sectors, but adoption is inconsistent."
+},
+{
+"lab": "D",
+"parts": [
+"A coordinated national structure is in place for preventive and management initiatives for all sectors."
+],
+"x": 0,
+"t": "A coordinated national structure is in place for preventive and management initiatives for all sectors."
+},
+{
+"lab": "E",
+"parts": [
+"Comprehensive national preventive and management initiatives are systematically implemented across",
+"all sectors."
+],
+"x": 0,
+"t": "Comprehensive national preventive and management initiatives are systematically implemented across all sectors."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Initiatives (e.g., regulations, policies, and/or standards) for preventing and reducing the emergence and spread of AMR and antimicrobial residues in wastewater and waste from key sectors, including the pharmaceutical industry, healthcare facilities, animal production, plant production, and municipal/household into the environment",
+"fn": [
+"49"
+]
+},
+{
+"n": "6.4",
+"section": "Section VI: Questions specific to the environment",
+"textParts": [
+"Country has preventive and management initiatives (e.g., regulations, policies, and/or standards) for",
+"wastewater to prevent and reduce the discharge of AMR and antimicrobial residues into the environment.",
+"Please select all that apply."
+],
+"opts": [
+{
+"parts": [
+"Yes, for pharmaceutical industry"
+],
+"x": 51,
+"t": "Yes, for pharmaceutical industry"
+},
+{
+"parts": [
+"Yes, for healthcare facilities"
+],
+"x": 51,
+"t": "Yes, for healthcare facilities"
+},
+{
+"parts": [
+"Yes, for agriculture production"
+],
+"x": 51,
+"t": "Yes, for agriculture production"
+},
+{
+"parts": [
+"Yes, for plant production"
+],
+"x": 51,
+"t": "Yes, for plant production"
+},
+{
+"parts": [
+"Yes, for municipal/household"
+],
+"x": 51,
+"t": "Yes, for municipal/household"
+},
+{
+"parts": [
+"No"
+],
+"x": 51,
+"t": "No"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Country has preventive and management initiatives (e.g., regulations, policies, and/or standards) for wastewater to prevent and reduce the discharge of AMR and antimicrobial residues into the environment. Please select all that apply.",
+"fn": []
+},
+{
+"n": "6.5",
+"section": "Section VI: Questions specific to the environment",
+"textParts": [
+"Country has preventive and management initiatives (e.g., regulations, policies, and/or standards) for",
+"solid waste to prevent and reduce the discharge of AMR and antimicrobial residues into the environment. {fn:50}",
+"Please select all that apply."
+],
+"opts": [
+{
+"parts": [
+"Yes, for pharmaceutical industry"
+],
+"x": 51,
+"t": "Yes, for pharmaceutical industry"
+},
+{
+"parts": [
+"Yes, for healthcare facilities"
+],
+"x": 51,
+"t": "Yes, for healthcare facilities"
+},
+{
+"parts": [
+"Yes, for agriculture production"
+],
+"x": 51,
+"t": "Yes, for agriculture production"
+},
+{
+"parts": [
+"Yes, for plant production"
+],
+"x": 51,
+"t": "Yes, for plant production"
+},
+{
+"parts": [
+"Yes, for municipal/household"
+],
+"x": 51,
+"t": "Yes, for municipal/household"
+},
+{
+"parts": [
+"No"
+],
+"x": 51,
+"t": "No"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [
+"Country progress on Strategic Objective 4: Optimize the use of antimicrobials in human, animal and plant",
+"health and the environment.",
+"Please select one rating for each question that most closely matches the country’s situation."
+],
+"text": "Country has preventive and management initiatives (e.g., regulations, policies, and/or standards) for solid waste to prevent and reduce the discharge of AMR and antimicrobial residues into the environment. Please select all that apply.",
+"fn": [
+"50"
+]
+},
+{
+"n": "6.6",
+"section": "Section VI: Questions specific to the environment",
+"textParts": [
+"Initiatives (e.g., regulations, guidelines, and/or take-back schemes) for safe disposal of unused",
+"antimicrobials from the key sectors, including the pharmaceutical industry, healthcare facilities, animal",
+"production, plant production, and municipal/household."
+],
+"opts": [
+{
+"lab": "A",
+"parts": [
+"No or limited initiatives across all sectors."
+],
+"x": 0,
+"t": "No or limited initiatives across all sectors."
+},
+{
+"lab": "B",
+"parts": [
+"Initiatives exist in some sectors but are limited in others."
+],
+"x": 0,
+"t": "Initiatives exist in some sectors but are limited in others."
+},
+{
+"lab": "C",
+"parts": [
+"National initiatives are available with programmes in some sectors but coverage in other sectors is",
+"inconsistent."
+],
+"x": 0,
+"t": "National initiatives are available with programmes in some sectors but coverage in other sectors is inconsistent."
+},
+{
+"lab": "D",
+"parts": [
+"National initiatives are available and implemented across most sectors with monitoring and periodic",
+"updates."
+],
+"x": 0,
+"t": "National initiatives are available and implemented across most sectors with monitoring and periodic updates."
+},
+{
+"lab": "E",
+"parts": [
+"Comprehensive national initiatives are fully implemented across all sectors, with regular monitoring,",
+"reporting, and data-driven updates."
+],
+"x": 0,
+"t": "Comprehensive national initiatives are fully implemented across all sectors, with regular monitoring, reporting, and data-driven updates."
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [],
+"text": "Initiatives (e.g., regulations, guidelines, and/or take-back schemes) for safe disposal of unused antimicrobials from the key sectors, including the pharmaceutical industry, healthcare facilities, animal production, plant production, and municipal/household.",
+"fn": []
+},
+{
+"n": "6.7",
+"section": "Section VI: Questions specific to the environment",
+"textParts": [
+"Country has safe disposal of unused antimicrobial initiatives (e.g., regulations, guidelines, and/or take-back",
+"schemes).",
+"Please select all that apply."
+],
+"opts": [
+{
+"parts": [
+"Yes, for pharmaceutical industry"
+],
+"x": 48,
+"t": "Yes, for pharmaceutical industry"
+},
+{
+"parts": [
+"Yes, for healthcare facilities"
+],
+"x": 48,
+"t": "Yes, for healthcare facilities"
+},
+{
+"parts": [
+"Yes, for agriculture production"
+],
+"x": 48,
+"t": "Yes, for agriculture production"
+},
+{
+"parts": [
+"Yes, for plant production"
+],
+"x": 48,
+"t": "Yes, for plant production"
+},
+{
+"parts": [
+"Yes, for municipal/household"
+],
+"x": 48,
+"t": "Yes, for municipal/household"
+},
+{
+"parts": [
+"No"
+],
+"x": 48,
+"t": "No"
+}
+],
+"mopts": [],
+"notes": [],
+"follow": null,
+"tail": [
+"If you wish to share the relevant initiatives (e.g., regulations, policies, standards, and/or guidelines), please upload",
+"them here………………………………………………………………….",
+"If you wish to share a link to the relevant initiatives (e.g., regulations, policies, standards, and/or guidelines), please",
+"insert it here………………………………………………………",
+"Alternatively, you can email the information to tracss@who.int.",
+"In addition, please specify the responsible authority for the development and implementation of the relevant",
+"initiatives (e.g., regulations, policies, standards, and/or guidelines) related to AMR.",
+"Details of person(s) who coordinated the national response to this self-assessment*",
+"Name………………………………………..Title ………………………………..Email………………………………………………",
+"Name………………………………………..Title ………………………………..Email………………………………………………",
+"Name………………………………………..Title………………………………..Email……………………………………………….",
+"Name………………………………………..Title ………………………………..Email………………………………………………",
+"Name and email of AMR focal points who led the completion of the relevant sections:"
+],
+"text": "Country has safe disposal of unused antimicrobial initiatives (e.g., regulations, guidelines, and/or take-back schemes). Please select all that apply.",
+"fn": []
+}
+]

@@ -1,7 +1,7 @@
 /* dr-abhishekpanda-cm.app Worker.
  * The site itself is static files (served straight from the repository by Workers Static Assets).
- * This script only handles the Clinic Assistant's server routes; every other request goes to the
- * static files exactly as before. */
+ * This script only handles the Clinic Assistant's server routes, plus one redirect for the AMR Tools
+ * Compendium's address; every other request goes to the static files exactly as before. */
 import { AssistantStore } from './store.js';
 import { json, adminAllowed } from './lib/util.js';
 import { handleChat, handleVerify, handleStatus, handleSearch, handleFeedback } from './lib/chat.js';
@@ -45,6 +45,12 @@ export default {
           return await ADMIN[route](request, env, ctx);
         }
         return json({ error: 'not_found' }, 404);
+      }
+      // AMR Tools Compendium: only requests that matched no file reach this point, so any other
+      // capitalisation of its address (it was first given as /AMR-Tools-Compendium) goes to the folder.
+      const lower = path.toLowerCase();
+      if (lower !== path && /^\/amr-tools-compendium(\/|$)/.test(lower)) {
+        return Response.redirect(`${url.origin}/amr-tools-compendium/${url.search}`, 301);
       }
       return env.ASSETS.fetch(request);
     } catch (err) {

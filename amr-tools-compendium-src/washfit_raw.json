@@ -1,0 +1,1738 @@
+{
+ "rows": [
+  {
+   "domain": "WATER",
+   "page": 65,
+   "code": "W_1a",
+   "sub": [
+    "Water supply",
+    "Answer either 1A or 1B"
+   ],
+   "tags": [
+    "Essential",
+    "Primary facilities",
+    "JMP Basic Water"
+   ],
+   "ind": "An improved water supply is piped into the facility or located on premises",
+   "g": "Improved water supply accessible on premises (within facility buildings)",
+   "y": "Improved water supply accessible on premises (but outside of facility building)",
+   "r": "No improved water source accessible on premises",
+   "qx": ""
+  },
+  {
+   "domain": "WATER",
+   "page": 65,
+   "code": "W_1b",
+   "sub": [
+    "Water supply",
+    "Answer either 1A or 1B"
+   ],
+   "tags": [
+    "Essential",
+    "Hospitals/Secondary/tertiary facilities",
+    "JMP Basic Water"
+   ],
+   "ind": "The facility has piped water supplies on premises",
+   "g": "Water piped inside the facility to all high-risk wards (maternity, operating room/OR, intensive care/ICU)",
+   "y": "Water is piped inside but not to all high-risk wards",
+   "r": "There is no piped water supply",
+   "qx": ""
+  },
+  {
+   "domain": "WATER",
+   "page": 65,
+   "code": "W_2",
+   "sub": [
+    "Water supply /Plumbing"
+   ],
+   "tags": [
+    "Essential",
+    "Ward"
+   ],
+   "ind": "All taps are connected to an available and functioning water supply, with no leaks in pipes",
+   "g": "All taps are connected and functioning",
+   "y": "More than half of all taps are connected and functioning",
+   "r": "Less than half of all taps are connected and functioning",
+   "qx": ""
+  },
+  {
+   "domain": "WATER",
+   "page": 65,
+   "code": "W_3a",
+   "sub": [
+    "Water availability"
+   ],
+   "tags": [
+    "Essential"
+   ],
+   "ind": "Water is available during all operating times of the facility",
+   "g": "Water is available 7 days a week, all day, every day",
+   "y": "Water is available 4 days/week and/or not the entire day",
+   "r": "Water is available fewer than 4 days per week and/or is not available for more than half the day",
+   "qx": ""
+  },
+  {
+   "domain": "WATER",
+   "page": 65,
+   "code": "W_3b",
+   "sub": [
+    "Water availability"
+   ],
+   "tags": [
+    "Essential",
+    "JMP Basic Water"
+   ],
+   "ind": "Water is available at the time the WASH FIT assessment is carried out",
+   "g": "Water is available throughout the facility",
+   "y": "Water is available from some but not all water points",
+   "r": "No water is available",
+   "qx": ""
+  },
+  {
+   "domain": "WATER",
+   "page": 65,
+   "code": "W_4",
+   "sub": [
+    "Water availability"
+   ],
+   "tags": [
+    "Essential",
+    "Climate"
+   ],
+   "ind": "Water is available throughout the year (i.e. not affected by seasonality, weather variability/extreme events or other constraints)",
+   "g": "Water is available throughout the year",
+   "y": "Water shortages for one to two months",
+   "r": "Water shortages for three months or more",
+   "qx": ""
+  },
+  {
+   "domain": "WATER",
+   "page": 65,
+   "code": "W_5",
+   "sub": [
+    "Water availability"
+   ],
+   "tags": [
+    "Essential"
+   ],
+   "ind": "Main water supply system has been functional for the past 3 months with no major breakdowns",
+   "g": "In the last 3 months the main water supply system had no breakdowns or any breakdowns were repaired within 48 hours.",
+   "y": "The water supply system had breakdowns but they were repaired within one week.",
+   "r": "The water supply system had breakdowns that took longer than one week to repair OR remain unrepaired",
+   "qx": ""
+  },
+  {
+   "domain": "WATER",
+   "page": 65,
+   "code": "W_6",
+   "sub": [
+    "Water availability"
+   ],
+   "tags": [
+    "Advanced",
+    "Climate"
+   ],
+   "ind": "Additional improved water source(s) are identified, and available, and can be accessed (and adequately treated if necessary) in case the main source is no longer functioning/available",
+   "g": "Additional improved water source identified, available and accessible",
+   "y": "Additional water source identified but not improved or improved but easily accessible",
+   "r": "No additional water source available",
+   "qx": ""
+  },
+  {
+   "domain": "WATER",
+   "page": 65,
+   "code": "W_7",
+   "sub": [
+    "Water availability"
+   ],
+   "tags": [
+    "Essential"
+   ],
+   "ind": "Water is of sufficient quantity for all uses",
+   "g": "Water is of sufficient quantity for all uses across the whole facility",
+   "y": "Water quantity is sufficient for 75% of needs (across all wards and uses)",
+   "r": "Water quantity less than 75% sufficient",
+   "qx": ""
+  },
+  {
+   "domain": "WATER",
+   "page": 65,
+   "code": "W_8",
+   "sub": [
+    "Water availability"
+   ],
+   "tags": [
+    "Essential",
+    "Climate"
+   ],
+   "ind": "The facility has tanks to store water in case of disruption to the main supply, and water storage tanks are protected (e.g. from climate-related extreme weather events) and adequately managed (e.g. inspected, cleaned/disinfected regularly), and are sufficient to meet the needs of the facility for 2 days",
+   "g": "Water storage is available, water is protected and sufficient for two days' needs",
+   "y": "Sufficient for two days but not protected or protected but only enough for one day",
+   "r": "Storage available for less than one day needed or none available",
+   "qx": ""
+  },
+  {
+   "domain": "WATER",
+   "page": 66,
+   "code": "W_9",
+   "sub": [
+    "Water availability"
+   ],
+   "tags": [
+    "Advanced",
+    "Climate"
+   ],
+   "ind": "[Where rainfall sufficient and regular] Rainwater harvesting system(s) (with safe storage) is functional and stores water safely",
+   "g": "Rainwater harvesting with safe storage exists and is functional",
+   "y": "Rainwater harvesting systems exists but storage not safe or sufficient or there are leaks",
+   "r": "No rainwater harvesting used (even though rainwater is available)",
+   "qx": ""
+  },
+  {
+   "domain": "WATER",
+   "page": 66,
+   "code": "W_10",
+   "sub": [
+    "Water conservation"
+   ],
+   "tags": [
+    "Advanced",
+    "Climate"
+   ],
+   "ind": "Water reduction strategies are used to reduce water wastage.",
+   "g": "Water reduction strategies are effectively used and water wastage is avoided",
+   "y": "Water reduction strategies are used but there remains some avoidable water wastage",
+   "r": "No water reduction strategies are used",
+   "qx": ""
+  },
+  {
+   "domain": "WATER",
+   "page": 66,
+   "code": "W_11",
+   "sub": [
+    "Drinking water"
+   ],
+   "tags": [
+    "Essential",
+    "Ward"
+   ],
+   "ind": "[Where chlorine disinfection takes place] Drinking water has appropriate free chlorine residual (≥0.2 mg/L or ≥0.5 mg/L in emergencies)",
+   "g": "Drinking water is available with the appropriate free chlorine residual",
+   "y": "Free chlorine residual exists, but is <0.2mg/L",
+   "r": "Do not know residual/do not have capacity to test residual/no drinking-water available",
+   "qx": ""
+  },
+  {
+   "domain": "WATER",
+   "page": 66,
+   "code": "W_12",
+   "sub": [
+    "Drinking water"
+   ],
+   "tags": [
+    "Essential"
+   ],
+   "ind": "Water supply poses low or no risk to public health, as measured by the absence of E. coli per 100 mL and/or as measured by the sanitary inspection risk score.",
+   "g": "Drinking water is free of E.coli OR low risk according to SI form",
+   "y": "Drinking water has E.Coli ≤10 /100ml OR medium risk according to SI form",
+   "r": "E.Coli more than >10/100ml /Do not know if E.Coli present /do not have capacity to test /no drinking-water available OR high risk according to SI form",
+   "qx": ""
+  },
+  {
+   "domain": "WATER",
+   "page": 66,
+   "code": "W_13",
+   "sub": [
+    "Water quality"
+   ],
+   "tags": [
+    "Advanced"
+   ],
+   "ind": "Piped water is treated and regulated with safe water management by municipal authorities or water is regularly treated on-site",
+   "g": "Water is treated and regulated through a piped service or water is treated regularly with a proven technology",
+   "y": "Water is treated with a proven technology but not regularly",
+   "r": "Water is not treated or treated with a technology that does not meet WHO standards",
+   "qx": ""
+  },
+  {
+   "domain": "WATER",
+   "page": 66,
+   "code": "W_14",
+   "sub": [
+    "Water quality"
+   ],
+   "tags": [
+    "Advanced",
+    "Facility"
+   ],
+   "ind": "The quality of water from all water supplies (primary, back-up and supplemental supplies) is routinely tested by a staff member/and or independent authority (e.g. a surveillance agency) according to national standards",
+   "g": "Water quality routinely and regularly tested according to national standards",
+   "y": "Water quality tested but not routinely or regularly",
+   "r": "No testing takes place or no national standards exist",
+   "qx": ""
+  },
+  {
+   "domain": "WATER",
+   "page": 66,
+   "code": "W_15",
+   "sub": [
+    "Drinking water"
+   ],
+   "tags": [
+    "Advanced",
+    "Ward"
+   ],
+   "ind": "A drinking water station with safe drinking water is available and functioning at all times in main waiting areas and/or entrance to each ward and in all rooms where patients stay overnight or receive care",
+   "g": "Drinking water available in all locations, at all times",
+   "y": "Drinking water available but only in some places, only sometimes",
+   "r": "Drinking water not available",
+   "qx": ""
+  },
+  {
+   "domain": "WATER",
+   "page": 66,
+   "code": "W_16",
+   "sub": [
+    "Showers"
+   ],
+   "tags": [
+    "Advanced",
+    "Ward",
+    "Hospitals/tertiary facilities"
+   ],
+   "ind": "[Facilities with in-patient services] At least one shower or bathing area is available per 40 inpatients or per ward (whichever is lower) and is functioning and accessible",
+   "g": "Showers are available per ward or per 40 patients and are functional and accessible",
+   "y": "Showers are available, but fewer than 1 functioning and accessible showers per 40 patients /per ward",
+   "r": "No showers available",
+   "qx": ""
+  },
+  {
+   "domain": "WATER",
+   "page": 66,
+   "code": "W_17",
+   "sub": [
+    "Showers"
+   ],
+   "tags": [
+    "Advanced",
+    "WardFacilities where deliveries take place"
+   ],
+   "ind": "A functional shower or space for women that is private and lockable is available in the labour and delivery area",
+   "g": "Yes, a functional shower or space to wash is available in the labour and delivery area",
+   "y": "Functional shower/place to wash is available but not in the labour and delivery area, or in the correct area but not functional",
+   "r": "No shower/ place to wash available for women",
+   "qx": ""
+  },
+  {
+   "domain": "SANITATION",
+   "page": 67,
+   "code": "S_1",
+   "sub": [
+    "Toilets"
+   ],
+   "tags": [
+    "Essential",
+    "Ward",
+    "JMP Basic Sanitation"
+   ],
+   "ind": "Facility has a sufficient number of improved toilets for patients",
+   "g": "Two or more improved toilets for outpatients plus one per 20 users/inpatients.",
+   "y": "Requirement is met for outpatients or inpatients, but not both.",
+   "r": "Neither inpatient or outpatient has sufficient number of toilets or existing toilets are not improved",
+   "qx": ""
+  },
+  {
+   "domain": "SANITATION",
+   "page": 67,
+   "code": "S_2",
+   "sub": [
+    "Toilets"
+   ],
+   "tags": [
+    "Essential",
+    "Ward",
+    "JMP Basic Sanitation"
+   ],
+   "ind": "All patient toilets are available and usable",
+   "g": "All patient toilets are available and usable",
+   "y": "Some but not all patient toilets are available and usable",
+   "r": "None of the patient toilets are available or usable",
+   "qx": ""
+  },
+  {
+   "domain": "SANITATION",
+   "page": 67,
+   "code": "S_3",
+   "sub": [
+    "Toilets"
+   ],
+   "tags": [
+    "Essential",
+    "Ward",
+    "JMP Basic Hand hygiene"
+   ],
+   "ind": "All toilets have a functioning handwashing station within 5 metres",
+   "g": "All toilets have functional hand washing stations within 5 metres",
+   "y": "At least 50% of toilets have functioning hand washing stations within 5 metres",
+   "r": "Fewer than 50% of toilets have functioning hand washing stations within 5 metres",
+   "qx": ""
+  },
+  {
+   "domain": "SANITATION",
+   "page": 67,
+   "code": "S_4",
+   "sub": [
+    "Toilets"
+   ],
+   "tags": [
+    "Essential",
+    "Ward",
+    "JMP Basic Sanitation"
+   ],
+   "ind": "At least one improved toilet is available for staff, and toilet(s) is clearly separated or labelled",
+   "g": "At least one functional toilet exists for staff use and is clearly separated/labelled",
+   "y": "Toilet exists for staff use, but toilet is not clearly separated/labelled or functional",
+   "r": "No separate toilet exists for staff use, or toilets are unimproved",
+   "qx": ""
+  },
+  {
+   "domain": "SANITATION",
+   "page": 67,
+   "code": "S_5",
+   "sub": [
+    "Toilets"
+   ],
+   "tags": [
+    "Essential",
+    "Ward",
+    "JMP Basic Sanitation"
+   ],
+   "ind": "Improved toilets are clearly separated/labelled for male, female or gender-netural and provide privacy (i.e. single stall/room) if gender-neutral",
+   "g": "Separate toilets for male/female use exist and are clearly labelled (and provide privacy for users)",
+   "y": "Separate toilets exist but not clearly labelled",
+   "r": "No separate toilets exist and no privacy in other toilets or toilets are unimproved",
+   "qx": ""
+  },
+  {
+   "domain": "SANITATION",
+   "page": 67,
+   "code": "S_6",
+   "sub": [
+    "Toilets"
+   ],
+   "tags": [
+    "Essential",
+    "Ward",
+    "JMP Basic Sanitation"
+   ],
+   "ind": "At least one usable improved toilet meets menstrual hygiene management needs",
+   "g": "One or more usable toilets caters for MHM",
+   "y": "There is space for women to wash but no water available, toilet is not clean/ in disrepair or bin for disposal of waste is available but full",
+   "r": "No MHM facilities are available or facilities are available but toilet is not usable or toilets are unimproved",
+   "qx": ""
+  },
+  {
+   "domain": "SANITATION",
+   "page": 67,
+   "code": "S_7",
+   "sub": [
+    "Toilets"
+   ],
+   "tags": [
+    "Essential",
+    "JMP Basic Sanitation"
+   ],
+   "ind": "At least one functional improved toilet meets the needs of people with reduced mobility",
+   "g": "One or more functional toilet meets need of people with reduced mobility",
+   "y": "Toilet meets needs of people with reduced mobility but is not functional or toilet is functional but only partially meets needs of people with reduced mobility",
+   "r": "No toilets for disabled users or toilets are unimproved",
+   "qx": ""
+  },
+  {
+   "domain": "SANITATION",
+   "page": 67,
+   "code": "S_8",
+   "sub": [
+    "Faecal sludge management"
+   ],
+   "tags": [
+    "Sewered systems"
+   ],
+   "ind": "N/A - go to S_10a",
+   "g": "N/A",
+   "y": "N/A",
+   "r": "N/A",
+   "qx": ""
+  },
+  {
+   "domain": "SANITATION",
+   "page": 67,
+   "code": "S_8",
+   "sub": [],
+   "tags": [
+    "Non-sewered systems - storage/treatment on-site",
+    "Advanced"
+   ],
+   "ind": "Faecal sludge is fully contained for later emptying and treatment off-site or fully contained and treated in situ. Liquid effluent is either fully stored or drains to the ground from the bottom of the container, or via a leach field, soak pit or closed drains, or safely stored.",
+   "g": "Visual inspection of container and drainage shows structural integrity, no leaks or damage, no visible ponding or strong odour that indicates leaking into the local area. Operators report no leaks in both wet and dry weather conditions.",
+   "y": "Unable to determine containment form visual inspection and/or operators report seasonal leakages.",
+   "r": "Inspections and operator responses shows damage to the container, ponding, liquid effluent discharge to open drains or open ground.",
+   "qx": ""
+  },
+  {
+   "domain": "SANITATION",
+   "page": 67,
+   "code": "S_9a",
+   "sub": [
+    "Wastewater management",
+    "Answer either S_9a or S_9b"
+   ],
+   "tags": [
+    "Sewered systems",
+    "Advanced"
+   ],
+   "ind": "Toilets are connected without leaks to a public sewer system. The sewer conveys excreta and wastewater with no leaks/overflows to treatment. [Sewered systems]",
+   "g": "Building plans and operator reports confirm facility toilets connect to sewers. No report of overflows on the facility grounds or in local community",
+   "y": "Unable to determine",
+   "r": "reports of frequent leaks on facility grounds from facility operators or sewer utility operator experiences frequent leaks /overflows in local community",
+   "qx": ""
+  },
+  {
+   "domain": "SANITATION",
+   "page": 68,
+   "code": "S_9b",
+   "sub": [],
+   "tags": [
+    "Non-sewered systems",
+    "Advanced"
+   ],
+   "ind": "Faecal sludge from the container is periodically emptied without spills by trained personnel with appropriate protective equipment and either a) removed off-site to treatment or b) safely disposed of by burying onsite [Not applicable for pits that are covered and closed when full. Go to S_10a]",
+   "g": "Container has been emptied within the last 5 years (or according to scheduled emptying frequency) by trained personnel with appropriate protective equipment and either a) removed off-site to treatment b) faecal sludge safely disposed by burying onsite",
+   "y": "Unable to determine emptying frequency or safety of disposal",
+   "r": "Never emptied or known unsafe disposal without treatment in local environment (e.g. in rivers or on farms)",
+   "qx": ""
+  },
+  {
+   "domain": "SANITATION",
+   "page": 68,
+   "code": "S_10a",
+   "sub": [
+    "Wastewater management",
+    "Answer either S_10a or S_10b"
+   ],
+   "tags": [
+    "Sewered systems",
+    "Advanced"
+   ],
+   "ind": "Well designed and well managed waste water treatment plant, with publicly avilable operation records, provides at least secondary treatment and meets performance standards",
+   "g": "Well designed WWTP with publicly available record showing it meets local/national treatment performance standards",
+   "y": "Functioning WWTP exists. Performance unclear or not to standards",
+   "r": "WWTP is non-functioning or non-existent",
+   "qx": ""
+  },
+  {
+   "domain": "SANITATION",
+   "page": 68,
+   "code": "S_10b",
+   "sub": [
+    "Faecal sludge management",
+    "Answer either S_10a or S_10b"
+   ],
+   "tags": [
+    "Non-sewered systems",
+    "Advanced"
+   ],
+   "ind": "Well designed and well managed faecal sludge treatment plants, with publicly available operation records, are used and meet performance standards",
+   "g": "Well designed and managed FSTP with publicly available record showing it meets local/national treatment performance standards",
+   "y": "Functioning FSTP exists. Performance unclear",
+   "r": "FSTP is non-functioning or non-existent",
+   "qx": ""
+  },
+  {
+   "domain": "SANITATION",
+   "page": 68,
+   "code": "S_11",
+   "sub": [
+    "Stormwater management"
+   ],
+   "tags": [
+    "Essential",
+    "Climate"
+   ],
+   "ind": "A stormwater (i.e. rainwater) and greywater drainage system is in place that diverts water away from the facility into a safe drainage or leach field area",
+   "g": "Drainage system exists, is functional (not blocked) and successfully diverts water away from facility into safe natural filtration area (e.g. not directly into households or community areas",
+   "y": "Drainage system in place but not sufficient for volume of wastewater or blocked",
+   "r": "No drainage system in place",
+   "qx": ""
+  },
+  {
+   "domain": "SANITATION",
+   "page": 68,
+   "code": "S_12",
+   "sub": [
+    "Stormwater management"
+   ],
+   "tags": [
+    "Advanced",
+    "Climate"
+   ],
+   "ind": "Greywater and/or stormwater is captured and reused for washing, cleaning, watering plants and toilet flushing",
+   "g": "System for greywater and storm water capture and reuse is in place and operational",
+   "y": "System for capturing greywater/ storm water is available but not used to its full potential",
+   "r": "No system for capturing greywater or storm water",
+   "qx": ""
+  },
+  {
+   "domain": "SANITATION",
+   "page": 68,
+   "code": "S_13",
+   "sub": [
+    "Greywater management"
+   ],
+   "tags": [
+    "Advanced",
+    "Climate"
+   ],
+   "ind": "[Only if there is a greywater system] Greywater from sinks and laundry facilities is safely captured and directed to sewer, leach field, soak pit or closed drains without any cross-connections with drinking water supply.",
+   "g": "Greywate is safely captured and has separate plumbing",
+   "y": "Greywater system captures water but some risk of contamination through cross-connections",
+   "r": "Greywater system not functional",
+   "qx": ""
+  },
+  {
+   "domain": "HEALTH CARE WASTE",
+   "page": 69,
+   "code": "HCWM_1",
+   "sub": [
+    "Segregation"
+   ],
+   "tags": [
+    "Essential",
+    "Ward"
+   ],
+   "ind": "Functional waste collection containers are available in close proximity to all waste generation points for non-infectious (general) waste, infectious waste and sharps waste",
+   "g": "Functional waste collection containers for segregating waste exists at all waste generation points",
+   "y": "Functional bins at some but not all waste generation points",
+   "r": "No bins or separate sharps disposal",
+   "qx": ""
+  },
+  {
+   "domain": "HEALTH CARE WASTE",
+   "page": 69,
+   "code": "HCWM_2",
+   "sub": [
+    "Segregation"
+   ],
+   "tags": [
+    "Essential",
+    "Ward",
+    "JMP Basic waste management"
+   ],
+   "ind": "Waste is correctly segregated at all waste generation points",
+   "g": "Waste is correctly segregated at all waste generation points",
+   "y": "More than 75% of bins have the correct waste",
+   "r": "Less than 75% of bins are used for the correct waste",
+   "qx": ""
+  },
+  {
+   "domain": "HEALTH CARE WASTE",
+   "page": 69,
+   "code": "HCWM_3",
+   "sub": [
+    "Segregation"
+   ],
+   "tags": [
+    "Essential",
+    "Ward"
+   ],
+   "ind": "Reminders for correct waste segregation are clearly visible at all waste generation points",
+   "g": "Reminders clearly visible at all waste generation points",
+   "y": "Reminders available at some but not all waste generation points",
+   "r": "No reminders available",
+   "qx": ""
+  },
+  {
+   "domain": "HEALTH CARE WASTE",
+   "page": 69,
+   "code": "HCWM_4",
+   "sub": [
+    "Personnel"
+   ],
+   "tags": [
+    "Essential"
+   ],
+   "ind": "Appropriate protective equipment and resources to perform hand hygiene are available for all staff responsible for handling waste, and in charge of waste treatment and disposal",
+   "g": "Resources for hand hygiene and protective equipment available",
+   "y": "Some equipment available, but not for all staff, or available but damaged",
+   "r": "No equipment available for staff",
+   "qx": ""
+  },
+  {
+   "domain": "HEALTH CARE WASTE",
+   "page": 69,
+   "code": "HCWM_5",
+   "sub": [
+    "Waste reduction"
+   ],
+   "tags": [],
+   "ind": "Reminders and training are in place to promote and monitor rational use of personal protective equipment (PPE) (e.g. gloves only used when indicated)",
+   "g": "Reminders and training in place and PPE is used rationally",
+   "y": "Some reminders or training in place but more could be done to reduce PPE use",
+   "r": "No reminders or training in place",
+   "qx": ""
+  },
+  {
+   "domain": "HEALTH CARE WASTE",
+   "page": 69,
+   "code": "HCWM_6",
+   "sub": [
+    "Waste reduction"
+   ],
+   "tags": [
+    "Essential",
+    "Ward"
+   ],
+   "ind": "Strategies to reduce the quantity of waste generated are employed throughout the facility, including procuring items using less packaging and more sustainable packaging",
+   "g": "Strategies exist and are implemented consistently throughout the facility",
+   "y": "Strategies exist but are not consistently or effectively implemented",
+   "r": "No strategies exist",
+   "qx": ""
+  },
+  {
+   "domain": "HEALTH CARE WASTE",
+   "page": 69,
+   "code": "HCWM_7",
+   "sub": [
+    "Waste reduction"
+   ],
+   "tags": [
+    "Climate"
+   ],
+   "ind": "[Not applicable if no local recycling available] Recyclable non-hazardous waste is segregated and sent to municipal recycling plants",
+   "g": "There is a system in place where recyclables are sorted and sent to recycling plants",
+   "y": "Some recycling takes place but system could be improved (e.g. better segregation, bigger quantity recycled)",
+   "r": "No recycling takes place",
+   "qx": ""
+  },
+  {
+   "domain": "HEALTH CARE WASTE",
+   "page": 69,
+   "code": "HCWM_8",
+   "sub": [
+    "Storage"
+   ],
+   "tags": [],
+   "ind": "A dedicated waste storage area is available that is fenced and secure, and of sufficient capacity, where sharps, infectious and non-infectious waste are stored separately",
+   "g": "Dedicated and fenced waste storage area available, of sufficient capacity and waste stored separately",
+   "y": "Dedicated waste storage area available but not fenced or secure or not sufficient capacity or all waste grouped together",
+   "r": "No dedicated waste area available",
+   "qx": ""
+  },
+  {
+   "domain": "HEALTH CARE WASTE",
+   "page": 69,
+   "code": "HCWM_9",
+   "sub": [
+    "Storage"
+   ],
+   "tags": [],
+   "ind": "Infectious waste is stored for no longer than the safe limit (as determined by the climate) before treatment/disposal",
+   "g": "Infectious waste is stored for no longer than the safe time limit",
+   "y": "Infectious waste is stored beyond safe time limits, but less than a month",
+   "r": "Waste is not safely stored or is stored but for longer than a month",
+   "qx": ""
+  },
+  {
+   "domain": "HEALTH CARE WASTE",
+   "page": 70,
+   "code": "HCWM_10",
+   "sub": [
+    "Treatment"
+   ],
+   "tags": [
+    "On-site treatment only"
+   ],
+   "ind": "Waste treatment technology (incinerator or alternative treatment technology) for the treatment of infectious and sharps waste is built to the appropriate standards, well-maintained, functional and of a sufficient capacity for waste generated",
+   "g": "Technology is built to appropriate standards, well-maintained, functional and of sufficient capacity",
+   "y": "Technology is either not built to correct standards or not of sufficient capacity",
+   "r": "Technology is not functional and not of sufficient capacity",
+   "qx": ""
+  },
+  {
+   "domain": "HEALTH CARE WASTE",
+   "page": 70,
+   "code": "HCWM_11",
+   "sub": [
+    "Treatment"
+   ],
+   "tags": [
+    "On-site treatment only"
+   ],
+   "ind": "Sufficient energy/fuel is available for incineration or alternative treatment technologies",
+   "g": "Sufficient energy/fuel always available",
+   "y": "Energy/ fuel is sometimes available but not always, or not sufficient quantity",
+   "r": "No energy/ fuel is available",
+   "qx": ""
+  },
+  {
+   "domain": "HEALTH CARE WASTE",
+   "page": 70,
+   "code": "HCWM_12",
+   "sub": [
+    "Treatment"
+   ],
+   "tags": [
+    "Off-site treatment only",
+    "JMP Basic waste management"
+   ],
+   "ind": "Waste is collected for off-site treatment safely and regularly and sent to an appropriate, licensed waste treatment facility",
+   "g": "Waste collected regularly and safely and sent to appropriate treatment faciltiy",
+   "y": "Waste collected regularly and safely but treatment facility has not been verified",
+   "r": "Waste not collected safely or regularly nor sent to an approporiate or licensed facility",
+   "qx": ""
+  },
+  {
+   "domain": "HEALTH CARE WASTE",
+   "page": 70,
+   "code": "HCWM_13",
+   "sub": [
+    "Disposal"
+   ],
+   "tags": [],
+   "ind": "Functional burial pit, fenced waste dump or municipal pick-up available for disposal of non-infectious (non-hazardous/general) waste",
+   "g": "Functional pit, fenced area or municipal pick up is available and sufficient to meet demand",
+   "y": "Pit in facility but insufficient dimensions; overfilled or not fenced and locked; irregular municipal waste pick up, etc.",
+   "r": "No pit or other disposal method used",
+   "qx": ""
+  },
+  {
+   "domain": "HEALTH CARE WASTE",
+   "page": 70,
+   "code": "HCWM_14",
+   "sub": [
+    "Disposal"
+   ],
+   "tags": [
+    "On-site treatment",
+    "Climate"
+   ],
+   "ind": "[Where there is a risk of flooding] Waste pits are built to withstand climate-related events and emergencies (e.g. flooding) and/or a backup waste storage site is available",
+   "g": "Waste pits built to withstand flooding and an alternative is in place in times of emergencies",
+   "y": "Waste pits can withstand limited flooding but no backup or alternative exists",
+   "r": "Waste pit is not climate-proofed and there is no backup or no waste pit exists.",
+   "qx": ""
+  },
+  {
+   "domain": "HEALTH CARE WASTE",
+   "page": 70,
+   "code": "HCWM_15",
+   "sub": [
+    "Disposal"
+   ],
+   "tags": [
+    "On-site treatment"
+   ],
+   "ind": "[Where incineration is used] Dedicated ash pits are available for disposing of ash from incineration",
+   "g": "Ash pit exists and is functional",
+   "y": "Present but not functional/ overfilled or not fenced and locked",
+   "r": "No ash pit available",
+   "qx": ""
+  },
+  {
+   "domain": "HEALTH CARE WASTE",
+   "page": 70,
+   "code": "HCWM_16",
+   "sub": [
+    "Disposal"
+   ],
+   "tags": [
+    "On-site",
+    "Hospitals only"
+   ],
+   "ind": "[Where births occur] Anatomical/pathological waste is put in a dedicated pathological waste pit, burned in a crematory or buried in a cemetery",
+   "g": "Pit exists and all anatomical/pathological waste disposed of correctly",
+   "y": "Pit exists but is not used or pit used but is overfilled",
+   "r": "No pit available",
+   "qx": ""
+  },
+  {
+   "domain": "HEALTH CARE WASTE",
+   "page": 70,
+   "code": "HCWM_17",
+   "sub": [
+    "Pharmaceutical waste"
+   ],
+   "tags": [
+    "Hospitals only"
+   ],
+   "ind": "Pharmaceutical waste is treated and disposed of safely, either at a centrally managed safe treatment and disposal facility (i.e. off-site), by sending back to the manufacturer, or by incineration by industries using high-temperature kilns",
+   "g": "All pharmaceutical waste is treated and disposed of safely",
+   "y": "Some but not all pharmaceutical waste is disposed of properly",
+   "r": "Pharmaceutical waste is not treated or disposed safely",
+   "qx": ""
+  },
+  {
+   "domain": "HEALTH CARE WASTE",
+   "page": 71,
+   "code": "HCWM_18",
+   "sub": [
+    "Personnel"
+   ],
+   "tags": [],
+   "ind": "A member of staff is adequately trained for management and oversight of health care waste and carries out their duties to the appropriate professional standards",
+   "g": "A staff member is adequately trained and carries out duties correctly",
+   "y": "A staff member is trained but does not carry out duties correctly, or appointed but not trained",
+   "r": "No such member of staff is available",
+   "qx": ""
+  },
+  {
+   "domain": "HEALTH CARE WASTE",
+   "page": 71,
+   "code": "HCWM_19",
+   "sub": [
+    "Personnel"
+   ],
+   "tags": [],
+   "ind": "Staff who handle or dispose of waste and health care workers are vaccinated against hepatitis B (and have any other recommended vaccinations, according to national guidelines)",
+   "g": "All staff have received all required vaccinations",
+   "y": "Some but not all staff have been vaccinated",
+   "r": "No staff have been vaccinated",
+   "qx": ""
+  },
+  {
+   "domain": "HEALTH CARE WASTE",
+   "page": 71,
+   "code": "HCWM_20",
+   "sub": [
+    "Emergency preparedness"
+   ],
+   "tags": [],
+   "ind": "[When demand increases due to outbreaks or climate-related events] Strategies to deal with additional waste are employed when demand increases",
+   "g": "Strategies to deal with additional waste are employed",
+   "y": "Strategies exist but are not effectively implemented",
+   "r": "No strategies exist",
+   "qx": ""
+  },
+  {
+   "domain": "HAND HYGIENE",
+   "page": 72,
+   "code": "H_1",
+   "sub": [
+    "Availability"
+   ],
+   "tags": [
+    "Essential",
+    "Ward",
+    "JMP Basic Hand hygiene"
+   ],
+   "ind": "Functioning hand hygiene stations are available at all points of care, including in the delivery room",
+   "g": "All points of care have functioning hand hygiene (either water and soap or alcohol handrub solution)",
+   "y": "At least 75% of points of care have functioning hand hygiene stations present",
+   "r": "Fewer than 75% of points of care have functioning hand hygiene stations present",
+   "qx": ""
+  },
+  {
+   "domain": "HAND HYGIENE",
+   "page": 72,
+   "code": "H_2",
+   "sub": [
+    "Availability"
+   ],
+   "tags": [
+    "Essential",
+    "Ward"
+   ],
+   "ind": "Functioning hand hygiene stations are available in all waiting areas and other public areas, and in the waste disposal area",
+   "g": "Functioning hand hygiene stations available in all areas",
+   "y": "Functioning hand hygiene stations available in some but not all areas.",
+   "r": "No functioning hand hygiene stations available",
+   "qx": ""
+  },
+  {
+   "domain": "HAND HYGIENE",
+   "page": 72,
+   "code": "(S_3)",
+   "sub": [
+    "Availability"
+   ],
+   "tags": [
+    "Essential",
+    "Ward"
+   ],
+   "ind": "(All toilets have a functioning hand washing station within 5 metres)",
+   "g": "Refer to S_3",
+   "y": "Refer to S_3",
+   "r": "Refer to S_3",
+   "qx": ""
+  },
+  {
+   "domain": "HAND HYGIENE",
+   "page": 72,
+   "code": "H_3",
+   "sub": [
+    "Hygiene promotion"
+   ],
+   "tags": [
+    "Essential",
+    "Ward"
+   ],
+   "ind": "Hand hygiene promotion materials are displayed and clearly visible in all wards/treatment areas",
+   "g": "Materials clearly displayed in all wards/treatment areas",
+   "y": "Materials displayed in some but not all wards/treatment areas",
+   "r": "No materials available",
+   "qx": ""
+  },
+  {
+   "domain": "HAND HYGIENE",
+   "page": 72,
+   "code": "H_4",
+   "sub": [
+    "Hygiene compliance"
+   ],
+   "tags": [
+    "Advanced",
+    "Ward./ Facility"
+   ],
+   "ind": "Hand hygiene compliance activities are undertaken regularly (at least annually)",
+   "g": "Regular (at least annual) compliance activities take place throughout the facility",
+   "y": "Compliance activities in policy, but not carried out with any regularity",
+   "r": "No compliance activities",
+   "qx": ""
+  },
+  {
+   "domain": "HAND HYGIENE",
+   "page": 72,
+   "code": "H_5",
+   "sub": [
+    "Supplies (hand hygiene)"
+   ],
+   "tags": [
+    "Advanced",
+    "Ward"
+   ],
+   "ind": "Regular (at least every three months) ward-based audits are undertaken to assess the availability of hand rub, soap, single-use towels and other hand hygiene resources",
+   "g": "Regular (at least annual) ward-based audits are undertaken",
+   "y": "Ward-based audits undertaken less than once a week or audit is incomplete",
+   "r": "Not undertaken",
+   "qx": ""
+  },
+  {
+   "domain": "ENVIRONMENTAL CLEANING",
+   "page": 73,
+   "code": "EC_1",
+   "sub": [
+    "Policies"
+   ],
+   "tags": [
+    "Essential",
+    "Ward/Facility",
+    "JMP Basic environmental cleaning"
+   ],
+   "ind": "A clear and detailed facility (or ward) cleaning policy or protocol is clearly displayed, which is implemented and monitored",
+   "g": "Cleaning policy or protocol exists, is implemented and monitored",
+   "y": "Cleaning policy or protocol exists but is not implemented or monitored",
+   "r": "No cleaning policy or protocol exists",
+   "qx": ""
+  },
+  {
+   "domain": "ENVIRONMENTAL CLEANING",
+   "page": 73,
+   "code": "EC_2",
+   "sub": [
+    "Monitoring"
+   ],
+   "tags": [
+    "Essential",
+    "Ward/Facility"
+   ],
+   "ind": "A record of cleaning is available for patient care areas, general wards or the whole facility and is signed by the relevant cleaner each day",
+   "g": "Available in each ward/area or whole facility",
+   "y": "Records exist, but not for every ward or not for every day or is outdated",
+   "r": "No record of cleaning available",
+   "qx": ""
+  },
+  {
+   "domain": "ENVIRONMENTAL CLEANING",
+   "page": 73,
+   "code": "EC_3",
+   "sub": [
+    "Monitoring"
+   ],
+   "tags": [
+    "Essential",
+    "Ward"
+   ],
+   "ind": "Toilets are cleaned at least once each day, and a record of cleaning is signed by the cleaners and displayed visibly",
+   "g": "Toilets cleaned each day and a signed record is visible",
+   "y": "Toilets cleaned but less than once a day with or without record",
+   "r": "No record available and toilets cleaned less than once a day",
+   "qx": ""
+  },
+  {
+   "domain": "ENVIRONMENTAL CLEANING",
+   "page": 73,
+   "code": "EC_4",
+   "sub": [
+    "Personnel"
+   ],
+   "tags": [
+    "Essential",
+    "Ward/Facility"
+   ],
+   "ind": "The required number of cleaning staff or staff with cleaning responsibilities are available in the ward/facility every day or when cleaning is needed and have time dedicated to performing cleaning activities",
+   "g": "Required number of staff available at all times when needed and have dedicated time for performing cleaning activities",
+   "y": "Some staff available but not not sufficient number, not at all times when needed, or not in all wards",
+   "r": "No cleaning staff available",
+   "qx": ""
+  },
+  {
+   "domain": "ENVIRONMENTAL CLEANING",
+   "page": 73,
+   "code": "EC_5",
+   "sub": [
+    "Personnel"
+   ],
+   "tags": [
+    "Essential",
+    "JMP Basic environmental cleaning"
+   ],
+   "ind": "All staff responsible for cleaning have received training on cleaning",
+   "g": "All staff responsible for cleaning have received training",
+   "y": "Some but not all staff have received training",
+   "r": "No staff have received training",
+   "qx": ""
+  },
+  {
+   "domain": "ENVIRONMENTAL CLEANING",
+   "page": 73,
+   "code": "EC_6",
+   "sub": [
+    "Personnel"
+   ],
+   "tags": [
+    "Advanced",
+    "Facility"
+   ],
+   "ind": "Policies and practices to improve the occupational safety of cleaners and health care waste technicians are available and implemented",
+   "g": "A policy is available and implemented",
+   "y": "A policy is available but not sufficient implemented",
+   "r": "No policy is available",
+   "qx": ""
+  },
+  {
+   "domain": "ENVIRONMENTAL CLEANING",
+   "page": 73,
+   "code": "EC_7",
+   "sub": [
+    "Supplies"
+   ],
+   "tags": [
+    "Essential",
+    "Ward"
+   ],
+   "ind": "Appropriate and well-maintained materials (e.g detergent, mops, buckets) for cleaning for a range of different areas and surfaces are available and sufficient",
+   "g": "All necessary equipment available, in good condition and sufficient",
+   "y": "Available but not well maintained or in some but not all areas or not sufficient",
+   "r": "No materials available",
+   "qx": ""
+  },
+  {
+   "domain": "ENVIRONMENTAL CLEANING",
+   "page": 73,
+   "code": "EC_8",
+   "sub": [
+    "Supplies"
+   ],
+   "tags": [
+    "Essential",
+    "Facility"
+   ],
+   "ind": "An annual budget for environmental cleaning supplies and equipment exists and is sufficient for all needs.",
+   "g": "Budget exists and is sufficient for all needs",
+   "y": "Budget exists but is not sufficient for all needs",
+   "r": "No budget exists",
+   "qx": ""
+  },
+  {
+   "domain": "ENVIRONMENTAL CLEANING",
+   "page": 73,
+   "code": "EC_9",
+   "sub": [
+    "Supplies"
+   ],
+   "tags": [
+    "Advanced",
+    "Ward"
+   ],
+   "ind": "A dedicated area for storage, preparation and care of cleaning supplies and equipment exists (\"environmental cleaning services area\"), is kept clean and well maintained, and is used according to its purpose",
+   "g": "Dedicated area exists, is well-maintained, kept clean and used according to its purpose",
+   "y": "An area exists but contains other items or is not clean",
+   "r": "No dedicated storage area exists",
+   "qx": ""
+  },
+  {
+   "domain": "ENVIRONMENTAL CLEANING",
+   "page": 74,
+   "code": "EC_10",
+   "sub": [
+    "PPE"
+   ],
+   "tags": [
+    "Essential",
+    "Ward"
+   ],
+   "ind": "Adequate PPE is available at all times and in sufficient quantities for all cleaning staff",
+   "g": "All members of cleaning staff have adequate PPE",
+   "y": "Some but not all staff have full PPE or PPE available but in poor condition",
+   "r": "Not available",
+   "qx": ""
+  },
+  {
+   "domain": "ENVIRONMENTAL CLEANING",
+   "page": 74,
+   "code": "EC_11",
+   "sub": [
+    "Emergency preparedness"
+   ],
+   "tags": [
+    "Advanced",
+    "Ward/Facility"
+   ],
+   "ind": "[If patient load increases] Extra staff (e.g. a roster) and additional cleaning supplies are available to be deployed in the facility if patient load increases",
+   "g": "Additional staff and supplies both available",
+   "y": "Either staff or supplies not sufficient to meet additional needs",
+   "r": "No additional staff or supplies available.",
+   "qx": ""
+  },
+  {
+   "domain": "ENVIRONMENTAL CLEANING",
+   "page": 74,
+   "code": "EC_12",
+   "sub": [
+    "Laundry"
+   ],
+   "tags": [
+    "Advanced",
+    "Ward"
+   ],
+   "ind": "All beds/mattresses have waterproof covers that are without signs of damage (rips, tears or holes)",
+   "g": "All beds/mattresses have waterproof covers without signs of damage",
+   "y": "Beds/mattresses have waterproof covers but some or all are damaged",
+   "r": "No waterproof covers",
+   "qx": ""
+  },
+  {
+   "domain": "ENVIRONMENTAL CLEANING",
+   "page": 74,
+   "code": "EC_13",
+   "sub": [
+    "Laundry"
+   ],
+   "tags": [
+    "Advanced",
+    "Facility"
+   ],
+   "ind": "Laundry facilities are clean, well-maintained and able to meet demand (e.g. to wash linen from patient beds between each patient)",
+   "g": "Laundry facilities are clean, well maintained and can meet demand",
+   "y": "Facilities exist but are not clean, well-maintained or able to meet demand",
+   "r": "No functional facilities",
+   "qx": ""
+  },
+  {
+   "domain": "ENVIRONMENTAL CLEANING",
+   "page": 74,
+   "code": "EC_14",
+   "sub": [
+    "Laundry"
+   ],
+   "tags": [
+    "Advanced",
+    "Facility"
+   ],
+   "ind": "Laundry services with hot water (70–80°C x 10 min) to reprocess cloths and mop heads are available, and mop heads and cleaning cloths are always laundered separately from other soiled hospital textiles.",
+   "g": "Laundry facilities with hot water available and cleaning materials are laundered separately",
+   "y": "Laundry facilities available but water not sufficient temperature or cleaning materials not laundered separately",
+   "r": "No such services available",
+   "qx": ""
+  },
+  {
+   "domain": "ENVIRONMENTAL CLEANING",
+   "page": 74,
+   "code": "EC_15",
+   "sub": [
+    "Food hygiene"
+   ],
+   "tags": [
+    "Advanced",
+    "Facility",
+    "Hospital only"
+   ],
+   "ind": "[Hospital only] Food is safely prepared and handled (with clean hands, on clean surfaces and with clean utensils)",
+   "g": "Food is safely prepared and handled",
+   "y": "Some but not all food safety measures are being followed (see notes)",
+   "r": "No food safety measures are followed /food safety is extremely poor",
+   "qx": ""
+  },
+  {
+   "domain": "ENVIRONMENTAL CLEANING",
+   "page": 74,
+   "code": "EC_16",
+   "sub": [
+    "Food hygiene"
+   ],
+   "tags": [
+    "Advanced",
+    "Facility",
+    "Hospital only"
+   ],
+   "ind": "[Hospital only] Kitchen stores and prepared food are protected from flies, other insects and rats",
+   "g": "No flies, insects or rats able to access food and kitchen stores",
+   "y": "Food and food stores is partly protected but could be improved",
+   "r": "Food and food stores have no protection from flies, insects or rats",
+   "qx": ""
+  },
+  {
+   "domain": "ENERGY & ENVIRONMENT",
+   "page": 75,
+   "code": "E_1",
+   "sub": [
+    "Energy"
+   ],
+   "tags": [
+    "Essential"
+   ],
+   "ind": "Facility has a functional and well-maintained electricity source (e.g. electricity grid, solar)",
+   "g": "Electricity source exists, is functional and well-maintained",
+   "y": "Yes, exists but not currently functional",
+   "r": "No electricity exists",
+   "qx": ""
+  },
+  {
+   "domain": "ENERGY & ENVIRONMENT",
+   "page": 75,
+   "code": "E_2",
+   "sub": [
+    "Energy"
+   ],
+   "tags": [
+    "Essential"
+   ],
+   "ind": "Energy is sufficient for all electrical needs of the facility, including for lighting and stand-alone devices (e.g. Expanded Programme on Immunization cold chain)",
+   "g": "Energy of sufficient quantity at all times",
+   "y": "Energy is sufficient to meet some but not all demand",
+   "r": "No energy available",
+   "qx": ""
+  },
+  {
+   "domain": "ENERGY & ENVIRONMENT",
+   "page": 75,
+   "code": "E_3",
+   "sub": [
+    "Energy"
+   ],
+   "tags": [
+    "Advanced"
+   ],
+   "ind": "[Where water is pumped] Sufficient energy is available for pumping water",
+   "g": "Energy of sufficient quantity at all times",
+   "y": "Energy is sufficient to meet some but not all demand",
+   "r": "No energy available",
+   "qx": ""
+  },
+  {
+   "domain": "ENERGY & ENVIRONMENT",
+   "page": 75,
+   "code": "E_4",
+   "sub": [
+    "Energy"
+   ],
+   "tags": [
+    "Advanced"
+   ],
+   "ind": "[Where water is heated] Sufficient energy is available for heating water",
+   "g": "Energy of sufficient quantity at all times",
+   "y": "Energy is sufficient to meet some but not all demand",
+   "r": "No energy available",
+   "qx": ""
+  },
+  {
+   "domain": "ENERGY & ENVIRONMENT",
+   "page": 75,
+   "code": "E_5",
+   "sub": [
+    "Backup"
+   ],
+   "tags": [
+    "Advanced",
+    "Ward/ Facility"
+   ],
+   "ind": "A functional backup source of energy (e.g. generator with adequate fuel), exists if the main source fails",
+   "g": "A backup source exists, with adequate fuel",
+   "y": "Backup source exists but is not functional or insufficient fuel",
+   "r": "No backup source",
+   "qx": ""
+  },
+  {
+   "domain": "ENERGY & ENVIRONMENT",
+   "page": 75,
+   "code": "E_6",
+   "sub": [
+    "Efficiency"
+   ],
+   "tags": [
+    "Advanced"
+   ],
+   "ind": "Energy-efficient lighting is used with improved lighting controls and energy-saving bulbs",
+   "g": "All lighting is energy-efficient",
+   "y": "Some but not all lighting is energy efficient",
+   "r": "No energy-efficient lighting available or status unknown",
+   "qx": ""
+  },
+  {
+   "domain": "ENERGY & ENVIRONMENT",
+   "page": 75,
+   "code": "E_7",
+   "sub": [
+    "Adequacy"
+   ],
+   "tags": [
+    "Essential"
+   ],
+   "ind": "Delivery room is adequately lit, including at night",
+   "g": "Delivery room(s) has functioning lighting",
+   "y": "Lighting infrastructure exists, but not functioning",
+   "r": "Not adequately lit or no lighting infrastructure",
+   "qx": ""
+  },
+  {
+   "domain": "ENERGY & ENVIRONMENT",
+   "page": 75,
+   "code": "E_8",
+   "sub": [
+    "Adequacy"
+   ],
+   "tags": [
+    "Advanced",
+    "Ward"
+   ],
+   "ind": "Shower(s) are adequately lit, including at night",
+   "g": "All showers have functioning lighting",
+   "y": "Lighting infrastructure exists, but not functioning",
+   "r": "Not adequately lit or no lighting infrastructure",
+   "qx": ""
+  },
+  {
+   "domain": "ENERGY & ENVIRONMENT",
+   "page": 75,
+   "code": "E_9",
+   "sub": [
+    "Adequacy"
+   ],
+   "tags": [
+    "Advanced",
+    "Ward"
+   ],
+   "ind": "Latrines are adequately lit, including at night",
+   "g": "All latrines have functioning lighting",
+   "y": "Lighting infrastructure exists, but not functioning",
+   "r": "Not adequately lit or no lighting infrastructure",
+   "qx": ""
+  },
+  {
+   "domain": "ENERGY & ENVIRONMENT",
+   "page": 75,
+   "code": "E_10",
+   "sub": [
+    "Ventilation"
+   ],
+   "tags": [
+    "Advanced",
+    "Ward/ Facility"
+   ],
+   "ind": "Sufficient functioning environmental ventilation (natural or mechanical) is available in patient care areas",
+   "g": "Ventilation is sufficient and functional in all patient areas",
+   "y": "Some ventilation but not well maintained or insufficient to produce natural ventilation",
+   "r": "No ventilation",
+   "qx": ""
+  },
+  {
+   "domain": "ENERGY & ENVIRONMENT",
+   "page": 75,
+   "code": "E_11",
+   "sub": [
+    "Vector control"
+   ],
+   "tags": [
+    "Advanced",
+    "Ward/ Facility"
+   ],
+   "ind": "[In malaria-endemic areas] Beds have insecticide-treated nets to protect patients from mosquito-born diseases",
+   "g": "All in-patient beds have nets",
+   "y": "Available on some, but not all beds, or available but in poor condition",
+   "r": "No bed nets available",
+   "qx": ""
+  },
+  {
+   "domain": "ENERGY & ENVIRONMENT",
+   "page": 75,
+   "code": "E_12",
+   "sub": [
+    "Procurement"
+   ],
+   "tags": [
+    "Advanced",
+    "Climate"
+   ],
+   "ind": "Sustainable procurement (using a life cycle approach) is applied throughout the facility",
+   "g": "Sustainable procurement consistently applied throughout facility",
+   "y": "Sustainable procurement approach exists but not well implemented",
+   "r": "No approach exists",
+   "qx": ""
+  },
+  {
+   "domain": "ENERGY & ENVIRONMENT",
+   "page": 75,
+   "code": "E_13",
+   "sub": [
+    "Environment"
+   ],
+   "tags": [
+    "Advanced"
+   ],
+   "ind": "General waste bins are available in all public areas, litter is regularly removed from the interior and exterior of the facility, and efforts are made to improve and maintain the aesthetic appearance of the facility through painting, landscaping (plants) and ensuring that all equipment and other items are safely stored",
+   "g": "Efforts are made to maintain overall appearance of facility which is tidy, free from litter and well kept",
+   "y": "Some efforts made to matain appearance of facility but more could be done.",
+   "r": "No effort made to maintain apperance of facility",
+   "qx": ""
+  },
+  {
+   "domain": "MANAGEMENT AND WORKFORCE",
+   "page": 76,
+   "code": "M_1",
+   "sub": [
+    "Management"
+   ],
+   "tags": [
+    "Essential"
+   ],
+   "ind": "Facility has a functional quality improvement / IPC or WASH FIT team",
+   "g": "Team(s) exists, has clear TORs, meets regularly with good leadership and decisions are noted and followed up on",
+   "y": "Team(s) meets but irregularly, informally, does not have clear TORs etc.",
+   "r": "No such team(s) and/or no focal point exist",
+   "qx": ""
+  },
+  {
+   "domain": "MANAGEMENT AND WORKFORCE",
+   "page": 76,
+   "code": "M_2",
+   "sub": [
+    "Personnel"
+   ],
+   "tags": [
+    "Advanced"
+   ],
+   "ind": "Facility has a dedicated WASH focal person or engineer working to an approved programme of work, with senior leadership support",
+   "g": "A dedicated focal person exists",
+   "y": "Focal point exists but does not have sufficient time, resources or motivation to carry out duties",
+   "r": "No",
+   "qx": ""
+  },
+  {
+   "domain": "MANAGEMENT AND WORKFORCE",
+   "page": 76,
+   "code": "M_3",
+   "sub": [
+    "Management"
+   ],
+   "tags": [
+    "Advanced"
+   ],
+   "ind": "Women's, disability and indigenous groups, and other specific users and staff (e.g. nurses, midwives, cleaners) are consulted about WASH needs and technology designs, and these voices influence technology choice, placement and upkeep",
+   "g": "Groups are adequately consulted and voices influence improvements",
+   "y": "Only some groups are consulted and/or voices do not influence improvements",
+   "r": "None of the above are consulted",
+   "qx": ""
+  },
+  {
+   "domain": "MANAGEMENT AND WORKFORCE",
+   "page": 76,
+   "code": "M_4",
+   "sub": [
+    "Management"
+   ],
+   "tags": [
+    "Advanced"
+   ],
+   "ind": "An up-to-date diagram of the facility management structure, including cleaning staff, is clearly visible and legible",
+   "g": "Up-to-date facility management structure exists (and is legible)",
+   "y": "Management structure exists but is not up to date or not visible",
+   "r": "Not available",
+   "qx": ""
+  },
+  {
+   "domain": "MANAGEMENT AND WORKFORCE",
+   "page": 76,
+   "code": "M_5",
+   "sub": [
+    "Management"
+   ],
+   "tags": [
+    "Advanced"
+   ],
+   "ind": "All auxiliary staff, including waste handlers and those who clean, have a clear, written job description, which outlines WASH and IPC responsibilities",
+   "g": "All staff have a written job description including WASH and IPC responsibilities",
+   "y": "Some, but not all, staff have a job description",
+   "r": "No job description",
+   "qx": ""
+  },
+  {
+   "domain": "MANAGEMENT AND WORKFORCE",
+   "page": 76,
+   "code": "M_6",
+   "sub": [
+    "Personnel"
+   ],
+   "tags": [
+    "Essential"
+   ],
+   "ind": "All new auxiliary staff, including waste handlers and those who clean, receive appropriate WASH and IPC training, tailored and appropriate to their job function",
+   "g": "All new staff are trained adequately, according to their function",
+   "y": "Some but not all staff are trained or training not appropriate to their function",
+   "r": "No training takes place",
+   "qx": ""
+  },
+  {
+   "domain": "MANAGEMENT AND WORKFORCE",
+   "page": 76,
+   "code": "M_7",
+   "sub": [
+    "Personnel"
+   ],
+   "tags": [
+    "Advanced",
+    "Ward/facility"
+   ],
+   "ind": "Staff are regularly (at least annually) appraised on their performance (e.g. on hand hygiene); high-performing staff are recognized and/or rewarded, and those who do not perform well are supported to improve",
+   "g": "Staff are regularly appraised (at least annually)",
+   "y": "Some but not all staff appraised or staff not sufficiently supported to improve",
+   "r": "No appraisal of staff conducted, i.e. no action or recognition of staff based on performance",
+   "qx": ""
+  },
+  {
+   "domain": "MANAGEMENT AND WORKFORCE",
+   "page": 76,
+   "code": "M_8",
+   "sub": [
+    "SOPs"
+   ],
+   "tags": [
+    "Essential"
+   ],
+   "ind": "A protocol and effective system are in place for ongoing operation and maintenance of infrastructure and procurement of necessary supplies for operation and maintenance",
+   "g": "System exists and is functional (items are procured and infrastructure repaired as and when needed)",
+   "y": "System exists but is not functional (i.e. facility is not able to procure supplies or infrastructure is not adequately repaired)",
+   "r": "No system exists",
+   "qx": ""
+  },
+  {
+   "domain": "MANAGEMENT AND WORKFORCE",
+   "page": 76,
+   "code": "M_9",
+   "sub": [
+    "Budget"
+   ],
+   "tags": [
+    "Essential"
+   ],
+   "ind": "Budget is available to cover costs of cleaners and maintenance staff, IPC/WASH training, IPC/WASH consumables (e.g. soap, chlorine) and all activities listed in the procurement protocol.",
+   "g": "Budget exists and addresses staff/training and consumables/O&M",
+   "y": "Budget exists for staff but not training /or for consumables but not O&M / or budget not sufficient to cover all costs.",
+   "r": "No budget exists",
+   "qx": ""
+  },
+  {
+   "domain": "MANAGEMENT AND WORKFORCE",
+   "page": 76,
+   "code": "M_10",
+   "sub": [
+    "Policies"
+   ],
+   "tags": [
+    "Advanced"
+   ],
+   "ind": "A facility-wide patient safety policy/charter for improving quality of care is written, up to date and operational",
+   "g": "Policy is available, up-to-date and operational",
+   "y": "Policy is not operational, or needs updating/ is not realistic",
+   "r": "No policy exists",
+   "qx": ""
+  },
+  {
+   "domain": "MANAGEMENT AND WORKFORCE",
+   "page": 77,
+   "code": "M_11",
+   "sub": [
+    "Policies"
+   ],
+   "tags": [
+    "Advanced",
+    "Climate",
+    "Hospitals only"
+   ],
+   "ind": "A facility-wide environmentally sustainable policy/charter is written and operational",
+   "g": "Policy is written and operational",
+   "y": "Policy is written but not operational",
+   "r": "No policy exists",
+   "qx": ""
+  },
+  {
+   "domain": "MANAGEMENT AND WORKFORCE",
+   "page": 77,
+   "code": "M_12",
+   "sub": [
+    "Emergency preparedness"
+   ],
+   "tags": [
+    "Advanced",
+    "Climate"
+   ],
+   "ind": "An emergency preparedness and response plan is in place, budgeted for and updated regularly; staff undergo training and exercises to prepare for, respond to and recover from extreme weather-related events, especially those where climate change is a contributing factor",
+   "g": "Plan is in place and staff sufficiently trained",
+   "y": "Plan is in place but not training undertaken, or plan is unrealistic, or not implemented",
+   "r": "No plan exists",
+   "qx": ""
+  },
+  {
+   "domain": "MANAGEMENT AND WORKFORCE",
+   "page": 77,
+   "code": "E_13",
+   "sub": [
+    "Environment"
+   ],
+   "tags": [
+    "Advanced"
+   ],
+   "ind": "General waste bins are available in all public areas, litter is regularly removed from the interior and exterior of the facility, and efforts are made to improve and maintain the aesthetic appearance of the facility through painting, landscaping (plants) and ensuring that all equipment and other items are safely stored",
+   "g": "Efforts are made to maintain overall appearance of facility which is tidy, free from litter and well kept",
+   "y": "Some efforts made to matain appearance of facility but more could be done.",
+   "r": "No effort made to maintain apperance of facility",
+   "qx": ""
+  }
+ ],
+ "notes": {
+  "HEALTH CARE WASTE": [
+   "NOTE: Health care waste practices vary considerably between facilities, depending on whether waste is treated on-site (decentralized treatment) or off-site (centralized treatment). Certain indicators are relevant either for",
+   "on-site or off-site treatment. Where neither is stated, it is applicable to both.",
+   "62",
+   "NOTE: Health care waste practices vary considerably between facilities, depending on whether waste is treated on-site (decentralized treatment) or off-site (centralized treatment). Certain indicators are relevant either for",
+   "on-site or off-site treatment. Where neither is stated, it is applicable to both.",
+   "NOTE: Health care waste practices vary considerably between facilities, depending on whether waste is treated on-site (decentralized treatment) or off-site (centralized treatment). Certain indicators are relevant either for",
+   "on-site or off-site treatment. Where neither is stated, it is applicable to both."
+  ],
+  "ENVIRONMENTAL CLEANING": [
+   "NOTE: Health care waste practices vary considerably between facilities, depending on whether waste is treated on-site (decentralized treatment) or off-site (centralized treatment). Certain indicators are relevant either for",
+   "on-site or off-site treatment. Where neither is stated, it is applicable to both.",
+   "NOTE: Health care waste practices vary considerably between facilities, depending on whether waste is treated on-site (decentralized treatment) or off-site (centralized treatment). Certain indicators are relevant either for",
+   "on-site or off-site treatment. Where neither is stated, it is applicable to both."
+  ]
+ }
+}

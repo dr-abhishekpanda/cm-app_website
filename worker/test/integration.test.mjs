@@ -65,6 +65,20 @@ test('static site still served; unknown paths still 404', async () => {
   assert.equal(kbFile.status, 200);
 });
 
+test('AMR Tools Compendium: page served, other capitalisations redirect, source not public', async () => {
+  const page = await fetch(`${BASE}/amr-tools-compendium/`);
+  assert.equal(page.status, 200);
+  assert.match(await page.text(), /<title>AMR Tools Compendium/);
+  for (const p of ['/AMR-Tools-Compendium', '/AMR-Tools-Compendium/', '/Amr-Tools-Compendium/index.html']) {
+    const r = await fetch(BASE + p, { redirect: 'manual' });
+    assert.equal(r.status, 301, p);
+    assert.equal(r.headers.get('location'), `${BASE}/amr-tools-compendium/`, p);
+  }
+  assert.equal((await fetch(`${BASE}/AMR-Tools-Compendium-2`, { redirect: 'manual' })).status, 404, 'only the app folder redirects');
+  assert.equal((await fetch(`${BASE}/amr-tools-compendium-src/README.md`)).status, 404, 'build source is not public');
+  assert.equal((await fetch(`${BASE}/amr-tools-compendium-src/build.py`)).status, 404, 'build source is not public');
+});
+
 test('website chat: open to visitors, general mode, counts down the daily limit', async () => {
   const r = await ask({ channel: 'web', device: 'device-aaaa-0001', messages: [{ role: 'user', content: 'Explain p values simply' }] });
   assert.equal(r.status, 200);

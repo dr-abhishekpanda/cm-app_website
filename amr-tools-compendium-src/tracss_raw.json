@@ -1,0 +1,6743 @@
+{
+"body": [
+{
+"p": 7,
+"x": 54,
+"y": 61.1,
+"s": "1.5 Name and email of AMR focal point in UNEP country or regional office"
+},
+{
+"p": 7,
+"x": 54,
+"y": 77.6,
+"s": "Name………………………………………………………………………………….Email…………………………………………….."
+},
+{
+"p": 7,
+"x": 43,
+"y": 114.3,
+"s": "Section II Multi-sector questions"
+},
+{
+"p": 7,
+"x": 43,
+"y": 144.7,
+"s": "Questions marked with * are mandatory."
+},
+{
+"p": 7,
+"x": 43,
+"y": 174.8,
+"s": "Please select the rating (A-E) for each question that most closely matches the country situation. Please note that for"
+},
+{
+"p": 7,
+"x": 43,
+"y": 186.3,
+"s": "each question, higher ratings are expected to have achieved the progress level covered in lower ratings (e.g. countries"
+},
+{
+"p": 7,
+"x": 43,
+"y": 198.1,
+"s": "selecting “D” should have achieved progress listed in both “B” and “C” as well as “D”). For questions covering multiple"
+},
+{
+"p": 7,
+"x": 43,
+"y": 210.1,
+"s": "sectors, please select the appropriate rating for each sector separately, as indicated."
+},
+{
+"p": 7,
+"x": 43,
+"y": 237.7,
+"s": "Multi-sectoral approach to addressing AMR*"
+},
+{
+"p": 7,
+"x": 54,
+"y": 253.6,
+"s": "Please select one rating that most closely matches the country situation."
+},
+{
+"p": 7,
+"x": 232,
+"y": 289.6,
+"s": "2.1 Multi-sector and One Health collaboration/coordination {fn:4} *"
+},
+{
+"p": 7,
+"x": 55,
+"y": 313.0,
+"s": "O A ¦ No formal multi-sectoral governance or coordination mechanism on AMR exists."
+},
+{
+"p": 7,
+"x": 55,
+"y": 328.9,
+"s": "O B ¦ Multi-sectoral coordination mechanism on AMR established with government leadership."
+},
+{
+"p": 7,
+"x": 55,
+"y": 342.7,
+"s": "O C ¦ Formalized multisector coordination mechanism with technical working groups developed with clear terms of"
+},
+{
+"p": 7,
+"x": 88,
+"y": 355.2,
+"s": "reference, regular meetings, and funding for working group(s) with activities and reporting/accountability"
+},
+{
+"p": 7,
+"x": 88,
+"y": 367.4,
+"s": "arrangements defined."
+},
+{
+"p": 7,
+"x": 55,
+"y": 379.7,
+"s": "O D Joint working on issues including agreement on common objectives."
+},
+{
+"p": 7,
+"x": 55,
+"y": 394.0,
+"s": "O E ¦ Integrated approaches used to implement some activities of the national action plan on AMR with relevant data"
+},
+{
+"p": 7,
+"x": 88,
+"y": 405.4,
+"s": "and lessons learned from all sectors used to adapt implementation of the action plan."
+},
+{
+"p": 7,
+"x": 43,
+"y": 445.5,
+"s": "2.2 Which sectors are members of the AMR multisector coordination mechanism? (please select all that apply) *"
+},
+{
+"p": 7,
+"x": 61,
+"y": 461.4,
+"s": "o Human Health"
+},
+{
+"p": 7,
+"x": 61,
+"y": 480.9,
+"s": "o Terrestrial Animal Health"
+},
+{
+"p": 7,
+"x": 61,
+"y": 500.5,
+"s": "o Aquatic Animal Health"
+},
+{
+"p": 7,
+"x": 61,
+"y": 520.2,
+"s": "o Plant Health"
+},
+{
+"p": 7,
+"x": 61,
+"y": 539.7,
+"s": "o Food Production"
+},
+{
+"p": 7,
+"x": 61,
+"y": 559.4,
+"s": "o Food Safety"
+},
+{
+"p": 7,
+"x": 61,
+"y": 579.0,
+"s": "o Environment"
+},
+{
+"p": 7,
+"x": 61,
+"y": 598.5,
+"s": "o Other, please specify ………………………………………………….."
+},
+{
+"p": 7,
+"x": 61,
+"y": 618.3,
+"s": "o Other, please specify ………………………………………………….."
+},
+{
+"p": 7,
+"x": 61,
+"y": 637.8,
+"s": "o Other, please specify ………………………………………………….."
+},
+{
+"p": 8,
+"x": 43,
+"y": 61.1,
+"s": "Country progress with development of a national action plan on antimicrobial resistance (AMR)"
+},
+{
+"p": 8,
+"x": 54,
+"y": 77.2,
+"s": "Please select one rating that most closely matches the country situation."
+},
+{
+"p": 8,
+"x": 49,
+"y": 140.7,
+"s": "2.3 Status of current national action plan on AMR? *"
+},
+{
+"p": 8,
+"x": 52,
+"y": 154.9,
+"s": "O National action plan on AMR exists (developed, being implemented, has expired, or being revised)."
+},
+{
+"p": 8,
+"x": 52,
+"y": 170.7,
+"s": "O No plan exists."
+},
+{
+"p": 8,
+"x": 43,
+"y": 199.8,
+"s": "If yes, please answer 2.3.a below"
+},
+{
+"p": 8,
+"x": 54,
+"y": 271.4,
+"s": "2.3.a Country progress with implementation and monitoring of a national action plan on AMR* {fn:5}"
+},
+{
+"p": 8,
+"x": 55,
+"y": 294.9,
+"s": "O ¦ A ¦ National action plan on AMR exists but is not endorsed by government and is not being implemented."
+},
+{
+"p": 8,
+"x": 55,
+"y": 307.3,
+"s": "O ¦ B ¦ National action plan on AMR endorsed by government."
+},
+{
+"p": 8,
+"x": 55,
+"y": 319.8,
+"s": "O ¦ C ¦ The endorsed national action plan on AMR is being partially implemented with limited resources."
+},
+{
+"p": 8,
+"x": 55,
+"y": 333.0,
+"s": "O ¦ D ¦ Full implementation and monitoring of the national action plan on AMR with necessary financing available."
+},
+{
+"p": 8,
+"x": 55,
+"y": 346.5,
+"s": "O ¦ E ¦ Progress of the implementation of the nation action plan on AMR is evaluated periodically and the results"
+},
+{
+"p": 8,
+"x": 90,
+"y": 357.9,
+"s": "and lessons-learned are communicated to facilitate decision and policy making."
+},
+{
+"p": 8,
+"x": 48,
+"y": 383.0,
+"s": "2.4 Which sectors and/or sub-sectors are addressed in the national action plan on AMR or any other national"
+},
+{
+"p": 8,
+"x": 48,
+"y": 394.2,
+"s": "response to AMR (select all that apply)"
+},
+{
+"p": 8,
+"x": 61,
+"y": 418.2,
+"s": "o Human health"
+},
+{
+"p": 8,
+"x": 61,
+"y": 437.9,
+"s": "o Terrestrial animal health/food-producing animals"
+},
+{
+"p": 8,
+"x": 61,
+"y": 457.4,
+"s": "o Terrestrial animal health/companion animals"
+},
+{
+"p": 8,
+"x": 61,
+"y": 477.0,
+"s": "o Aquatic animal health"
+},
+{
+"p": 8,
+"x": 61,
+"y": 496.7,
+"s": "o Plant health"
+},
+{
+"p": 8,
+"x": 61,
+"y": 516.2,
+"s": "o Food production"
+},
+{
+"p": 8,
+"x": 61,
+"y": 535.8,
+"s": "o Food safety"
+},
+{
+"p": 8,
+"x": 61,
+"y": 555.5,
+"s": "o Environment"
+},
+{
+"p": 8,
+"x": 61,
+"y": 575.0,
+"s": "o Other sectors, please specify ………………………………"
+},
+{
+"p": 8,
+"x": 48,
+"y": 608.9,
+"s": "2.5 Which stakeholders are actively involved in the development, implementation, and monitoring of the national"
+},
+{
+"p": 8,
+"x": 48,
+"y": 620.1,
+"s": "action plan on AMR (please select all that apply)?"
+},
+{
+"p": 8,
+"x": 61,
+"y": 644.1,
+"s": "o Civil society organizations"
+},
+{
+"p": 8,
+"x": 61,
+"y": 663.7,
+"s": "o Local communities"
+},
+{
+"p": 8,
+"x": 61,
+"y": 683.3,
+"s": "o Academia"
+},
+{
+"p": 9,
+"x": 61,
+"y": 60.4,
+"s": "o Professional associations (health, agriculture, veterinary, environment)"
+},
+{
+"p": 9,
+"x": 61,
+"y": 80.1,
+"s": "o Private sector"
+},
+{
+"p": 9,
+"x": 61,
+"y": 99.7,
+"s": "o UN/ other Inter-governmental organizations"
+},
+{
+"p": 9,
+"x": 61,
+"y": 119.2,
+"s": "o Other, please specify ………………………………"
+},
+{
+"p": 9,
+"x": 56,
+"y": 156.5,
+"s": "2.6 Is a research component included in the national action plan on AMR? {fn:6}"
+},
+{
+"p": 9,
+"x": 56,
+"y": 169.3,
+"s": "O Yes"
+},
+{
+"p": 9,
+"x": 56,
+"y": 183.2,
+"s": "O No"
+},
+{
+"p": 9,
+"x": 43,
+"y": 221.5,
+"s": "If yes, please answer 2.6.a below."
+},
+{
+"p": 9,
+"x": 43,
+"y": 248.4,
+"s": "2.6.a Research is included in which sectors in the national action plan on AMR (please select all that apply):"
+},
+{
+"p": 9,
+"x": 66,
+"y": 271.6,
+"s": "o Human"
+},
+{
+"p": 9,
+"x": 66,
+"y": 294.9,
+"s": "o Animal"
+},
+{
+"p": 9,
+"x": 66,
+"y": 318.1,
+"s": "o Plant"
+},
+{
+"p": 9,
+"x": 66,
+"y": 341.2,
+"s": "o Environment"
+},
+{
+"p": 9,
+"x": 66,
+"y": 364.5,
+"s": "o Multisectoral/One Health"
+},
+{
+"p": 9,
+"x": 51,
+"y": 404.0,
+"s": "2.7 Has your country developed an investment/economic case for implementing the national action plan on AMR"
+},
+{
+"p": 9,
+"x": 51,
+"y": 417.4,
+"s": "to support resource mobilization (domestic and external funding) and advocacy?"
+},
+{
+"p": 9,
+"x": 51,
+"y": 431.6,
+"s": "O Yes"
+},
+{
+"p": 9,
+"x": 51,
+"y": 447.3,
+"s": "O No"
+},
+{
+"p": 9,
+"x": 43,
+"y": 475.1,
+"s": "If you wish to provide additional information, for example what tools and methods were used, status of development,"
+},
+{
+"p": 9,
+"x": 43,
+"y": 486.3,
+"s": "etc., please send to tracss@who.int or upload documents here:"
+},
+{
+"p": 9,
+"x": 56,
+"y": 511.4,
+"s": "2.8 To what extent do AMR policies and interventions in the national action plan on AMR take into account"
+},
+{
+"p": 9,
+"x": 56,
+"y": 524.8,
+"s": "equity considerations, such as gender, social stratifiers, etc. {fn:7}"
+},
+{
+"p": 9,
+"x": 56,
+"y": 537.6,
+"s": "O AMR policies and interventions in the national action plan on AMR do not include equity considerations."
+},
+{
+"p": 9,
+"x": 56,
+"y": 551.6,
+"s": "O AMR policies and interventions consider inequities impacting AMR policies and interventions based on"
+},
+{
+"p": 9,
+"x": 73,
+"y": 566.1,
+"s": "national or international evidence."
+},
+{
+"p": 9,
+"x": 43,
+"y": 601.9,
+"s": "If you wish to provide additional information, please send to tracss@who.int"
+},
+{
+"p": 10,
+"x": 56,
+"y": 75.0,
+"s": "2.9 Do you have adequate monitoring and evaluation technical capacity, resources and mechanisms in the"
+},
+{
+"p": 10,
+"x": 56,
+"y": 88.5,
+"s": "country to collect monitoring and evaluation data across all relevant sectors?"
+},
+{
+"p": 10,
+"x": 56,
+"y": 101.3,
+"s": "O Yes"
+},
+{
+"p": 10,
+"x": 56,
+"y": 115.2,
+"s": "O No"
+},
+{
+"p": 10,
+"x": 56,
+"y": 144.1,
+"s": "2.10 Are relevant data disaggregated by gender, geographic location, income, etc.?"
+},
+{
+"p": 10,
+"x": 56,
+"y": 156.9,
+"s": "O Yes"
+},
+{
+"p": 10,
+"x": 56,
+"y": 170.9,
+"s": "O No"
+},
+{
+"p": 10,
+"x": 56,
+"y": 199.9,
+"s": "2.11 Is your country’s national planning and budgeting on AMR integrated with other existing action plans or,"
+},
+{
+"p": 10,
+"x": 56,
+"y": 213.3,
+"s": "strategies and budgets? *"
+},
+{
+"p": 10,
+"x": 56,
+"y": 226.1,
+"s": "O Yes"
+},
+{
+"p": 10,
+"x": 56,
+"y": 240.0,
+"s": "O No"
+},
+{
+"p": 10,
+"x": 43,
+"y": 271.7,
+"s": "If yes, please select the relevant item (please select all that apply)?"
+},
+{
+"p": 10,
+"x": 133,
+"y": 290.6,
+"s": "o One Health Strategy or One Health mechanism"
+},
+{
+"p": 10,
+"x": 133,
+"y": 310.2,
+"s": "o Water, Sanitation and Hygiene (WASH)"
+},
+{
+"p": 10,
+"x": 133,
+"y": 329.8,
+"s": "o National health sector plan"
+},
+{
+"p": 10,
+"x": 133,
+"y": 349.4,
+"s": "o National immunization strategy for human health"
+},
+{
+"p": 10,
+"x": 133,
+"y": 369.1,
+"s": "o National action plan on health security"
+},
+{
+"p": 10,
+"x": 133,
+"y": 388.6,
+"s": "o Climate change, pollution or other environmental planning"
+},
+{
+"p": 10,
+"x": 133,
+"y": 408.2,
+"s": "o National development plans; United Nations Sustainable"
+},
+{
+"p": 10,
+"x": 151,
+"y": 425.4,
+"s": "Development Cooperation Framework (UNSDCF)"
+},
+{
+"p": 10,
+"x": 133,
+"y": 444.3,
+"s": "o National Food Safety strategy and policies"
+},
+{
+"p": 10,
+"x": 133,
+"y": 464.0,
+"s": "o National Agriculture development plans and policies"
+},
+{
+"p": 10,
+"x": 133,
+"y": 483.2,
+"s": "o ¦ Other, please specify …………………….."
+},
+{
+"p": 10,
+"x": 43,
+"y": 523.9,
+"s": "If you have published your AMR national action plan, please upload here…..…………....................................."
+},
+{
+"p": 10,
+"x": 43,
+"y": 537.3,
+"s": "If you wish to share a link to the AMR national action plan, please insert here……………………………………………"
+},
+{
+"p": 10,
+"x": 43,
+"y": 550.8,
+"s": "Or, if you wish to share via email, please send to tracss@who.int."
+},
+{
+"p": 10,
+"x": 232,
+"y": 607.4,
+"s": "AMR relevant country legislations and regulations"
+},
+{
+"p": 10,
+"x": 87,
+"y": 656.5,
+"s": "2.12 Country has laws or regulations on prescription and sale of antimicrobials for human use. *"
+},
+{
+"p": 10,
+"x": 56,
+"y": 669.3,
+"s": "O Yes"
+},
+{
+"p": 10,
+"x": 56,
+"y": 683.2,
+"s": "O No"
+},
+{
+"p": 11,
+"x": 87,
+"y": 84.1,
+"s": "2.13 Country has laws or regulations that prohibit the use and sale of substandard and falsified medicines"
+},
+{
+"p": 11,
+"x": 56,
+"y": 97.6,
+"s": "for human health. *"
+},
+{
+"p": 11,
+"x": 56,
+"y": 110.4,
+"s": "O Yes"
+},
+{
+"p": 11,
+"x": 56,
+"y": 124.3,
+"s": "O No"
+},
+{
+"p": 11,
+"x": 86,
+"y": 171.9,
+"s": "2.14 Country has laws or regulations on prescription and sale of antimicrobials for terrestrial animal use. *"
+},
+{
+"p": 11,
+"x": 56,
+"y": 184.7,
+"s": "O Yes"
+},
+{
+"p": 11,
+"x": 56,
+"y": 198.6,
+"s": "O No"
+},
+{
+"p": 11,
+"x": 86,
+"y": 246.1,
+"s": "2.15 Country has laws or regulations on prescription and sale of antimicrobials for aquatic animals. *"
+},
+{
+"p": 11,
+"x": 56,
+"y": 259.0,
+"s": "O Yes"
+},
+{
+"p": 11,
+"x": 56,
+"y": 272.9,
+"s": "O No"
+},
+{
+"p": 11,
+"x": 119,
+"y": 320.4,
+"s": "2.16 Country has laws or regulations on prescription and sale of medicated feed. *"
+},
+{
+"p": 11,
+"x": 56,
+"y": 333.3,
+"s": "O ¦ Yes for terrestrial animals only"
+},
+{
+"p": 11,
+"x": 56,
+"y": 347.2,
+"s": "O ¦ Yes for aquatic animals only"
+},
+{
+"p": 11,
+"x": 56,
+"y": 361.1,
+"s": "O ¦ Yes for both terrestrial and aquatic animals"
+},
+{
+"p": 11,
+"x": 56,
+"y": 375.0,
+"s": "O ¦ No"
+},
+{
+"p": 11,
+"x": 89,
+"y": 422.6,
+"s": "2.17 Country has laws or regulations that prohibits the use of antibiotics for growth promotion in"
+},
+{
+"p": 11,
+"x": 56,
+"y": 436.0,
+"s": "terrestrial animals in the absence of risk analysis. *"
+},
+{
+"p": 11,
+"x": 56,
+"y": 448.8,
+"s": "O Yes"
+},
+{
+"p": 11,
+"x": 56,
+"y": 462.8,
+"s": "O No"
+},
+{
+"p": 11,
+"x": 86,
+"y": 509.0,
+"s": "2.18 Country has legislation on the registration and use of applicable pesticides with antimicrobial effects,"
+},
+{
+"p": 11,
+"x": 56,
+"y": 522.4,
+"s": "such as bactericides and fungicides used in plant production. *"
+},
+{
+"p": 11,
+"x": 56,
+"y": 535.2,
+"s": "O Yes"
+},
+{
+"p": 11,
+"x": 56,
+"y": 549.2,
+"s": "O No"
+},
+{
+"p": 11,
+"x": 80,
+"y": 590.7,
+"s": "2.19 Country has legislation on waste management {fn:8} to prevent and reduce the emergence and spread of"
+},
+{
+"p": 11,
+"x": 56,
+"y": 604.2,
+"s": "AMR and antimicrobial residues in the environment. *"
+},
+{
+"p": 11,
+"x": 56,
+"y": 617.0,
+"s": "O Yes"
+},
+{
+"p": 11,
+"x": 56,
+"y": 630.9,
+"s": "O No"
+},
+{
+"p": 12,
+"x": 80,
+"y": 76.6,
+"s": "2.20 Country has legislation on wastewater management {fn:9} to prevent and reduce the emergence and spread"
+},
+{
+"p": 12,
+"x": 56,
+"y": 90.0,
+"s": "of AMR and antimicrobial residues in the environment. *"
+},
+{
+"p": 12,
+"x": 56,
+"y": 102.8,
+"s": "O Yes"
+},
+{
+"p": 12,
+"x": 56,
+"y": 116.8,
+"s": "O No"
+},
+{
+"p": 12,
+"x": 43,
+"y": 153.9,
+"s": "If you wish to share the relevant legislation, please upload here…………………………………………………………………."
+},
+{
+"p": 12,
+"x": 43,
+"y": 167.3,
+"s": "If you wish to share a link to the relevant legislation, please insert here………………………………………………………"
+},
+{
+"p": 12,
+"x": 43,
+"y": 180.6,
+"s": "Or, if you wish to share via email, please send to tracss@who.int."
+},
+{
+"p": 12,
+"x": 43,
+"y": 220.9,
+"s": "Country progress on Strategic Objective 1: Improve awareness and understanding of AMR through effective"
+},
+{
+"p": 12,
+"x": 43,
+"y": 234.4,
+"s": "communication, education, and training."
+},
+{
+"p": 12,
+"x": 43,
+"y": 250.5,
+"s": "Please select one rating that most closely matches the country situation."
+},
+{
+"p": 12,
+"x": 243,
+"y": 308.6,
+"s": "2.21 To what extent does the national action plan on AMR incorporate"
+},
+{
+"p": 12,
+"x": 54,
+"y": 319.7,
+"s": "evidence-based {fn:10} behaviour change strategies?"
+},
+{
+"p": 12,
+"x": 54,
+"y": 343.7,
+"s": "O ¦ A ¦ The national action plan on AMR does not incorporate any behaviour change strategy."
+},
+{
+"p": 12,
+"x": 54,
+"y": 362.7,
+"s": "O ¦ B ¦ The national action plan on AMR includes behaviour change strategies, but they are not evidence-based."
+},
+{
+"p": 12,
+"x": 54,
+"y": 376.2,
+"s": "O ¦ C ¦ The national action plan on AMR includes some evidence-based behaviour change strategies for some"
+},
+{
+"p": 12,
+"x": 91,
+"y": 388.6,
+"s": "sectors, however, they are not systematically applied across all sectors."
+},
+{
+"p": 12,
+"x": 54,
+"y": 400.9,
+"s": "O D ¦ The national action plan on AMR systematically incorporates evidence-based behaviour change strategies,"
+},
+{
+"p": 12,
+"x": 91,
+"y": 413.3,
+"s": "across all sectors to address key barriers and enablers of behaviour influencing the emergence and spread of"
+},
+{
+"p": 12,
+"x": 91,
+"y": 425.6,
+"s": "AMR."
+},
+{
+"p": 12,
+"x": 54,
+"y": 437.9,
+"s": "O ¦ E ¦ The national action plan on AMR systematically incorporates evidence-based behaviour change strategies,"
+},
+{
+"p": 12,
+"x": 91,
+"y": 450.3,
+"s": "across all sectors to address key barriers and enablers of behaviour influencing the emergence and spread of"
+},
+{
+"p": 12,
+"x": 91,
+"y": 462.6,
+"s": "AMR, with mechanism for monitoring and evaluation."
+},
+{
+"p": 12,
+"x": 243,
+"y": 520.0,
+"s": "2.22 Country capacity to support evidence-based behaviour change"
+},
+{
+"p": 12,
+"x": 54,
+"y": 531.2,
+"s": "strategies?"
+},
+{
+"p": 12,
+"x": 54,
+"y": 555.2,
+"s": "O ¦ A ¦ There are no trained personnel in the country to support development and implementation of evidence-"
+},
+{
+"p": 12,
+"x": 91,
+"y": 567.7,
+"s": "based behaviour change strategies, including public engagement, across all sectors."
+},
+{
+"p": 12,
+"x": 54,
+"y": 580.0,
+"s": "O ¦ B ¦ Small number of trained personnel in the country and no dedicated team to support development and"
+},
+{
+"p": 12,
+"x": 91,
+"y": 592.5,
+"s": "implementation of evidence-based behaviour change strategies, including public engagement, across all"
+},
+{
+"p": 12,
+"x": 91,
+"y": 604.7,
+"s": "sectors"
+},
+{
+"p": 12,
+"x": 54,
+"y": 617.0,
+"s": "O ¦ C ¦ Trained personnel are available in some specific sectors, and small-scale initiatives are being launched in"
+},
+{
+"p": 12,
+"x": 91,
+"y": 629.4,
+"s": "limited sites or communities."
+},
+{
+"p": 13,
+"x": 54,
+"y": 60.6,
+"s": "O D ¦ Adequate number of trained personnel are available in all sectors, but no dedicated team of technical experts"
+},
+{
+"p": 13,
+"x": 91,
+"y": 73.1,
+"s": "or nation-wide initiatives to support evidence-based behaviour change, including public engagement, across"
+},
+{
+"p": 13,
+"x": 91,
+"y": 85.2,
+"s": "all sectors."
+},
+{
+"p": 13,
+"x": 54,
+"y": 97.5,
+"s": "O ¦ E ¦ All sectors have trained personnel and a dedicated team of technical experts, and there are nation-wide"
+},
+{
+"p": 13,
+"x": 91,
+"y": 112.0,
+"s": "public engagement initiatives to support development and implementation of evidence-based behaviour"
+},
+{
+"p": 13,
+"x": 91,
+"y": 125.4,
+"s": "change strategies across all sectors ."
+},
+{
+"p": 13,
+"x": 243,
+"y": 183.5,
+"s": "2.23 Raising awareness and understanding of AMR risks and response"
+},
+{
+"p": 13,
+"x": 54,
+"y": 194.7,
+"s": "* {fn:11}"
+},
+{
+"p": 13,
+"x": 54,
+"y": 218.6,
+"s": "O ¦ A ¦ No awareness-raising activities on risks of antimicrobial resistance."
+},
+{
+"p": 13,
+"x": 54,
+"y": 237.6,
+"s": "O ¦ B ¦ Some awareness-raising activities on AMR and actions to mitigate it."
+},
+{
+"p": 13,
+"x": 54,
+"y": 251.5,
+"s": "O ¦ C ¦ Some government-supported awareness activities on AMR and actions to mitigate it, targeting priority"
+},
+{
+"p": 13,
+"x": 91,
+"y": 266.0,
+"s": "stakeholders, based on stakeholder analysis."
+},
+{
+"p": 13,
+"x": 54,
+"y": 278.9,
+"s": "O D ¦ Nationwide, government-supported antimicrobial resistance awareness raising campaign targeting"
+},
+{
+"p": 13,
+"x": 91,
+"y": 293.3,
+"s": "priority stakeholder groups, utilizing targeted messaging accordingly within and across sectors."
+},
+{
+"p": 13,
+"x": 54,
+"y": 306.3,
+"s": "O ¦ E ¦ Routine targeted, nationwide government-supported campaign implemented to raise awareness of"
+},
+{
+"p": 13,
+"x": 91,
+"y": 320.7,
+"s": "priority stakeholders across sectors, with monitoring of outcomes and impact."
+},
+{
+"p": 13,
+"x": 43,
+"y": 345.1,
+"s": "2.24 Please indicate the extent of involvement of the sectors in AMR awareness activities below."
+},
+{
+"p": 13,
+"x": 61,
+"y": 359.8,
+"s": "o ¦ Human Health:"
+},
+{
+"p": 13,
+"x": 161,
+"y": 375.7,
+"s": "this sector is a main focus of campaign"
+},
+{
+"p": 13,
+"x": 161,
+"y": 391.0,
+"s": "some activities done in this sector"
+},
+{
+"p": 13,
+"x": 161,
+"y": 406.3,
+"s": "this sector not involved"
+},
+{
+"p": 13,
+"x": 61,
+"y": 436.3,
+"s": "o ¦ Terrestrial Animal Health:"
+},
+{
+"p": 13,
+"x": 163,
+"y": 452.2,
+"s": "this sector is a main focus of campaign,"
+},
+{
+"p": 13,
+"x": 163,
+"y": 467.6,
+"s": "some activities done in this sector"
+},
+{
+"p": 13,
+"x": 161,
+"y": 482.8,
+"s": "this sector not involved"
+},
+{
+"p": 13,
+"x": 61,
+"y": 512.9,
+"s": "o ¦ Aquatic Animal Health:"
+},
+{
+"p": 13,
+"x": 161,
+"y": 528.8,
+"s": "this sector is a main focus of campaign,"
+},
+{
+"p": 13,
+"x": 161,
+"y": 544.1,
+"s": "some activities done in this sector"
+},
+{
+"p": 13,
+"x": 161,
+"y": 559.4,
+"s": "this sector not involved"
+},
+{
+"p": 13,
+"x": 61,
+"y": 589.3,
+"s": "o ¦ Plant Health:"
+},
+{
+"p": 13,
+"x": 161,
+"y": 605.4,
+"s": "this sector is a main focus of campaign,"
+},
+{
+"p": 13,
+"x": 161,
+"y": 620.7,
+"s": "some activities done in this sector"
+},
+{
+"p": 13,
+"x": 161,
+"y": 636.0,
+"s": "this sector not involved"
+},
+{
+"p": 14,
+"x": 61,
+"y": 74.6,
+"s": "o ¦ Food Production:"
+},
+{
+"p": 14,
+"x": 161,
+"y": 90.6,
+"s": "this sector is a main focus of campaign,"
+},
+{
+"p": 14,
+"x": 161,
+"y": 106.0,
+"s": "some activities done in this sector"
+},
+{
+"p": 14,
+"x": 161,
+"y": 121.2,
+"s": "this sector not involved"
+},
+{
+"p": 14,
+"x": 61,
+"y": 135.9,
+"s": "o ¦ Food Safety:"
+},
+{
+"p": 14,
+"x": 161,
+"y": 151.8,
+"s": "this sector is a main focus of campaign,"
+},
+{
+"p": 14,
+"x": 161,
+"y": 167.2,
+"s": "some activities done in this sector"
+},
+{
+"p": 14,
+"x": 161,
+"y": 182.4,
+"s": "this sector not involved"
+},
+{
+"p": 14,
+"x": 61,
+"y": 197.1,
+"s": "o ¦ Environment:"
+},
+{
+"p": 14,
+"x": 161,
+"y": 213.0,
+"s": "this sector is a main focus of campaign,"
+},
+{
+"p": 14,
+"x": 161,
+"y": 228.3,
+"s": "some activities done in this sector"
+},
+{
+"p": 14,
+"x": 163,
+"y": 243.7,
+"s": "this sector not involved"
+},
+{
+"p": 14,
+"x": 61,
+"y": 276.9,
+"s": "2.25 Youth education and AMR: Do school-going children and youth (primary and secondary) receive"
+},
+{
+"p": 14,
+"x": 61,
+"y": 288.1,
+"s": "education on antimicrobial resistance, as a long-term investment in mitigating AMR? *"
+},
+{
+"p": 14,
+"x": 56,
+"y": 312.0,
+"s": "O Yes"
+},
+{
+"p": 14,
+"x": 56,
+"y": 325.9,
+"s": "O No"
+},
+{
+"p": 14,
+"x": 61,
+"y": 363.2,
+"s": "2.26 Is the ministry of education involved in the implementation of the national action plan on AMR, such as"
+},
+{
+"p": 14,
+"x": 61,
+"y": 374.3,
+"s": "awareness raising, capacity building, curriculum improvement and/or pre-service training on AMR? *"
+},
+{
+"p": 14,
+"x": 56,
+"y": 398.3,
+"s": "O Yes"
+},
+{
+"p": 14,
+"x": 56,
+"y": 412.2,
+"s": "O No"
+},
+{
+"p": 14,
+"x": 43,
+"y": 440.7,
+"s": "Country progress on Strategic Objective 2: Strengthen the knowledge and evidence base through surveillance and"
+},
+{
+"p": 14,
+"x": 43,
+"y": 454.1,
+"s": "research."
+},
+{
+"p": 14,
+"x": 244,
+"y": 513.3,
+"s": "2.27 Is the country using relevant antimicrobial consumption/use data"
+},
+{
+"p": 14,
+"x": 56,
+"y": 524.5,
+"s": "to inform operational decision making and amend policies?"
+},
+{
+"p": 14,
+"x": 54,
+"y": 548.4,
+"s": "O ¦ Yes"
+},
+{
+"p": 14,
+"x": 54,
+"y": 567.4,
+"s": "O No"
+},
+{
+"p": 14,
+"x": 56,
+"y": 599.2,
+"s": "2.27.a If yes, for which sector/s (select all that apply)"
+},
+{
+"p": 14,
+"x": 61,
+"y": 615.1,
+"s": "o Human health"
+},
+{
+"p": 14,
+"x": 61,
+"y": 634.7,
+"s": "o Terrestrial animal health"
+},
+{
+"p": 14,
+"x": 61,
+"y": 654.3,
+"s": "o Aquatic animal health"
+},
+{
+"p": 14,
+"x": 61,
+"y": 673.9,
+"s": "o Plant health"
+},
+{
+"p": 14,
+"x": 61,
+"y": 693.5,
+"s": "o Food production"
+},
+{
+"p": 14,
+"x": 61,
+"y": 713.2,
+"s": "o Food safety"
+},
+{
+"p": 15,
+"x": 61,
+"y": 60.4,
+"s": "o Environment"
+},
+{
+"p": 15,
+"x": 243,
+"y": 128.1,
+"s": "2.28 Is the country using relevant antimicrobial resistance surveillance"
+},
+{
+"p": 15,
+"x": 54,
+"y": 139.2,
+"s": "data to inform operational decision making and amend policies?"
+},
+{
+"p": 15,
+"x": 54,
+"y": 163.1,
+"s": "O Yes"
+},
+{
+"p": 15,
+"x": 54,
+"y": 182.2,
+"s": "O No"
+},
+{
+"p": 15,
+"x": 57,
+"y": 215.9,
+"s": "2.28.a If yes, for which sector/s (select all that apply)"
+},
+{
+"p": 15,
+"x": 61,
+"y": 246.4,
+"s": "o Human health"
+},
+{
+"p": 15,
+"x": 61,
+"y": 266.1,
+"s": "o Terrestrial animal health"
+},
+{
+"p": 15,
+"x": 61,
+"y": 285.7,
+"s": "o Aquatic animal health"
+},
+{
+"p": 15,
+"x": 61,
+"y": 305.4,
+"s": "o Plant health"
+},
+{
+"p": 15,
+"x": 61,
+"y": 324.9,
+"s": "o Food production"
+},
+{
+"p": 15,
+"x": 61,
+"y": 344.5,
+"s": "o Food safety"
+},
+{
+"p": 15,
+"x": 61,
+"y": 364.2,
+"s": "o Environment"
+},
+{
+"p": 15,
+"x": 243,
+"y": 431.7,
+"s": "2.29 Has the country established or starting the implementation of an"
+},
+{
+"p": 15,
+"x": 54,
+"y": 442.9,
+"s": "Integrated Surveillance System for Antimicrobial Resistance {fn:12}"
+},
+{
+"p": 15,
+"x": 54,
+"y": 466.8,
+"s": "O Yes"
+},
+{
+"p": 15,
+"x": 54,
+"y": 485.8,
+"s": "O No"
+},
+{
+"p": 15,
+"x": 56,
+"y": 518.5,
+"s": "2.29.a If yes, involving which sector/s - Must select at least two"
+},
+{
+"p": 15,
+"x": 61,
+"y": 534.3,
+"s": "o Human health"
+},
+{
+"p": 15,
+"x": 61,
+"y": 553.9,
+"s": "o Terrestrial animal health"
+},
+{
+"p": 15,
+"x": 61,
+"y": 573.5,
+"s": "o Aquatic animal health"
+},
+{
+"p": 15,
+"x": 61,
+"y": 593.1,
+"s": "o Plant health"
+},
+{
+"p": 15,
+"x": 61,
+"y": 612.7,
+"s": "o Food production"
+},
+{
+"p": 15,
+"x": 61,
+"y": 632.3,
+"s": "o Food safety"
+},
+{
+"p": 15,
+"x": 61,
+"y": 652.0,
+"s": "o Environment"
+},
+{
+"p": 16,
+"x": 81,
+"y": 80.0,
+"s": "Section III: Questions specific to the Human Health sector"
+},
+{
+"p": 16,
+"x": 46,
+"y": 110.7,
+"s": "Country progress on Strategic Objective 1: Improve awareness and understanding of AMR through effective"
+},
+{
+"p": 16,
+"x": 43,
+"y": 124.0,
+"s": "communication, education and training."
+},
+{
+"p": 16,
+"x": 43,
+"y": 138.9,
+"s": "Please select one rating that most closely matches the country situation."
+},
+{
+"p": 16,
+"x": 83,
+"y": 200.8,
+"s": "3.1 Training and professional education on AMR in the human health sector {fn:13} *"
+},
+{
+"p": 16,
+"x": 51,
+"y": 224.9,
+"s": "O ¦ A ¦ No training for human health workers on AMR."
+},
+{
+"p": 16,
+"x": 51,
+"y": 238.3,
+"s": "O ¦ B ¦ Ad hoc AMR training courses in some human health related disciplines."
+},
+{
+"p": 16,
+"x": 93,
+"y": 251.7,
+"s": "AMR is covered in 1) some pre-service training and in 2) some in-service training or other continuing"
+},
+{
+"p": 16,
+"x": 51,
+"y": 257.4,
+"s": "O ¦ C"
+},
+{
+"p": 16,
+"x": 93,
+"y": 263.8,
+"s": "professional development (CPD) for human health workers."
+},
+{
+"p": 16,
+"x": 93,
+"y": 276.4,
+"s": "AMR is covered in pre-service training for all relevant cadres. In-service training or other CPD covering AMR"
+},
+{
+"p": 16,
+"x": 51,
+"y": 282.3,
+"s": "O ¦ D"
+},
+{
+"p": 16,
+"x": 93,
+"y": 288.6,
+"s": "is available for all types of human health workers nationwide."
+},
+{
+"p": 16,
+"x": 93,
+"y": 301.2,
+"s": "AMR is systematically and formally incorporated in pre-service training curricula for all relevant human"
+},
+{
+"p": 16,
+"x": 51,
+"y": 313.1,
+"s": "O ¦ E ¦ health cadres. In-service training or other CPD on AMR is taken up by relevant groups for human health"
+},
+{
+"p": 16,
+"x": 93,
+"y": 325.6,
+"s": "nationwide, in public and private sectors."
+},
+{
+"p": 16,
+"x": 43,
+"y": 356.2,
+"s": "Country progress on Strategic Objective 2: Strengthen the knowledge and evidence base through surveillance and"
+},
+{
+"p": 16,
+"x": 43,
+"y": 369.5,
+"s": "research."
+},
+{
+"p": 16,
+"x": 43,
+"y": 383.1,
+"s": "Please select one rating for each question that most closely matches the country situation."
+},
+{
+"p": 16,
+"x": 83,
+"y": 445.0,
+"s": "3.2 National system for national antimicrobial use {fn:14} in humans"
+},
+{
+"p": 16,
+"x": 51,
+"y": 469.1,
+"s": "O ¦ A ¦ No national plan or system for monitoring use of antimicrobials."
+},
+{
+"p": 16,
+"x": 51,
+"y": 482.6,
+"s": "O ¦ B ¦ System for monitoring national antimicrobial use in place but no regular collection and reporting of data."
+},
+{
+"p": 16,
+"x": 93,
+"y": 495.9,
+"s": "Data on national antimicrobial use, including data by AWaRe categories, are regularly (at least every 2 years)"
+},
+{
+"p": 16,
+"x": 51,
+"y": 501.8,
+"s": "O ¦ C"
+},
+{
+"p": 16,
+"x": 93,
+"y": 508.0,
+"s": "collected but not publicly reported."
+},
+{
+"p": 16,
+"x": 93,
+"y": 520.8,
+"s": "Data on national antimicrobial use, including data by AWaRe categories, are regularly (at least every 2 years)"
+},
+{
+"p": 16,
+"x": 51,
+"y": 526.5,
+"s": "O ¦ D"
+},
+{
+"p": 16,
+"x": 93,
+"y": 532.9,
+"s": "collected and publicly reported, including through WHO GLASS AMU."
+},
+{
+"p": 16,
+"x": 93,
+"y": 545.5,
+"s": "Data on national antimicrobial use, including data by AWaRe categories, are regularly (at least every 2 years)"
+},
+{
+"p": 16,
+"x": 51,
+"y": 557.4,
+"s": "O ¦ E ¦ collected, publicly reported, including WHO GLASS AMU, and used for specific interventions to improve"
+},
+{
+"p": 16,
+"x": 93,
+"y": 569.8,
+"s": "antimicrobial use."
+},
+{
+"p": 17,
+"x": 83,
+"y": 81.4,
+"s": "3.3 Monitoring system for facility-level / hospital antimicrobial use {fn:15} in human health"
+},
+{
+"p": 17,
+"x": 93,
+"y": 108.1,
+"s": "No national system for monitoring hospital antimicrobial use in place and no data collected even at individual"
+},
+{
+"p": 17,
+"x": 51,
+"y": 113.5,
+"s": "O ¦ A"
+},
+{
+"p": 17,
+"x": 93,
+"y": 119.3,
+"s": "hospitals."
+},
+{
+"p": 17,
+"x": 93,
+"y": 131.8,
+"s": "No national system for monitoring hospital antimicrobial use in place but data collected in individual"
+},
+{
+"p": 17,
+"x": 51,
+"y": 137.5,
+"s": "O ¦ B"
+},
+{
+"p": 17,
+"x": 93,
+"y": 143.9,
+"s": "hospitals as part of ad hoc local initiatives."
+},
+{
+"p": 17,
+"x": 93,
+"y": 156.5,
+"s": "National system for monitoring medicine-level hospital antimicrobial use in place and medicine-level data"
+},
+{
+"p": 17,
+"x": 51,
+"y": 162.3,
+"s": "O ¦ C"
+},
+{
+"p": 17,
+"x": 93,
+"y": 168.7,
+"s": "systematically collected in a few select hospitals."
+},
+{
+"p": 17,
+"x": 93,
+"y": 181.3,
+"s": "In addition to C, clinical-level {fn:16} antimicrobial use data are regularly (at least every 2 years) collected in a"
+},
+{
+"p": 17,
+"x": 51,
+"y": 187.2,
+"s": "O ¦ D"
+},
+{
+"p": 17,
+"x": 93,
+"y": 193.5,
+"s": "defined network of hospitals to assess appropriateness of prescribing."
+},
+{
+"p": 17,
+"x": 93,
+"y": 206.2,
+"s": "In addition to D, data are regularly (at least every 2 years) and publicly reported and used for specific"
+},
+{
+"p": 17,
+"x": 51,
+"y": 211.9,
+"s": "O ¦ E"
+},
+{
+"p": 17,
+"x": 93,
+"y": 218.3,
+"s": "interventions to improve antimicrobial use."
+},
+{
+"p": 17,
+"x": 83,
+"y": 280.4,
+"s": "3.4 National monitoring and reporting system for substandard and falsified antimicrobials in humans"
+},
+{
+"p": 17,
+"x": 51,
+"y": 304.3,
+"s": "O ¦ A ¦ No national system for monitoring and reporting substandard and falsified antimicrobials."
+},
+{
+"p": 17,
+"x": 51,
+"y": 317.8,
+"s": "O ¦ B ¦ A system has been designed for monitoring and reporting substandard and falsified antimicrobials."
+},
+{
+"p": 17,
+"x": 51,
+"y": 331.3,
+"s": "O ¦ C ¦ Substandard and falsified antimicrobials are actively monitored and reported at the national level."
+},
+{
+"p": 17,
+"x": 51,
+"y": 345.7,
+"s": "O ¦ D ¦ Regular surveys are conducted to assess the quality of antimicrobials in the country."
+},
+{
+"p": 17,
+"x": 93,
+"y": 360.2,
+"s": "A standardized national survey is in place for collecting data on the prevalence of substandard and falsified"
+},
+{
+"p": 17,
+"x": 51,
+"y": 365.9,
+"s": "O ¦ E"
+},
+{
+"p": 17,
+"x": 93,
+"y": 372.3,
+"s": "antimicrobials and country reports to WHO on sub-standard and falsified antimicrobials."
+},
+{
+"p": 17,
+"x": 81,
+"y": 424.1,
+"s": "3.5 National surveillance system for antimicrobial resistance (AMR) in humans"
+},
+{
+"p": 17,
+"x": 91,
+"y": 449.4,
+"s": "No capacity for generating data (antimicrobial susceptibility testing and accompanying clinical and"
+},
+{
+"p": 17,
+"x": 51,
+"y": 455.6,
+"s": "O ¦ A"
+},
+{
+"p": 17,
+"x": 91,
+"y": 462.8,
+"s": "epidemiological data) and reporting on antibiotic resistance."
+},
+{
+"p": 17,
+"x": 91,
+"y": 476.0,
+"s": "AMR data is collected locally for common {fn:17} bacterial infections in hospitalized and community patients {fn:18} ,"
+},
+{
+"p": 17,
+"x": 51,
+"y": 487.8,
+"s": "O ¦ B ¦ but data collection may not use a standardized approach and national coordination and/or quality"
+},
+{
+"p": 17,
+"x": 91,
+"y": 500.2,
+"s": "management are lacking."
+},
+{
+"p": 17,
+"x": 91,
+"y": 513.0,
+"s": "AMR data are collected nationally for common bacterial infections in hospitalized and community patients,"
+},
+{
+"p": 17,
+"x": 51,
+"y": 524.8,
+"s": "O ¦ C ¦ but data collection may not use a standardized approach and lacks national coordination and/or quality"
+},
+{
+"p": 17,
+"x": 91,
+"y": 537.2,
+"s": "management are lacking."
+},
+{
+"p": 17,
+"x": 91,
+"y": 549.9,
+"s": "There is a standardized national AMR surveillance system collecting data on common bacterial infections in"
+},
+{
+"p": 17,
+"x": 51,
+"y": 561.8,
+"s": "O ¦ D ¦ hospitalized and community patients, with established network of surveillance sites, designated national"
+},
+{
+"p": 17,
+"x": 91,
+"y": 574.1,
+"s": "reference laboratory for AMR, and a national coordinating centre producing reports on AMR."
+},
+{
+"p": 17,
+"x": 91,
+"y": 587.5,
+"s": "The national AMR surveillance system links AMR surveillance with antimicrobial consumption and/or"
+},
+{
+"p": 17,
+"x": 51,
+"y": 591.8,
+"s": "O ¦ E"
+},
+{
+"p": 18,
+"x": 91,
+"y": 61.6,
+"s": "use data for human health {fn:19} ."
+},
+{
+"p": 18,
+"x": 81,
+"y": 134.7,
+"s": "Assessment of capacities related to clinical laboratory services (for patient management)"
+},
+{
+"p": 18,
+"x": 49,
+"y": 146.2,
+"s": "Coverage and capacity of clinical microbiology laboratories for the routine clinical diagnosis of common bacteria and critical"
+},
+{
+"p": 18,
+"x": 49,
+"y": 158.3,
+"s": "fungi (TB/TBDR diagnosis is excluded from this assessment)"
+},
+{
+"p": 18,
+"x": 49,
+"y": 193.3,
+"s": "3.6 Coverage of bacteriology lab services"
+},
+{
+"p": 18,
+"x": 49,
+"y": 204.9,
+"s": "How many clinical bacteriology laboratories perform phenotypic (culture-based) isolation, identification and"
+},
+{
+"p": 18,
+"x": 49,
+"y": 216.0,
+"s": "antimicrobial susceptibility testing (AST) of common bacteria in the public and private sector? {fn:20}"
+},
+{
+"p": 18,
+"x": 49,
+"y": 240.4,
+"s": "O Total number of clinical laboratories in the country:"
+},
+{
+"p": 18,
+"x": 49,
+"y": 253.8,
+"s": "O Number of clinical laboratories performing culture and AST (both public and private sectors):"
+},
+{
+"p": 18,
+"x": 51,
+"y": 267.8,
+"s": "O Total number of clinical laboratories in the public sector:"
+},
+{
+"p": 18,
+"x": 51,
+"y": 279.8,
+"s": "O Number of clinical laboratories performing culture and AST (public sector only):"
+},
+{
+"p": 18,
+"x": 48,
+"y": 291.4,
+"s": "Please provide absolute number."
+},
+{
+"p": 18,
+"x": 49,
+"y": 325.5,
+"s": "3.7 Capacity to perform antimicrobial susceptibility testing (AST) for critically important bacteria"
+},
+{
+"p": 18,
+"x": 51,
+"y": 347.9,
+"s": "Does the country have one or more national bacteriology/AMR reference laboratory/s for AMR performing"
+},
+{
+"p": 18,
+"x": 49,
+"y": 359.1,
+"s": "antimicrobial susceptibility testing (AST) for:"
+},
+{
+"p": 18,
+"x": 67,
+"y": 370.4,
+"s": "1. Acinetobacter baumannii"
+},
+{
+"p": 18,
+"x": 67,
+"y": 381.5,
+"s": "2. Pseudomonas aeruginosa"
+},
+{
+"p": 18,
+"x": 67,
+"y": 392.7,
+"s": "3. Enterobacterales (E. coli, Klebsiella spp., Proteus spp.)"
+},
+{
+"p": 18,
+"x": 67,
+"y": 404.0,
+"s": "4. Enterococcus faecium"
+},
+{
+"p": 18,
+"x": 67,
+"y": 415.1,
+"s": "5. Staphylococcus aureus"
+},
+{
+"p": 18,
+"x": 67,
+"y": 426.3,
+"s": "6. Campylobacter spp."
+},
+{
+"p": 18,
+"x": 67,
+"y": 437.6,
+"s": "7. Neisseria gonorrhoeae"
+},
+{
+"p": 18,
+"x": 67,
+"y": 448.8,
+"s": "8. Streptococcus pneumoniae"
+},
+{
+"p": 18,
+"x": 67,
+"y": 459.9,
+"s": "9. Haemophilus influenzae"
+},
+{
+"p": 18,
+"x": 67,
+"y": 471.2,
+"s": "10. Shigella spp"
+},
+{
+"p": 18,
+"x": 67,
+"y": 482.4,
+"s": "11. Non-typhoidal Salmonella spp."
+},
+{
+"p": 18,
+"x": 67,
+"y": 493.5,
+"s": "12. Salmonella enterica serovar Typhi and Salmonella enterica serovar Paratyphi A"
+},
+{
+"p": 18,
+"x": 49,
+"y": 529.0,
+"s": "O ¦ Yes, the country has one or more national bacteriology/AMR reference laboratory/s for AMR performing AST"
+},
+{
+"p": 18,
+"x": 75,
+"y": 542.5,
+"s": "for all the 12 bacteria listed."
+},
+{
+"p": 18,
+"x": 49,
+"y": 556.4,
+"s": "O ¦ Yes, the country has one or more national bacteriology/AMR reference laboratory/s for AMR performing AST"
+},
+{
+"p": 18,
+"x": 75,
+"y": 569.8,
+"s": "for some of the bacteria listed."
+},
+{
+"p": 18,
+"x": 111,
+"y": 583.3,
+"s": "If yes, select all that apply"
+},
+{
+"p": 18,
+"x": 93,
+"y": 608.7,
+"s": "1. Acinetobacter baumannii"
+},
+{
+"p": 18,
+"x": 93,
+"y": 619.9,
+"s": "2. Pseudomonas aeruginosa"
+},
+{
+"p": 19,
+"x": 93,
+"y": 60.1,
+"s": "3. Enterobacterales (E. coli, Klebsiella spp., Proteus spp.)"
+},
+{
+"p": 19,
+"x": 93,
+"y": 71.4,
+"s": "4. Enterococcus faecium"
+},
+{
+"p": 19,
+"x": 93,
+"y": 82.6,
+"s": "5. Staphylococcus aureus"
+},
+{
+"p": 19,
+"x": 93,
+"y": 93.7,
+"s": "6. Campylobacter spp."
+},
+{
+"p": 19,
+"x": 93,
+"y": 105.0,
+"s": "7. Neisseria gonorrhoeae"
+},
+{
+"p": 19,
+"x": 93,
+"y": 116.2,
+"s": "8. Streptococcus pneumoniae"
+},
+{
+"p": 19,
+"x": 93,
+"y": 127.3,
+"s": "9. Haemophilus influenzae"
+},
+{
+"p": 19,
+"x": 93,
+"y": 138.6,
+"s": "10. Shigella spp"
+},
+{
+"p": 19,
+"x": 93,
+"y": 149.8,
+"s": "11. Non-typhoidal Salmonella spp."
+},
+{
+"p": 19,
+"x": 93,
+"y": 160.9,
+"s": "12. Salmonella enterica serovar Typhi and Salmonella enterica serovar Paratyphi A"
+},
+{
+"p": 19,
+"x": 49,
+"y": 184.2,
+"s": "O ¦ No, the country does not have a national bacteriology/AMR reference laboratory performing AST for any of"
+},
+{
+"p": 19,
+"x": 75,
+"y": 198.7,
+"s": "the bacteria"
+},
+{
+"p": 19,
+"x": 49,
+"y": 211.6,
+"s": "O ¦ Unknown"
+},
+{
+"p": 19,
+"x": 49,
+"y": 238.5,
+"s": "3.8 Capacity to perform antifungal susceptibility testing for important fungi"
+},
+{
+"p": 19,
+"x": 49,
+"y": 249.6,
+"s": "Does the country have one or more national mycology reference laboratory/s to perform identification AND"
+},
+{
+"p": 19,
+"x": 49,
+"y": 260.8,
+"s": "susceptibility testing of Candida and/or Aspergillus spp.?"
+},
+{
+"p": 19,
+"x": 49,
+"y": 272.9,
+"s": "O ¦ No"
+},
+{
+"p": 19,
+"x": 49,
+"y": 286.2,
+"s": "O ¦ Yes only for Candida spp."
+},
+{
+"p": 19,
+"x": 49,
+"y": 298.0,
+"s": "O ¦ Yes only for Aspergillus spp."
+},
+{
+"p": 19,
+"x": 49,
+"y": 309.6,
+"s": "O ¦ Yes for both Candida and Aspergillus spp."
+},
+{
+"p": 19,
+"x": 49,
+"y": 321.4,
+"s": "O ¦ Unknown"
+},
+{
+"p": 19,
+"x": 49,
+"y": 356.2,
+"s": "3.9 Continuity of services for National Bacteriology /AMR reference laboratory/s"
+},
+{
+"p": 19,
+"x": 49,
+"y": 378.6,
+"s": "Please indicate number of days with disruptions in laboratory services at the national bacteriology/AMR reference"
+},
+{
+"p": 19,
+"x": 49,
+"y": 389.8,
+"s": "laboratory/s due to stock-outs over the last 3 months"
+},
+{
+"p": 19,
+"x": 49,
+"y": 401.4,
+"s": "Number of days with disruptions in laboratory services due to stock-outs (e.g., lack of reagents, consumables,"
+},
+{
+"p": 19,
+"x": 49,
+"y": 412.7,
+"s": "media) over the last 3 months:"
+},
+{
+"p": 19,
+"x": 49,
+"y": 424.4,
+"s": "Unknown"
+},
+{
+"p": 19,
+"x": 47,
+"y": 436.1,
+"s": "Please provide absolute number."
+},
+{
+"p": 19,
+"x": 49,
+"y": 459.1,
+"s": "3.10 Continuity of services for clinical bacteriology laboratories"
+},
+{
+"p": 19,
+"x": 49,
+"y": 481.4,
+"s": "In your country, is there a mechanism in place to monitor stock status and report stock-outs of"
+},
+{
+"p": 19,
+"x": 49,
+"y": 492.7,
+"s": "reagents/consumables for bacterial detection, identification, and antimicrobial susceptibility testing in clinical"
+},
+{
+"p": 19,
+"x": 49,
+"y": 503.8,
+"s": "bacteriology laboratories in the public health sector?"
+},
+{
+"p": 19,
+"x": 49,
+"y": 526.8,
+"s": "O ¦ Yes, all laboratories regularly report stock-status at the national level."
+},
+{
+"p": 19,
+"x": 49,
+"y": 538.4,
+"s": "O ¦ Yes, some laboratories regularly report stock-status at the national level."
+},
+{
+"p": 19,
+"x": 49,
+"y": 550.1,
+"s": "O ¦ No, each bacteriology laboratory manages stock status without compulsory reporting."
+},
+{
+"p": 19,
+"x": 49,
+"y": 561.8,
+"s": "O ¦ Unknown"
+},
+{
+"p": 19,
+"x": 49,
+"y": 596.5,
+"s": "3.11 Adherence to standardized AST guidelines."
+},
+{
+"p": 19,
+"x": 49,
+"y": 618.8,
+"s": "To what extent do the national bacteriology/AMR reference laboratory/s and clinical bacteriology laboratories at all"
+},
+{
+"p": 19,
+"x": 49,
+"y": 630.1,
+"s": "levels of the public health system adhere to standardized antimicrobial susceptibility testing (AST) guidelines (e.g."
+},
+{
+"p": 19,
+"x": 49,
+"y": 641.3,
+"s": "CLSI, EUCAST)?"
+},
+{
+"p": 19,
+"x": 49,
+"y": 652.6,
+"s": "O ¦ The national bacteriology/AMR reference laboratory/s and all clinical bacteriology laboratories adhere to"
+},
+{
+"p": 19,
+"x": 70,
+"y": 664.2,
+"s": "standardized AST guidelines."
+},
+{
+"p": 19,
+"x": 49,
+"y": 675.5,
+"s": "O ¦ The national bacteriology/AMR reference laboratory/s and some clinical bacteriology laboratories use"
+},
+{
+"p": 19,
+"x": 70,
+"y": 687.1,
+"s": "standardized AST guidelines."
+},
+{
+"p": 19,
+"x": 49,
+"y": 698.5,
+"s": "O ¦ The national bacteriology/AMR reference laboratory/s use standardized AST guidelines but information about"
+},
+{
+"p": 19,
+"x": 70,
+"y": 709.9,
+"s": "the clinical laboratories is unknown."
+},
+{
+"p": 19,
+"x": 49,
+"y": 721.4,
+"s": "O ¦ Only the national bacteriology/AMR reference laboratory/s uses standardized AST guidelines."
+},
+{
+"p": 20,
+"x": 49,
+"y": 59.9,
+"s": "O ¦ Neither the national bacteriology/AMR reference laboratory/s nor the clinical bacteriology labs use"
+},
+{
+"p": 20,
+"x": 70,
+"y": 71.4,
+"s": "standardized AST guidelines."
+},
+{
+"p": 20,
+"x": 49,
+"y": 82.8,
+"s": "O ¦ Unknown"
+},
+{
+"p": 20,
+"x": 49,
+"y": 106.5,
+"s": "3.12 External quality-assurance for AMR in bacteriology laboratory services"
+},
+{
+"p": 20,
+"x": 51,
+"y": 117.6,
+"s": "To what extent is an external quality assurance (EQA) programme for AMR implemented in bacteriology"
+},
+{
+"p": 20,
+"x": 49,
+"y": 128.9,
+"s": "laboratories within the country?"
+},
+{
+"p": 20,
+"x": 49,
+"y": 151.6,
+"s": "O ¦ No EQA programme is in place for AMR in any bacteriology laboratory."
+},
+{
+"p": 20,
+"x": 49,
+"y": 163.2,
+"s": "O ¦ EQA programme is in place only for the national bacteriology/AMR reference laboratory/s."
+},
+{
+"p": 20,
+"x": 49,
+"y": 174.9,
+"s": "O ¦ EQA programme is in place for some bacteriology labs (e.g. those enrolled in the national AMR surveillance"
+},
+{
+"p": 20,
+"x": 70,
+"y": 186.4,
+"s": "system), including the national bacteriology/AMR reference laboratory/s."
+},
+{
+"p": 20,
+"x": 49,
+"y": 198.3,
+"s": "O ¦ EQA programme is in place for all bacteriology laboratories in the country, including the national"
+},
+{
+"p": 20,
+"x": 70,
+"y": 212.9,
+"s": "bacteriology/AMR reference laboratory/s."
+},
+{
+"p": 20,
+"x": 49,
+"y": 225.1,
+"s": "O ¦ Unknown"
+},
+{
+"p": 20,
+"x": 49,
+"y": 248.8,
+"s": "3.13 Does the country have a national list of essential in-vitro diagnostics (IVDs) that includes all essential"
+},
+{
+"p": 20,
+"x": 49,
+"y": 260.1,
+"s": "diagnostic tests for AMR (microscopy, bacterial culture including blood culture and antimicrobial susceptibility"
+},
+{
+"p": 20,
+"x": 49,
+"y": 271.2,
+"s": "testing)?"
+},
+{
+"p": 20,
+"x": 49,
+"y": 293.9,
+"s": "O ¦ No national list of essential IVDs exists."
+},
+{
+"p": 20,
+"x": 49,
+"y": 305.5,
+"s": "O ¦ A national list of essential IVDs exists, but it does not include all essential AMR diagnostics."
+},
+{
+"p": 20,
+"x": 49,
+"y": 317.3,
+"s": "O ¦ A national list of essential IVDs exists and includes all essential AMR diagnostics."
+},
+{
+"p": 20,
+"x": 49,
+"y": 328.9,
+"s": "O ¦ Unknown"
+},
+{
+"p": 20,
+"x": 43,
+"y": 367.0,
+"s": "Country progress on Strategic Objective 3: Reduce the incidence of infection through effective sanitation, hygiene,"
+},
+{
+"p": 20,
+"x": 43,
+"y": 380.4,
+"s": "and infection prevention measures."
+},
+{
+"p": 20,
+"x": 43,
+"y": 395.5,
+"s": "Please select one rating for each question that most closely matches the country situation."
+},
+{
+"p": 20,
+"x": 83,
+"y": 447.3,
+"s": "3.14 Infection Prevention and Control (IPC) in human health care"
+},
+{
+"p": 20,
+"x": 54,
+"y": 471.2,
+"s": "O ¦ A No national IPC programme or operational plan is available."
+},
+{
+"p": 20,
+"x": 91,
+"y": 484.3,
+"s": "A national IPC programme or operational plan is available. National IPC and water, sanitation and hygiene"
+},
+{
+"p": 20,
+"x": 54,
+"y": 490.0,
+"s": "O ¦ B"
+},
+{
+"p": 20,
+"x": 91,
+"y": 496.4,
+"s": "(WASH) and environmental health standards exist but are not fully implemented."
+},
+{
+"p": 20,
+"x": 91,
+"y": 508.3,
+"s": "A national IPC programme and operational plan are available and national guidelines for health care IPC are"
+},
+{
+"p": 20,
+"x": 54,
+"y": 519.3,
+"s": "O ¦ C ¦ available and disseminated. Selected health facilities are implementing the guidelines, with monitoring and"
+},
+{
+"p": 20,
+"x": 91,
+"y": 530.7,
+"s": "feedback in place."
+},
+{
+"p": 20,
+"x": 91,
+"y": 542.4,
+"s": "National IPC programme available according to the WHO IPC core components guidelines {fn:21} and IPC plans"
+},
+{
+"p": 20,
+"x": 91,
+"y": 553.6,
+"s": "and guidelines implemented nationwide. All health care facilities have a functional built environment"
+},
+{
+"p": 20,
+"x": 54,
+"y": 558.9,
+"s": "O ¦ D"
+},
+{
+"p": 20,
+"x": 91,
+"y": 564.8,
+"s": "(including water and sanitation), and necessary materials and equipment to perform IPC, per national"
+},
+{
+"p": 20,
+"x": 91,
+"y": 576.0,
+"s": "standards."
+},
+{
+"p": 20,
+"x": 91,
+"y": 587.7,
+"s": "IPC programmes are in place and functioning at national and health facility levels according to the WHO IPC"
+},
+{
+"p": 20,
+"x": 54,
+"y": 599.0,
+"s": "O ¦ E ¦ core components guidelines. Compliance and effectiveness are regularly evaluated and published. Plans and"
+},
+{
+"p": 20,
+"x": 91,
+"y": 610.2,
+"s": "guidance are updated in response to monitoring."
+},
+{
+"p": 21,
+"x": 43,
+"y": 61.1,
+"s": "Country progress on Strategic Objective 4: Optimize the use of antimicrobials."
+},
+{
+"p": 21,
+"x": 54,
+"y": 87.1,
+"s": "Please select one rating for each question that most closely matches the country situation."
+},
+{
+"p": 21,
+"x": 86,
+"y": 136.3,
+"s": "3.15 Optimizing antimicrobial use in hospitals"
+},
+{
+"p": 21,
+"x": 91,
+"y": 161.5,
+"s": "No/weak national policies for appropriate antimicrobial use including availability, quality, and disposal of"
+},
+{
+"p": 21,
+"x": 55,
+"y": 167.6,
+"s": "O A"
+},
+{
+"p": 21,
+"x": 91,
+"y": 175.0,
+"s": "antimicrobials."
+},
+{
+"p": 21,
+"x": 91,
+"y": 189.1,
+"s": "National policies promoting appropriate antimicrobial use/antimicrobial stewardship activities developed"
+},
+{
+"p": 21,
+"x": 55,
+"y": 195.5,
+"s": "O B"
+},
+{
+"p": 21,
+"x": 91,
+"y": 202.6,
+"s": "for the community and health care settings."
+},
+{
+"p": 21,
+"x": 91,
+"y": 216.5,
+"s": "National guidelines for appropriate use of antimicrobials are available and antimicrobial stewardship"
+},
+{
+"p": 21,
+"x": 55,
+"y": 222.6,
+"s": "O C"
+},
+{
+"p": 21,
+"x": 91,
+"y": 229.9,
+"s": "programmes are being implemented in some healthcare facilities."
+},
+{
+"p": 21,
+"x": 91,
+"y": 243.9,
+"s": "National guidelines for appropriate use of antimicrobials are available and antimicrobial stewardship"
+},
+{
+"p": 21,
+"x": 55,
+"y": 256.7,
+"s": "O D programmes are being implemented in most health care facilities nationwide. Monitoring and surveillance"
+},
+{
+"p": 21,
+"x": 91,
+"y": 270.8,
+"s": "results are used to inform action and to update treatment guidelines and essential medicines lists."
+},
+{
+"p": 21,
+"x": 91,
+"y": 284.7,
+"s": "National guidelines on optimizing antibiotic use are implemented for all major syndromes and data on use"
+},
+{
+"p": 21,
+"x": 55,
+"y": 290.8,
+"s": "O ¦ E"
+},
+{
+"p": 21,
+"x": 91,
+"y": 298.1,
+"s": "is systematically fed back to prescribers."
+},
+{
+"p": 21,
+"x": 54,
+"y": 325.0,
+"s": "† Broad or overarching directives administered by relevant government authorities, such as medicines registration requirements or national"
+},
+{
+"p": 21,
+"x": 54,
+"y": 336.0,
+"s": "essential medicines lists."
+},
+{
+"p": 21,
+"x": 54,
+"y": 348.9,
+"s": "‡ Practical guidance on the prevention, diagnosis, severity scoring, epidemiology and/or treatment of infectious diseases, such as prescribing,"
+},
+{
+"p": 21,
+"x": 54,
+"y": 359.9,
+"s": "clinical practice or treatment guidelines."
+},
+{
+"p": 21,
+"x": 54,
+"y": 372.6,
+"s": "§ Data on antimicrobial resistance, use and impact of antimicrobial stewardship activities."
+},
+{
+"p": 21,
+"x": 86,
+"y": 422.0,
+"s": "3.16 Optimizing antimicrobial use in primary care"
+},
+{
+"p": 21,
+"x": 55,
+"y": 446.6,
+"s": "O A No national policies or guidelines to optimize antimicrobial use in primary care in place."
+},
+{
+"p": 21,
+"x": 91,
+"y": 461.4,
+"s": "Basic national policies and /or treatment guidelines to optimize antimicrobial use in primary care are being"
+},
+{
+"p": 21,
+"x": 55,
+"y": 467.7,
+"s": "O B"
+},
+{
+"p": 21,
+"x": 91,
+"y": 474.8,
+"s": "developed but have not yet been implemented and /or disseminated."
+},
+{
+"p": 21,
+"x": 91,
+"y": 488.7,
+"s": "National policies and treatment guidelines (no older than 5 years and integrating AWaRe and stewardship"
+},
+{
+"p": 21,
+"x": 55,
+"y": 501.5,
+"s": "O C ¦ principles) to optimize antimicrobial use in primary care, covering at least respiratory and urinary tract"
+},
+{
+"p": 21,
+"x": 91,
+"y": 515.6,
+"s": "infections, are officially adopted and disseminated to primary care providers."
+},
+{
+"p": 21,
+"x": 91,
+"y": 529.5,
+"s": "National policies and treatment guidelines (no older than 5 years and integrating AWaRe and stewardship"
+},
+{
+"p": 21,
+"x": 55,
+"y": 542.3,
+"s": "O D principles) to optimize antimicrobial use in primary care covering a comprehensive list of infections"
+},
+{
+"p": 21,
+"x": 91,
+"y": 556.4,
+"s": "encountered in primary care officially adopted and disseminated to all primary care providers."
+},
+{
+"p": 21,
+"x": 91,
+"y": 570.3,
+"s": "Comprehensive national policies and treatment guidelines to optimize antimicrobial use in primary care are"
+},
+{
+"p": 21,
+"x": 55,
+"y": 576.4,
+"s": "O ¦ E"
+},
+{
+"p": 21,
+"x": 91,
+"y": 583.6,
+"s": "fully implemented, with systems in place for continuous quality improvement based on data."
+},
+{
+"p": 21,
+"x": 55,
+"y": 611.0,
+"s": "Treatment guidelines provide clinical advice on how to diagnose, treat and prevent specific infections in patients while national"
+},
+{
+"p": 21,
+"x": 48,
+"y": 623.2,
+"s": "policies refer to a more general framework for optimizing antimicrobial use at the population level including regulation,"
+},
+{
+"p": 21,
+"x": 48,
+"y": 635.5,
+"s": "education, research etc."
+},
+{
+"p": 21,
+"x": 53,
+"y": 647.6,
+"s": "The availability of legislation / regulations regarding over-the-counter use of antimicrobials should not be considered here"
+},
+{
+"p": 22,
+"x": 86,
+"y": 95.2,
+"s": "3.17 Adoption of “AWaRe” classification of antibiotics {fn:22} in the National Essential Medicines List"
+},
+{
+"p": 22,
+"x": 55,
+"y": 119.8,
+"s": "O A Country has no knowledge or information about the AWaRe classification of antibiotics."
+},
+{
+"p": 22,
+"x": 55,
+"y": 134.0,
+"s": "O B ¦ Country has knowledge about the AWaRe classification of antibiotics but has not yet adopted it."
+},
+{
+"p": 22,
+"x": 55,
+"y": 147.8,
+"s": "O C ¦ Country has adopted the AWaRe classification of antibiotics in their National Essential Medicines List."
+},
+{
+"p": 22,
+"x": 91,
+"y": 162.4,
+"s": "Country has adopted the AWaRe classification of antibiotics in their National Essential Medicines List and is"
+},
+{
+"p": 22,
+"x": 55,
+"y": 168.5,
+"s": "O D"
+},
+{
+"p": 22,
+"x": 91,
+"y": 175.8,
+"s": "monitoring its antibiotic use and reporting it according to the AWaRe classification."
+},
+{
+"p": 22,
+"x": 91,
+"y": 189.7,
+"s": "Country has adopted the AWaRe classification of antibiotics in their National Essential Medicines List, is"
+},
+{
+"p": 22,
+"x": 55,
+"y": 202.6,
+"s": "O ¦ E ¦ monitoring its antibiotic use and reporting it according to the AWaRe classification and has incorporated"
+},
+{
+"p": 22,
+"x": 91,
+"y": 216.5,
+"s": "AWaRe into its antimicrobial stewardship strategies (e.g. treatment guidelines)."
+},
+{
+"p": 22,
+"x": 56,
+"y": 245.4,
+"s": "If you wish to provide additional information on either the adoption of the AWaRe classification or your country’s"
+},
+{
+"p": 22,
+"x": 56,
+"y": 258.9,
+"s": "antibiotic stewardship strategies for human health, please insert here:"
+},
+{
+"p": 22,
+"x": 43,
+"y": 297.4,
+"s": "If you wish to share a copy of the National Essential Medicines List that includes the AWaRe classification of"
+},
+{
+"p": 22,
+"x": 43,
+"y": 310.9,
+"s": "antibiotics, please upload here……………………………………"
+},
+{
+"p": 22,
+"x": 43,
+"y": 324.3,
+"s": "If you wish to share a link to the National Essential Medicines List that includes the AWaRe classification of"
+},
+{
+"p": 22,
+"x": 43,
+"y": 337.6,
+"s": "antibiotics, please insert here………………………………………"
+},
+{
+"p": 22,
+"x": 43,
+"y": 351.1,
+"s": "Or, if you wish to share via email, please send to tracss@who.int."
+},
+{
+"p": 23,
+"x": 108,
+"y": 106.8,
+"s": "Section IV: Questions specific to the Animal Health sector"
+},
+{
+"p": 23,
+"x": 46,
+"y": 140.7,
+"s": "Country progress on Strategic Objective 1: Improve awareness and understanding of AMR through effective"
+},
+{
+"p": 23,
+"x": 43,
+"y": 154.1,
+"s": "communication, education and training. Please select one rating that most closely matches the country"
+},
+{
+"p": 23,
+"x": 43,
+"y": 167.0,
+"s": "situation."
+},
+{
+"p": 23,
+"x": 75,
+"y": 227.4,
+"s": "4.1 Training and professional education on AMR and AMU in the veterinary sector {fn:23} *"
+},
+{
+"p": 23,
+"x": 90,
+"y": 241.6,
+"s": "No training of veterinary related professionals (veterinarians, veterinary paraprofessionals, and Community"
+},
+{
+"p": 23,
+"x": 49,
+"y": 247.8,
+"s": "O ¦ A"
+},
+{
+"p": 23,
+"x": 90,
+"y": 255.0,
+"s": "Animal Health Workers (CAHW)) related to AMR."
+},
+{
+"p": 23,
+"x": 49,
+"y": 269.4,
+"s": "O ¦ B ¦ Ad hoc AMR and AMU training courses available for veterinary related professionals."
+},
+{
+"p": 23,
+"x": 90,
+"y": 284.9,
+"s": "AMR and prudent use of antimicrobial agents are covered in core curricula for graduating veterinarians and"
+},
+{
+"p": 23,
+"x": 49,
+"y": 291.1,
+"s": "O ¦ C"
+},
+{
+"p": 23,
+"x": 90,
+"y": 298.4,
+"s": "for veterinary paraprofessionals in some educational institutions."
+},
+{
+"p": 23,
+"x": 86,
+"y": 312.5,
+"s": "Continuing professional training on antimicrobial resistance and antimicrobial use is available nationwide for"
+},
+{
+"p": 23,
+"x": 49,
+"y": 318.7,
+"s": "O ¦ D"
+},
+{
+"p": 23,
+"x": 86,
+"y": 326.0,
+"s": "veterinary related professionals."
+},
+{
+"p": 23,
+"x": 90,
+"y": 340.1,
+"s": "AMR and AMU are systematically and formally incorporated in curricula for graduating veterinarians and"
+},
+{
+"p": 23,
+"x": 49,
+"y": 346.3,
+"s": "O ¦ E"
+},
+{
+"p": 23,
+"x": 90,
+"y": 353.6,
+"s": "veterinary paraprofessionals and continuing professional training is a formal requirement."
+},
+{
+"p": 23,
+"x": 76,
+"y": 410.4,
+"s": "4.2 Training and professional education on AMR in the aquatic animal health sector {fn:24} *"
+},
+{
+"p": 23,
+"x": 93,
+"y": 436.9,
+"s": "No training of aquatic animal health professionals related to AMR."
+},
+{
+"p": 23,
+"x": 51,
+"y": 440.7,
+"s": "O ¦ A"
+},
+{
+"p": 23,
+"x": 51,
+"y": 459.5,
+"s": "O ¦ B ¦ Ad hoc AMR training courses available for aquatic animal health professionals."
+},
+{
+"p": 23,
+"x": 93,
+"y": 474.7,
+"s": "AMR and prudent use of antimicrobial agents are covered in core curricula for graduating aquatic animal"
+},
+{
+"p": 23,
+"x": 51,
+"y": 483.6,
+"s": "O ¦ C ¦ health professionals in some educational institutions."
+},
+{
+"p": 23,
+"x": 93,
+"y": 505.8,
+"s": "Continuing professional training on antimicrobial resistance and antimicrobial use is available nationwide for"
+},
+{
+"p": 23,
+"x": 51,
+"y": 511.5,
+"s": "O ¦ D"
+},
+{
+"p": 23,
+"x": 93,
+"y": 517.9,
+"s": "aquatic animal health professionals."
+},
+{
+"p": 23,
+"x": 93,
+"y": 530.5,
+"s": "AMR is systematically and formally incorporated in curricula for aquatic animal health professionals and"
+},
+{
+"p": 23,
+"x": 51,
+"y": 536.3,
+"s": "O ¦ E"
+},
+{
+"p": 23,
+"x": 93,
+"y": 542.7,
+"s": "continuing professional training is a formal requirement."
+},
+{
+"p": 23,
+"x": 77,
+"y": 602.7,
+"s": "4.3 Progress with strengthening veterinary services"
+},
+{
+"p": 23,
+"x": 49,
+"y": 617.2,
+"s": "O ¦ A ¦ No systematic approach at national level to strengthening Veterinary Services."
+},
+{
+"p": 23,
+"x": 91,
+"y": 632.0,
+"s": "Veterinary services assessed and plans developed to improve capacity, through a structured approach such"
+},
+{
+"p": 23,
+"x": 49,
+"y": 637.6,
+"s": "O ¦ B"
+},
+{
+"p": 23,
+"x": 86,
+"y": 644.1,
+"s": "as WOAH Performance of Veterinary Services (PVS) Evaluation and PVS Gap Analysis missions."
+},
+{
+"p": 23,
+"x": 49,
+"y": 658.0,
+"s": "O ¦ C ¦ Implementation of plan to strengthen capacity gaps in Veterinary Services underway."
+},
+{
+"p": 24,
+"x": 91,
+"y": 61.8,
+"s": "Monitoring of Veterinary Services performance carried out regularly, e.g. through PVS Evaluation Follow Up"
+},
+{
+"p": 24,
+"x": 49,
+"y": 68.0,
+"s": "O ¦ D"
+},
+{
+"p": 24,
+"x": 86,
+"y": 75.2,
+"s": "missions."
+},
+{
+"p": 24,
+"x": 90,
+"y": 89.4,
+"s": "Documented evidence of strong capacity in compliance with WOAH standards on the quality of Veterinary"
+},
+{
+"p": 24,
+"x": 49,
+"y": 95.6,
+"s": "O ¦ E ¦ {fn:25}"
+},
+{
+"p": 24,
+"x": 90,
+"y": 102.9,
+"s": "Services ."
+},
+{
+"p": 24,
+"x": 77,
+"y": 163.7,
+"s": "4.4 Progress with strengthening aquatic animal health services"
+},
+{
+"p": 24,
+"x": 49,
+"y": 178.2,
+"s": "O ¦ A ¦ No systematic approach at national level to strengthening aquatic animal health services."
+},
+{
+"p": 24,
+"x": 90,
+"y": 193.7,
+"s": "Aquatic animal health services assessed, and plans developed to improve capacity, through a structured"
+},
+{
+"p": 24,
+"x": 49,
+"y": 206.6,
+"s": "O ¦ B ¦ approach such as Evaluation of Performance of Aquatic Animal Health Services (PVS Evaluation (Aquatic)) {fn:26}"
+},
+{
+"p": 24,
+"x": 90,
+"y": 220.6,
+"s": "and PVS Gap Analysis (Aquatic) missions."
+},
+{
+"p": 24,
+"x": 49,
+"y": 234.9,
+"s": "O ¦ C ¦ Implementation of plan to strengthen capacity gaps in aquatic animal health services underway."
+},
+{
+"p": 24,
+"x": 86,
+"y": 250.5,
+"s": "Monitoring of aquatic animal health services performance carried out regularly, e.g. through PVS Evaluation"
+},
+{
+"p": 24,
+"x": 49,
+"y": 256.7,
+"s": "O ¦ D"
+},
+{
+"p": 24,
+"x": 86,
+"y": 263.9,
+"s": "Follow Up (Aquatic) missions."
+},
+{
+"p": 24,
+"x": 90,
+"y": 278.1,
+"s": "Documented evidence of strong capacity in compliance with WOAH standards on the quality of aquatic"
+},
+{
+"p": 24,
+"x": 49,
+"y": 284.3,
+"s": "O ¦ E ¦ {fn:27}"
+},
+{
+"p": 24,
+"x": 90,
+"y": 291.5,
+"s": "animal health services ."
+},
+{
+"p": 24,
+"x": 43,
+"y": 320.2,
+"s": "Country progress on Strategic Objective 2: Strengthen the knowledge and evidence base through surveillance and"
+},
+{
+"p": 24,
+"x": 43,
+"y": 333.6,
+"s": "research."
+},
+{
+"p": 24,
+"x": 43,
+"y": 347.2,
+"s": "Please select one rating for each question that most closely matches the country situation."
+},
+{
+"p": 24,
+"x": 49,
+"y": 406.6,
+"s": "4.5 National monitoring system for antimicrobials intended to be used in animals (terrestrial and aquatic)"
+},
+{
+"p": 24,
+"x": 84,
+"y": 417.8,
+"s": "(sales/use)"
+},
+{
+"p": 24,
+"x": 49,
+"y": 456.9,
+"s": "4.5 a Do you have a national plan or system in place for monitoring sales/use ¦ Yes, terrestrial animals only"
+},
+{
+"p": 24,
+"x": 436,
+"y": 466.4,
+"s": "Yes, aquatic animals only"
+},
+{
+"p": 24,
+"x": 49,
+"y": 470.4,
+"s": "of antimicrobials in animals?"
+},
+{
+"p": 24,
+"x": 436,
+"y": 477.5,
+"s": "Yes, both aquatic and terrestrial"
+},
+{
+"p": 24,
+"x": 436,
+"y": 488.8,
+"s": "No"
+},
+{
+"p": 24,
+"x": 49,
+"y": 502.1,
+"s": "4.5 b: Do you submit AMU data to the WOAH Database on Antimicrobial ¦ Yes"
+},
+{
+"p": 24,
+"x": 214,
+"y": 511.7,
+"s": "{fn:28} ¦ No"
+},
+{
+"p": 24,
+"x": 49,
+"y": 515.6,
+"s": "agents intended for use in animals?"
+},
+{
+"p": 24,
+"x": 436,
+"y": 522.9,
+"s": "don’t know"
+},
+{
+"p": 24,
+"x": 43,
+"y": 563.1,
+"s": "If yes to question 4.5. b, then answer 4.6."
+},
+{
+"p": 25,
+"x": 56,
+"y": 120.4,
+"s": "4.6 WOAH Reporting Options for the antimicrobial use database"
+},
+{
+"p": 25,
+"x": 91,
+"y": 143.8,
+"s": "WOAH Reporting Option: Baseline information"
+},
+{
+"p": 25,
+"x": 51,
+"y": 149.2,
+"s": "O ¦ A"
+},
+{
+"p": 25,
+"x": 91,
+"y": 155.1,
+"s": "On a regular basis, only baseline information is reported to the WOAH"
+},
+{
+"p": 25,
+"x": 91,
+"y": 166.7,
+"s": "WOAH Reporting option 1"
+},
+{
+"p": 25,
+"x": 51,
+"y": 177.8,
+"s": "O ¦ B ¦ On a regular basis, data is collected and reported to the WOAH on the overall amount sold for use/used in"
+},
+{
+"p": 25,
+"x": 91,
+"y": 189.1,
+"s": "animals by antimicrobial class, with the possibility to separate by type of use."
+},
+{
+"p": 25,
+"x": 91,
+"y": 200.8,
+"s": "WOAH Reporting option 2"
+},
+{
+"p": 25,
+"x": 51,
+"y": 212.0,
+"s": "O ¦ C ¦ On a regular basis, data is collected and reported to the WOAH on the overall amount sold for use/used in"
+},
+{
+"p": 25,
+"x": 91,
+"y": 223.1,
+"s": "animals by antimicrobial class, with the possibility to separate by type of use and animal group."
+},
+{
+"p": 25,
+"x": 91,
+"y": 234.9,
+"s": "WOAH Reporting option 3"
+},
+{
+"p": 25,
+"x": 91,
+"y": 246.0,
+"s": "On a regular basis, data is collected and reported to the WOAH on the overall amount sold for use/used in"
+},
+{
+"p": 25,
+"x": 51,
+"y": 251.6,
+"s": "O ¦ D"
+},
+{
+"p": 25,
+"x": 91,
+"y": 257.2,
+"s": "animals by antimicrobial class, with the possibility to separate by type of use, animal group and route of"
+},
+{
+"p": 25,
+"x": 91,
+"y": 268.4,
+"s": "administration."
+},
+{
+"p": 25,
+"x": 91,
+"y": 280.0,
+"s": "Data on antimicrobials used under veterinary supervision in animals are available for individual animal"
+},
+{
+"p": 25,
+"x": 51,
+"y": 285.7,
+"s": "O ¦ E"
+},
+{
+"p": 25,
+"x": 91,
+"y": 291.3,
+"s": "species."
+},
+{
+"p": 25,
+"x": 82,
+"y": 339.2,
+"s": "4.7 National surveillance system for antimicrobial resistance (AMR) in live terrestrial"
+},
+{
+"p": 25,
+"x": 74,
+"y": 350.3,
+"s": "animals"
+},
+{
+"p": 25,
+"x": 50,
+"y": 373.7,
+"s": "O ¦ There are no local or national strategies/plans for generating AMR surveillance data from"
+},
+{
+"p": 25,
+"x": 100,
+"y": 379.5,
+"s": "A"
+},
+{
+"p": 25,
+"x": 149,
+"y": 385.1,
+"s": "animals for an AMR surveillance system."
+},
+{
+"p": 25,
+"x": 50,
+"y": 397.3,
+"s": "O ¦ National plan for AMR surveillance in place but laboratory and epidemiology capacities for"
+},
+{
+"p": 25,
+"x": 100,
+"y": 404.9,
+"s": "B"
+},
+{
+"p": 25,
+"x": 149,
+"y": 411.8,
+"s": "generating, analysing and reporting data are lacking."
+},
+{
+"p": 25,
+"x": 50,
+"y": 424.0,
+"s": "O ¦ Some AMR data is collected at local levels, but a nationally standardized approach is not used."
+},
+{
+"p": 25,
+"x": 100,
+"y": 432.1,
+"s": "C"
+},
+{
+"p": 25,
+"x": 149,
+"y": 439.1,
+"s": "National coordination and/or quality management is lacking."
+},
+{
+"p": 25,
+"x": 50,
+"y": 452.1,
+"s": "O ¦ Priority pathogenic/ commensal bacterial species have been identified for surveillance."
+},
+{
+"p": 25,
+"x": 99,
+"y": 461.0,
+"s": "D"
+},
+{
+"p": 25,
+"x": 149,
+"y": 466.5,
+"s": "Data systematically collected and reported on levels of resistance in at least one of those"
+},
+{
+"p": 25,
+"x": 72,
+"y": 473.1,
+"s": "(if selected D,"
+},
+{
+"p": 25,
+"x": 149,
+"y": 479.9,
+"s": "bacterial species, involving a laboratory that follows quality management processes e.g."
+},
+{
+"p": 25,
+"x": 70,
+"y": 485.2,
+"s": "move to 4.7.1)"
+},
+{
+"p": 25,
+"x": 149,
+"y": 493.4,
+"s": "proficiency testing."
+},
+{
+"p": 25,
+"x": 50,
+"y": 505.6,
+"s": "O ¦ National system of AMR surveillance established for priority animal pathogens, zoonotic and"
+},
+{
+"p": 25,
+"x": 100,
+"y": 511.4,
+"s": "E"
+},
+{
+"p": 25,
+"x": 149,
+"y": 517.0,
+"s": "commensal bacterial isolates which follows quality assurance processes in line with"
+},
+{
+"p": 25,
+"x": 73,
+"y": 522.7,
+"s": "(if selected E,"
+},
+{
+"p": 25,
+"x": 149,
+"y": 528.2,
+"s": "intergovernmental standards. Laboratories that report for AMR surveillance follow quality"
+},
+{
+"p": 25,
+"x": 70,
+"y": 533.8,
+"s": "move to 4.7.1)"
+},
+{
+"p": 25,
+"x": 149,
+"y": 539.5,
+"s": "assurance processes."
+},
+{
+"p": 25,
+"x": 43,
+"y": 568.3,
+"s": "Please answer this next question only if you have selected either D or E to 4.7 (check all that apply)"
+},
+{
+"p": 25,
+"x": 77,
+"y": 614.9,
+"s": "4.7.1 AMR surveillance is routinely undertaken in live terrestrial animals for the following categories:"
+},
+{
+"p": 25,
+"x": 50,
+"y": 639.2,
+"s": "O ¦ Terrestrial animal isolates linked to animal disease."
+},
+{
+"p": 25,
+"x": 50,
+"y": 653.0,
+"s": "O ¦ Zoonotic pathogenic bacteria (e.g. Salmonella spp. in terrestrial animals)"
+},
+{
+"p": 25,
+"x": 51,
+"y": 666.3,
+"s": "O ¦ Commensal isolates (e.g. E. coli for terrestrial animals)"
+},
+{
+"p": 25,
+"x": 70,
+"y": 678.7,
+"s": "Specific resistance phenotypes (e.g. ESBL producing indicator E. coli obtained from healthy animals in key food"
+},
+{
+"p": 25,
+"x": 50,
+"y": 684.6,
+"s": "O"
+},
+{
+"p": 25,
+"x": 70,
+"y": 689.9,
+"s": "producing species). Please specify below"
+},
+{
+"p": 25,
+"x": 70,
+"y": 701.6,
+"s": "If specific resistance phenotype is checked then, please specify,"
+},
+{
+"p": 25,
+"x": 50,
+"y": 713.0,
+"s": "O"
+},
+{
+"p": 25,
+"x": 70,
+"y": 724.1,
+"s": "…………………….."
+},
+{
+"p": 26,
+"x": 85,
+"y": 105.7,
+"s": "4.8 National surveillance system for antimicrobial resistance (AMR) in aquatic animals"
+},
+{
+"p": 26,
+"x": 50,
+"y": 129.1,
+"s": "O ¦ There are no local or national strategies/plans for generating AMR surveillance data from aquatic"
+},
+{
+"p": 26,
+"x": 100,
+"y": 135.0,
+"s": "A"
+},
+{
+"p": 26,
+"x": 149,
+"y": 140.3,
+"s": "animals for an AMR surveillance system."
+},
+{
+"p": 26,
+"x": 50,
+"y": 152.9,
+"s": "O ¦ National plan for AMR surveillance in place but laboratory and epidemiology capacities for generating,"
+},
+{
+"p": 26,
+"x": 100,
+"y": 159.3,
+"s": "B"
+},
+{
+"p": 26,
+"x": 149,
+"y": 164.9,
+"s": "analysing and reporting data are lacking."
+},
+{
+"p": 26,
+"x": 50,
+"y": 177.0,
+"s": "O ¦ Some AMR data is collected at local levels, but a nationally standardized approach is not used. National"
+},
+{
+"p": 26,
+"x": 100,
+"y": 183.9,
+"s": "C"
+},
+{
+"p": 26,
+"x": 149,
+"y": 189.8,
+"s": "coordination and/or quality management is lacking."
+},
+{
+"p": 26,
+"x": 50,
+"y": 202.7,
+"s": "O ¦ D ¦ Priority pathogenic/ commensal bacterial species have been identified for surveillance. Data"
+},
+{
+"p": 26,
+"x": 72,
+"y": 215.2,
+"s": "(if selected D, ¦ systematically collected and reported on levels of resistance in at least one of those bacterial"
+},
+{
+"p": 26,
+"x": 70,
+"y": 227.3,
+"s": "move to 4.8.1) ¦ species, involving a laboratory that follows quality management processes e.g. proficiency testing."
+},
+{
+"p": 26,
+"x": 50,
+"y": 239.0,
+"s": "O ¦ E ¦ National system of AMR surveillance established for priority animal pathogens, zoonotic and"
+},
+{
+"p": 26,
+"x": 73,
+"y": 250.6,
+"s": "(if selected E, ¦ commensal bacterial isolates which follows quality assurance processes in line with intergovernmental"
+},
+{
+"p": 26,
+"x": 70,
+"y": 261.8,
+"s": "move to 4.8.1) ¦ standards. Laboratories that report for AMR surveillance follow quality assurance processes."
+},
+{
+"p": 26,
+"x": 43,
+"y": 299.9,
+"s": "Please answer this next question only if you have selected either D or E to 4.8 (check all that apply)"
+},
+{
+"p": 26,
+"x": 85,
+"y": 358.4,
+"s": "4.8.1 AMR surveillance is routinely undertaken in live aquatic animals for the following categories:"
+},
+{
+"p": 26,
+"x": 51,
+"y": 382.3,
+"s": "O ¦ Aquatic animal isolates linked to animal disease (e.g. Aeromonas spp.)."
+},
+{
+"p": 26,
+"x": 51,
+"y": 396.3,
+"s": "O ¦ Zoonotic pathogenic bacteria (e.g. Vibrio parahaemolyticus)"
+},
+{
+"p": 26,
+"x": 51,
+"y": 409.6,
+"s": "O ¦ Commensal isolates (e.g. non-pathogenic Aeromonas hydrophila)"
+},
+{
+"p": 26,
+"x": 70,
+"y": 422.2,
+"s": "Specific resistance phenotypes. Please specify:"
+},
+{
+"p": 26,
+"x": 51,
+"y": 427.8,
+"s": "O"
+},
+{
+"p": 26,
+"x": 70,
+"y": 433.4,
+"s": "………………………….."
+},
+{
+"p": 26,
+"x": 43,
+"y": 461.0,
+"s": "Country progress on Strategic Objective 3: Reduce the incidence of infection through effective sanitation, hygiene,"
+},
+{
+"p": 26,
+"x": 43,
+"y": 474.4,
+"s": "and infection prevention measures."
+},
+{
+"p": 26,
+"x": 97,
+"y": 524.7,
+"s": "4.9 Biosecurity {fn:29,30} and good animal husbandry practices {fn:31,32} to reduce the use of antimicrobials and"
+},
+{
+"p": 26,
+"x": 74,
+"y": 536.0,
+"s": "minimize development and transmission of AMR in terrestrial animal production"
+},
+{
+"p": 26,
+"x": 46,
+"y": 560.6,
+"s": "O ¦ A ¦ No systematic efforts to improve good animal husbandry and biosecurity practices."
+},
+{
+"p": 26,
+"x": 46,
+"y": 574.5,
+"s": "O ¦ B ¦ Some activities in place to develop and promote good animal husbandry and biosecurity practices."
+},
+{
+"p": 27,
+"x": 91,
+"y": 61.6,
+"s": "National plan to ensure good animal husbandry and biosecurity practices developed in line with"
+},
+{
+"p": 27,
+"x": 46,
+"y": 68.0,
+"s": "O ¦ C"
+},
+{
+"p": 27,
+"x": 91,
+"y": 75.0,
+"s": "international standards (e.g. WOAH Terrestrial Codes, Codex Alimentarius)."
+},
+{
+"p": 27,
+"x": 91,
+"y": 89.7,
+"s": "National plan to ensure good animal husbandry and biosecurity practices implemented at local farm"
+},
+{
+"p": 27,
+"x": 46,
+"y": 95.8,
+"s": "O ¦ D"
+},
+{
+"p": 27,
+"x": 91,
+"y": 103.0,
+"s": "and food production level."
+},
+{
+"p": 27,
+"x": 46,
+"y": 118.4,
+"s": "O ¦ E ¦ Implementation of the nation-wide plan is monitored periodically."
+},
+{
+"p": 27,
+"x": 90,
+"y": 171.5,
+"s": "4.10 Biosecurity {fn:33} and good animal husbandry practices to reduce the use of antimicrobials and"
+},
+{
+"p": 27,
+"x": 74,
+"y": 182.8,
+"s": "minimize development and transmission of AMR in aquatic animal production"
+},
+{
+"p": 27,
+"x": 46,
+"y": 207.5,
+"s": "O ¦ A ¦ No systematic efforts to improve good animal husbandry and biosecurity practices."
+},
+{
+"p": 27,
+"x": 46,
+"y": 221.4,
+"s": "O ¦ B ¦ Some activities in place to develop and promote good animal husbandry and biosecurity practices."
+},
+{
+"p": 27,
+"x": 91,
+"y": 235.8,
+"s": "National plan agreed to ensure good animal husbandry and biosecurity practices in line with"
+},
+{
+"p": 27,
+"x": 46,
+"y": 248.8,
+"s": "O ¦ C ¦ international standards (e.g. WOAH Aquatic Code, Codex Alimentarius). Nationally agreed guidance for"
+},
+{
+"p": 27,
+"x": 91,
+"y": 262.7,
+"s": "good practices developed, adapted for implementation at local farm and food production level."
+},
+{
+"p": 27,
+"x": 91,
+"y": 276.6,
+"s": "Nationwide implementation of plan to ensure good animal husbandry and biosecurity practices. and"
+},
+{
+"p": 27,
+"x": 46,
+"y": 282.9,
+"s": "O ¦ D"
+},
+{
+"p": 27,
+"x": 91,
+"y": 290.1,
+"s": "national guidance published and disseminated."
+},
+{
+"p": 27,
+"x": 46,
+"y": 305.5,
+"s": "O ¦ E ¦ Implementation of the nation-wide plan is monitored periodically."
+},
+{
+"p": 27,
+"x": 43,
+"y": 336.3,
+"s": "Country progress on Strategic Objective 4: Optimize the use of antimicrobials."
+},
+{
+"p": 27,
+"x": 43,
+"y": 362.2,
+"s": "Please select one rating for each question that most closely matches the country situation."
+},
+{
+"p": 27,
+"x": 77,
+"y": 411.4,
+"s": "4.11 Optimizing antimicrobial use in terrestrial animal health"
+},
+{
+"p": 27,
+"x": 91,
+"y": 435.1,
+"s": "No national policy or legislation regarding the quality, safety and efficacy of antimicrobial products"
+},
+{
+"p": 27,
+"x": 49,
+"y": 446.0,
+"s": "O ¦ A (veterinary medicines and medicated feed containing antimicrobials), and their distribution, sale or"
+},
+{
+"p": 27,
+"x": 91,
+"y": 457.5,
+"s": "use."
+},
+{
+"p": 27,
+"x": 91,
+"y": 469.1,
+"s": "National legislation covers some aspects of national manufacture, import, marketing authorization,"
+},
+{
+"p": 27,
+"x": 49,
+"y": 475.6,
+"s": "O ¦ B"
+},
+{
+"p": 27,
+"x": 91,
+"y": 480.4,
+"s": "control of safety, quality and efficacy and distribution of antimicrobial products."
+},
+{
+"p": 27,
+"x": 91,
+"y": 493.6,
+"s": "National legislation covers all aspects of national manufacture, import, marketing authorization,"
+},
+{
+"p": 27,
+"x": 49,
+"y": 499.8,
+"s": "O ¦ C"
+},
+{
+"p": 27,
+"x": 91,
+"y": 504.9,
+"s": "control of safety, quality and efficacy and distribution of antimicrobial products."
+},
+{
+"p": 27,
+"x": 91,
+"y": 518.2,
+"s": "The national regulatory framework {fn:34} for antimicrobial products incorporates all the elements"
+},
+{
+"p": 27,
+"x": 91,
+"y": 529.4,
+"s": "included in the related international standards on responsible and prudent use of antimicrobials"
+},
+{
+"p": 27,
+"x": 49,
+"y": 535.0,
+"s": "O ¦ D"
+},
+{
+"p": 27,
+"x": 91,
+"y": 540.5,
+"s": "(e.g. WOAH Terrestrial Animal Health Codes, Codex Alimentarius) according to animal species"
+},
+{
+"p": 27,
+"x": 91,
+"y": 551.8,
+"s": "and/or production sector. {fn:35}"
+},
+{
+"p": 27,
+"x": 49,
+"y": 564.6,
+"s": "O ¦ E ¦ Enforcement processes and control are in place to ensure compliance with legislation."
+},
+{
+"p": 28,
+"x": 76,
+"y": 83.4,
+"s": "4.12 Optimizing antimicrobial use in aquatic animal health"
+},
+{
+"p": 28,
+"x": 91,
+"y": 107.1,
+"s": "No national policy or legislation regarding the quality, safety and efficacy of antimicrobial products"
+},
+{
+"p": 28,
+"x": 49,
+"y": 118.2,
+"s": "O ¦ A (veterinary medicines and medicated feed containing antimicrobials), and their distribution, sale or"
+},
+{
+"p": 28,
+"x": 91,
+"y": 129.5,
+"s": "use."
+},
+{
+"p": 28,
+"x": 91,
+"y": 141.1,
+"s": "National legislation covers some aspects of national manufacture, import, marketing authorization,"
+},
+{
+"p": 28,
+"x": 49,
+"y": 147.9,
+"s": "O ¦ B"
+},
+{
+"p": 28,
+"x": 91,
+"y": 152.4,
+"s": "control of safety, quality and efficacy and distribution of antimicrobial products."
+},
+{
+"p": 28,
+"x": 91,
+"y": 165.6,
+"s": "National legislation covers all aspects of national manufacture, import, marketing authorization,"
+},
+{
+"p": 28,
+"x": 49,
+"y": 172.3,
+"s": "O ¦ C"
+},
+{
+"p": 28,
+"x": 91,
+"y": 176.9,
+"s": "control of safety, quality and efficacy and distribution of antimicrobial products."
+},
+{
+"p": 28,
+"x": 91,
+"y": 190.2,
+"s": "The national regulatory framework {fn:36} for antimicrobial products incorporates all the elements"
+},
+{
+"p": 28,
+"x": 91,
+"y": 201.4,
+"s": "included in the related international standards on responsible and prudent use of antimicrobials {fn:37}"
+},
+{
+"p": 28,
+"x": 49,
+"y": 207.3,
+"s": "O ¦ D"
+},
+{
+"p": 28,
+"x": 91,
+"y": 212.5,
+"s": "(e.g. WOAH Aquatic Animal Health Code, Codex Alimentarius) according to animal species and/or"
+},
+{
+"p": 28,
+"x": 91,
+"y": 223.8,
+"s": "production sector."
+},
+{
+"p": 28,
+"x": 49,
+"y": 237.0,
+"s": "O ¦ E ¦ Enforcement processes and control are in place to ensure compliance with legislation."
+},
+{
+"p": 28,
+"x": 102,
+"y": 293.4,
+"s": "4.13 Legislations to monitor and address substandard and falsified antimicrobials for animals"
+},
+{
+"p": 28,
+"x": 49,
+"y": 317.3,
+"s": "O ¦ A No legislation to monitor and address substandard and falsified antimicrobials for animals in place."
+},
+{
+"p": 28,
+"x": 91,
+"y": 329.7,
+"s": "Legislation is under development or drafted but not yet approved."
+},
+{
+"p": 28,
+"x": 49,
+"y": 333.3,
+"s": "O ¦ B"
+},
+{
+"p": 28,
+"x": 91,
+"y": 348.4,
+"s": "Legislation has been developed and approved, but not implemented for sale, recall, storage and"
+},
+{
+"p": 28,
+"x": 49,
+"y": 354.6,
+"s": "O ¦ C"
+},
+{
+"p": 28,
+"x": 91,
+"y": 359.6,
+"s": "custody, destruction, and disposal."
+},
+{
+"p": 28,
+"x": 91,
+"y": 372.9,
+"s": "Legislation is being implemented, and the sale, recall, storage and custody, destruction and disposal"
+},
+{
+"p": 28,
+"x": 49,
+"y": 384.0,
+"s": "O ¦ D of sub-standard and falsified antimicrobials are being regulated with some monitoring of progress"
+},
+{
+"p": 28,
+"x": 91,
+"y": 395.3,
+"s": "and outcomes."
+},
+{
+"p": 28,
+"x": 91,
+"y": 407.0,
+"s": "Fully implemented legislation with regular monitoring and demonstrated presence of high quality"
+},
+{
+"p": 28,
+"x": 49,
+"y": 418.2,
+"s": "O ¦ E ¦ of antimicrobials and evidence of reduction of sub-standard or falsified antimicrobials in the"
+},
+{
+"p": 28,
+"x": 91,
+"y": 429.4,
+"s": "country."
+},
+{
+"p": 28,
+"x": 102,
+"y": 481.9,
+"s": "4.14 Does your country have a defined vaccination strategy(ies), with an implementation plan,"
+},
+{
+"p": 28,
+"x": 49,
+"y": 493.1,
+"s": "against any of the WOAH-defined priority animal diseases for which vaccines can reduce antimicrobial use"
+},
+{
+"p": 28,
+"x": 49,
+"y": 504.3,
+"s": "(AMU)? Select the level that most closely matches your country’s situation? {fn:38}"
+},
+{
+"p": 28,
+"x": 49,
+"y": 528.4,
+"s": "O ¦ A No vaccination strategy has been defined/ developed."
+},
+{
+"p": 28,
+"x": 91,
+"y": 540.5,
+"s": "Vaccination strategy(ies) is under development or drafted but has not yet been approved."
+},
+{
+"p": 28,
+"x": 49,
+"y": 547.1,
+"s": "O ¦ B"
+},
+{
+"p": 28,
+"x": 91,
+"y": 565.0,
+"s": "The vaccination strategy(ies) was approved with an implementation plan but has not yet been"
+},
+{
+"p": 28,
+"x": 49,
+"y": 571.8,
+"s": "O ¦ C"
+},
+{
+"p": 28,
+"x": 91,
+"y": 576.2,
+"s": "funded or rolled out."
+},
+{
+"p": 28,
+"x": 91,
+"y": 589.5,
+"s": "Vaccination strategy(ies) is being implemented with some monitoring of progress and outcomes."
+},
+{
+"p": 28,
+"x": 49,
+"y": 595.3,
+"s": "O ¦ D"
+},
+{
+"p": 28,
+"x": 91,
+"y": 612.2,
+"s": "Fully implemented vaccination strategy (ies) with funding secured, regular monitoring, and"
+},
+{
+"p": 28,
+"x": 49,
+"y": 618.0,
+"s": "O ¦ E"
+},
+{
+"p": 28,
+"x": 91,
+"y": 623.4,
+"s": "demonstrated reductions in AMU."
+},
+{
+"p": 29,
+"x": 102,
+"y": 83.4,
+"s": "4.15 Antimicrobial stewardship programme in the animal health sector"
+},
+{
+"p": 29,
+"x": 49,
+"y": 107.2,
+"s": "O ¦ A No national stewardship programme in the animal health sector exists."
+},
+{
+"p": 29,
+"x": 91,
+"y": 119.5,
+"s": "National stewardship programme exists, but only in pilot projects."
+},
+{
+"p": 29,
+"x": 49,
+"y": 126.0,
+"s": "O ¦ B"
+},
+{
+"p": 29,
+"x": 91,
+"y": 144.0,
+"s": "Nationwide implementation of stewardship programme exists but limited to priority animal health"
+},
+{
+"p": 29,
+"x": 49,
+"y": 150.2,
+"s": "O ¦ C"
+},
+{
+"p": 29,
+"x": 91,
+"y": 155.3,
+"s": "sectors (e.g. poultry, cattle, pets)."
+},
+{
+"p": 29,
+"x": 91,
+"y": 168.6,
+"s": "Nationwide implementation of National stewardship programme (all relevant terrestrial and"
+},
+{
+"p": 29,
+"x": 49,
+"y": 174.1,
+"s": "O ¦ D"
+},
+{
+"p": 29,
+"x": 91,
+"y": 179.8,
+"s": "aquatic animals) with national guidance published and disseminated."
+},
+{
+"p": 29,
+"x": 91,
+"y": 191.4,
+"s": "Nationwide implementation, of National stewardship programme (all relevant terrestrial and"
+},
+{
+"p": 29,
+"x": 49,
+"y": 197.0,
+"s": "O ¦ E"
+},
+{
+"p": 29,
+"x": 91,
+"y": 202.7,
+"s": "aquatic animals) exists with periodic monitoring systems in place."
+},
+{
+"p": 30,
+"x": 181,
+"y": 82.0,
+"s": "Section V: Questions specific to the food and agriculture sectors"
+},
+{
+"p": 30,
+"x": 43,
+"y": 122.3,
+"s": "Country progress on Strategic Objective 1: Improve awareness and understanding of AMR through effective"
+},
+{
+"p": 30,
+"x": 43,
+"y": 135.7,
+"s": "communication, education, and training."
+},
+{
+"p": 30,
+"x": 43,
+"y": 149.3,
+"s": "Please select one rating for each question that most closely matches the country situation."
+},
+{
+"p": 30,
+"x": 175,
+"y": 198.1,
+"s": "5.1 Training and professional education on AMR provided to the agriculture (animal"
+},
+{
+"p": 30,
+"x": 138,
+"y": 209.3,
+"s": "and plant), food production, food safety and the environment sectors*"
+},
+{
+"p": 30,
+"x": 91,
+"y": 233.1,
+"s": "No training provision on AMR for key stakeholders, e.g. agricultural extension workers, farmers, food safety"
+},
+{
+"p": 30,
+"x": 51,
+"y": 238.4,
+"s": "O ¦ A"
+},
+{
+"p": 30,
+"x": 91,
+"y": 244.2,
+"s": "officers, food and feed processors and retailers, environmental specialists."
+},
+{
+"p": 30,
+"x": 51,
+"y": 256.1,
+"s": "O ¦ B ¦ Tailored ad hoc AMR training courses available for at least two groups of key stakeholders."
+},
+{
+"p": 30,
+"x": 51,
+"y": 269.3,
+"s": "O ¦ C ¦ Tailored ad hoc AMR training courses are available for all or the majority of key stakeholders."
+},
+{
+"p": 30,
+"x": 91,
+"y": 283.9,
+"s": "Tailored AMR training courses are routinely available nationwide for all key stakeholders and completion"
+},
+{
+"p": 30,
+"x": 51,
+"y": 290.2,
+"s": "O ¦ D"
+},
+{
+"p": 30,
+"x": 91,
+"y": 297.3,
+"s": "of training is a formal requirement for at least two groups of key stakeholders."
+},
+{
+"p": 30,
+"x": 91,
+"y": 310.5,
+"s": "Tailored AMR training courses are routinely available nationwide and completion of training is a formal"
+},
+{
+"p": 30,
+"x": 51,
+"y": 316.3,
+"s": "O ¦ E"
+},
+{
+"p": 30,
+"x": 91,
+"y": 322.6,
+"s": "requirement for all key stakeholders."
+},
+{
+"p": 30,
+"x": 43,
+"y": 347.8,
+"s": "If you wish to add additional comments on training/professional education for specific sectors"
+},
+{
+"p": 30,
+"x": 43,
+"y": 361.2,
+"s": "(agriculture, food production, food safety, environment), please insert here:"
+},
+{
+"p": 30,
+"x": 43,
+"y": 374.7,
+"s": "……."
+},
+{
+"p": 30,
+"x": 43,
+"y": 400.0,
+"s": "Country progress on Strategic Objective 2: Strengthen the knowledge and evidence base through surveillance and"
+},
+{
+"p": 30,
+"x": 43,
+"y": 413.4,
+"s": "research."
+},
+{
+"p": 30,
+"x": 43,
+"y": 427.0,
+"s": "Please select one rating for each question that most closely matches the country situation."
+},
+{
+"p": 30,
+"x": 82,
+"y": 474.3,
+"s": "5.2 National monitoring system for antimicrobial-pesticide use in plant production including bactericides"
+},
+{
+"p": 30,
+"x": 84,
+"y": 485.6,
+"s": "and fungicides"
+},
+{
+"p": 30,
+"x": 71,
+"y": 509.2,
+"s": "No national plan or system for monitoring use of pesticides including antimicrobial pesticides such as"
+},
+{
+"p": 30,
+"x": 50,
+"y": 514.6,
+"s": "O ¦ {fn:39}"
+},
+{
+"p": 30,
+"x": 71,
+"y": 520.5,
+"s": "bactericides and fungicides ."
+},
+{
+"p": 30,
+"x": 71,
+"y": 532.1,
+"s": "National plan or system under development for monitoring amount of pesticides used including antimicrobial"
+},
+{
+"p": 30,
+"x": 50,
+"y": 537.5,
+"s": "O"
+},
+{
+"p": 30,
+"x": 71,
+"y": 543.3,
+"s": "pesticides applied such as bactericides and fungicides."
+},
+{
+"p": 30,
+"x": 71,
+"y": 555.8,
+"s": "National plan or system in place to collect data {fn:40} and report on the amount of pesticides sold/used nationally,"
+},
+{
+"p": 30,
+"x": 50,
+"y": 561.6,
+"s": "O"
+},
+{
+"p": 30,
+"x": 71,
+"y": 567.9,
+"s": "including antimicrobial pesticides such as bactericides and fungicides."
+},
+{
+"p": 30,
+"x": 43,
+"y": 590.8,
+"s": "If you have additional comments, please insert here"
+},
+{
+"p": 30,
+"x": 43,
+"y": 602.0,
+"s": "………………………."
+},
+{
+"p": 31,
+"x": 145,
+"y": 82.3,
+"s": "5.3 National surveillance system for antimicrobial resistance (AMR) in food (terrestrial and"
+},
+{
+"p": 31,
+"x": 118,
+"y": 93.5,
+"s": "aquatic animal and plant origin)"
+},
+{
+"p": 31,
+"x": 51,
+"y": 104.9,
+"s": "O ¦ A ¦ No national plan for an AMR surveillance system."
+},
+{
+"p": 31,
+"x": 51,
+"y": 120.3,
+"s": "O ¦ B ¦ National plan for AMR surveillance in place but capacity (including laboratory and"
+},
+{
+"p": 31,
+"x": 163,
+"y": 131.9,
+"s": "reporting) is lacking."
+},
+{
+"p": 31,
+"x": 51,
+"y": 143.4,
+"s": "O ¦ C ¦ Some AMR data is collected - but a standardized approach is not used. National"
+},
+{
+"p": 31,
+"x": 163,
+"y": 158.5,
+"s": "coordination and/or quality management is lacking."
+},
+{
+"p": 31,
+"x": 51,
+"y": 171.5,
+"s": "O ¦ D ¦ Priority food borne pathogenic/ indicator bacterial species have been identified for"
+},
+{
+"p": 31,
+"x": 72,
+"y": 183.9,
+"s": "[If selected move ¦ surveillance. Data systematically collected and reported on levels of resistance in at"
+},
+{
+"p": 31,
+"x": 92,
+"y": 196.0,
+"s": "to 5.3.1] ¦ least one of those bacterial species, involving a laboratory that follows quality"
+},
+{
+"p": 31,
+"x": 163,
+"y": 212.7,
+"s": "management processes e.g. proficiency testing."
+},
+{
+"p": 31,
+"x": 51,
+"y": 224.9,
+"s": "O ¦ E ¦ National system of AMR surveillance established for priority foodborne pathogens and/or"
+},
+{
+"p": 31,
+"x": 72,
+"y": 236.4,
+"s": "[If selected move ¦ relevant indicator bacteria which follows quality assurance processes in line with"
+},
+{
+"p": 31,
+"x": 92,
+"y": 247.6,
+"s": "to 5.3.1] ¦ intergovernmental standards. Laboratories that report for AMR surveillance follow quality"
+},
+{
+"p": 31,
+"x": 163,
+"y": 258.8,
+"s": "assurance processes."
+},
+{
+"p": 31,
+"x": 43,
+"y": 283.1,
+"s": "Please answer this next question only if you have selected either D or E to 5.3"
+},
+{
+"p": 31,
+"x": 155,
+"y": 330.1,
+"s": "5.3.1 AMR surveillance is systematically undertaken in food (terrestrial and aquatic animal"
+},
+{
+"p": 31,
+"x": 115,
+"y": 341.2,
+"s": "and plant origin) in the following categories:"
+},
+{
+"p": 31,
+"x": 287,
+"y": 353.0,
+"s": "Terrestrial animal origin:"
+},
+{
+"p": 31,
+"x": 301,
+"y": 364.1,
+"s": "yes"
+},
+{
+"p": 31,
+"x": 301,
+"y": 375.4,
+"s": "no"
+},
+{
+"p": 31,
+"x": 287,
+"y": 397.7,
+"s": "Aquatic animal origin:"
+},
+{
+"p": 31,
+"x": 90,
+"y": 409.0,
+"s": "Food borne pathogenic bacteria (e.g. ¦ yes"
+},
+{
+"p": 31,
+"x": 60,
+"y": 420.2,
+"s": "A ¦ Salmonella spp., Campylobacter spp., ¦ no"
+},
+{
+"p": 31,
+"x": 90,
+"y": 431.4,
+"s": "Vibrio spp.)"
+},
+{
+"p": 31,
+"x": 287,
+"y": 453.8,
+"s": "Plant origin:"
+},
+{
+"p": 31,
+"x": 301,
+"y": 464.9,
+"s": "yes"
+},
+{
+"p": 31,
+"x": 301,
+"y": 476.2,
+"s": "no"
+},
+{
+"p": 31,
+"x": 287,
+"y": 499.0,
+"s": "Terrestrial animal origin:"
+},
+{
+"p": 31,
+"x": 301,
+"y": 510.3,
+"s": "yes"
+},
+{
+"p": 31,
+"x": 301,
+"y": 521.5,
+"s": "no"
+},
+{
+"p": 31,
+"x": 287,
+"y": 543.9,
+"s": "Aquatic animal origin:"
+},
+{
+"p": 31,
+"x": 301,
+"y": 555.1,
+"s": "yes"
+},
+{
+"p": 31,
+"x": 90,
+"y": 560.7,
+"s": "Indicator bacteria (e.g. E.coli,"
+},
+{
+"p": 31,
+"x": 60,
+"y": 566.2,
+"s": "B ¦ no"
+},
+{
+"p": 31,
+"x": 90,
+"y": 571.9,
+"s": "Enterococcus spp.)"
+},
+{
+"p": 31,
+"x": 287,
+"y": 599.8,
+"s": "Plant origin:"
+},
+{
+"p": 31,
+"x": 301,
+"y": 611.1,
+"s": "yes"
+},
+{
+"p": 31,
+"x": 301,
+"y": 622.3,
+"s": "no"
+},
+{
+"p": 32,
+"x": 138,
+"y": 79.3,
+"s": "5.4 National AMR Laboratory network in animal health and food safety sectors+"
+},
+{
+"p": 32,
+"x": 47,
+"y": 90.7,
+"s": "+includes laboratories that process samples from food producing terrestrial and aquatic animals and from food; countries which also have"
+},
+{
+"p": 32,
+"x": 47,
+"y": 101.8,
+"s": "a national programme for AMR surveillance in plant health and/or the environment should include these laboratories too."
+},
+{
+"p": 32,
+"x": 49,
+"y": 124.1,
+"s": "a) Effective integration of laboratories in the AMR surveillance in the animal health and food safety sectors"
+},
+{
+"p": 32,
+"x": 49,
+"y": 138.0,
+"s": "O ¦ A ¦ Information not available."
+},
+{
+"p": 32,
+"x": 97,
+"y": 151.9,
+"s": "Laboratories perform antimicrobial susceptibility testing (AST) for own purposes and are not included in"
+},
+{
+"p": 32,
+"x": 49,
+"y": 158.7,
+"s": "O ¦ B"
+},
+{
+"p": 32,
+"x": 97,
+"y": 165.4,
+"s": "the national AMR surveillance system."
+},
+{
+"p": 32,
+"x": 49,
+"y": 179.3,
+"s": "O ¦ C ¦ Some laboratories performing AST are integrated in the national AMR surveillance system."
+},
+{
+"p": 32,
+"x": 97,
+"y": 193.2,
+"s": "All laboratories performing AST are integrated in the AMR surveillance system but the role should be"
+},
+{
+"p": 32,
+"x": 49,
+"y": 199.9,
+"s": "O ¦ D"
+},
+{
+"p": 32,
+"x": 97,
+"y": 206.7,
+"s": "better formalized and the network better developed."
+},
+{
+"p": 32,
+"x": 97,
+"y": 220.6,
+"s": "All laboratories performing AST are integrated in the national AMR surveillance system, have a clear"
+},
+{
+"p": 32,
+"x": 49,
+"y": 227.3,
+"s": "O ¦ E"
+},
+{
+"p": 32,
+"x": 97,
+"y": 234.0,
+"s": "position, and are linked to a national network coordinated by a National Reference Laboratory."
+},
+{
+"p": 32,
+"x": 49,
+"y": 260.7,
+"s": "b) Level of the standardization and harmonization of procedures among laboratories included in the AMR"
+},
+{
+"p": 32,
+"x": 49,
+"y": 274.1,
+"s": "surveillance system in the animal health and food safety sectors"
+},
+{
+"p": 32,
+"x": 49,
+"y": 288.1,
+"s": "O ¦ A ¦ Information not available."
+},
+{
+"p": 32,
+"x": 97,
+"y": 302.0,
+"s": "No standardized national AST guidelines are in place or less than 30% laboratories follow the same AST"
+},
+{
+"p": 32,
+"x": 49,
+"y": 308.7,
+"s": "O ¦ B"
+},
+{
+"p": 32,
+"x": 97,
+"y": 315.4,
+"s": "guidelines."
+},
+{
+"p": 32,
+"x": 49,
+"y": 329.3,
+"s": "O ¦ C ¦ Between 30% to 79% of laboratories follow the same AST guidelines."
+},
+{
+"p": 32,
+"x": 49,
+"y": 343.2,
+"s": "O ¦ D ¦ Between 80% and < 100% of laboratories use the same AST guidelines."
+},
+{
+"p": 32,
+"x": 49,
+"y": 357.2,
+"s": "O ¦ E ¦ 100% of laboratories use the same AST guidelines."
+},
+{
+"p": 32,
+"x": 49,
+"y": 383.8,
+"s": "c) Relevance of diagnostic (bacteriology) techniques used by laboratories included in the AMR surveillance system"
+},
+{
+"p": 32,
+"x": 49,
+"y": 397.2,
+"s": "in the animal health and food safety sectors"
+},
+{
+"p": 32,
+"x": 49,
+"y": 411.2,
+"s": "O ¦ A ¦ Information not available."
+},
+{
+"p": 32,
+"x": 97,
+"y": 425.1,
+"s": "AST, bacterial isolation and identification protocols are not relevant considering the national AMR"
+},
+{
+"p": 32,
+"x": 49,
+"y": 431.8,
+"s": "O ¦ B"
+},
+{
+"p": 32,
+"x": 97,
+"y": 438.6,
+"s": "surveillance objectives."
+},
+{
+"p": 32,
+"x": 97,
+"y": 452.5,
+"s": "Major modifications in the AST, bacterial isolation and identification protocols used are required to"
+},
+{
+"p": 32,
+"x": 49,
+"y": 459.2,
+"s": "O ¦ C"
+},
+{
+"p": 32,
+"x": 97,
+"y": 465.9,
+"s": "improve their adaptation to national AMR surveillance objectives."
+},
+{
+"p": 32,
+"x": 97,
+"y": 479.8,
+"s": "Minor modifications in the AST, bacterial isolation and identification protocols used would improve their"
+},
+{
+"p": 32,
+"x": 49,
+"y": 486.6,
+"s": "O ¦ D"
+},
+{
+"p": 32,
+"x": 97,
+"y": 493.3,
+"s": "adaptation to the national AMR surveillance objectives."
+},
+{
+"p": 32,
+"x": 97,
+"y": 507.2,
+"s": "AST, bacterial isolation and identification protocols are perfectly suited to the national AMR surveillance"
+},
+{
+"p": 32,
+"x": 49,
+"y": 513.9,
+"s": "O ¦ E"
+},
+{
+"p": 32,
+"x": 97,
+"y": 520.6,
+"s": "objectives."
+},
+{
+"p": 32,
+"x": 49,
+"y": 547.3,
+"s": "d) Technical level of data management of the laboratory network in the AMR surveillance system in the animal"
+},
+{
+"p": 32,
+"x": 49,
+"y": 560.7,
+"s": "health and food safety sectors"
+},
+{
+"p": 32,
+"x": 50,
+"y": 574.1,
+"s": "O ¦ A ¦ Information not available."
+},
+{
+"p": 32,
+"x": 97,
+"y": 588.5,
+"s": "AST data are handled manually, or AST data management is not computerized in all laboratories of the"
+},
+{
+"p": 32,
+"x": 50,
+"y": 601.4,
+"s": "O ¦ B ¦ network and/or there are problems in the recording of the samples and their traceability along the"
+},
+{
+"p": 32,
+"x": 97,
+"y": 615.3,
+"s": "analysis chain."
+},
+{
+"p": 32,
+"x": 97,
+"y": 629.4,
+"s": "Most laboratories of the network use computers to manage part of their data but important"
+},
+{
+"p": 32,
+"x": 50,
+"y": 635.5,
+"s": "O ¦ C"
+},
+{
+"p": 32,
+"x": 97,
+"y": 642.7,
+"s": "improvements in the system are required."
+},
+{
+"p": 32,
+"x": 97,
+"y": 656.6,
+"s": "Some minor improvements are required in some laboratories of the network to improve the"
+},
+{
+"p": 32,
+"x": 50,
+"y": 669.5,
+"s": "O ¦ D ¦ computerized management of AMR laboratory data (sample input procedures, sample storage"
+},
+{
+"p": 32,
+"x": 97,
+"y": 683.5,
+"s": "information, computerized transmission of data, etc.…)."
+},
+{
+"p": 32,
+"x": 97,
+"y": 697.4,
+"s": "All laboratories use ongoing optimal data management (e.g. samples and test results are identified using"
+},
+{
+"p": 32,
+"x": 50,
+"y": 710.3,
+"s": "O ¦ E ¦ a complete computerized management system covering each step in the analysis chain, including the"
+},
+{
+"p": 32,
+"x": 97,
+"y": 724.3,
+"s": "storage of epidemiological information, data validation protocol and the computerized transmission of"
+},
+{
+"p": 33,
+"x": 97,
+"y": 61.6,
+"s": "results, conforming perfectly to the requirements of the national AMR surveillance system)."
+},
+{
+"p": 33,
+"x": 154,
+"y": 120.3,
+"s": "National monitoring and surveillance system for AMR in animals and food {fn:41}"
+},
+{
+"p": 33,
+"x": 54,
+"y": 145.5,
+"s": "5.5 Country has a national plan or system in place for AMR monitoring and surveillance in animals and food?"
+},
+{
+"p": 33,
+"x": 54,
+"y": 158.9,
+"s": "Please select all that apply"
+},
+{
+"p": 33,
+"x": 54,
+"y": 172.7,
+"s": "O Yes, for healthy terrestrial animals"
+},
+{
+"p": 33,
+"x": 54,
+"y": 188.4,
+"s": "O Yes, for diseased terrestrial animals"
+},
+{
+"p": 33,
+"x": 54,
+"y": 208.8,
+"s": "O Yes, for healthy aquatic animals"
+},
+{
+"p": 33,
+"x": 54,
+"y": 232.3,
+"s": "O Yes, for diseased aquatic animals"
+},
+{
+"p": 33,
+"x": 54,
+"y": 255.9,
+"s": "O Yes, for food (animal or plant origin)"
+},
+{
+"p": 33,
+"x": 54,
+"y": 279.5,
+"s": "O No"
+},
+{
+"p": 33,
+"x": 156,
+"y": 332.1,
+"s": "5.6 Do you submit AMR data in animals and food to FAO InFARM system? {fn:42}"
+},
+{
+"p": 33,
+"x": 54,
+"y": 363.8,
+"s": "O"
+},
+{
+"p": 33,
+"x": 73,
+"y": 370.5,
+"s": "Yes"
+},
+{
+"p": 33,
+"x": 54,
+"y": 391.0,
+"s": "O"
+},
+{
+"p": 33,
+"x": 73,
+"y": 397.7,
+"s": "No"
+},
+{
+"p": 33,
+"x": 43,
+"y": 421.1,
+"s": "If Yes to 5.6, please respond to question 5.6.a below"
+},
+{
+"p": 33,
+"x": 175,
+"y": 467.6,
+"s": "5.6.a Reporting Options for information and AMR data in the FAO InFARM system {fn:43}"
+},
+{
+"p": 33,
+"x": 91,
+"y": 492.7,
+"s": "Only information on status of implementation of AMR surveillance activities in animals and food through"
+},
+{
+"p": 33,
+"x": 54,
+"y": 499.1,
+"s": "O ¦ A"
+},
+{
+"p": 33,
+"x": 91,
+"y": 506.1,
+"s": "the InFARM surveillance questionnaire is submitted."
+},
+{
+"p": 33,
+"x": 91,
+"y": 520.0,
+"s": "Information on status of implementation of AMR surveillance activities in animals and food through the"
+},
+{
+"p": 33,
+"x": 54,
+"y": 533.2,
+"s": "O ¦ B InFARM surveillance questionnaire, and AMR data - in only one surveillance programme as per the"
+},
+{
+"p": 33,
+"x": 91,
+"y": 546.9,
+"s": "InFARMframework is submitted."
+},
+{
+"p": 34,
+"x": 93,
+"y": 61.6,
+"s": "Information on status of implementation of AMR surveillance activities in animals and food through the"
+},
+{
+"p": 34,
+"x": 54,
+"y": 74.7,
+"s": "O ¦ C ¦ InFARM surveillance questionnaire, and AMR data - in two or more surveillance programmes as per the"
+},
+{
+"p": 34,
+"x": 91,
+"y": 88.5,
+"s": "InFARM framework is submitted."
+},
+{
+"p": 34,
+"x": 94,
+"y": 102.4,
+"s": "Information on status of implementation of AMR surveillance activities in animals and food through the"
+},
+{
+"p": 34,
+"x": 54,
+"y": 115.4,
+"s": "O ¦ D InFARM surveillance questionnaire, and AMR data in - three or more surveillance programmes as per the"
+},
+{
+"p": 34,
+"x": 91,
+"y": 129.3,
+"s": "InFARM framework is submitted, covering the entire food chain (from primary production to consumption)."
+},
+{
+"p": 34,
+"x": 120,
+"y": 187.8,
+"s": "5.7 Does the country undergo assessment of AMR surveillance systems and laboratory networks in"
+},
+{
+"p": 34,
+"x": 80,
+"y": 199.1,
+"s": "food and agriculture sectors"
+},
+{
+"p": 34,
+"x": 54,
+"y": 224.0,
+"s": "O ¦ A No capacity assessments have been done for AMR laboratories and national surveillance systems."
+},
+{
+"p": 34,
+"x": 91,
+"y": 238.2,
+"s": "Yes, but only in laboratories processing samples from some sectors (terrestrial or aquatic animals or food"
+},
+{
+"p": 34,
+"x": 54,
+"y": 244.7,
+"s": "O ¦ B ¦ {fn:44}"
+},
+{
+"p": 34,
+"x": 91,
+"y": 251.7,
+"s": "safety) (i.e. no assessment of coordinated surveillance system capacities)."
+},
+{
+"p": 34,
+"x": 94,
+"y": 265.6,
+"s": "Yes, for the laboratories processing samples and for the coordinated functions of the surveillance system in"
+},
+{
+"p": 34,
+"x": 54,
+"y": 272.4,
+"s": "O ¦ C"
+},
+{
+"p": 34,
+"x": 91,
+"y": 279.1,
+"s": "some specific sectors (terrestrial or aquatic animals, plant health or food safety)"
+},
+{
+"p": 34,
+"x": 91,
+"y": 293.8,
+"s": "Yes, for both the laboratory networks and the coordinated functions of the surveillance system including all"
+},
+{
+"p": 34,
+"x": 91,
+"y": 307.2,
+"s": "food and agriculture sectors (terrestrial and aquatic animal health, plant health, public health and food"
+},
+{
+"p": 34,
+"x": 54,
+"y": 313.6,
+"s": "O ¦ D"
+},
+{
+"p": 34,
+"x": 91,
+"y": 320.7,
+"s": "safety) using systematic methods such as FAO-Assessment Tool for Laboratories and AMR Surveillance"
+},
+{
+"p": 34,
+"x": 91,
+"y": 334.1,
+"s": "Systems (ATLASS) {fn:45}"
+},
+{
+"p": 34,
+"x": 43,
+"y": 359.2,
+"s": "Country progress on Strategic Objective 3: Reduce the incidence of infection through effective sanitation, hygiene"
+},
+{
+"p": 34,
+"x": 43,
+"y": 372.6,
+"s": "and infection prevention measures."
+},
+{
+"p": 34,
+"x": 54,
+"y": 387.7,
+"s": "Please select one rating for each question that most closely matches the country situation."
+},
+{
+"p": 34,
+"x": 90,
+"y": 446.5,
+"s": "5.8 Good manufacturing and hygiene practices to reduce the development and transmission of AMR in"
+},
+{
+"p": 34,
+"x": 80,
+"y": 457.8,
+"s": "food processing"
+},
+{
+"p": 34,
+"x": 54,
+"y": 482.6,
+"s": "O ¦ A No systematic efforts to improve good manufacturing (GMP) and hygiene practices (GHP)."
+},
+{
+"p": 34,
+"x": 54,
+"y": 496.5,
+"s": "O ¦ B Some activities in place to develop and promote good manufacturing (GMP) and hygiene practices (GHP)."
+},
+{
+"p": 34,
+"x": 94,
+"y": 510.8,
+"s": "National plan agreed to ensure good manufacturing (GMP) and hygiene practices (GHP) in line with"
+},
+{
+"p": 34,
+"x": 54,
+"y": 523.8,
+"s": "O ¦ C ¦ international standards (e.g. Codex Alimentarius). Nationally agreed guidance for good practices developed"
+},
+{
+"p": 34,
+"x": 91,
+"y": 537.7,
+"s": "and adapted for implementation according to local food processing approaches."
+},
+{
+"p": 34,
+"x": 91,
+"y": 551.6,
+"s": "Nationwide implementation of plan to ensure good manufacturing (GMP) and hygiene practices (GHP) and"
+},
+{
+"p": 34,
+"x": 54,
+"y": 557.9,
+"s": "O ¦ D"
+},
+{
+"p": 34,
+"x": 91,
+"y": 565.0,
+"s": "national guidance published and disseminated."
+},
+{
+"p": 34,
+"x": 91,
+"y": 579.0,
+"s": "Implementation of the nation-wide plan is monitored periodically."
+},
+{
+"p": 34,
+"x": 54,
+"y": 583.4,
+"s": "O ¦ E"
+},
+{
+"p": 35,
+"x": 77,
+"y": 80.2,
+"s": "5.9 Has your country developed and implemented specific policies or measures to monitor and reduce the"
+},
+{
+"p": 35,
+"x": 49,
+"y": 94.2,
+"s": "release of antimicrobial-resistant bacteria, genes, and residues into the environment from food and agricultural"
+},
+{
+"p": 35,
+"x": 49,
+"y": 108.4,
+"s": "activities? For example, such measures might include improved manure management, wastewater treatment, or"
+},
+{
+"p": 35,
+"x": 49,
+"y": 122.4,
+"s": "reduced antimicrobial use in plant and animal production."
+},
+{
+"p": 35,
+"x": 53,
+"y": 149.5,
+"s": "O ¦ A ¦ No policies or measures to monitor and reduce the release of antimicrobial-resistant bacteria, genes,"
+},
+{
+"p": 35,
+"x": 101,
+"y": 163.7,
+"s": "and residues into the environment from food and agricultural activities developed."
+},
+{
+"p": 35,
+"x": 53,
+"y": 178.7,
+"s": "O ¦ B ¦ Policies or measures to monitor and reduce the release of antimicrobial-resistant bacteria, genes, and"
+},
+{
+"p": 35,
+"x": 101,
+"y": 192.9,
+"s": "residues into the environment from food and agricultural activities in development."
+},
+{
+"p": 35,
+"x": 53,
+"y": 208.0,
+"s": "O ¦ C ¦ Policies or measures to monitor and reduce the release of antimicrobial-resistant bacteria, genes, and"
+},
+{
+"p": 35,
+"x": 101,
+"y": 222.0,
+"s": "residues into the environment from food and agricultural activities in place."
+},
+{
+"p": 35,
+"x": 53,
+"y": 237.1,
+"s": "O ¦ D ¦ Policies or measures to monitor and reduce the release of antimicrobial-resistant bacteria, genes, and"
+},
+{
+"p": 35,
+"x": 101,
+"y": 251.2,
+"s": "residues into the environment from food and agricultural activities are being implemented."
+},
+{
+"p": 35,
+"x": 43,
+"y": 299.9,
+"s": "Country progress on Strategic Objective 4: Optimize the use of antimicrobials."
+},
+{
+"p": 35,
+"x": 54,
+"y": 325.9,
+"s": "Please select one rating for each question that most closely matches the country situation."
+},
+{
+"p": 35,
+"x": 76,
+"y": 368.1,
+"s": "5.10 Optimizing antimicrobial pesticide such as bactericides and fungicides use in plant production {fn:46}"
+},
+{
+"p": 35,
+"x": 53,
+"y": 395.1,
+"s": "O ¦ A ¦ No national policy or legislation regarding the quality, safety and efficacy of pesticides including"
+},
+{
+"p": 35,
+"x": 101,
+"y": 409.2,
+"s": "antimicrobial pesticides such as bactericides and fungicides and their distribution, sale or use."
+},
+{
+"p": 35,
+"x": 53,
+"y": 424.2,
+"s": "O ¦ B ¦ National legislation covers some aspects of national manufacture, import, marketing authorization,"
+},
+{
+"p": 35,
+"x": 101,
+"y": 438.4,
+"s": "control of safety, quality and efficacy and distribution of pesticides including antimicrobial pesticides"
+},
+{
+"p": 35,
+"x": 101,
+"y": 452.5,
+"s": "such as bactericides and fungicides."
+},
+{
+"p": 35,
+"x": 53,
+"y": 467.6,
+"s": "O ¦ C ¦ National legislation covers all aspects of national manufacture, import, marketing authorization, control"
+},
+{
+"p": 35,
+"x": 101,
+"y": 481.8,
+"s": "of safety, quality and efficacy and distribution of pesticides including antimicrobial pesticides such as"
+},
+{
+"p": 35,
+"x": 101,
+"y": 495.8,
+"s": "bactericides and fungicides."
+},
+{
+"p": 35,
+"x": 53,
+"y": 510.9,
+"s": "O ¦ D ¦ The national regulatory framework for antimicrobial pesticides such as bactericides and fungicides"
+},
+{
+"p": 35,
+"x": 101,
+"y": 525.1,
+"s": "incorporate all the elements in the related international standards on responsible and prudent use"
+},
+{
+"p": 35,
+"x": 101,
+"y": 539.1,
+"s": "according to plant type/species."
+},
+{
+"p": 35,
+"x": 53,
+"y": 554.2,
+"s": "O ¦ E ¦ Enforcement processes and control are in place to ensure compliance with legislation on use of"
+},
+{
+"p": 35,
+"x": 101,
+"y": 568.3,
+"s": "antimicrobial pesticides such as bactericides and fungicides."
+},
+{
+"p": 35,
+"x": 76,
+"y": 612.2,
+"s": "5.11 National regulation for the manufacture, distribution, and use of antimicrobials in plant health? {fn:47,48}"
+},
+{
+"p": 35,
+"x": 53,
+"y": 638.1,
+"s": "O ¦ A ¦ No national policy or legislation regarding the quality, safety and efficacy of antimicrobial pesticides and"
+},
+{
+"p": 35,
+"x": 101,
+"y": 653.4,
+"s": "their distribution, sale or use."
+},
+{
+"p": 36,
+"x": 53,
+"y": 60.0,
+"s": "O ¦ B ¦ National legislation covers some aspects of national manufacture, import, marketing authorization,"
+},
+{
+"p": 36,
+"x": 101,
+"y": 75.2,
+"s": "control of safety, quality and efficacy and distribution of antimicrobial pesticides."
+},
+{
+"p": 36,
+"x": 53,
+"y": 89.2,
+"s": "O ¦ C ¦ National legislation covers all aspects of national manufacture, import, marketing authorization, control"
+},
+{
+"p": 36,
+"x": 101,
+"y": 104.4,
+"s": "of safety, quality and efficacy and distribution of antimicrobial pesticides."
+},
+{
+"p": 36,
+"x": 53,
+"y": 118.4,
+"s": "O ¦ D ¦ The national regulatory framework for antimicrobial pesticides incorporates all the elements included"
+},
+{
+"p": 36,
+"x": 101,
+"y": 133.6,
+"s": "in the related international standards on safe, responsible, and prudent use of antimicrobials"
+},
+{
+"p": 36,
+"x": 101,
+"y": 147.7,
+"s": "(International Code of Conduct on Pesticide Management, International Plant Protection Convention)."
+},
+{
+"p": 36,
+"x": 53,
+"y": 161.8,
+"s": "O ¦ E ¦ Enforcement processes and control are in place to ensure compliance with legislation."
+},
+{
+"p": 36,
+"x": 43,
+"y": 176.2,
+"s": "+Including legislation, standards, guidelines and other regulatory instruments."
+},
+{
+"p": 37,
+"x": 72,
+"y": 88.1,
+"s": "Section VI: Questions specific to the environment"
+},
+{
+"p": 37,
+"x": 43,
+"y": 124.7,
+"s": "Country progress on Strategic Objective 1: Improve awareness and understanding of AMR through effective"
+},
+{
+"p": 37,
+"x": 43,
+"y": 138.1,
+"s": "communication, education and training."
+},
+{
+"p": 37,
+"x": 43,
+"y": 149.7,
+"s": "Please select one rating that most closely matches the country situation"
+},
+{
+"p": 37,
+"x": 82,
+"y": 207.4,
+"s": "6.1 Training and professional education on environmental dimensions of antimicrobial resistance (AMR)*"
+},
+{
+"p": 37,
+"x": 84,
+"y": 221.5,
+"s": "No training is available for professionals on environmental dimensions of AMR (e.g., environmental"
+},
+{
+"p": 37,
+"x": 47,
+"y": 227.8,
+"s": "O A"
+},
+{
+"p": 37,
+"x": 84,
+"y": 235.0,
+"s": "scientists, healthcare professionals, veterinarians)."
+},
+{
+"p": 37,
+"x": 84,
+"y": 249.1,
+"s": "Environmental dimensions of AMR training courses are being developed and available on an ad hoc basis for"
+},
+{
+"p": 37,
+"x": 47,
+"y": 255.3,
+"s": "O B"
+},
+{
+"p": 37,
+"x": 84,
+"y": 262.6,
+"s": "professionals."
+},
+{
+"p": 37,
+"x": 84,
+"y": 276.8,
+"s": "Environmental dimensions of AMR are included in the core curricula of some environmental science"
+},
+{
+"p": 37,
+"x": 47,
+"y": 289.7,
+"s": "O C ¦ programmes (e.g., microbiology, environmental engineering) or in other educational institutions (e.g.,"
+},
+{
+"p": 37,
+"x": 84,
+"y": 303.6,
+"s": "medical schools)."
+},
+{
+"p": 37,
+"x": 84,
+"y": 317.8,
+"s": "Continuing professional training on environmental dimensions of AMR is available nationwide for"
+},
+{
+"p": 37,
+"x": 47,
+"y": 324.0,
+"s": "O D"
+},
+{
+"p": 37,
+"x": 84,
+"y": 331.2,
+"s": "professionals."
+},
+{
+"p": 37,
+"x": 84,
+"y": 345.4,
+"s": "Environmental dimensions of AMR are systematically incorporated into core curricula for graduating"
+},
+{
+"p": 37,
+"x": 47,
+"y": 358.3,
+"s": "O E ¦ professionals, and continuing professional education on environmental dimensions of AMR is a formal"
+},
+{
+"p": 37,
+"x": 84,
+"y": 372.3,
+"s": "requirement."
+},
+{
+"p": 37,
+"x": 43,
+"y": 398.4,
+"s": "Country progress on Strategic Objective 2: Strengthen the knowledge and evidence base through surveillance and"
+},
+{
+"p": 37,
+"x": 43,
+"y": 411.8,
+"s": "research."
+},
+{
+"p": 37,
+"x": 43,
+"y": 423.4,
+"s": "Please select one rating for each question that most closely matches the country situation."
+},
+{
+"p": 37,
+"x": 88,
+"y": 480.9,
+"s": "6.2 National surveillance system for antimicrobial resistance (AMR) in the environment"
+},
+{
+"p": 37,
+"x": 84,
+"y": 495.1,
+"s": "No capacity to generate data on AMR in the environment and no systems for reporting on AMR in the"
+},
+{
+"p": 37,
+"x": 47,
+"y": 501.3,
+"s": "O A"
+},
+{
+"p": 37,
+"x": 84,
+"y": 508.5,
+"s": "environment (e.g., wastewater, solid waste, drinking water, rivers, soil, air)."
+},
+{
+"p": 37,
+"x": 47,
+"y": 523.0,
+"s": "O B ¦ Data on AMR in the environment is collected locally, but coordination and standardization are lacking."
+},
+{
+"p": 37,
+"x": 84,
+"y": 538.4,
+"s": "Data on AMR in the environment is collected nationally, but national coordination and standardization are"
+},
+{
+"p": 37,
+"x": 47,
+"y": 544.6,
+"s": "O C"
+},
+{
+"p": 37,
+"x": 84,
+"y": 551.8,
+"s": "lacking."
+},
+{
+"p": 37,
+"x": 84,
+"y": 566.1,
+"s": "A national surveillance system for AMR in the environment is in place, featuring standardized methods, an"
+},
+{
+"p": 37,
+"x": 47,
+"y": 578.9,
+"s": "O D ¦ established network of sampling sites, a national reference laboratory, and a coordinating center generating"
+},
+{
+"p": 37,
+"x": 84,
+"y": 592.9,
+"s": "reports on AMR in the environment."
+},
+{
+"p": 37,
+"x": 84,
+"y": 607.1,
+"s": "The national surveillance system for AMR in the environment integrates environmental AMR data with data"
+},
+{
+"p": 37,
+"x": 47,
+"y": 620.0,
+"s": "O E ¦ on antimicrobial residues in the environment, as well as antimicrobial use and AMR in humans, animals, and"
+},
+{
+"p": 37,
+"x": 84,
+"y": 633.9,
+"s": "plants."
+},
+{
+"p": 38,
+"x": 43,
+"y": 74.5,
+"s": "Country progress on Strategic Objective 3: Reduce the incidence of infection through effective sanitation, hygiene"
+},
+{
+"p": 38,
+"x": 43,
+"y": 88.0,
+"s": "and infection prevention measures."
+},
+{
+"p": 38,
+"x": 43,
+"y": 99.7,
+"s": "Please select one rating for each question that most closely matches the country situation."
+},
+{
+"p": 38,
+"x": 96,
+"y": 145.1,
+"s": "6.3 Initiatives (e.g., regulations, policies, and/or standards) for preventing and reducing the emergence"
+},
+{
+"p": 38,
+"x": 54,
+"y": 158.5,
+"s": "and spread of AMR and antimicrobial residues in wastewater and waste from key sectors, including the"
+},
+{
+"p": 38,
+"x": 54,
+"y": 172.0,
+"s": "pharmaceutical industry, healthcare facilities, animal production, plant production, and municipal/household"
+},
+{
+"p": 38,
+"x": 54,
+"y": 185.3,
+"s": "into the environment {fn:49}"
+},
+{
+"p": 38,
+"x": 98,
+"y": 199.6,
+"s": "No preventive and management initiatives."
+},
+{
+"p": 38,
+"x": 49,
+"y": 207.8,
+"s": "O ¦ A"
+},
+{
+"p": 38,
+"x": 98,
+"y": 231.4,
+"s": "Some ad hoc preventive and management initiatives exist in limited sectors but there is no national"
+},
+{
+"p": 38,
+"x": 49,
+"y": 244.3,
+"s": "O ¦ B ¦ coordination or systematic approach."
+},
+{
+"p": 38,
+"x": 98,
+"y": 272.4,
+"s": "National preventive and management initiatives have been developed for all sectors, but adoption is"
+},
+{
+"p": 38,
+"x": 49,
+"y": 278.7,
+"s": "O ¦ C"
+},
+{
+"p": 38,
+"x": 98,
+"y": 285.9,
+"s": "inconsistent."
+},
+{
+"p": 38,
+"x": 98,
+"y": 300.1,
+"s": "A coordinated national structure is in place for preventive and management initiatives for all sectors."
+},
+{
+"p": 38,
+"x": 49,
+"y": 306.3,
+"s": "O ¦ D"
+},
+{
+"p": 38,
+"x": 98,
+"y": 327.6,
+"s": "Comprehensive national preventive and management initiatives are systematically implemented across"
+},
+{
+"p": 38,
+"x": 49,
+"y": 340.6,
+"s": "O ¦ E ¦ all sectors."
+},
+{
+"p": 38,
+"x": 82,
+"y": 396.3,
+"s": "6.4 Country has preventive and management initiatives (e.g., regulations, policies, and/or standards) for"
+},
+{
+"p": 38,
+"x": 51,
+"y": 409.7,
+"s": "wastewater to prevent and reduce the discharge of AMR and antimicrobial residues into the environment."
+},
+{
+"p": 38,
+"x": 51,
+"y": 434.3,
+"s": "Please select all that apply."
+},
+{
+"p": 38,
+"x": 51,
+"y": 448.4,
+"s": "O Yes, for pharmaceutical industry"
+},
+{
+"p": 38,
+"x": 51,
+"y": 464.1,
+"s": "O Yes, for healthcare facilities"
+},
+{
+"p": 38,
+"x": 51,
+"y": 479.9,
+"s": "O Yes, for agriculture production"
+},
+{
+"p": 38,
+"x": 51,
+"y": 495.7,
+"s": "O Yes, for plant production"
+},
+{
+"p": 38,
+"x": 51,
+"y": 511.4,
+"s": "O Yes, for municipal/household"
+},
+{
+"p": 38,
+"x": 51,
+"y": 525.5,
+"s": "O No"
+},
+{
+"p": 38,
+"x": 77,
+"y": 569.0,
+"s": "6.5 Country has preventive and management initiatives (e.g., regulations, policies, and/or standards) for"
+},
+{
+"p": 38,
+"x": 51,
+"y": 582.4,
+"s": "solid waste to prevent and reduce the discharge of AMR and antimicrobial residues into the environment. {fn:50}"
+},
+{
+"p": 38,
+"x": 51,
+"y": 606.9,
+"s": "Please select all that apply."
+},
+{
+"p": 38,
+"x": 51,
+"y": 621.1,
+"s": "O Yes, for pharmaceutical industry"
+},
+{
+"p": 38,
+"x": 51,
+"y": 636.8,
+"s": "O Yes, for healthcare facilities"
+},
+{
+"p": 39,
+"x": 51,
+"y": 61.8,
+"s": "O Yes, for agriculture production"
+},
+{
+"p": 39,
+"x": 51,
+"y": 77.6,
+"s": "O Yes, for plant production"
+},
+{
+"p": 39,
+"x": 51,
+"y": 93.4,
+"s": "O Yes, for municipal/household"
+},
+{
+"p": 39,
+"x": 51,
+"y": 109.1,
+"s": "O No"
+},
+{
+"p": 39,
+"x": 43,
+"y": 148.8,
+"s": "Country progress on Strategic Objective 4: Optimize the use of antimicrobials in human, animal and plant"
+},
+{
+"p": 39,
+"x": 43,
+"y": 160.3,
+"s": "health and the environment."
+},
+{
+"p": 39,
+"x": 43,
+"y": 172.4,
+"s": "Please select one rating for each question that most closely matches the country’s situation."
+},
+{
+"p": 39,
+"x": 91,
+"y": 216.0,
+"s": "6.6 Initiatives (e.g., regulations, guidelines, and/or take-back schemes) for safe disposal of unused"
+},
+{
+"p": 39,
+"x": 54,
+"y": 229.5,
+"s": "antimicrobials from the key sectors, including the pharmaceutical industry, healthcare facilities, animal"
+},
+{
+"p": 39,
+"x": 54,
+"y": 242.9,
+"s": "production, plant production, and municipal/household."
+},
+{
+"p": 39,
+"x": 49,
+"y": 267.6,
+"s": "O A ¦ No or limited initiatives across all sectors."
+},
+{
+"p": 39,
+"x": 49,
+"y": 290.4,
+"s": "O ¦ B ¦ Initiatives exist in some sectors but are limited in others."
+},
+{
+"p": 39,
+"x": 49,
+"y": 317.8,
+"s": "O ¦ C ¦ National initiatives are available with programmes in some sectors but coverage in other sectors is"
+},
+{
+"p": 39,
+"x": 92,
+"y": 328.5,
+"s": "inconsistent."
+},
+{
+"p": 39,
+"x": 92,
+"y": 342.9,
+"s": "National initiatives are available and implemented across most sectors with monitoring and periodic"
+},
+{
+"p": 39,
+"x": 49,
+"y": 352.4,
+"s": "O D"
+},
+{
+"p": 39,
+"x": 92,
+"y": 356.3,
+"s": "updates."
+},
+{
+"p": 39,
+"x": 87,
+"y": 384.2,
+"s": "Comprehensive national initiatives are fully implemented across all sectors, with regular monitoring,"
+},
+{
+"p": 39,
+"x": 49,
+"y": 391.9,
+"s": "O ¦ E"
+},
+{
+"p": 39,
+"x": 87,
+"y": 397.6,
+"s": "reporting, and data-driven updates."
+},
+{
+"p": 39,
+"x": 73,
+"y": 449.4,
+"s": "6.7 Country has safe disposal of unused antimicrobial initiatives (e.g., regulations, guidelines, and/or take-back"
+},
+{
+"p": 39,
+"x": 48,
+"y": 461.7,
+"s": "schemes)."
+},
+{
+"p": 39,
+"x": 48,
+"y": 486.2,
+"s": "Please select all that apply."
+},
+{
+"p": 39,
+"x": 48,
+"y": 500.2,
+"s": "O ¦ Yes, for pharmaceutical industry"
+},
+{
+"p": 39,
+"x": 48,
+"y": 516.0,
+"s": "O ¦ Yes, for healthcare facilities"
+},
+{
+"p": 39,
+"x": 48,
+"y": 531.7,
+"s": "O ¦ Yes, for agriculture production"
+},
+{
+"p": 39,
+"x": 48,
+"y": 547.4,
+"s": "O ¦ Yes, for plant production"
+},
+{
+"p": 39,
+"x": 48,
+"y": 563.2,
+"s": "O ¦ Yes, for municipal/household"
+},
+{
+"p": 39,
+"x": 48,
+"y": 579.0,
+"s": "O ¦ No"
+},
+{
+"p": 39,
+"x": 43,
+"y": 633.5,
+"s": "If you wish to share the relevant initiatives (e.g., regulations, policies, standards, and/or guidelines), please upload"
+},
+{
+"p": 39,
+"x": 43,
+"y": 646.9,
+"s": "them here…………………………………………………………………."
+},
+{
+"p": 39,
+"x": 43,
+"y": 660.3,
+"s": "If you wish to share a link to the relevant initiatives (e.g., regulations, policies, standards, and/or guidelines), please"
+},
+{
+"p": 39,
+"x": 43,
+"y": 673.8,
+"s": "insert it here………………………………………………………"
+},
+{
+"p": 39,
+"x": 43,
+"y": 687.2,
+"s": "Alternatively, you can email the information to tracss@who.int."
+},
+{
+"p": 39,
+"x": 43,
+"y": 700.7,
+"s": "In addition, please specify the responsible authority for the development and implementation of the relevant"
+},
+{
+"p": 39,
+"x": 43,
+"y": 714.0,
+"s": "initiatives (e.g., regulations, policies, standards, and/or guidelines) related to AMR."
+},
+{
+"p": 40,
+"x": 61,
+"y": 112.9,
+"s": "Details of person(s) who coordinated the national response to this self-assessment*"
+},
+{
+"p": 40,
+"x": 62,
+"y": 127.2,
+"s": "Name………………………………………..Title ………………………………..Email………………………………………………"
+},
+{
+"p": 40,
+"x": 62,
+"y": 141.6,
+"s": "Name………………………………………..Title ………………………………..Email………………………………………………"
+},
+{
+"p": 40,
+"x": 62,
+"y": 156.0,
+"s": "Name………………………………………..Title………………………………..Email………………………………………………."
+},
+{
+"p": 40,
+"x": 62,
+"y": 170.4,
+"s": "Name………………………………………..Title ………………………………..Email………………………………………………"
+},
+{
+"p": 40,
+"x": 60,
+"y": 195.7,
+"s": "Name and email of AMR focal points who led the completion of the relevant sections:"
+},
+{
+"p": 40,
+"x": 66,
+"y": 212.3,
+"s": "Section II Multisector questions:"
+},
+{
+"p": 40,
+"x": 66,
+"y": 231.9,
+"s": "Name………………………………………………….Email…………………………………………………………"
+},
+{
+"p": 40,
+"x": 66,
+"y": 251.5,
+"s": "Section III Human Health:"
+},
+{
+"p": 40,
+"x": 66,
+"y": 271.1,
+"s": "Name………………………………………………….Email…………………………………………………………"
+},
+{
+"p": 40,
+"x": 66,
+"y": 290.7,
+"s": "Name………………………………………………….Email…………………………………………………………"
+},
+{
+"p": 40,
+"x": 66,
+"y": 310.4,
+"s": "Name………………………………………………….Email…………………………………………………………"
+},
+{
+"p": 40,
+"x": 66,
+"y": 349.6,
+"s": "Section IV Animal Health:"
+},
+{
+"p": 40,
+"x": 66,
+"y": 369.2,
+"s": "Name………………………………………………….Email…………………………………………………………"
+},
+{
+"p": 40,
+"x": 66,
+"y": 388.7,
+"s": "Name………………………………………………….Email…………………………………………………………"
+},
+{
+"p": 40,
+"x": 66,
+"y": 408.4,
+"s": "Name………………………………………………….Email…………………………………………………………"
+},
+{
+"p": 40,
+"x": 66,
+"y": 447.6,
+"s": "Section V Food and agriculture:"
+},
+{
+"p": 40,
+"x": 66,
+"y": 467.2,
+"s": "Name………………………………………………….Email…………………………………………………………"
+},
+{
+"p": 40,
+"x": 66,
+"y": 486.8,
+"s": "Name………………………………………………….Email…………………………………………………………"
+},
+{
+"p": 40,
+"x": 66,
+"y": 506.5,
+"s": "Name………………………………………………….Email…………………………………………………………"
+},
+{
+"p": 40,
+"x": 66,
+"y": 542.7,
+"s": "Section VI Environnent:"
+},
+{
+"p": 40,
+"x": 66,
+"y": 559.0,
+"s": "Name………………………………………………….Email…………………………………………………………"
+},
+{
+"p": 40,
+"x": 66,
+"y": 578.6,
+"s": "Name………………………………………………….Email…………………………………………………………"
+},
+{
+"p": 40,
+"x": 66,
+"y": 598.1,
+"s": "Name………………………………………………….Email…………………………………………………………"
+},
+{
+"p": 40,
+"x": 49,
+"y": 646.7,
+"s": "COMMENTS BOX: If wish you to share additional comments or feedback on the entire questionnaire, please"
+},
+{
+"p": 40,
+"x": 49,
+"y": 658.2,
+"s": "insert here:"
+}
+],
+"foot": {
+"4": "https://www.who.int/antimicrobial-resistance/publications/workingpaper1multisectoralcoordinationAMR/en/",
+"5": "https://www.who.int/antimicrobial-resistance/national-action-plans/manual/en/",
+"6": "World Health Organization, Food and Agriculture Organization of the United Nations, United Nations Environment Programme & World Organization for Animal Health. (2023). A one health priority research agenda for antimicrobial resistance. World Health Organization. https://iris.who.int/handle/10665/370279.",
+"7": "Certain groups face increased risks or challenges and there is need for targeted efforts to address their specific needs and to promote inclusivity and equality. Marginalized populations in public health often include groups that face increased risks of health inequities due to factors such as socioeconomic status, ethnicity, race, gender, sex, age, disability, or other social determinants. These populations may experience barriers to accessing health care services, face discrimination and have poorer health outcomes compared with the general population.",
+"8": "Sources of antimicrobials in waste: Unused medicines (both expired and unexpired), manure, sludge, and others from key sectors: pharmaceutical industry, healthcare facilities, animal and plant production, and municipal/household.",
+"9": "Sources of antimicrobials in wastewater: Wastewater discharge from key sectors: pharmaceutical industry, healthcare facilities, animal and plant production, and municipal/household.",
+"10": "Evidence-based in this context refers to interventions that are grounded in rigorous research, informed by behavioral science theories, adapted to the local context, and evaluated for their effectiveness in achieving measurable behavioural outcomes.",
+"11": "World Antibiotic Awareness Week Toolkit | WHO: https://www.who.int/campaigns/world-antimicrobial-awareness- week/2020; https://who.canto.global/v/AntimicrobialResistance/folder/M0FHE?display=fitView&viewIndex=0&gSortingForward=false&gOrde rProp=uploadDate&from=fitView",
+"12": "Guidelines of the Integrated Monitoring and Surveillance of Foodborne Antimicrobial Resistance, within the Foodborne antimicrobial resistance; COMPENDIUM OF STANDARDS https://www.fao.org/documents/card/en/c/cb8554en",
+"13": "WHO Competency Framework for Health Workers’ Education and Training on Antimicrobial Resistance & Curricula Guide https://iris.who.int/handle/10665/272766, https://apps.who.int/iris/bitstream/handle/10665/329380/9789241516358-eng.pdf.",
+"14": "National antimicrobial use surveillance is medicine-level surveillance, previously known as antimicrobial consumption. surveillance. This does not refer to healthcare facility/hospital-based surveillance but applies to data from both public and private sector. Data sources include representative data at the national level, such as: import, local manufacturing, distribution, electronic prescribing or dispensing databases, or reimbursement records.",
+"15": "Medicine-level hospital antimicrobial use was previously known as hospital antimicrobial consumption.",
+"16": "Clinical-level data are patient level data which include information about patient demographics, indication and treatment.",
+"17": "Common: in this context refers to infections that occur most frequently in both hospitalized and community patients and constitute a majority of indications for antimicrobial treatment (such as urinary tract infections, enteric infections, bloodstream infections, respiratory infections etc). Also indicates that the spectrum is broader than e.g. epidemic-prone (notifiable) infections. Bacterial pathogens causing these infections could be called common pathogens, but just because they cause common infections and so isolated most frequently.",
+"18": "Community patients would be in many instances outpatients or those patients within 48 hours of admission in line with GLASS definition.",
+"19": "T he term consumption refers to estimates that are derived from aggregated data sources, mainly sales data, and serves as proxy for actual use of antibiotics. Data on antibiotic use refers to estimates derived from individual level data, and may be accompanied by information on patient characteristics and indication of treatment.",
+"20": "Common bacteria include Staphylococcus aureus, Streptococcus pneumoniae, Enterobacterales, Pseudomonas aeruginosa, Enterococcus spp., Salmonella spp.",
+"21": "WHO Guidelines on core components of IPC programmes at the national and acute health care facility level, http://www.who.int/infection-prevention/publications/core-components/en/ https://www.who.int/infection-prevention/campaigns/ipc-global-survey-2019/en/",
+"22": "https://adoptaware.org/",
+"23": "https://www.oie.int/en/what-we-offer/improving-veterinary-services/pvs-pathway/targeted-support/veterinary-and- veterinary-paraprofessional-education/",
+"24": "https://www.oie.int/en/what-we-offer/improving-veterinary-services/pvs-pathway/targeted-support/veterinary-and- veterinary-paraprofessional-education/",
+"25": "https://www.woah.org/fileadmin/Home/eng/Health_standards/tahc/current/en/chapitre_vet_serv.pdf",
+"26": "https://www.oie.int/en/document/pvs-aquatic-tool-2021/",
+"27": "https://www.oie.int/en/what-we-do/standards/codes-and-manuals/aquatic-code-online- access/?id=169&L=1&htmfile=chapitre_quality_aahs.htm",
+"28": "This question can be answered by the WOAH Delegate or WOAH Focal Point (FP) for Veterinary Products in country.",
+"29": "Biosecurity means a set of management and physical measures designed to reduce the risk of introduction, establishment and spread of animal diseases, infections or infestations to, from and within an animal population.",
+"30": "Reduce the Need for Antimicrobials for Sustainable Agrifood System Transformation (RENOFARM) Innovation, technologies and hand-in-hand partnerships to address antimicrobial resistance for healthier agrifood systems:https://openknowledge.fao.org/items/cd02ad12-b89a-4782-8f10-1787e4beaf51",
+"31": "Animal husbandry practices are all the measures adopted at farm level to ensure that animals are healthy and that their welfare is not compromised at any step of the rearing process until slaughter. These measures may include; provision of nutritious, safe feed and clean water, protection from poor weather, housing in animals in buildings with good ventilation and temperature control amongst others.",
+"32": "https://openknowledge.fao.org/items/41d1495a-caad-45cd-9dd6-e5d5c0c01158",
+"33": "Biosecurity means a set of management and physical measures designed to mitigate the risk of introduction of pathogenic agents into, or spread within, or release from, aquatic animal populations",
+"34": "Including legislation, standards, guidelines and other regulatory instruments",
+"35": "WOAH: Responsible and prudent use of antimicrobial agents in veterinary medicine https://www.oie.int/index.php?id=169&L=0&htmfile=chapitre_antibio_use.htm https://www.oie.int/index.php?id=171&L=0&htmfile=chapitre_antibio_resp_prudent_use.htm",
+"36": "Including legislation, standards, guidelines and other regulatory instruments",
+"37": "https://www.oie.int/en/what-we-do/standards/codes-and-manuals/aquatic-code-online- access/?id=169&L=1&htmfile=chapitre_antibio_resp_prudent_use.htm",
+"38": "Including legislation, standards, guidelines and other regulatory instruments.",
+"39": "Pesticides applied to plants include bactericides and fungicides, which may impact development of resistance in bacteria on plants or in the surrounding environment. The impact this has in respect to the overall burden of pesticide resistance, contribution to AMR and impact on human and animal health, and indeed on our ability to treat plant diseases, is an important area of research. Note that the terminology commonly used for chemicals or products in plant health varies from that applied in animal and human health, as reflected in the wording of this question.",
+"40": "Pesticide data is disaggregated by class of active ingredient and by the plant variety/species it is used for.",
+"41": "https://openknowledge.fao.org/items/93aec625-e525-459b-b3b6-c25eadc8d0ef",
+"42": "FAO. 2024. The International FAO Antimicrobial Resistance Monitoring (InFARM) system – Manual for implementation 2024. Rome. https://doi.org/10.4060/cd0805en",
+"43": "“The InFARM system can encompass up to five monitoring and surveillance programmes: i) in healthy terrestrial animals potentially expanded to cover their production environment; ii) in healthy aquatic animals potentially expanded to cover their production environment; iii) in food at processing and/ or point of sale; iv) in diseased terrestrial animals; and v) in diseased aquatic animals.“ FAO. 2024. The International FAO Antimicrobial Resistance Monitoring (InFARM) system – Manual for implementation 2024. Rome. https://doi.org/10.4060/cd0805en",
+"44": "AMR surveillance system assessments include e.g. evaluating capacities for programming surveillance activities, for centralizing and analyzing data, and for disseminating the information to stakeholders periodically.",
+"45": "https://www.fao.org/antimicrobial-resistance/resources/tools/fao-atlass/en/",
+"46": "http://www.fao.org/agriculture/crops/thematic-sitemap/theme/pests/ipm/en/",
+"47": "http://www.fao.org/agriculture/crops/thematic-sitemap/theme/pests/ipm/en/",
+"48": "https://openknowledge.fao.org/server/api/core/bitstreams/7a41503a-1870-44a6-98c7-7317e85bd37e/content",
+"49": "United Nations Environment Programme [UNEP], 2023. Bracing for Superbugs Strengthening environmental action in the One Health response to antimicrobial resistance. https://www.unep.org/resources/superbugs/environmental-action https://www.unep.org/topics/chemicals-and-pollution-action/pollution-and-health/antimicrobial-resistance-amr",
+"50": "Disposal of unused antimicrobials as solid waste is covered in 6.6."
+}
+}
