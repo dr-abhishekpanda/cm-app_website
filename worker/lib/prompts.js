@@ -11,8 +11,9 @@ const CHANNEL_NOTES = {
   telegram: 'You are answering in Telegram. Use short paragraphs, bold text and simple bullet lists only; no tables and no headings. Keep it under 200 words unless the user asks for more.',
 };
 
-/* Returns the "system" blocks for the Claude Messages API. The fixed instructions come first and are
- * marked for prompt caching, so repeated requests cost less; the notes for this question follow. */
+/* Returns the instructions as "system" blocks. Claude receives them as they are (the fixed
+ * instructions first, marked for prompt caching); Workers AI and Groq receive them joined into one
+ * text (worker/lib/ai.js adds the line naming the model). The notes for this question come last. */
 export function systemPrompt({ mode, channel, hits, origin, member }) {
   const base = mode === 'grounded' ? GROUNDED : GENERAL;
   const context = [

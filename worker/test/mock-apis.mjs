@@ -1,13 +1,70 @@
-/* Stand-ins for the Anthropic and Telegram APIs, so the Worker can be tested locally without keys,
- * network access or cost. The Worker is pointed here through ANTHROPIC_BASE_URL and TELEGRAM_API_BASE. */
+/* Stand-ins for Workers AI, Groq, Anthropic and Telegram, so the Worker can be tested locally without
+ * keys, network access or cost. The Worker is pointed here through WORKERS_AI_TEST_URL, GROQ_API_BASE,
+ * ANTHROPIC_BASE_URL and TELEGRAM_API_BASE. Words in a question make a service fail on purpose:
+ * FORCE_ERROR (every service busy), NEURONS_USED_UP (Workers AI's daily Neurons spent),
+ * GROQ_USED_UP (Groq's tokens for the day spent). */
 import http from 'node:http';
 
+const turns = (msgs) => msgs.filter((m) => m.role !== 'system').length;
+const tagFor = (provider, model, system, msgs) =>
+  `MOCK[provider=${provider};model=${model};notes=${/CLINIC NOTES \(written/.test(system)};grounded=${/notes-only answers/.test(system)};turns=${turns(msgs)}]`;
+const answerText = (tag, question) => `${tag} **Answer** to: ${question}\n\n- point one\n- see [the notes](/clinic-assistant/notes/)`;
+const chunked = (text) => text.match(/[\s\S]{1,12}/g).map((t) => ({ choices: [{ index: 0, delta: { content: t } }] }));
+const JSON_TYPE = { 'content-type': 'application/json' };
+
 export function startMockApis(port) {
-  const calls = { claude: [], telegram: [] };
+  const calls = { claude: [], telegram: [], workersAi: [], groq: [] };
   const server = http.createServer(async (req, res) => {
     let raw = '';
     for await (const chunk of req) raw += chunk;
     const body = raw ? JSON.parse(raw) : {};
+
+    if (req.method === 'POST' && req.url === '/workers-ai') {
+      calls.workersAi.push(body);
+      const { model, input } = body;
+      const system = (input.messages.find((m) => m.role === 'system') || {}).content || '';
+      const question = input.messages[input.messages.length - 1].content;
+      if (/FORCE_ERROR/.test(question)) {
+        res.writeHead(500);
+        return res.end('3040: Capacity temporarily exceeded, please try again.');
+      }
+      if (/NEURONS_USED_UP/.test(question)) {
+        res.writeHead(429);
+        return res.end("3036: You have used up your daily free allocation of 10,000 neurons. Please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.");
+      }
+      const text = answerText(tagFor('workers-ai', model, system, input.messages), question);
+      if (!input.stream) {
+        res.writeHead(200, JSON_TYPE);
+        return res.end(JSON.stringify({ choices: [{ message: { content: text } }], usage: { prompt_tokens: 1000, completion_tokens: 60 } }));
+      }
+      res.writeHead(200, { 'content-type': 'text/event-stream' });
+      for (const c of chunked(text)) res.write(`data: ${JSON.stringify(c)}\n\n`);
+      res.write('data: [DONE]\n\n');
+      return res.end();
+    }
+
+    if (req.method === 'POST' && req.url === '/openai/v1/chat/completions') {
+      calls.groq.push({ headers: req.headers, body });
+      if (req.headers.authorization !== 'Bearer test-groq-key') {
+        res.writeHead(401, JSON_TYPE);
+        return res.end(JSON.stringify({ error: { message: 'Invalid API Key' } }));
+      }
+      const question = body.messages[body.messages.length - 1].content;
+      if (/FORCE_ERROR/.test(question)) {
+        res.writeHead(503, JSON_TYPE);
+        return res.end(JSON.stringify({ error: { message: 'Service unavailable' } }));
+      }
+      if (/GROQ_USED_UP/.test(question)) {
+        res.writeHead(429, { ...JSON_TYPE, 'retry-after': '600' });
+        return res.end(JSON.stringify({ error: { message: 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_test` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199000, Requested 3000.' } }));
+      }
+      const text = answerText(tagFor('groq', body.model, body.messages[0].content, body.messages), question);
+      res.writeHead(200, { 'content-type': 'text/event-stream' });
+      for (const c of chunked(text)) res.write(`data: ${JSON.stringify(c)}\n\n`);
+      res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta: {}, finish_reason: 'stop' }], x_groq: { usage: { prompt_tokens: 1100, completion_tokens: 70 } } })}\n\n`);
+      res.write('data: [DONE]\n\n');
+      return res.end();
+    }
 
     if (req.method === 'POST' && req.url === '/v1/messages') {
       calls.claude.push({ headers: req.headers, body });
@@ -21,8 +78,7 @@ export function startMockApis(port) {
         res.writeHead(529, { 'content-type': 'application/json' });
         return res.end(JSON.stringify({ type: 'error', error: { type: 'overloaded_error', message: 'busy' } }));
       }
-      const tag = `MOCK[model=${body.model};notes=${/CLINIC NOTES \(written/.test(system)};grounded=${/notes-only answers/.test(system)};turns=${body.messages.length}]`;
-      const answer = `${tag} **Answer** to: ${question}\n\n- point one\n- see [the notes](/clinic-assistant/notes/)`;
+      const answer = answerText(tagFor('anthropic', body.model, system, body.messages), question);
       if (body.stream) {
         res.writeHead(200, { 'content-type': 'text/event-stream' });
         const send = (ev) => res.write(`event: ${ev.type}\ndata: ${JSON.stringify(ev)}\n\n`);

@@ -109,16 +109,21 @@ export async function adminStats(request, env) {
     byDay.get(day)[key] = r.n;
   }
   const days = [...byDay.keys()].sort().reverse().slice(0, 30);
+  const n = (x) => (x || 0).toLocaleString('en-IN');
+  const services = [['workers-ai', 'Workers AI'], ['groq', 'Groq'], ['anthropic', 'Claude']];
   const tr = days.map((d) => {
     const v = byDay.get(d);
-    return `<tr><td class="mono">${d}</td><td>${v['msg:web'] || 0}</td><td>${v['msg:pwa'] || 0}</td><td>${v['msg:telegram'] || 0}</td>` +
-      `<td class="mono">${(v.tok_in || 0).toLocaleString('en-IN')}</td><td class="mono">${(v.tok_out || 0).toLocaleString('en-IN')}</td></tr>`;
-  }).join('') || '<tr><td colspan="6">No messages yet.</td></tr>';
+    const by = services.map(([id]) => `<td>${n(v[`ai:${id}`])}${v[`fail:${id}`] ? ` <span class="small">(${n(v[`fail:${id}`])} failed)</span>` : ''}</td>`).join('');
+    return `<tr><td class="mono">${d}</td><td>${n(v['msg:web'])}</td><td>${n(v['msg:pwa'])}</td><td>${n(v['msg:telegram'])}</td>${by}` +
+      `<td class="mono">${n(v.tok_in)}</td><td class="mono">${n(v.tok_out)}</td></tr>`;
+  }).join('') || '<tr><td colspan="9">No messages yet.</td></tr>';
   const body = `<h1 class="pg-title">Usage</h1>
-<p class="lede">Messages answered by the AI each day (IST), and the tokens they used. Today is ${istDay()}.</p>
+<p class="lede">Messages answered each day (IST), which AI service wrote them, and the tokens they used. Today is ${istDay()}.</p>
 <p class="small">Limits now: website ${C.openPerDevice} per device and ${C.openTotal} in total a day; members ${C.memberPerUser} each and ${C.memberTotal} in total a day.
-Models: ${escapeHtml(C.modelGeneral)} (website, Telegram), ${escapeHtml(C.modelGrounded)} (app). Multiply tokens by the model's price per million on Anthropic's pricing page for the cost.</p>
-<div class="table"><table><thead><tr><th>Day</th><th>Website</th><th>App</th><th>Telegram</th><th>Input tokens</th><th>Output tokens</th></tr></thead><tbody>${tr}</tbody></table></div>`;
+AI services, in order: ${escapeHtml(C.aiProviders.join(', '))}. Models: ${escapeHtml(C.workersAiModel)} (Workers AI), ${escapeHtml(C.groqModel)} (Groq).
+"Failed" counts the times a service could not answer and the next one took over (for example when Workers AI's 10,000 free Neurons for the day were used up).
+Workers AI's own Neuron count is in the Cloudflare dashboard under AI &gt; Workers AI. Tokens marked by the services are exact; the rest are estimates.</p>
+<div class="table"><table><thead><tr><th>Day</th><th>Website</th><th>App</th><th>Telegram</th><th>Workers AI</th><th>Groq</th><th>Claude</th><th>Input tokens</th><th>Output tokens</th></tr></thead><tbody>${tr}</tbody></table></div>`;
   return html(adminShell('Clinic Assistant usage', body), 200, { 'cache-control': 'no-store' });
 }
 

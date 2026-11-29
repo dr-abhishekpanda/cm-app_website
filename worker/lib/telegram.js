@@ -9,7 +9,8 @@
 import { json, hashId, sha256Hex, siteOrigin, istDay } from './util.js';
 import { config } from './config.js';
 import { checkCode, codeHashValid, quotaChecks, limitMessage } from './access.js';
-import { askClaude, friendlyError } from './claude.js';
+import { askAI, aiReady, friendlyError } from './ai.js';
+import { recordAnswer } from './chat.js';
 import { systemPrompt } from './prompts.js';
 import { kb } from './kb.js';
 import { renderMarkdown, splitForTelegram } from '../../clinic-assistant/lib/markdown.js';
@@ -87,7 +88,7 @@ function privacyText(C, origin) {
     `- Your recent messages and answers, for ${C.telegramMemoryHours} hours, so you can ask follow-up questions. /new deletes them at once.`,
     '- A daily count of your messages, for the daily limit. Kept two days.',
     '- What you send with /feedback, to improve the notes. Kept up to ' + C.keepDays + ' days.',
-    'Questions go to Anthropic\'s Claude to write the answer. Telegram also processes messages under its own policy.',
+    'Questions go to Cloudflare Workers AI to write the answer, or to Groq when the day\'s free Cloudflare allowance is used up. Neither may use them to train AI models. Telegram also processes messages under its own policy.',
     `Full notice: ${origin}/clinic-assistant/privacy/ . Questions: ${C.contactEmail}`,
   ].join('\n');
 }
@@ -179,7 +180,7 @@ async function processUpdate(update, env, origin) {
     const found = findIdentifiers(question);
     if (found.length) return sendMarkdown(env, chatId, identifierMessage(found), origin, msg.message_id);
     if (question.length > 4000) return sendMarkdown(env, chatId, 'Please keep a message under 4,000 characters.', origin);
-    if (!env.ANTHROPIC_API_KEY) return sendMarkdown(env, chatId, 'AI answers are not switched on yet. Please try later.', origin);
+    if (!aiReady(env)) return sendMarkdown(env, chatId, 'AI answers are not switched on yet. Please try later.', origin);
 
     const checks = quotaChecks(env, { pool: 'member', userKey, ipKey: '', channel: 'telegram' });
     const quota = await st.consume(checks);
@@ -200,24 +201,22 @@ async function processUpdate(update, env, origin) {
       if (earlier) hits = k.search(`${earlier.content} ${question}`, { limit: 3, minConfidence: 'high', relative: 0.5 });
     }
     try {
-      const out = await askClaude(env, {
-        model: C.modelGeneral,
+      const day = istDay();
+      const out = await askAI(env, {
+        mode: 'general',
         system: systemPrompt({ mode: 'general', channel: 'telegram', hits, origin, member: true }),
         messages,
         maxTokens: C.maxTokensGeneral,
-      });
+      }, { onFailover: (provider) => st.add(`s:${day}:fail:${provider}`, 1, 100 * DAY) });
       const reply = out.text || 'I could not write an answer to that. Please rephrase it.';
       await sendMarkdown(env, chatId, reply, origin, isPrivate ? undefined : msg.message_id);
       const keep = [...messages, { role: 'assistant', content: reply.slice(0, 6000) }].slice(-8);
-      const day = istDay();
-      const u = out.usage || {};
       await Promise.all([
         st.setValue(histKey, JSON.stringify(keep), C.telegramMemoryHours * 3600),
-        st.add(`s:${day}:tok_in`, (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0), 100 * DAY),
-        st.add(`s:${day}:tok_out`, u.output_tokens || 0, 100 * DAY),
+        recordAnswer(st, day, out.provider, out.usage),
       ]);
     } catch (err) {
-      console.error('telegram answer failed', err.status || '', err.detail || err.message);
+      console.error('telegram answer failed', err.kind, err.message);
       await st.refund(countedKeys);
       await sendMarkdown(env, chatId, friendlyError(err), origin);
     }

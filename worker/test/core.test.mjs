@@ -15,7 +15,7 @@ test('the knowledge base parses into notes with unique ids', () => {
   assert.ok(kb.kb.entries.length >= 20, 'expected at least 20 notes');
   const ids = kb.kb.entries.map((e) => e.id);
   assert.equal(new Set(ids).size, ids.length);
-  assert.equal(kb.kb.meta.updated, '2026-11-26');
+  assert.match(kb.kb.meta.updated, /^\d{4}-\d{2}-\d{2}$/, 'the notes carry an updated date');
   for (const e of kb.kb.entries) {
     assert.ok(e.title && e.body, `note ${e.id} has a title and a body`);
     assert.ok(!/HOW TO EDIT/.test(e.body), 'editor comment never leaks into a note');
