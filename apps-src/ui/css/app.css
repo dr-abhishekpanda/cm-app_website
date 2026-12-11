@@ -102,6 +102,16 @@ main.page{flex:1;width:100%;max-width:var(--maxw);margin-inline:auto;padding:cla
 .result .sub{font-family:var(--font-mono);font-size:.8rem;color:var(--ink-faint);margin-top:4px}
 .result .say{margin:12px 0 0;color:var(--ink)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+/* Literature: checkbox lines, the search as wrapped text, and the reference list */
+label.check{display:flex;gap:8px;align-items:center;font-size:.92rem;cursor:pointer;margin:0}
+label.check input{width:auto;margin:0;accent-color:var(--primary)}
+pre.code.query{white-space:pre-wrap;overflow-wrap:anywhere;max-height:none}
+.table.compact td.brk{overflow-wrap:anywhere;font-family:var(--font-mono);font-size:.8rem}
+ol.reflist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+ol.reflist li{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:8px;align-items:start}
+ol.reflist p{margin:0;overflow-wrap:anywhere}
+.refnum{color:var(--ink-faint);font-size:.85rem;text-align:right;padding-top:2px}
+.warnline{color:var(--accent);margin-top:4px!important}
 /* Selected unit numbers (sampling): a compact grid of numbers, read across */
 .unitgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(4.4em,1fr));gap:4px 10px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);font-size:.88rem;max-height:22em;overflow-y:auto}
 .unitgrid span{text-align:right;font-variant-numeric:tabular-nums}

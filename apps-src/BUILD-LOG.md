@@ -2,6 +2,32 @@
 
 Newest entry first. Each entry records what changed, how it was checked, and anything left open.
 
+## 2026-12-12 · Phase 3c: Literature Search and References
+
+Branch `feature/research-app-3c`, stacked on Phase 3b.
+
+### Built
+
+- **Search engine** (`engine/literature.js`): concepts of free-text words and MeSH headings, joined with OR inside a concept and AND between concepts; the PubMed User Guide's field tags, phrases and proximity (`"iron folic"[tiab:~3]`, title and abstract or title only); the June 2024 wildcard rule (four characters before the first `*`); MeSH with or without narrower headings, or as major topic; limits for years, English, animal-only studies and NOT; the Cochrane Highly Sensitive Search Strategies for randomised trials, both 2008 versions in PubMed format, line for line as Cochrane publishes them. The search comes as a numbered history for an appendix and as one line for PubMed.
+- **British and American spellings**: with a field tag PubMed does not map them, so each concept offers the missing spelling (anaemia and anemia, haemoglobin, paediatric, oesophageal, diarrhoea, caesarean, -isation and -ization after listed stems, centre, programme), including truncated stems (anaem* and anem*). Words such as epidemic, exercise and leucovorin are left alone.
+- **Reference engine** (`engine/references.js`): reads PubMed format (.nbib), RIS and BibTeX (Google Scholar, with its accents); writes Vancouver style as in the NLM samples for the ICMJE Recommendations (journal articles, books, chapters, theses, web pages, and reports or books read online); writes RIS for Zotero, Mendeley or EndNote; finds duplicates by DOI, PMID or title and year; names missing details.
+- **Tool**: *Literature Search and References*. Concept cards (start from the research question in the study plan, or the iron and folic acid example), spelling buttons, MeSH look-up links, limits, the search with "Run in PubMed" and "Copy search", the line-by-line history, PRESS-style checks and a methods sentence. The search is kept in the study plan. The reference tab takes pasted text or a file, and has options for et al., dates, DOI, PMID and numbering, entry by hand for reports, books, chapters, web pages and theses, copy and RIS download.
+- **Links**: the research question builder links to the search.
+- **References**: 7 added and checked: the PubMed User Guide; the NLM Technical Bulletin on wildcards (June 2024); Cochrane's PubMed filters (Cochrane Work); PRESS 2015 (PubMed 27005575); PRISMA-S (PubMed 33499930); the NLM samples of formatted references; the ICMJE Recommendations (updated January 2026).
+
+### Checked
+
+| Check | Result |
+|---|---|
+| Engine tests (`npm test`) | 106 of 106 pass. New: terms, phrases, wildcards and proximity; the search with the Cochrane filter, line by line and as one line; limits; spellings both ways; checks; names in the three export formats; page ranges; the NLM samples character for character (journal article with and without the full date, more than six authors, organisation as author, book, chapter, dissertation, web page) and a WHO report read online; RIS round trip; duplicates |
+| Code export (`npm run test:code`) | No generator changed in this wave; the 3b run passed with 0 failures |
+| Browser smoke tests | #RESEARCH-APP 300 of 300 (new: the example search and its PubMed link, the search kept after a reload, the Cochrane filter lines, spelling buttons, the wildcard rule, concepts from the CoCoPop question, Vancouver output and et al. after three); #EPI-APP 48 of 48 |
+
+### Found on the way
+
+- RIS and PubMed format both use `TI  - `, so RIS is recognised first by its `TY  - ` line.
+- The remaining copies of the download code (variables, My results) now use the shared helper too.
+
 ## 2026-12-12 · Phase 3b: Sampling and Randomisation
 
 Branch `feature/research-app-3b`, from `main` after the merge below.

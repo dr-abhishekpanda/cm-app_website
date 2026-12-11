@@ -48,6 +48,7 @@ function FramePanel({ plan, update }) {
         <ul class="handovers">
           <li><a class="handover" href={toolHref('design-chooser', { tab: 'plan', goal })}><span class="t">Study Design Chooser</span><span class="d">Choose the design for this question</span><Icon name="arrow" /></a></li>
           <li><a class="handover" href="#/tool/objectives"><span class="t">Objectives, Hypotheses and Variables</span><span class="d">Objectives, hypotheses and the list of variables, from this question</span><Icon name="arrow" /></a></li>
+          <li><a class="handover" href="#/tool/literature"><span class="t">Literature Search and References</span><span class="d">A PubMed search built from this question</span><Icon name="arrow" /></a></li>
         </ul>
         <h3>References</h3>
         <Refs ids={f.refs} refs={REFS} />

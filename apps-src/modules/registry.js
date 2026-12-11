@@ -23,6 +23,7 @@ import OutbreakTool from './tools/outbreak.jsx';
 import QuestionTool from './tools/question.jsx';
 import ObjectivesTool from './tools/objectives.jsx';
 import SamplingTool from './tools/sampling.jsx';
+import LiteratureTool from './tools/literature.jsx';
 
 export const STAGES = [
   { id: 'plan', label: 'Plan', blurb: 'Frame the question, search the literature, set objectives.' },
@@ -55,7 +56,12 @@ export const MODULES = [
     keywords: 'research question pico picot peco spider cocopop finer feasible interesting novel ethical relevant title framing population intervention comparison outcome exposure synopsis thesis topic',
     tool: QuestionTool,
   },
-  { id: 'literature', stage: 'plan', phase: 3, apps: R, tag: 'Workflow', title: 'Literature Search and References', summary: 'PubMed search builder with MeSH, live hit counts when online, RIS export and Vancouver style.' },
+  {
+    id: 'literature', stage: 'plan', status: 'ready', apps: R, tag: 'Workflow', title: 'Literature Search and References',
+    summary: 'A PubMed search from your question, with MeSH, both spellings and the Cochrane trial filters; and a Vancouver reference list from PubMed, RIS or BibTeX exports.',
+    keywords: 'literature search pubmed medline mesh headings free text keywords boolean and or not truncation wildcard phrase proximity search filter cochrane highly sensitive search strategy randomised trials search strategy press prisma-s references reference list citation vancouver icmje nlm citing medicine ris bibtex nbib zotero mendeley endnote doi pmid duplicates british american spelling',
+    tool: LiteratureTool,
+  },
   {
     id: 'objectives', stage: 'plan', status: 'ready', apps: R, tag: 'Workflow', title: 'Objectives, Hypotheses and Variables',
     summary: 'Primary and secondary objectives, null and alternative hypotheses, and the list of variables with their definitions, from your question.',
