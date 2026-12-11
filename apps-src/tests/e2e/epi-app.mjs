@@ -70,6 +70,7 @@ try {
     await shot(page, `${label}-curve`);
     await page.getByRole('button', { name: 'R and Python code for this analysis' }).click();
     check(`${label}: curve R code reads day-first dates`, (await page.locator('pre.code').textContent()).includes('format = "%d/%m/%Y"'));
+    check(`${label}: the script names this app and its data file`, (await page.locator('pre.code').textContent()).includes('# Written by #EPI-APP (dr-abhishekpanda-cm.app)') && (await page.locator('pre.code').textContent()).includes('read.csv("epi-app-data.csv"'));
 
     await page.getByRole('button', { name: 'Attack rates', exact: true }).click();
     await page.getByLabel('Attack rate by').selectOption('Age_group');
@@ -94,6 +95,12 @@ try {
     await page.goto(`${base}#/tool/measures?tab=two&design=cross`);
     await page.waitForSelector('h1');
     check(`${label}: a shared tool opens with its preset`, (await page.getByRole('button', { name: 'Cross-sectional', exact: true }).getAttribute('aria-pressed')) === 'true');
+
+    await page.goto(`${base}#/tool/sampling`);
+    await page.waitForSelector('#sm-h');
+    await page.getByLabel('Seed').fill('48213');
+    await page.waitForSelector('.unitgrid');
+    check(`${label}: sampling names this app in the methods sentence`, (await text(page, '.report .say')).endsWith('(#EPI-APP, seed 48213).'), await text(page, '.report .say'));
 
     await page.goto(`${base}#/`);
     await page.getByRole('button', { name: 'Settings' }).click();

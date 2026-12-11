@@ -106,6 +106,9 @@ function DesignBody({ d, extra = [], cluster = null, modules }) {
     .map((h) => ({ href: toolHref(h.tool, h.preset), title: titleOf(h.tool), label: h.label }));
   const sizes = ready.has('sample-size') ? d.size.map((s) => ({ href: toolHref('sample-size', { design: s.design, cluster: cluster || s.cluster }), title: titleOf('sample-size'), label: s.label })) : [];
   const planned = (d.planned || []).map((id) => modules.find((m) => m.id === id && m.status !== 'ready')).filter(Boolean);
+  // Sampling or allocation; a cluster survey opens the sampling tool at PPS selection.
+  const select = (d.select || []).filter((h) => ready.has(h.tool))
+    .map((h) => ({ href: toolHref(h.tool, cluster === 'de' && h.preset.tab === 'sample' ? { ...h.preset, method: 'pps' } : h.preset), title: titleOf(h.tool), label: h.label }));
   return (
     <div class="dcard">
       <h3>How participants are chosen</h3>
@@ -125,6 +128,8 @@ function DesignBody({ d, extra = [], cluster = null, modules }) {
       <HandoverList items={sizes} />
       {d.sizeNote ? <p class="small">{d.sizeNote}</p> : null}
       {cluster === 'de' && sizes.length ? <p class="small">The links set the design effect for cluster sampling; enter it from a pilot or a similar survey.</p> : null}
+      {select.length ? <h3>{(d.select || []).every((h) => h.preset.tab === 'randomise') ? 'Randomisation in this app' : 'Sampling in this app'}</h3> : null}
+      <HandoverList items={select} />
       {planned.length ? <p class="small">Coming later in this app: {planned.map((m) => m.title).join('; ')}.</p> : null}
       <h3>Report it with</h3>
       <p>{d.report ? d.report.text : d.reportNote}</p>

@@ -22,6 +22,7 @@ import DesignTool from './tools/designs.jsx';
 import OutbreakTool from './tools/outbreak.jsx';
 import QuestionTool from './tools/question.jsx';
 import ObjectivesTool from './tools/objectives.jsx';
+import SamplingTool from './tools/sampling.jsx';
 
 export const STAGES = [
   { id: 'plan', label: 'Plan', blurb: 'Frame the question, search the literature, set objectives.' },
@@ -68,7 +69,12 @@ export const MODULES = [
     keywords: 'study design choose design which design research design classification experimental observational analytical descriptive randomised controlled trial rct cluster stepped wedge crossover non inferiority quasi experimental before after interrupted time series cohort prospective retrospective case control matched nested case crossover test negative screening method cross sectional survey prevalence study ecological case report case series diagnostic accuracy two gate reliability agreement prediction model systematic review meta-analysis narrative review qualitative strobe consort stard prisma care grras tripod coreq srqr trend record grimes schulz',
     tool: DesignTool,
   },
-  { id: 'sampling', stage: 'design', phase: 3, apps: R, tag: 'Workflow', title: 'Sampling and Randomisation', summary: 'Probability and non-probability sampling, cluster and PPS selection, randomisation lists.' },
+  {
+    id: 'sampling', stage: 'design', status: 'ready', apps: ALL, tag: 'Workflow', title: 'Sampling and Randomisation',
+    summary: 'Simple random, systematic, stratified and PPS cluster samples from your frame, and allocation lists in permuted blocks, each rebuilt from its seed.',
+    keywords: 'sampling sample selection random sampling simple random systematic stratified cluster pps probability proportional to size sampling interval random start sampling frame epi cluster survey 30 cluster coverage survey random numbers randomisation randomization allocation list block randomisation permuted blocks stratified randomisation allocation concealment snose sealed envelopes seed non-probability convenience purposive snowball quota',
+    tool: SamplingTool,
+  },
   {
     id: 'sample-size', stage: 'design', status: 'ready', apps: ALL, tag: 'Statistics', title: 'Sample Size and Power',
     summary: 'Seventeen designs, from a prevalence survey to a non-inferiority trial, with the formula, its source, a power curve and a protocol sentence.',

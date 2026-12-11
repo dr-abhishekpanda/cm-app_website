@@ -110,7 +110,7 @@ function TitlePanel({ plan, update }) {
     <>
       <section class="panel stack" aria-labelledby="ti-h">
         <h2 id="ti-h">Title</h2>
-        <TextField label="Place (for the title)" value={plan.place || ''} onInput={(v) => update({ place: v })} placeholder="Sundargarh district, Odisha" />
+        <TextField label="Place (for the title)" value={plan.place || ''} onInput={(v) => update({ place: v })} placeholder="Sundaragada district, Odisha" />
         <SelectField label="Study design" value={own || (chosen ? '__plan' : '')} onChange={(v) => setOwn(v === '__plan' ? '' : v)}
           options={[...(chosen ? [{ value: '__plan', label: `From your plan: ${chosen}` }] : [{ value: '', label: 'Choose the design' }]), ...DESIGNS.map((d) => ({ value: d.name, label: d.name }))]} />
         {!chosen ? <p class="small" style="margin:0">Or choose it with the <a href={toolHref('design-chooser', { tab: 'plan', goal: FRAMES[frame].goal })}>Study Design Chooser</a> and press "Use this design in my study plan".</p> : null}

@@ -102,6 +102,9 @@ main.page{flex:1;width:100%;max-width:var(--maxw);margin-inline:auto;padding:cla
 .result .sub{font-family:var(--font-mono);font-size:.8rem;color:var(--ink-faint);margin-top:4px}
 .result .say{margin:12px 0 0;color:var(--ink)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+/* Selected unit numbers (sampling): a compact grid of numbers, read across */
+.unitgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(4.4em,1fr));gap:4px 10px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);font-size:.88rem;max-height:22em;overflow-y:auto}
+.unitgrid span{text-align:right;font-variant-numeric:tabular-nums}
 .working{font-family:var(--font-mono);font-size:.84rem;background:var(--paper-2);border-radius:var(--r-sm);padding:12px 14px;line-height:1.7;overflow-x:auto}
 .working .c{color:var(--ink-faint)}
 .verdict{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.9rem}

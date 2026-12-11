@@ -1,9 +1,9 @@
 /* Tool page: code export. Explains the R and Python panels that sit under each result, lists what each
  * analysis uses, and downloads the working dataset as the CSV the scripts read. */
-import { PageHead, Callout } from '../../ui/core.jsx';
+import { PageHead, Callout, downloadText } from '../../ui/core.jsx';
 import { DataPanel, useDataset } from '../../ui/data.jsx';
 import { DataTable } from '../../ui/results.jsx';
-import { datasetCsv, DATA_FILE } from '../../engine/codegen.js';
+import { datasetCsv, dataFile } from '../../engine/codegen.js';
 
 const ROWS = [
   ['Describe your data', 'mean, sd, quantile (type 6 or 7), shapiro.test, table', 'pandas, numpy.quantile, scipy.stats.shapiro'],
@@ -34,24 +34,18 @@ const ROWS = [
 
 export default function CodeTool() {
   const ds = useDataset();
-  const download = () => {
-    const url = URL.createObjectURL(new Blob([datasetCsv(ds)], { type: 'text/csv' }));
-    const a = document.createElement('a');
-    a.href = url; a.download = DATA_FILE;
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  };
+  const download = () => downloadText(dataFile(), datasetCsv(ds), 'text/csv');
   return (
     <div>
       <PageHead crumbs={[{ label: 'Tools', href: '#/' }, { label: 'Report' }]} title="Code Export"
         lede="Every analysis can be rerun in R or Python: open 'R and Python code for this analysis' under a result to copy or download the script." />
       <div class="stack">
         <Callout mark="How it works">
-          <p>The script reads your data from <span class="mono">{DATA_FILE}</span>, so keep the two in one folder. Analyses from typed numbers (a table of counts, summary figures, a meta-analysis study table) carry the numbers inside the script.</p>
+          <p>The script reads your data from <span class="mono">{dataFile()}</span>, so keep the two in one folder. Analyses from typed numbers (a table of counts, summary figures, a meta-analysis study table) carry the numbers inside the script.</p>
           <p>Before every release, each R and Python script is run on the example data and its numbers compared with the app's. The R scripts use base R and a few long-established packages (survival, psych, metafor, car, pROC, afex, epitools).</p>
         </Callout>
         <DataPanel compact />
-        {ds ? <div class="btn-row"><button type="button" class="btn primary small" onClick={download}>Download the data ({DATA_FILE})</button></div> : null}
+        {ds ? <div class="btn-row"><button type="button" class="btn primary small" onClick={download}>Download the data ({dataFile()})</button></div> : null}
         <DataTable caption="What each analysis uses" columns={['Analysis', 'R', 'Python']} rows={ROWS} add={false} />
       </div>
     </div>

@@ -186,4 +186,10 @@ export const REFS = {
   campbell2015: { text: 'Campbell JM, Klugar M, Ding S, Carmody DP, Hakonsen SJ, Jadotte YT, et al. Diagnostic test accuracy: methods for systematic review and meta-analysis. Int J Evid Based Healthc. 2015;13(3):154-62.', doi: '10.1097/XEB.0000000000000061', checked: 'PubMed 26355602, 2026-11-21' },
   munn2015: { text: 'Munn Z, Moola S, Lisy K, Riitano D, Tufanaru C. Methodological guidance for systematic reviews of observational epidemiological studies reporting prevalence and cumulative incidence data. Int J Evid Based Healthc. 2015;13(3):147-53.', doi: '10.1097/XEB.0000000000000054', checked: 'PubMed 26317388, 2026-11-21' },
   cooke2012: { text: 'Cooke A, Smith D, Booth A. Beyond PICO: the SPIDER tool for qualitative evidence synthesis. Qual Health Res. 2012;22(10):1435-43.', doi: '10.1177/1049732312452938', checked: 'PubMed 22829486, 2026-11-21' },
+  // Sampling and randomisation (Phase 3b)
+  altmanBland1999: { text: 'Altman DG, Bland JM. How to randomise. BMJ. 1999;319(7211):703-4.', doi: '10.1136/bmj.319.7211.703', checked: 'PubMed 10480833, 2026-12-12' },
+  schulzGeneration2002: { text: 'Schulz KF, Grimes DA. Generation of allocation sequences in randomised trials: chance, not choice. Lancet. 2002;359(9305):515-9.', doi: '10.1016/S0140-6736(02)07683-3', checked: 'PubMed 11853818, 2026-12-12' },
+  schulzConcealment2002: { text: 'Schulz KF, Grimes DA. Allocation concealment in randomised trials: defending against deciphering. Lancet. 2002;359(9306):614-8.', doi: '10.1016/S0140-6736(02)07750-4', checked: 'PubMed 11867132, 2026-12-12' },
+  doig2005: { text: 'Doig GS, Simpson F. Randomization and allocation concealment: a practical guide for researchers. J Crit Care. 2005;20(2):187-91.', doi: '10.1016/j.jcrc.2005.04.005', checked: 'PubMed 16139163, 2026-12-12' },
+  bennett1991: { text: 'Bennett S, Woods T, Liyanage WM, Smith DL. A simplified general method for cluster-sample surveys of health in developing countries. World Health Stat Q. 1991;44(3):98-106.', url: 'https://pubmed.ncbi.nlm.nih.gov/1949887/', urlLabel: 'PubMed record', checked: 'PubMed 1949887 (no DOI), 2026-12-12' },
 };

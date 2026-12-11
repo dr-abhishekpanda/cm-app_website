@@ -227,3 +227,16 @@ export function PageHead({ crumbs = [], title, subhead, lede }) {
     </header>
   );
 }
+
+/* ------------------------------------------------------------ downloads --- */
+/** Save text as a file through the browser. Returns false when the browser does not allow it. */
+export function downloadText(name, text, type = 'text/plain') {
+  try {
+    const url = URL.createObjectURL(new Blob([text], { type }));
+    const a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    return true;
+  } catch { return false; }
+}

@@ -2,6 +2,7 @@
 import { useEffect } from 'preact/hooks';
 import { SettingsProvider, useRoute } from './core.jsx';
 import { Shell } from './shell.jsx';
+import { setCodeApp } from '../engine/codegen.js';
 import { ToolsHome, LearnIndex, PracticeIndex, About, NotFound } from '../modules/home/views.jsx';
 
 function View({ config, stages, modules, route }) {
@@ -30,6 +31,7 @@ function Titled({ config, route, modules }) {
 }
 
 export function App({ config, stages, modules }) {
+  setCodeApp(config); // scripts name this app and its data file
   const route = useRoute();
   return (
     <SettingsProvider appId={config.id}>

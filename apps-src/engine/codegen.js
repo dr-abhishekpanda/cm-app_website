@@ -5,7 +5,14 @@
  * steps with base R and long-established packages.
  */
 
-export const DATA_FILE = 'research-app-data.csv';
+/* Each app names itself once at start (setCodeApp), so a script from #EPI-APP says so and reads
+ * epi-app-data.csv. #RESEARCH-APP is the default, and what the script tests use. */
+let APP_NAME = '#RESEARCH-APP';
+let APP_PATH = 'research-app';
+let FILE = 'research-app-data.csv';
+export function setCodeApp({ name, path }) { APP_NAME = name; APP_PATH = path; FILE = `${path}-data.csv`; }
+/** The file the scripts read the data from. */
+export const dataFile = () => FILE;
 const NA = ['', 'NA', 'na', 'N/A', 'n/a', '#N/A', 'NaN', 'nan', 'null', 'NULL', 'missing', '.', '-', '--', '?'];
 
 /* ------------------------------------------------------------ literals --- */
@@ -22,12 +29,12 @@ const rname = (n) => `\`${String(n).replace(/\\/g, '\\\\').replace(/`/g, '\\`')}
 const pname = (n) => `Q(${str(n)})`;
 const pretty = (s) => String(s).replace(/_/g, ' ');
 
-function header(lang, title, { rPkgs = [], pyPkgs = [], pyImports = [], data = true, file = DATA_FILE }) {
+function header(lang, title, { rPkgs = [], pyPkgs = [], pyImports = [], data = true, file = FILE }) {
   const date = new Date().toISOString().slice(0, 10);
   if (lang === 'r') {
     return [
       `# ${title}`,
-      `# Written by #RESEARCH-APP (dr-abhishekpanda-cm.app) on ${date}. Read it before you rely on it.`,
+      `# Written by ${APP_NAME} (dr-abhishekpanda-cm.app) on ${date}. Read it before you rely on it.`,
       ...(data ? [`# Data: save the data as "${file}" (comma-separated, column names in the first row)`, '# in the same folder as this script; the app can download it for you.'] : []),
       ...(rPkgs.length ? [`# Packages, once: install.packages(${rvec(rPkgs)})`] : []),
       '',
@@ -37,7 +44,7 @@ function header(lang, title, { rPkgs = [], pyPkgs = [], pyImports = [], data = t
   const pk = [...new Set(['numpy', 'scipy', ...(data ? ['pandas'] : []), ...pyPkgs])];
   return [
     `# ${title}`,
-    `# Written by #RESEARCH-APP (dr-abhishekpanda-cm.app) on ${date}. Read it before you rely on it.`,
+    `# Written by ${APP_NAME} (dr-abhishekpanda-cm.app) on ${date}. Read it before you rely on it.`,
     ...(data ? [`# Data: save the data as "${file}" (comma-separated, column names in the first row)`, '# in the same folder as this script; the app can download it for you.'] : []),
     `# Packages, once: pip install ${pk.join(' ')}   (written for SciPy 1.18, statsmodels 0.15)`,
     '',
@@ -1365,7 +1372,7 @@ export function scriptFor(spec, lang) {
   const head = header(lang, g.title, { rPkgs: g.rPkgs || [], pyPkgs: g.pyPkgs || [], pyImports: g.pyImports || [], data });
   const body = lang === 'r' ? g.r : g.py;
   const base = (spec.kind || 'analysis').replace(/[^a-z0-9]+/gi, '-');
-  return { text: `${[...head, ...body].join('\n')}\n`, filename: `research-app-${base}.${lang === 'r' ? 'R' : 'py'}`, packages: lang === 'r' ? g.rPkgs || [] : g.pyPkgs || [], usesData: data };
+  return { text: `${[...head, ...body].join('\n')}\n`, filename: `${APP_PATH}-${base}.${lang === 'r' ? 'R' : 'py'}`, packages: lang === 'r' ? g.rPkgs || [] : g.pyPkgs || [], usesData: data };
 }
 
 export const CODE_KINDS = Object.keys(G);
