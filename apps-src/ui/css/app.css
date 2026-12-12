@@ -337,3 +337,17 @@ h3.dsec{margin-top:4px}
 .objrow textarea,.field textarea{width:100%;padding:10px 12px;border-radius:var(--r-sm);border:1.5px solid var(--line);background:var(--card);font:inherit;color:var(--ink);box-sizing:border-box}
 .varcard{border:1px solid var(--line);border-radius:var(--r-sm);padding:12px;margin:0;display:grid;gap:10px;min-width:0}
 .varcard legend{font-weight:600;padding:0 6px}
+/* Ethics and registration: tick lists, the document preview with its placeholders marked. */
+.checklist{display:grid;gap:10px}
+.checklist label.check{align-items:flex-start;line-height:1.4}
+.checklist label.check input{margin-top:3px;flex:none}
+ul.tight{margin:0;padding-left:1.2em;display:grid;gap:6px}
+ul.tight li{overflow-wrap:anywhere}
+.hintrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:6px 0 0}
+.docprev{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);padding:14px 16px;max-height:30rem;overflow:auto;font-size:.9rem;line-height:1.5}
+.docprev .dt{font-family:var(--font-display);font-size:1.15rem;text-align:center;margin:10px 0 12px}
+.docprev h4{font-size:.98rem;margin:14px 0 4px}
+.docprev p{margin:0 0 8px;overflow-wrap:anywhere}
+.docprev p.sign{margin-top:14px}
+.docprev hr{border:0;border-top:1px dashed var(--line);margin:18px 0}
+mark.ins{background:var(--accent-tint);color:inherit;padding:0 2px;border-radius:3px}

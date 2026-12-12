@@ -57,7 +57,7 @@ A tool can be opened ready for a design from its address, such as `#/tool/measur
 
 ## Git
 
-- One feature branch and pull request per phase. Merge only when the owner asks (on 7 November 2026 the owner asked Claude to merge the Phase 0 and 1 stack, and on 12 December 2026 the pending stack, #11 to #19). Never push to `main` directly.
+- One feature branch and pull request per phase or wave. Merge only when the owner asks: on 7 November 2026 the owner asked Claude to merge the Phase 0 and 1 stack; on 12 December 2026, the pending stack (#11 to #19), and then to review and merge each wave as it is finished. So: run every suite, review the diff, open the pull request, merge it, and check the deploy. Never push to `main` directly.
 - The clone is shallow: `git fetch origin main` before pushing or opening a PR.
 - Never commit `node_modules`. Keep `package.json` inside `apps-src/` (a root `package.json` makes Workers Builds install and upload dependencies).
 - Commit the built app folders; Cloudflare serves them as plain files.

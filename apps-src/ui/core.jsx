@@ -229,7 +229,7 @@ export function PageHead({ crumbs = [], title, subhead, lede }) {
 }
 
 /* ------------------------------------------------------------ downloads --- */
-/** Save text as a file through the browser. Returns false when the browser does not allow it. */
+/** Save text (or bytes, such as a .docx) as a file through the browser. Returns false when the browser does not allow it. */
 export function downloadText(name, text, type = 'text/plain') {
   try {
     const url = URL.createObjectURL(new Blob([text], { type }));

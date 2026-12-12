@@ -55,6 +55,12 @@ test('the search line by line and as one line, with the Cochrane filter exactly 
   assert.ok(t.query.endsWith(' NOT (animals [mh] NOT humans [mh])) AND 2015:2026[dp]) AND english[la]) NOT (rats[tiab])'));
   assert.equal(buildSearch([POP], { from: '2015' }).lines[1].text, '#1 AND 2015:3000[dp]');
   assert.ok(buildSearch([POP], { from: '2026', to: '2015' }).errors.length === 1);
+  // A year that is not four digits is left out, with a message rather than silently.
+  const bad = buildSearch([POP], { from: '20x5', to: '2026' });
+  assert.equal(bad.lines[1].text, '#1 AND 1800:2026[dp]');
+  assert.deepEqual(bad.errors, ['Write the first year as four digits, such as 2015: "20x5" was left out of the search.']);
+  assert.equal(buildSearch([POP], { to: '26' }).errors.length, 1);
+  assert.equal(buildSearch([POP], { from: ' ', to: '' }).errors.length, 0);
   // A concept switched off, or left empty, is skipped; nothing at all gives an empty search.
   assert.equal(buildSearch([POP, { ...IFA, on: false }]).query, POP && conceptLine(POP).line);
   assert.deepEqual(buildSearch([{ label: 'Empty', terms: '', mesh: '' }]).empty, true);

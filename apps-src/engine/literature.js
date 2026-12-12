@@ -124,6 +124,9 @@ export function buildSearch(concepts, filters = {}) {
     query = `(${query}) NOT (${ANIMALS})`;
   }
   const from = year(filters.from), to = year(filters.to);
+  const typed = (v) => String(v ?? '').trim() !== '';
+  if (typed(filters.from) && !from) errors.push(`Write the first year as four digits, such as 2015: "${String(filters.from).trim()}" was left out of the search.`);
+  if (typed(filters.to) && !to) errors.push(`Write the last year as four digits, such as 2026: "${String(filters.to).trim()}" was left out of the search.`);
   if (from && to && from > to) errors.push('The first year comes after the last year.');
   let dates = '';
   if (from || to) {

@@ -13,7 +13,7 @@ import { ForestPlot } from '../../ui/plot.jsx';
 import { CodeExport } from '../../ui/code.jsx';
 import { REFS } from '../refs.js';
 import { pick } from '../presets.js';
-import { pretty, P, cap, isInt, pc, pcCI, pp, rCI, s3, ptx, mrow, MCOLS, guessLevel, other, needData, Checks, LevelPick, PER_RATE, UNITS, RowsTable, readRows, mkRows, newRowId } from './epishared.jsx';
+import { pretty, P, isInt, pc, pp, rCI, s3, ptx, mrow, MCOLS, guessLevel, other, needData, Checks, LevelPick, PER_RATE, UNITS, RowsTable, readRows, mkRows, newRowId } from './epishared.jsx';
 
 /* -------------------------------------------------- stratified analysis --- */
 

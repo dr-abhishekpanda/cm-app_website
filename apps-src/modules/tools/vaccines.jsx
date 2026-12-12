@@ -3,7 +3,7 @@
  * and what a screening programme finds with one test, or two in series or in parallel. */
 import { useState } from 'preact/hooks';
 import { vaccineEffectiveness, screeningMethod, fromPublished } from '../../engine/vaccine.js';
-import { screeningYield, combineTests, covarianceRange } from '../../engine/diag.js';
+import { screeningYield, covarianceRange } from '../../engine/diag.js';
 import { isMissing } from '../../engine/data.js';
 import { fixed, count, ratio, parseNumber } from '../../engine/format.js';
 import { PageHead, Seg, Callout, AtLevel, NumberField, TextField, SelectField } from '../../ui/core.jsx';
@@ -12,7 +12,7 @@ import { DataTable, Report, Stats, Refs, Disclose } from '../../ui/results.jsx';
 import { CodeExport } from '../../ui/code.jsx';
 import { REFS } from '../refs.js';
 import { pick } from '../presets.js';
-import { pretty, isInt, pc, rCI, mrow, MCOLS, needData, Checks, BinaryFrom, defaultRule, readRule, readBinary } from './epishared.jsx';
+import { isInt, pc, rCI, mrow, MCOLS, needData, Checks, BinaryFrom, defaultRule, readRule, readBinary } from './epishared.jsx';
 
 /** A VE percentage, with minus infinity spelt out. */
 const vp = (v) => (v === -Infinity ? '−∞' : pc(v));

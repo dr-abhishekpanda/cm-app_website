@@ -29,6 +29,9 @@ const EXAMPLE = [
   { name: 'counselled', label: 'Counselled on IFA by a teacher or ANM', type: 'yesno', required: true },
 ].map((v) => ({ ...BLANK, ...v }));
 
+/** The codebook saved in the plan, or none if what is saved is not a list of variables. */
+const savedCodebook = (plan) => (Array.isArray(plan.codebook) ? plan.codebook.filter((v) => v && typeof v === 'object') : []);
+
 const typeText = (v) => {
   const t = FIELD_TYPES.find((x) => x.value === v.type)?.label || v.type;
   const codes = codesOf(v).map((c) => `${c.code} ${c.label}`).join(', ');
@@ -79,7 +82,7 @@ function VarCard({ v, i, problems, edit, remove }) {
 }
 
 function CodebookPanel({ plan, update }) {
-  const vars = plan.codebook || [];
+  const vars = savedCodebook(plan);
   const set = (next) => update({ codebook: next });
   const edit = (i, patch) => set(vars.map((v, j) => (j === i ? { ...v, ...patch } : v)));
   const checks = codebookChecks(vars);
@@ -88,7 +91,7 @@ function CodebookPanel({ plan, update }) {
   const [form, setForm] = useState('data');
   const [msg, setMsg] = useState('');
   const save = (name, text, type) => setMsg(downloadText(name, text, type) ? `Saved ${name}.` : 'This browser did not allow the download.');
-  const planVars = (plan.variables || []).filter((v) => String(v.name || '').trim());
+  const planVars = (Array.isArray(plan.variables) ? plan.variables : []).filter((v) => v && typeof v === 'object' && String(v.name || '').trim());
   return (
     <>
       <section class="panel stack" aria-labelledby="cb-h">
@@ -142,7 +145,7 @@ function CodebookPanel({ plan, update }) {
 
 function CheckPanel({ plan }) {
   const ds = useDataset();
-  const vars = plan.codebook || [];
+  const vars = savedCodebook(plan);
   const guess = ds ? (ds.columns.find((c) => vars.some((v) => v.identifier && v.name.toLowerCase() === c.name.toLowerCase())) || ds.columns.find((c) => /^(id|.*_id|participant.*)$/i.test(c.name)))?.name || '' : '';
   const [id, setId] = useState('');
   const idCol = ds && ds.columns.some((c) => c.name === id) ? id : guess;

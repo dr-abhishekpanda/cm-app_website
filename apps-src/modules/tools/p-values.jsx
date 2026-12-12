@@ -4,7 +4,7 @@ import { normal, studentT, chiSquare, fDist, binomial, poisson } from '../../eng
 import { sig, fixed, pValue, parseNumber, count } from '../../engine/format.js';
 import { NumberField, SelectField, Seg, Callout, Chip, CopyButton, MathView, PageHead, AtLevel } from '../../ui/core.jsx';
 import { DensityPlot, BarPlot } from '../../ui/plot.jsx';
-import { tex, texd } from '../../ui/tex.js';
+import { texd } from '../../ui/tex.js';
 
 const DISTS = [
   { value: 'z', label: 'z (standard normal)' },
@@ -355,8 +355,8 @@ function HowItWorks() {
       </AtLevel>
       <h3>Read more</h3>
       <ul class="refs">
-        <li>Kirkwood BR, Sterne JAC. <em>Essential Medical Statistics</em>. 2nd ed. Oxford: Blackwell Science; 2003. Chapters 8 and 17.</li>
-        <li>Wasserstein RL, Lazar NA. The ASA's statement on p-values: context, process, and purpose. <em>The American Statistician</em>. 2016;70(2):129{'–'}133.</li>
+        <li>Kirkwood BR, Sterne JAC. Essential medical statistics. 2nd ed. Oxford: Blackwell Science; 2003. Chapters 8 and 17.</li>
+        <li>Wasserstein RL, Lazar NA. The ASA's statement on p-values: context, process, and purpose. Am Stat. 2016;70(2):129-33.</li>
       </ul>
     </section>
   );

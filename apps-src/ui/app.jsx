@@ -1,5 +1,5 @@
 /* The app: routes to views. Each app entry passes its config and module list. */
-import { useEffect } from 'preact/hooks';
+import { useEffect, useErrorBoundary } from 'preact/hooks';
 import { SettingsProvider, useRoute } from './core.jsx';
 import { Shell } from './shell.jsx';
 import { setCodeApp } from '../engine/codegen.js';
@@ -20,6 +20,24 @@ function View({ config, stages, modules, route }) {
   }
 }
 
+/** A page that fails to render shows a message instead of taking the whole app down; moving to
+ * another page clears it. */
+function Guard({ route, children }) {
+  const [error, reset] = useErrorBoundary((e) => console.error(e));
+  useEffect(() => { if (error) reset(); }, [route.view, route.id, route.key]);
+  if (!error) return children;
+  return (
+    <div class="stack">
+      <h1>This page could not be shown</h1>
+      <p>Something in it failed. Try again; if it fails again, go back to the tools and open the page afresh.</p>
+      <div class="btn-row">
+        <button type="button" class="btn" onClick={reset}>Try again</button>
+        <a class="btn ghost" href="#/">Back to the tools</a>
+      </div>
+    </div>
+  );
+}
+
 function Titled({ config, route, modules }) {
   // Keep the browser tab title in step with the page.
   useEffect(() => {
@@ -37,7 +55,7 @@ export function App({ config, stages, modules }) {
     <SettingsProvider appId={config.id}>
       <Titled config={config} route={route} modules={modules} />
       <Shell config={config} route={route}>
-        <View config={config} stages={stages} modules={modules} route={route} />
+        <Guard route={route}><View config={config} stages={stages} modules={modules} route={route} /></Guard>
       </Shell>
     </SettingsProvider>
   );

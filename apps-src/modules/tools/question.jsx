@@ -96,7 +96,7 @@ const ADVICE = {
   scope: 'Keep one primary question; move the rest to secondary objectives or a later study.',
   interest: 'Talk to your guide and to the programme officers who would use the answer.',
   novel: 'Search PubMed and Indian journals for studies in a similar setting; say what yours adds.',
-  ethical: 'Discuss the risks, consent and any vulnerable groups with your ethics committee early.',
+  ethical: 'Discuss the risks, consent and any vulnerable groups with your ethics committee early; the Ethics and Registration tool shows the type of review to expect under the ICMR guidelines.',
   relevant: 'Say who will act on the answer and how: a programme, a clinic, a policy.',
 };
 
