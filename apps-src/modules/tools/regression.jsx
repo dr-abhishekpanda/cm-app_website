@@ -5,7 +5,7 @@ import { buildDesign, ols, dropTermF, vif, logistic, dropTermLR, hosmerLemeshow,
 import { shapiroWilk } from '../../engine/describe.js';
 import { isMissing } from '../../engine/data.js';
 import { normal } from '../../engine/dist.js';
-import { fixed, pValue, count, interval, sig, dpFor, ratio } from '../../engine/format.js';
+import { fixed, pValue, count, interval, dpFor, ratio } from '../../engine/format.js';
 import { PageHead, Seg, Callout, AtLevel, SelectField } from '../../ui/core.jsx';
 import { DataPanel, useDataset, ColumnSelect, col } from '../../ui/data.jsx';
 import { DataTable, Report, Stats, Refs } from '../../ui/results.jsx';

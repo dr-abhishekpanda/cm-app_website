@@ -1,8 +1,8 @@
 /* Tool: choose and run a test. A short guide picks the test from the design and the data;
  * the runner takes columns from your dataset or typed summary figures and returns the
  * estimate, CI, test, effect size, assumption checks, post hoc comparisons and a sentence. */
-import { useState, useMemo } from 'preact/hooks';
-import { parseNumber, fixed, pValue, dpFor } from '../../engine/format.js';
+import { useState } from 'preact/hooks';
+import { parseNumber, dpFor } from '../../engine/format.js';
 import { splitBy, completeRows, crossTab, isMissing } from '../../engine/data.js';
 import { normal } from '../../engine/dist.js';
 import { ADJUST_METHODS } from '../../engine/multiplicity.js';

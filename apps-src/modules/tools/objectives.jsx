@@ -24,9 +24,9 @@ function NoQuestion() {
 function ObjectivesPanel({ plan, update }) {
   const { frame, vals, measure } = useQuestion(plan);
   const sug = frame ? objectivesFor(frame, vals, { measure, design: plan.design?.id }) : { primary: '', secondary: [] };
-  const obj = plan.objectives || {};
-  const primary = obj.primary ?? sug.primary;
-  const secondary = obj.secondary ?? sug.secondary;
+  const obj = plan.objectives && typeof plan.objectives === 'object' ? plan.objectives : {};
+  const primary = typeof obj.primary === 'string' ? obj.primary : sug.primary;
+  const secondary = Array.isArray(obj.secondary) ? obj.secondary.map((x) => String(x ?? '')) : sug.secondary;
   const set = (patch) => update({ objectives: { primary, secondary, ...patch } });
   const text = [`Primary objective: ${primary || '[INSERT: primary objective]'}`, ...(secondary.filter((s) => s.trim()).length ? ['Secondary objectives:', ...secondary.filter((s) => s.trim()).map((s, i) => `${i + 1}. ${s}`)] : [])].join('\n');
   return (
@@ -107,7 +107,7 @@ const csvCell = (s) => (/[",\n]/.test(s) ? `"${String(s).replace(/"/g, '""')}"` 
 
 function VariablesPanel({ plan, update }) {
   const { frame, vals } = useQuestion(plan);
-  const rows = plan.variables ?? (frame ? variablesFor(frame, vals) : []);
+  const rows = Array.isArray(plan.variables) ? plan.variables.filter((r) => r && typeof r === 'object') : (frame ? variablesFor(frame, vals) : []);
   const set = (next) => update({ variables: next });
   const edit = (i, patch) => set(rows.map((r, j) => (j === i ? { ...r, ...patch } : r)));
   const blank = { name: '', role: 'Confounder', type: '', unit: '', definition: '', measure: '', when: '' };

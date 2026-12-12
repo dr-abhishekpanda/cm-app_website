@@ -2,7 +2,7 @@
  * Fleiss' kappa for three or more raters with a bootstrap CI, the intraclass correlation with a guide
  * to choosing its form, Bland-Altman limits of agreement, and Cronbach's alpha with item statistics. */
 import { useState } from 'preact/hooks';
-import { cohenKappa, fleissKappa, icc, blandAltman, cronbach, kappaLabel, iccLabel } from '../../engine/agreement.js';
+import { cohenKappa, fleissKappa, icc, blandAltman, cronbach, iccLabel } from '../../engine/agreement.js';
 import { isMissing } from '../../engine/data.js';
 import { fixed, pValue, count, sig, parseNumber } from '../../engine/format.js';
 import { PageHead, Seg, Callout, AtLevel, NumberField } from '../../ui/core.jsx';

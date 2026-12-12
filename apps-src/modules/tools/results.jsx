@@ -4,7 +4,7 @@
  * copying into Word in one go. */
 import { useState } from 'preact/hooks';
 import { table1, suggestSummary, groupRows } from '../../engine/table1.js';
-import { fixed, count } from '../../engine/format.js';
+import { count } from '../../engine/format.js';
 import { PageHead, Seg, Callout, CopyButton, Icon, downloadText } from '../../ui/core.jsx';
 import { DataPanel, useDataset, ColumnSelect, col } from '../../ui/data.jsx';
 import { DataTable, Report, Refs } from '../../ui/results.jsx';

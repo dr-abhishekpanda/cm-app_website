@@ -26,6 +26,7 @@ import SamplingTool from './tools/sampling.jsx';
 import LiteratureTool from './tools/literature.jsx';
 import QuestionnaireTool from './tools/questionnaire.jsx';
 import DataManagementTool from './tools/datamanagement.jsx';
+import EthicsTool from './tools/ethics.jsx';
 
 export const STAGES = [
   { id: 'plan', label: 'Plan', blurb: 'Frame the question, search the literature, set objectives.' },
@@ -104,7 +105,12 @@ export const MODULES = [
     keywords: 'data management codebook data dictionary variable names codes value labels case record form crf paper form redcap xlsform odk kobotoolbox kobo data entry template excel cleaning data cleaning checks range checks out of range invalid codes missing values duplicates duplicate id dates queries data queries validation',
     tool: DataManagementTool,
   },
-  { id: 'ethics', stage: 'prepare', phase: 3, apps: R, tag: 'Workflow', title: 'Ethics and Registration', summary: 'ICMR 2017 guidance, consent form builder, review categories and the CTRI checklist.' },
+  {
+    id: 'ethics', stage: 'prepare', status: 'ready', apps: R, tag: 'Workflow', title: 'Ethics and Registration',
+    summary: 'The risk category and type of review to expect under the ICMR 2017 guidelines, the information sheet, consent and assent forms as a Word file, and trial registration in CTRI.',
+    keywords: 'ethics ethics committee iec ec irb institutional review icmr 2017 national ethical guidelines risk minimal risk less than minimal more than minimal exemption expedited review full review informed consent participant information sheet pis icf consent form assent children parents lar legally acceptable representative impartial witness thumb impression waiver of consent vulnerable tribal community permission confidentiality compensation trial registration ctri clinical trials registry india who trial registration data set trds icmje prospero',
+    tool: EthicsTool,
+  },
   { id: 'protocol', stage: 'prepare', phase: 3, apps: R, tag: 'Workflow', title: 'Protocol and Synopsis Builder', summary: 'Section by section, exported as DOCX in the format your university or IEC uses.' },
   { id: 'grant', stage: 'prepare', phase: 3, apps: R, tag: 'Workflow', title: 'Grant and Project Tools', summary: 'Timeline, budget, and ICMR proposal structures.' },
 

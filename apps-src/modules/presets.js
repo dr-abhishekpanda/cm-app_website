@@ -22,6 +22,7 @@ export const PRESETS = {
   literature: { tab: ['search', 'refs'] },
   questionnaire: { tab: ['wording', 'validity', 'translation', 'reliability'], method: ['cvi', 'cvr'] },
   'data-management': { tab: ['codebook', 'check'] },
+  ethics: { tab: ['review', 'consent', 'registration'] },
   survival: {},
   'meta-analysis': {},
   describe: {},

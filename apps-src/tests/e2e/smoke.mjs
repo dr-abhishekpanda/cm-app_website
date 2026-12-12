@@ -537,6 +537,52 @@ try {
     check(`${label}: the query tables fit their width`, await tablesFit());
     await shot(page, `${label}-data-checks`);
 
+    // Phase 3e: the review to expect under ICMR 2017, the consent documents as a Word file, trial registration.
+    await page.goto(`${base}#/tool/ethics`);
+    await page.waitForSelector('#err-h');
+    check(`${label}: an interview study expects expedited review`, (await text(page, '#err-h')) === 'Expect expedited review');
+    await page.getByLabel('A small blood sample, by finger-prick or venepuncture').check();
+    await page.getByLabel('Children or adolescents (under 18 years)').check();
+    check(`${label}: a blood sample from children expects full review`, (await text(page, '#err-h')) === 'Expect full committee review' && (await page.locator('.result-panel h3.sub').first().innerText()) === 'Risk: Minor increase over minimal risk (low risk)');
+    check(`${label}: assent by age in the consent advice (Box 6.6)`, (await page.locator('.result-panel ul.tight').nth(1).innerText()).includes('12 to 17 years, written assent'));
+    check(`${label}: no sideways scroll on the ethics review`, await noSideScroll(page));
+    await page.getByLabel('Children or adolescents (under 18 years)').uncheck();
+    await page.getByLabel('A small blood sample, by finger-prick or venepuncture').uncheck();
+    await page.getByLabel('Is the study one of these kinds?').selectOption('programme');
+    check(`${label}: programme evaluation without identifiers can be exempt`, (await text(page, '#err-h')) === 'Expect exemption from review');
+    await page.getByRole('button', { name: 'Only published or public data (a systematic review, a meta-analysis or a public dataset)' }).click();
+    check(`${label}: a meta-analysis is exempt, consent waived`, (await text(page, '#err-h')) === 'Expect exemption from review' && (await text(page, '.result-panel .report .say')).includes('waived the requirement for informed consent'));
+    await page.getByRole('button', { name: 'New data or samples from participants' }).click();
+    await page.getByLabel('Is the study one of these kinds?').selectOption('none');
+    await page.getByLabel('Children or adolescents (under 18 years)').check();
+    await page.reload();
+    await page.waitForSelector('#err-h');
+    check(`${label}: the ethics answers are kept in the study plan`, (await page.getByLabel('Children or adolescents (under 18 years)').isChecked()) && (await text(page, '#err-h')) === 'Expect full committee review');
+    await page.getByRole('button', { name: 'Consent documents', exact: true }).click();
+    await page.waitForSelector('#ecr-h');
+    check(`${label}: the consent documents count the Box 5.1 elements`, (await text(page, '#ecr-h')) === '3 of 10 essential elements filled in', await text(page, '#ecr-h'));
+    await page.getByLabel('Title of the study').fill('Anaemia among adolescent girls in Sundaragada district');
+    await page.getByRole('button', { name: 'Preview the documents' }).click();
+    check(`${label}: parents' sheet and form with both assent forms`, (await page.locator('.docprev .dt').allInnerTexts()).join(' / ') === 'Information Sheet for Parents / Informed Consent Form for Parents / Assent Form for Children Aged 12 to 17 Years / Record of Oral Assent for Children Aged 7 to 11 Years');
+    const [docx] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download as Word (.docx)' }).click()]);
+    const magic = (await readFile(await docx.path())).subarray(0, 2).toString('latin1');
+    check(`${label}: the consent documents download as a Word file`, docx.suggestedFilename() === 'information-sheet-and-consent.docx' && magic === 'PK', `${docx.suggestedFilename()} ${magic}`);
+    check(`${label}: no sideways scroll on the consent documents`, await noSideScroll(page));
+    await page.goto(`${base}#/tool/ethics?tab=registration`);
+    await page.waitForSelector('#rg-h');
+    await page.getByRole('button', { name: /^Yes: the investigators assign/ }).click();
+    check(`${label}: a trial is registered in CTRI before enrolment`, (await text(page, '#rgr-h')) === 'Register the trial in CTRI before the first participant is enrolled');
+    check(`${label}: the 24 WHO data set items, with the title carried over`, (await page.locator('.result-panel tbody tr').count()) === 24 && (await page.locator('.result-panel tbody tr').nth(9).innerText()).includes('Anaemia among adolescent girls'));
+    check(`${label}: the registration worksheet fits its width`, await tablesFit());
+    await shot(page, `${label}-registration`);
+    // A damaged plan in storage must not break the tools that read it.
+    await page.evaluate(() => localStorage.setItem('research:plan', JSON.stringify({ frame: 'pico', values: { pico: 'x' }, objectives: 'x', variables: 5, codebook: { a: 1 }, design: { id: 'constructor' }, ethics: 9 })));
+    const planTools = [['objectives?tab=variables', 'Objectives, Hypotheses and Variables'], ['data-management', 'Data Management'], ['ethics?tab=registration', 'Ethics and Registration'], ['question?tab=title', 'Research Question Builder']];
+    let survived = 0;
+    for (const [t, h] of planTools) { await page.goto(`${base}#/tool/${t}`); await page.reload(); if ((await text(page, 'h1')) === h) survived += 1; }
+    check(`${label}: a damaged study plan does not break the planning tools`, survived === planTools.length, `${survived} of ${planTools.length}`);
+    await page.evaluate(() => localStorage.removeItem('research:plan'));
+
     await page.goto(`${base}#/`);
     await page.getByRole('button', { name: 'Settings' }).click();
     await page.getByRole('button', { name: 'Dark', exact: true }).click();

@@ -2,6 +2,36 @@
 
 Newest entry first. Each entry records what changed, how it was checked, and anything left open.
 
+## 2026-12-12 · Phase 3e: Ethics and Registration
+
+Branch `feature/research-app-3e`, from `main` after pull requests #24 to #26 (Phases 3b to 3d) were reviewed and merged.
+
+### Built
+
+- **Word writer** (`engine/docx.js`): .docx files made in the browser with no library: the six XML parts Word needs in a stored ZIP archive (CRC-32 by table), A4 with 2 cm margins, Calibri, title and two heading levels, bullets, signature lines and page breaks; [INSERT: ...] placeholders highlighted in yellow.
+- **Ethics engine** (`engine/ethics.js`): the risk category of ICMR 2017 Table 2.1 from what the study uses and what participants go through (interview, examination, non-invasive samples, a small blood sample, a drug or device, an invasive procedure; a placebo or withheld treatment; children, people who cannot consent, a new diagnostic in pregnant women); the type of review from section 4.8 and Table 4.2 (exemption for public data and the five other kinds the table lists, only without identifiers; expedited for non-identifiable records and minimal risk; full review for a minor increase or more, vulnerable participants or deception); the consent to plan (waiver under section 5.7 and Box 5.2; parents or representatives; assent by age, Box 6.6; community permission that does not replace individual consent; an impartial witness and thumb impression; the participant's language); a methods sentence. Each reason cites its table, section or box.
+- **Consent documents**: the information sheet in the order of Box 5.1, the consent form, a written assent form for 12 to 17 years and a record of oral assent for 7 to 11 years, worded for adults, parents or representatives, with a count of the ten essential elements filled in.
+- **Registration**: whether the study is a clinical trial (ICMJE), CTRI before the first enrolment (ICMR 2017, section 3.7), PROSPERO for systematic reviews, and the 24 items of the WHO Trial Registration Data Set (version 1.3.1) filled in from the study plan and the consent fields, as a table and a Word worksheet.
+- **Tool**: *Ethics and Registration*, with tabs for the review category, the consent documents and trial registration; answers and fields kept in the study plan. The FINER check's advice on ethics points to it.
+- **Robustness**: a page that fails to render now shows a message and a way back instead of a blank app. The objectives, data management and ethics tools read a damaged study plan without failing.
+- **From the review of 3b to 3d**: the literature search says when a year is not four digits instead of dropping it silently; unused imports removed from eight tools; the p-values reading list in Vancouver style; CLAUDE.md records that each wave is reviewed and merged as it is finished.
+- **References**: 4 added and checked: the ICMR 2017 guidelines (the PDF on ICMR's bioethics site); ICMJE on clinical trial registration; the WHO Trial Registration Data Set; CTRI.
+
+### Checked
+
+| Check | Result |
+|---|---|
+| Engine tests (`npm test`) | 129 of 129 pass. New: the Word writer (CRC-32 check values, the archive read back, highlighting, python-docx); risk and review for each example in Tables 2.1 and 4.2; exemption only for the listed kinds; consent requirements; the methods sentence; the consent documents in Box 5.1 order with the assent forms of Box 6.6; the essential-element count; registration advice; the 24 WHO items in order and filled from the plan; the year warning |
+| Code export (`npm run test:code`) | 121 Python scripts (634 checks) and 121 R scripts (628 checks), 0 failed |
+| Browser smoke tests | #RESEARCH-APP 356 of 356 (new: expedited and full review, assent by age, exemption for programme evaluation and meta-analysis, answers kept after a reload, the Box 5.1 count, parents' documents with both assent forms, the Word download, CTRI for a trial with the 24 items, tables fitting a phone, a damaged plan); #EPI-APP 48 of 48 |
+| Word files | Read with python-docx 1.2.0 and converted to PDF by LibreOffice: styles, highlighted placeholders and page breaks as intended |
+| Unusual use at 320 px | Every box ticked and unticked, every source and reader, odd text in every field, a damaged plan in storage: no page errors, no sideways scroll |
+
+### Found on the way
+
+- Table 2.1 lists a small blood draw as a minor increase over minimal risk, which sends a survey with a finger-prick haemoglobin test to full review. The tool says so, and says the committee decides.
+- A damaged study plan in storage could stop a tool from rendering and blank the whole app. Each page now sits behind an error boundary, and the tools that read the plan check its shape.
+
 ## 2026-12-12 · Phase 3d: Questionnaires and Data Management
 
 Branch `feature/research-app-3d`, stacked on Phase 3c.

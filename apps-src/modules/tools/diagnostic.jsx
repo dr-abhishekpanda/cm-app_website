@@ -2,9 +2,9 @@
  * likelihood ratios, predictive values at any prevalence), ROC curves with their cut-offs, and two ROC
  * curves compared. From columns of the loaded data or typed counts. */
 import { useState } from 'preact/hooks';
-import { testAccuracy, atPrevalence, classifyValue, countTable, rocAnalysis, rocCutoffs, rocPaired, rocUnpaired, compareAucSummary, expandGrouped, autoDirection, compareBinaryTests } from '../../engine/diag.js';
+import { testAccuracy, atPrevalence, countTable, rocAnalysis, rocCutoffs, rocPaired, rocUnpaired, compareAucSummary, expandGrouped, autoDirection, compareBinaryTests } from '../../engine/diag.js';
 import { isMissing } from '../../engine/data.js';
-import { fixed, count, sig, ratio, parseNumber } from '../../engine/format.js';
+import { fixed, count, ratio, parseNumber } from '../../engine/format.js';
 import { PageHead, Seg, Callout, AtLevel, NumberField, TextField, SelectField } from '../../ui/core.jsx';
 import { DataPanel, useDataset, ColumnSelect, col, exampleAgreementCsv, exampleCsv } from '../../ui/data.jsx';
 import { DataTable, Report, Stats, Refs, Disclose } from '../../ui/results.jsx';
