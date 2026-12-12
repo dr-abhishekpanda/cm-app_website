@@ -502,6 +502,41 @@ try {
     check(`${label}: et al. after three authors when asked`, (await refs())[2].startsWith('Rethlefsen ML, Kirtley S, Waffenschmidt S, et al. PRISMA-S'));
     check(`${label}: no sideways scroll on the references`, await noSideScroll(page));
 
+    // Phase 3d: questionnaire wording and content validity; the codebook, its forms and the data checks.
+    await page.goto(`${base}#/tool/questionnaire`);
+    await page.waitForSelector('#qw-h');
+    await page.getByRole('button', { name: 'Fill in the example' }).click();
+    check(`${label}: wording prompts for the example questions`, (await text(page, '#qwr-h')) === '6 of 6 questions to look at again', await text(page, '#qwr-h'));
+    await page.getByRole('button', { name: 'Content validity', exact: true }).click();
+    await page.waitForSelector('#cvr-h');
+    check(`${label}: item and scale CVI`, (await text(page, '#cvr-h')) === '7 of 8 items reach an I-CVI of .78' && (await text(page, '.result-panel .verdict-line')) === 'S-CVI/Ave 0.92; S-CVI/UA 0.63', `${await text(page, '#cvr-h')} | ${await text(page, '.result-panel .verdict-line')}`);
+    check(`${label}: the CVI table fits its width`, await tablesFit());
+    await page.getByRole('button', { name: "Each expert's rating" }).click();
+    check(`${label}: CVI from each expert's ratings`, (await text(page, '#cvr-h')) === '5 of 6 items reach an I-CVI of .78');
+    await page.goto(`${base}#/tool/questionnaire?tab=validity&method=cvr`);
+    await page.waitForSelector('#cvr-h');
+    check(`${label}: Lawshe's CVR with the exact critical value`, (await text(page, '#cvr-h')) === '4 of 6 items reach the critical CVR' && (await text(page, '.result-panel .verdict-line')) === 'Critical CVR 0.800 for 10 experts (9 or more essential)', await text(page, '.result-panel .verdict-line'));
+    check(`${label}: the CVR table fits its width`, await tablesFit());
+    await page.goto(`${base}#/tool/data-management`);
+    await page.waitForSelector('#cb-h');
+    await page.getByRole('button', { name: 'Fill in the example' }).click();
+    await page.waitForSelector('#cbr-h');
+    check(`${label}: the example codebook is ready to export`, (await text(page, '#cbr-h')) === 'Codebook of 8 variables' && (await text(page, '.result-panel .verdict-line')) === 'Ready to export');
+    check(`${label}: the codebook table fits its width`, await tablesFit());
+    await page.locator('fieldset.varcard').first().getByLabel('Variable name').fill('Participant ID');
+    check(`${label}: a bad variable name is flagged on its card`, (await page.locator('fieldset.varcard').first().locator('.callout.warn').innerText()).includes('lowercase letters'));
+    await page.locator('fieldset.varcard').first().getByLabel('Variable name').fill('id');
+    await page.reload();
+    await page.waitForSelector('#cbr-h');
+    check(`${label}: the codebook is kept in the study plan`, (await text(page, '#cbr-h')) === 'Codebook of 8 variables');
+    await page.getByRole('button', { name: 'Check the data', exact: true }).click();
+    await page.getByRole('button', { name: 'Load the example survey (with entry errors)' }).click();
+    await page.waitForSelector('#ckr-h');
+    check(`${label}: the data checks find each planted error`, (await text(page, '#ckr-h')) === '9 queries in 8 rows', await text(page, '#ckr-h'));
+    check(`${label}: no sideways scroll on the data checks`, await noSideScroll(page));
+    check(`${label}: the query tables fit their width`, await tablesFit());
+    await shot(page, `${label}-data-checks`);
+
     await page.goto(`${base}#/`);
     await page.getByRole('button', { name: 'Settings' }).click();
     await page.getByRole('button', { name: 'Dark', exact: true }).click();

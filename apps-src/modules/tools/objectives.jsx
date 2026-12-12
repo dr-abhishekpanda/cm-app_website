@@ -151,7 +151,7 @@ function VariablesPanel({ plan, update }) {
         <section class="panel stack result-panel" aria-labelledby="vt-h">
           <h2 id="vt-h">Variable list</h2>
           <DataTable wrap caption="Variables" columns={['Variable', 'Role and type', 'Definition and measurement']} rows={table} />
-          <div class="btn-row"><button type="button" class="btn ghost small" onClick={download}>Download as CSV</button></div>
+          <div class="btn-row"><button type="button" class="btn ghost small" onClick={download}>Download as CSV</button><a class="btn ghost small" href="#/tool/data-management">Make the codebook from these variables</a></div>
           {saved ? <p class="small" role="status">{saved}</p> : null}
           <p class="small">Confounders are causes of the outcome that are also linked to the exposure and are not on the path between them; list them before collecting data, so they are measured.</p>
         </section>
