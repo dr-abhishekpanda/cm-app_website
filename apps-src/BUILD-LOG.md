@@ -2,6 +2,37 @@
 
 Newest entry first. Each entry records what changed, how it was checked, and anything left open.
 
+## 2026-12-12 · Phase 3b: Sampling and Randomisation
+
+Branch `feature/research-app-3b`, from `main` after the merge below.
+
+### Built
+
+- **Engine** (`engine/sampling.js`): simple random samples without replacement (Floyd's algorithm); systematic samples with a fractional interval, so exactly n units come out and every unit has the chance n/N; stratified samples with proportional or equal allocation (largest remainders, never more than a stratum holds); clusters selected with probability proportional to size by the systematic method; allocation lists by simple randomisation or permuted blocks of sizes chosen at random, with a separate list for each stratum. Every list comes from a seed.
+- **Tool**: *Sampling and Randomisation*. The sample tab takes a frame as N numbered units or a pasted list of names or IDs, strata with their sizes, or clusters with their populations; it shows the selected units, the cluster worksheet (cumulative population and the selection points), checks on the frame and on non-response, a sentence for the methods section, and a CSV that opens correctly in Excel. The randomisation tab takes arms, a ratio, block sizes and optional strata, and adds checks on concealment (SNOSE or central allocation, block sizes kept from recruiters, the seed kept away from them). Opens from the address with `tab` and `method`.
+- **Design chooser**: trial designs link to the allocation list; surveys, analytical cross-sectional studies and case-control studies (for population controls) link to the sample tab, at PPS selection when the plan uses cluster sampling.
+- **References**: 5 added, each checked on PubMed: Altman and Bland (1999); Schulz and Grimes (2002) on generating sequences and on concealment; Doig and Simpson (2005) on SNOSE; Bennett and colleagues (1991) on the EPI cluster survey (no DOI; linked to its PubMed record).
+
+### Checked
+
+| Check | Result |
+|---|---|
+| Engine tests (`npm test`) | 97 of 97 pass. New: samples reproduce from the seed with no repeats; every unit equally likely in simple random and systematic samples (30 000 draws each); strata add up; PPS worked by hand (six villages, start 1,234) and, over 20 000 draws, each village hit m x size/total times; blocks balance within every block and honour a 2:1 ratio |
+| Code export (`npm run test:code`) | 121 Python scripts (634 checks) and 121 R scripts (628 checks), 0 failed |
+| Browser smoke tests | #RESEARCH-APP 276 of 276 (new: a seeded simple random sample, the systematic interval, the PPS example, a balanced block list, tables fitting a phone, and a cluster survey in the design chooser opening the tool at PPS); #EPI-APP 48 of 48 (new: scripts and the sampling sentence name #EPI-APP) |
+
+### Found on the way
+
+- A PPS start drawn from 1 to SI gives the first person in each interval no chance of being a selection point. The start is now drawn evenly over (0, SI], which gives every person the chance 1/SI; a start typed from a random number table must still lie from 1 to SI.
+
+## 2026-12-12 · Pull Requests #11 to #19 Merged; Review
+
+- The owner asked for the pending pull requests to be merged. #11 to #19 were merged in order, each retargeted to `main` once the one before it was in (merge commits, as for Phases 0 and 1). PR #3 (homepage refresh, opened in October for review) conflicts with `main` and was left open.
+- Cloudflare Workers Builds deployed `main` (ea3701a) without errors.
+- On `main` after the merge: engine tests 92 of 92; code export 121 + 121 scripts, 0 failed; smoke tests 258 of 258 and 44 of 44; a fresh build reproduces both committed apps except for the build date.
+- Fixed in 3b from this review: scripts exported from #EPI-APP said #RESEARCH-APP and used its file names; the p-value practice score was stored under `research:` in every app, and the apps share one origin; the download code existed twice; a PubMed link was labelled "Full text"; example texts used the old spelling of the district.
+- For the owner: both live apps show planned modules with their phase (`showPlanned` is true in both configs), and the site's home page does not yet link to /research-app/ or /epi-app/.
+
 ## 2026-11-21 · Phase 3a: Research Question, Objectives and Variables
 
 Branch `feature/research-app-3a`, stacked on Phase 2f.

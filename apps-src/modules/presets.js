@@ -18,6 +18,7 @@ export const PRESETS = {
   outbreak: { tab: ['curve', 'attack', 'food', 'incubation'] },
   question: { tab: ['frame', 'finer', 'title'] },
   objectives: { tab: ['objectives', 'hypotheses', 'variables'] },
+  sampling: { tab: ['sample', 'randomise'], method: ['srs', 'sys', 'strat', 'pps'] },
   survival: {},
   'meta-analysis': {},
   describe: {},

@@ -3,7 +3,7 @@
 import { useState, useMemo } from 'preact/hooks';
 import { studentT, chiSquare, fDist, normal } from '../../engine/dist.js';
 import { fixed, sig, parseNumber, pValue } from '../../engine/format.js';
-import { PageHead, NumberField, Callout, store, AtLevel } from '../../ui/core.jsx';
+import { PageHead, NumberField, Callout, store, AtLevel, useSettings } from '../../ui/core.jsx';
 
 function mulberry32(seed) {
   let a = seed >>> 0;
@@ -98,7 +98,7 @@ function makeSet(seed, n = 8) {
 }
 
 export default function PValuesPractice() {
-  const key = 'research:practice:p-values';
+  const key = `${useSettings().appId}:practice:p-values`; // research:practice:p-values in #RESEARCH-APP
   const [seed, setSeed] = useState(() => Math.floor(Math.random() * 9000) + 1000);
   const [seedText, setSeedText] = useState(String(seed));
   const set = useMemo(() => makeSet(seed), [seed]);

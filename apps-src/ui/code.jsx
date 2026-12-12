@@ -1,21 +1,10 @@
 /* "R and Python code for this analysis": the script, a copy button, and downloads of the script and
  * of the data the script reads. Scripts come from engine/codegen.js. */
 import { useState } from 'preact/hooks';
-import { scriptFor, datasetCsv, DATA_FILE } from '../engine/codegen.js';
-import { Seg, CopyButton } from './core.jsx';
+import { scriptFor, datasetCsv, dataFile } from '../engine/codegen.js';
+import { Seg, CopyButton, downloadText as save } from './core.jsx';
 import { Disclose } from './results.jsx';
 import { useDataset } from './data.jsx';
-
-function save(name, text, type) {
-  try {
-    const url = URL.createObjectURL(new Blob([text], { type }));
-    const a = document.createElement('a');
-    a.href = url; a.download = name;
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    return true;
-  } catch { return false; }
-}
 
 function CodeBody({ spec }) {
   const ds = useDataset();
@@ -29,10 +18,10 @@ function CodeBody({ spec }) {
       <div class="btn-row">
         <CopyButton text={sc.text} label="Copy code" />
         <button type="button" class="btn ghost small" onClick={() => save(sc.filename, sc.text, 'text/plain')}>Download {sc.filename}</button>
-        {sc.usesData && ds ? <button type="button" class="btn ghost small" onClick={() => save(DATA_FILE, datasetCsv(ds), 'text/csv')}>Download the data ({DATA_FILE})</button> : null}
+        {sc.usesData && ds ? <button type="button" class="btn ghost small" onClick={() => save(dataFile(), datasetCsv(ds), 'text/csv')}>Download the data ({dataFile()})</button> : null}
       </div>
       <p class="small">
-        {sc.usesData ? <>Keep the script and <span class="mono">{DATA_FILE}</span> in one folder. </> : <>The numbers are written into the script. </>}
+        {sc.usesData ? <>Keep the script and <span class="mono">{dataFile()}</span> in one folder. </> : <>The numbers are written into the script. </>}
         {'Before every release, each R and Python script is run on the example data and its numbers compared with the app\'s.'}
         {sc.packages.length ? ` Packages: ${sc.packages.join(', ')}.` : ''}
       </p>

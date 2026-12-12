@@ -269,7 +269,7 @@ function DirectPanel() {
         <p class="small">Applies each group's age-specific rates to one standard population, so groups with different age structures can be compared.</p>
         <Seg label="Groups" value={two ? 'two' : 'one'} onChange={(v) => setTwo(v === 'two')} options={[{ value: 'one', label: 'One group' }, { value: 'two', label: 'Compare two groups' }]} />
         <div class="fields">
-          <TextField label={two ? 'Group 1 (for the sentence)' : 'Population (for the sentence)'} value={names[0]} onInput={(v) => setNames([v, names[1]])} placeholder="Sundargarh, 2025" />
+          <TextField label={two ? 'Group 1 (for the sentence)' : 'Population (for the sentence)'} value={names[0]} onInput={(v) => setNames([v, names[1]])} placeholder="Sundaragada, 2025" />
           {two ? <TextField label="Group 2 (for the sentence)" value={names[1]} onInput={(v) => setNames([names[0], v])} placeholder="Odisha, 2025" /> : null}
           <TextField label="What the events are (for the sentence)" value={what} onInput={setWhat} placeholder="mortality" />
         </div>
@@ -359,7 +359,7 @@ function IndirectPanel() {
         </div>
         <div class="fields">
           <TextField label="Source of the standard rates, with year" value={src} onInput={setSrc} placeholder="SRS Statistical Report 2021, Odisha" />
-          <TextField label="Population (for the sentence)" value={pop} onInput={setPop} placeholder="mine workers, Sundargarh" />
+          <TextField label="Population (for the sentence)" value={pop} onInput={setPop} placeholder="mine workers, Sundaragada" />
           <TextField label="What the events are (for the sentence)" value={what} onInput={setWhat} placeholder="deaths" />
         </div>
         <p class="small">Illustrative numbers: replace them with yours. Standard rates should come from a large reference population, with their source and year.</p>

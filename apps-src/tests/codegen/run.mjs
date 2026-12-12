@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { scriptFor, DATA_FILE, datasetCsv } from '../../engine/codegen.js';
+import { scriptFor, dataFile, datasetCsv } from '../../engine/codegen.js';
 import { exampleCsv, exampleTbCsv, exampleAgreementCsv, exampleMeaslesCsv, exampleOutbreakCsv } from '../../engine/examples.js';
 import { readDataset, splitBy, completeRows, crossTab, isMissing } from '../../engine/data.js';
 import { mean, quantile, sortNum, shapiroWilk } from '../../engine/describe.js';
@@ -538,7 +538,7 @@ const manifest = cases.map((c, i) => {
   const sc = scriptFor(c.spec, 'py');
   if (!sc) throw new Error(`no generator for ${c.spec.kind}`);
   writeFileSync(join(dir, 'script.py'), sc.text);
-  if (c.data) writeFileSync(join(dir, DATA_FILE), datasetCsv(DS[c.data]));
+  if (c.data) writeFileSync(join(dir, dataFile()), datasetCsv(DS[c.data]));
   const rs = scriptFor(c.spec, 'r');
   if (!rs?.text) throw new Error(`no R script for ${c.name}`);
   writeFileSync(join(dir, 'script.R'), rs.text);

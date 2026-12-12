@@ -12,7 +12,7 @@ export const FRAMES = {
   pico: {
     name: 'PICO(T): an intervention', goal: 'effect', refs: ['richardson1995', 'farrugia'],
     parts: [
-      ['P', 'Population', 'Who, and where', 'adolescent girls aged 10 to 19 years in government schools of Sundargarh district'],
+      ['P', 'Population', 'Who, and where', 'adolescent girls aged 10 to 19 years in government schools of Sundaragada district'],
       ['I', 'Intervention', 'What is given or done', 'weekly iron and folic acid supplementation with nutrition education'],
       ['C', 'Comparison', 'The alternative: usual care, placebo or another option', 'weekly iron and folic acid supplementation alone'],
       ['O', 'Outcome', 'What changes, and how it is measured', 'haemoglobin concentration (g/dL)'],
@@ -22,7 +22,7 @@ export const FRAMES = {
   peco: {
     name: 'PECO: an exposure or risk factor', goal: 'cause', refs: ['morgan2018', 'farrugia'],
     parts: [
-      ['P', 'Population', 'Who, and where', 'adults aged 30 years and over in the mining blocks of Sundargarh district'],
+      ['P', 'Population', 'Who, and where', 'adults aged 30 years and over in the mining blocks of Sundaragada district'],
       ['E', 'Exposure', 'The factor whose effect you study', 'work in open-cast mines for five years or more'],
       ['C', 'Comparator', 'The unexposed, or a lower level of exposure', 'adults who have never worked in mines'],
       ['O', 'Outcome', 'The health effect, and how it is measured', 'chronic obstructive pulmonary disease confirmed by spirometry'],
@@ -41,7 +41,7 @@ export const FRAMES = {
     name: 'CoCoPop: how common a condition is', goal: 'prevalence', refs: ['munn2015'],
     parts: [
       ['Co', 'Condition', 'What you measure, with its definition', 'sickle cell trait and disease by HPLC'],
-      ['Ct', 'Context', 'Place and time', 'tribal villages of Sundargarh district in 2026'],
+      ['Ct', 'Context', 'Place and time', 'tribal villages of Sundaragada district in 2026'],
       ['Pop', 'Population', 'Who', 'children aged 1 to 14 years'],
     ],
   },
