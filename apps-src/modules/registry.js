@@ -24,6 +24,8 @@ import QuestionTool from './tools/question.jsx';
 import ObjectivesTool from './tools/objectives.jsx';
 import SamplingTool from './tools/sampling.jsx';
 import LiteratureTool from './tools/literature.jsx';
+import QuestionnaireTool from './tools/questionnaire.jsx';
+import DataManagementTool from './tools/datamanagement.jsx';
 
 export const STAGES = [
   { id: 'plan', label: 'Plan', blurb: 'Frame the question, search the literature, set objectives.' },
@@ -90,8 +92,18 @@ export const MODULES = [
   { id: 'trials', stage: 'design', phase: 3, apps: R, tag: 'Workflow', title: 'Trials and Operational Research', summary: 'Parallel, cluster, crossover and stepped-wedge trials; OR and implementation frameworks.' },
   { id: 'qualitative', stage: 'design', phase: 3, apps: R, tag: 'Workflow', title: 'Qualitative and Mixed Methods', summary: 'Designs, saturation, interview and FGD guides, thematic analysis, COREQ and SRQR.' },
 
-  { id: 'questionnaire', stage: 'prepare', phase: 3, apps: R, tag: 'Workflow', title: 'Questionnaire Design and Validation', summary: 'Item writing, translation, content validity index and reliability.' },
-  { id: 'data-management', stage: 'prepare', phase: 3, apps: R, tag: 'Workflow', title: 'Data Management', summary: 'Codebook and CRF builder, spreadsheet and Epi Info templates, cleaning checks.' },
+  {
+    id: 'questionnaire', stage: 'prepare', status: 'ready', apps: R, tag: 'Workflow', title: 'Questionnaire Design and Validation',
+    summary: 'Prompts on item wording, content validity from expert ratings (CVI with the modified kappa, or Lawshe\'s CVR with exact critical values), translation and reliability.',
+    keywords: 'questionnaire survey instrument scale item wording double barrelled negative leading question likert response options content validity cvi i-cvi s-cvi modified kappa lawshe cvr content validity ratio critical values experts panel face validity translation back translation cross-cultural adaptation beaton pretest cognitive interview reliability cronbach alpha test retest',
+    tool: QuestionnaireTool,
+  },
+  {
+    id: 'data-management', stage: 'prepare', status: 'ready', apps: R, tag: 'Workflow', title: 'Data Management',
+    summary: 'A codebook kept with your study plan, turned into a REDCap data dictionary, an XLSForm for ODK or KoboToolbox, a data entry sheet and a paper form; and checks of the data against it.',
+    keywords: 'data management codebook data dictionary variable names codes value labels case record form crf paper form redcap xlsform odk kobotoolbox kobo data entry template excel cleaning data cleaning checks range checks out of range invalid codes missing values duplicates duplicate id dates queries data queries validation',
+    tool: DataManagementTool,
+  },
   { id: 'ethics', stage: 'prepare', phase: 3, apps: R, tag: 'Workflow', title: 'Ethics and Registration', summary: 'ICMR 2017 guidance, consent form builder, review categories and the CTRI checklist.' },
   { id: 'protocol', stage: 'prepare', phase: 3, apps: R, tag: 'Workflow', title: 'Protocol and Synopsis Builder', summary: 'Section by section, exported as DOCX in the format your university or IEC uses.' },
   { id: 'grant', stage: 'prepare', phase: 3, apps: R, tag: 'Workflow', title: 'Grant and Project Tools', summary: 'Timeline, budget, and ICMR proposal structures.' },

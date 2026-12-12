@@ -117,3 +117,22 @@ export function exampleOutbreakCsv() {
   }
   return rows.map((row) => row.join(',')).join('\n');
 }
+
+/** A small IFA adherence survey with entry errors of each kind, for checking data against the
+ * example codebook in Data Management (simulated, not real girls). */
+export const exampleIfaCsv = () => `id,age,school,visit_date,hb,ifa_days,side_effects,counselled
+G001,14,1,05/11/2026,11.2,7,,1
+G002,13,1,05/11/2026,10.4,5,1,1
+G003,15,2,05/11/2026,12.6,7,,0
+G004,25,1,06/11/2026,11.9,6,2,1
+G005,16,1,06/11/2026,9.1,3,1 3,1
+G006,12,3,06/11/2026,10.8,7,,1
+G007,14,2,31/11/2026,11.5,4,,0
+G008,17,1,07/11/2026,,2,4,1
+G009,15,1,07/11/2026,10.2,9,,1
+G010,13,2,07/11/2026,13.4,7,,yes
+G011,16,1,08/11/2026,8.7,1,1 2,0
+G004,14,1,08/11/2026,11.1,6,,1
+G013,18,2,08/11/2026,112,5,,1
+G014,11,1,09/11/2026,10.9,0,,2
+`;

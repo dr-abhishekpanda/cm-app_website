@@ -2,6 +2,32 @@
 
 Newest entry first. Each entry records what changed, how it was checked, and anything left open.
 
+## 2026-12-12 · Phase 3d: Questionnaires and Data Management
+
+Branch `feature/research-app-3d`, stacked on Phase 3c.
+
+### Built
+
+- **Questionnaire engine** (`engine/questionnaire.js`): the item CVI with the modified kappa (pc = C(N, A) 0.5^N; fair from .40, good from .60, excellent above .74), S-CVI/Ave and S-CVI/UA; Lawshe's CVR with the exact one-tailed binomial critical value for the panel size and exact p for each item; prompts on wording (two things joined by and or or, negatives and double negatives, leading openings, vague or absolute words, abbreviations, missing time frames, statements instead of questions, sensitive topics) and on answer options (fewer than five or more than nine, agree-disagree anchors), after AMEE Guide 87; the six stages of cross-cultural adaptation (Beaton and colleagues 2000).
+- **Tool**: *Questionnaire Design and Validation*, with tabs for wording, content validity (counts per item or each expert's ratings; CVI or CVR), translation and reliability (links to the agreement tool's alpha, kappa and ICC).
+- **Codebook engine** (`engine/codebook.js`): safe variable names; codes as "1 = Yes"; checks on each entry; the codebook table; a data entry sheet; a REDCap data dictionary (18 columns; text with integer, number or date_dmy validation, radio, checkbox, yesno, notes; limits, identifier and required flags); XLSForm survey and choices sheets (types, required, constraints with messages, choice lists, a shared yes_no list); a printable case record form; checks of a dataset against the codebook (not a number, not a whole number, out of range, not a listed code, missing when required, not a real date, after today, duplicate IDs), with a query list and the names found on one side only; codebook entries from the study plan's variables.
+- **Tool**: *Data Management*, with the codebook kept in the study plan (from the plan's variables, the example, or typed), downloads of each form, and a data check with an example survey that has one entry error of each kind.
+- **Links**: the variable list in Objectives, Hypotheses and Variables links to the codebook.
+- **References**: 11 added and checked: AMEE Guide 87 (Artino and colleagues 2014); Boynton and Greenhalgh 2004; Lynn 1986; Polit and Beck 2006; Polit, Beck and Owen 2007; Lawshe 1975; Ayre and Scally 2014; Beaton and colleagues 2000; Harris and colleagues 2009 (REDCap); the XLSForm specification; Van den Broeck and colleagues 2005.
+
+### Checked
+
+| Check | Result |
+|---|---|
+| Engine tests (`npm test`) | 116 of 116 pass. New: the modified kappa against Polit, Beck and Owen's Table 4 (eight rows); the CVR critical values against Ayre and Scally's Table 3 (15 panel sizes); scale indices; wording and option prompts; names and codes; the REDCap and XLSForm rows field by field; the case record form; every query on a small dataset; the example survey's nine planted errors |
+| Code export (`npm run test:code`) | No generator changed in this wave; the 3b run passed with 0 failures |
+| Browser smoke tests | #RESEARCH-APP 326 of 326 (new: wording prompts, CVI from counts and from ratings, CVR with its critical value, the codebook ready to export and kept after a reload, a bad name flagged, the data checks, tables fitting a phone); #EPI-APP 48 of 48 |
+
+### Found on the way
+
+- Polit, Beck and Owen's table computes the modified kappa from rounded I-CVI and pc, so two of its rows are .01 above the exact value. The tests check the exact value to within .011, and the formula on the table's own inputs to two decimals.
+- Their .78 rule is meant for reported values: 7 of 9 experts (.778) counts. The tool rounds to two decimals before comparing.
+
 ## 2026-12-12 · Phase 3c: Literature Search and References
 
 Branch `feature/research-app-3c`, stacked on Phase 3b.

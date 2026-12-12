@@ -20,6 +20,8 @@ export const PRESETS = {
   objectives: { tab: ['objectives', 'hypotheses', 'variables'] },
   sampling: { tab: ['sample', 'randomise'], method: ['srs', 'sys', 'strat', 'pps'] },
   literature: { tab: ['search', 'refs'] },
+  questionnaire: { tab: ['wording', 'validity', 'translation', 'reliability'], method: ['cvi', 'cvr'] },
+  'data-management': { tab: ['codebook', 'check'] },
   survival: {},
   'meta-analysis': {},
   describe: {},
