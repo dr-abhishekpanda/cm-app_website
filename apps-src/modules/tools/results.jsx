@@ -5,7 +5,7 @@
 import { useState } from 'preact/hooks';
 import { table1, suggestSummary, groupRows } from '../../engine/table1.js';
 import { fixed, count } from '../../engine/format.js';
-import { PageHead, Seg, Callout, CopyButton, Icon } from '../../ui/core.jsx';
+import { PageHead, Seg, Callout, CopyButton, Icon, downloadText } from '../../ui/core.jsx';
 import { DataPanel, useDataset, ColumnSelect, col } from '../../ui/data.jsx';
 import { DataTable, Report, Refs } from '../../ui/results.jsx';
 import { useNotebook, notebookText, notebookHtml } from '../../ui/notebook.jsx';
@@ -115,11 +115,7 @@ function NotebookPanel() {
   const [confirm, setConfirm] = useState(false);
   const download = () => {
     const html = `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><title>My results</title></head><body>${notebookHtml(nb.items)}</body></html>`;
-    const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
-    const a = document.createElement('a');
-    a.href = url; a.download = 'my-results.html';
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    downloadText('my-results.html', html, 'text/html');
   };
   if (!nb.items.length) {
     return (

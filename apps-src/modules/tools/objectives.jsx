@@ -2,7 +2,7 @@
  * Every draft can be edited; the variable list is the start of the codebook. */
 import { useState } from 'preact/hooks';
 import { questionText, objectivesFor, hypothesesFor, variablesFor, ROLES, TYPES } from '../../engine/question.js';
-import { PageHead, Seg, Callout, TextField, SelectField, Icon } from '../../ui/core.jsx';
+import { PageHead, Seg, Callout, TextField, SelectField, Icon, downloadText } from '../../ui/core.jsx';
 import { DataTable, Report, Refs } from '../../ui/results.jsx';
 import { usePlan } from '../../ui/plan.jsx';
 import { REFS } from '../refs.js';
@@ -116,12 +116,8 @@ function VariablesPanel({ plan, update }) {
   const table = rows.map((r) => [r.name || '—', wn(`${r.role}${r.type ? `; ${r.type.toLowerCase()}` : ''}${r.unit ? ` (${r.unit})` : ''}`), wn([r.definition, r.measure, r.when].filter(Boolean).join('; ') || '—')]);
   const [saved, setSaved] = useState('');
   const download = () => {
-    try {
-      const text = [COLS.join(','), ...rows.map((r) => [r.name, r.role, r.type, r.unit, r.definition, r.measure, r.when].map((x) => csvCell(x ?? '')).join(','))].join('\n') + '\n';
-      const url = URL.createObjectURL(new Blob([text], { type: 'text/csv' }));
-      const a = document.createElement('a'); a.href = url; a.download = 'variables.csv'; document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000); setSaved('Saved variables.csv.');
-    } catch { setSaved('This browser did not allow the download; copy the table instead.'); }
+    const text = [COLS.join(','), ...rows.map((r) => [r.name, r.role, r.type, r.unit, r.definition, r.measure, r.when].map((v) => csvCell(v ?? '')).join(','))].join('\n') + '\n';
+    setSaved(downloadText('variables.csv', text, 'text/csv') ? 'Saved variables.csv.' : 'This browser did not allow the download; copy the table instead.');
   };
   return (
     <>

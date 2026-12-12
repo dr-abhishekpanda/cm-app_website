@@ -469,6 +469,39 @@ try {
     await page.waitForSelector('#sm-h');
     check(`${label}: the link opens the sampling tool at PPS`, (await page.getByRole('button', { name: 'Clusters (PPS)', exact: true }).getAttribute('aria-pressed')) === 'true');
 
+    // Phase 3c: the PubMed search, kept in the plan; spellings and wildcards; references in Vancouver style.
+    await page.goto(`${base}#/tool/literature`);
+    await page.waitForSelector('#ls-h');
+    await page.getByRole('button', { name: 'Fill in the example' }).click();
+    await page.waitForSelector('#lr-h');
+    const QUERY = '(adolescen*[tiab] OR "adolescent girl*"[tiab] OR schoolgirl*[tiab] OR teen*[tiab] OR "Adolescent"[Mesh]) AND ("iron folic"[tiab:~3] OR IFA[tiab] OR "iron supplement*"[tiab] OR "weekly iron"[tiab] OR "Iron"[Mesh] OR "Folic Acid"[Mesh] OR "Dietary Supplements"[Mesh]) AND (anaemi*[tiab] OR anemi*[tiab] OR haemoglobin[tiab] OR hemoglobin[tiab] OR "Anemia"[Mesh] OR "Hemoglobins"[Mesh])';
+    check(`${label}: the example builds the PubMed search`, (await text(page, '.result-panel .verdict-line')) === '3 concepts, 18 terms' && (await text(page, 'pre.code.query')) === QUERY, await text(page, '.result-panel .verdict-line'));
+    check(`${label}: the search opens in PubMed by a link`, (await page.getByRole('link', { name: /Run in PubMed/ }).getAttribute('href')) === `https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(QUERY)}`);
+    await page.reload();
+    await page.waitForSelector('#lr-h');
+    check(`${label}: the search is kept in the study plan`, (await text(page, '.result-panel .verdict-line')) === '3 concepts, 18 terms');
+    await page.getByLabel('Randomised trials filter').selectOption('sensitive');
+    check(`${label}: the Cochrane filter adds its lines`, (await page.locator('.result-panel tbody tr').count()) === 16 && (await page.locator('.result-panel tbody tr').nth(8).innerText()).includes('drug therapy [sh]'));
+    const third = page.locator('fieldset.varcard').nth(2);
+    await third.locator('textarea').first().fill('anaemia\nhaemoglobin');
+    check(`${label}: American spellings are offered`, (await third.locator('button', { hasText: /^Add / }).allInnerTexts()).join(',') === 'Add anemia,Add hemoglobin');
+    await third.locator('textarea').first().fill('ana*');
+    check(`${label}: a wildcard after three letters is refused`, (await third.locator('.callout.warn').innerText()).includes('at least four letters'));
+    check(`${label}: no sideways scroll on the search`, await noSideScroll(page));
+    check(`${label}: the search history fits its width`, await tablesFit());
+    await shot(page, `${label}-literature`);
+    await page.getByRole('button', { name: 'Clear', exact: true }).click();
+    await page.getByRole('button', { name: 'Start from my question' }).click();
+    check(`${label}: concepts start from the CoCoPop question`, (await page.locator('fieldset.varcard legend').allInnerTexts()).join(',') === 'Condition,Context,Population' && (await page.locator('fieldset.varcard input[type=checkbox]').evaluateAll((x) => x.map((c) => c.checked).join(','))) === 'true,false,true');
+    await page.getByRole('button', { name: 'Format references', exact: true }).click();
+    await page.getByRole('button', { name: 'Try an example' }).click();
+    await page.waitForSelector('#rl2-h');
+    const refs = () => page.locator('ol.reflist li p:first-child').allInnerTexts();
+    check(`${label}: PubMed records become Vancouver references`, (await refs())[0] === 'Altman DG, Bland JM. How to randomise. BMJ. 1999;319(7211):703-4. doi:10.1136/bmj.319.7211.703', (await refs())[0]);
+    await page.getByRole('button', { name: 'Three', exact: true }).click();
+    check(`${label}: et al. after three authors when asked`, (await refs())[2].startsWith('Rethlefsen ML, Kirtley S, Waffenschmidt S, et al. PRISMA-S'));
+    check(`${label}: no sideways scroll on the references`, await noSideScroll(page));
+
     await page.goto(`${base}#/`);
     await page.getByRole('button', { name: 'Settings' }).click();
     await page.getByRole('button', { name: 'Dark', exact: true }).click();

@@ -19,6 +19,7 @@ export const PRESETS = {
   question: { tab: ['frame', 'finer', 'title'] },
   objectives: { tab: ['objectives', 'hypotheses', 'variables'] },
   sampling: { tab: ['sample', 'randomise'], method: ['srs', 'sys', 'strat', 'pps'] },
+  literature: { tab: ['search', 'refs'] },
   survival: {},
   'meta-analysis': {},
   describe: {},
