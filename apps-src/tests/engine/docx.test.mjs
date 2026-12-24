@@ -1,6 +1,8 @@
 /* Word files written without a library: the CRC-32 check values, a ZIP archive read back entry by
- * entry, the document's paragraphs and highlighted placeholders, and (when Python and python-docx
- * are installed) the file opened by python-docx, an independent reader. */
+ * entry, the document's paragraphs and highlighted placeholders, every element in the order the Word
+ * schema fixes, and (when Python and python-docx are installed) the file opened by python-docx, an
+ * independent reader. With WML_XSD set to the ISO/IEC 29500 transitional wml.xsd, the parts are also
+ * validated against that schema (needs lxml). */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -61,6 +63,45 @@ test('a .docx has the parts Word needs, styled headings and highlighted placehol
   assert.ok(doc.includes('<w:rPr><w:highlight w:val="yellow"/></w:rPr><w:t xml:space="preserve">[INSERT: purpose in simple words]</w:t>'));
   assert.ok(doc.includes('&amp; its benefits.') && doc.includes('<w:br w:type="page"/>') && doc.includes('<w:pgSz w:w="11906" w:h="16838"/>'));
   assert.equal(blocksText(BLOCKS).split('\n\n').length, 6);
+});
+
+/* Word can refuse a file whose elements are out of order; LibreOffice and python-docx do not notice.
+ * These are the sequences of ISO/IEC 29500-1 for the elements the app writes. */
+const ORDER = {
+  'w:document': ['w:body'], 'w:p': ['w:pPr', 'w:r'], 'w:r': ['w:rPr', 'w:br', 'w:t'],
+  'w:pPr': ['w:pStyle', 'w:keepNext', 'w:spacing', 'w:ind', 'w:jc', 'w:outlineLvl'],
+  'w:rPr': ['w:rFonts', 'w:b', 'w:sz', 'w:szCs', 'w:highlight', 'w:lang'],
+  'w:tbl': ['w:tblPr', 'w:tblGrid', 'w:tr'], 'w:tblPr': ['w:tblW', 'w:tblBorders', 'w:tblLayout', 'w:tblCellMar'],
+  'w:tblBorders': ['w:top', 'w:left', 'w:bottom', 'w:right', 'w:insideH', 'w:insideV'], 'w:tblCellMar': ['w:left', 'w:right'],
+  'w:tr': ['w:trPr', 'w:tc'], 'w:tc': ['w:tcPr', 'w:p'], 'w:tcPr': ['w:tcW', 'w:shd'], 'w:sectPr': ['w:pgSz', 'w:pgMar'],
+  'w:style': ['w:name', 'w:basedOn', 'w:next', 'w:qFormat', 'w:pPr', 'w:rPr'], 'w:docDefaults': ['w:rPrDefault', 'w:pPrDefault'], 'w:styles': ['w:docDefaults', 'w:style'],
+};
+/** Elements whose children are out of order, or not in the list above. */
+function misplaced(xml) {
+  const stack = [], bad = [];
+  for (const m of xml.matchAll(/<(\/?)([\w:]+)(?:\s[^>]*?)?(\/?)>/g)) {
+    const [, close, name, self] = m;
+    if (close) { stack.pop(); continue; }
+    const up = stack[stack.length - 1], order = up && ORDER[up.name];
+    if (order) { const i = order.indexOf(name); if (i < 0) bad.push(`${name} in ${up.name}`); else if (i < up.at) bad.push(`${name} after ${order[up.at]} in ${up.name}`); else up.at = i; }
+    if (!self) stack.push({ name, at: 0 });
+  }
+  return bad;
+}
+const EVERY = [...BLOCKS, { kind: 'p', text: 'Bold [INSERT: x]', bold: true }, { kind: 'table', columns: ['Item', 'Text'], widths: [1, 3], rows: [['1', 'One\nTwo'], ['2', '[INSERT: y]'], ['', '']] }, { kind: 'table', rows: [['Date', '']] }];
+
+test('every element is in the order the Word schema fixes', () => {
+  const files = unzip(docxBytes(EVERY));
+  for (const n of ['word/document.xml', 'word/styles.xml']) assert.deepEqual(misplaced(dec.decode(files.find((f) => f.name === n).data)), [], n);
+  assert.deepEqual(misplaced('<w:p><w:pPr><w:ind/><w:spacing/></w:pPr></w:p>'), ['w:spacing after w:ind in w:pPr']); // the check itself works
+});
+
+test('the parts validate against the ISO/IEC 29500 schema (when WML_XSD names it)', (t) => {
+  if (!process.env.WML_XSD) { t.skip('WML_XSD is not set'); return; }
+  const file = join(mkdtempSync(join(tmpdir(), 'docx-')), 'every.docx');
+  writeFileSync(file, docxBytes(EVERY));
+  const r = spawnSync('python3', ['-I', '-c', "import sys,io,zipfile\nfrom lxml import etree\nx=etree.XMLSchema(etree.parse(sys.argv[2])); z=zipfile.ZipFile(sys.argv[1])\nfor n in ('word/document.xml','word/styles.xml'):\n  x.assertValid(etree.parse(io.BytesIO(z.read(n))))", file, process.env.WML_XSD], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
 });
 
 test('python-docx opens the file and reads the same paragraphs (skipped without it)', (t) => {

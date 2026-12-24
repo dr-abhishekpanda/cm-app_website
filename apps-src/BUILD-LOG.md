@@ -2,6 +2,15 @@
 
 Newest entry first. Each entry records what changed, how it was checked, and anything left open.
 
+## 2026-12-24 · Fix: Word files in the order the Word schema fixes
+
+Branch `fix/word-file-order`, from `main` after pull request #28.
+
+- **Found** while building Phase 3g-2, by validating the app's Word files against the ISO/IEC 29500 schema: bullets and the title style had two properties the wrong way round. LibreOffice and python-docx, used in the earlier checks, read them in any order; Word may refuse or offer to repair such a file. All the Word files were affected: consent forms, trial registration sheet, TIDieR, indicators and the CONSORT checklist.
+- **Fixed** in `engine/docx.js`. The files validate against the schema.
+- **Guard**: `tests/engine/docx.test.mjs` checks the order of every element in a document holding every kind of block, and validates against the schema itself when `WML_XSD` names it. Both checks fail on the old code.
+- **Checked**: engine tests 144 of 144 with `WML_XSD` set; browser tests 392 of 392 (#RESEARCH-APP) and 50 of 50 (#EPI-APP). Not opened in Microsoft Word itself, which this machine does not have.
+
 ## 2026-12-24 · Phase 3g-1: Trials and Operational Research
 
 Branch `feature/research-app-3g1`, from `main` after pull request #27 (Phase 3e). Started on 12 December, finished on 24 December.
