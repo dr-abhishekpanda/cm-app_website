@@ -86,7 +86,7 @@ export default function SurvivalTool() {
         <div><h2 id="km-h" style="margin-bottom:6px">Kaplan-Meier analysis</h2>
           {lr ? <p class="verdict-line mono">Log-rank χ² = {fixed(lr.chi2, 2)}, df = {lr.df}, {P(lr.p)}</p> : null}</div>
         <Stats items={[['Participants', count(data.rows.length)], ['Events', count(data.rows.filter((r) => r.e).length)], data.dropped ? ['Left out (missing data)', count(data.dropped)] : null, data.negative ? ['Left out (negative time)', count(data.negative)] : null]} />
-        <figure style="margin:0">
+        <figure>
           <KMPlot series={series} unit={unit} band={series.length === 1} label="Kaplan-Meier curves" />
           {series.length > 1 ? <p class="small">{series.map((s, i) => <span style={`margin-right:14px;color:${seriesColour(i)};font-weight:600`}>— {s.label}</span>)}</p> : null}
           <figcaption class="figcap">Ticks mark censored participants{series.length === 1 ? '; dashed lines are the 95% CI' : ''}.</figcaption>

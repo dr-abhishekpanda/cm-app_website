@@ -393,7 +393,7 @@ function BAPanel({ ds }) {
             [scale === 'ratio' ? 'SD of log ratios' : 'SD of differences', scale === 'ratio' ? fixed(res.sd, 4) : `${fixed(res.sd, d)}${unitTxt}`],
             ['Lower limit (95% CI)', `${show(res.loa[0])}${unitTxt} (${show(res.ciLo[0])} to ${show(res.ciLo[1])})`], ['Upper limit (95% CI)', `${show(res.loa[1])}${unitTxt} (${show(res.ciHi[0])} to ${show(res.ciHi[1])})`],
             ['Trend with size (slope, p)', `${sig(res.slope, 3)}, ${P(res.pSlope)}`], dropped ? ['Left out (incomplete)', count(dropped)] : null]} />
-          <figure style="margin:0">
+          <figure>
             <BlandAltmanPlot avg={res.avg} diff={scale === 'ratio' ? res.diff.map(Math.exp) : res.diff} bias={scale === 'ratio' ? Math.exp(res.bias) : res.bias}
               loa={scale === 'ratio' ? res.loa.map(Math.exp) : res.loa} ref0={scale === 'ratio' ? 1 : 0} label={`Bland-Altman plot: ${label} against the mean`} />
             <figcaption class="figcap">Vertical axis: {label}. Solid line: the {scale === 'ratio' ? 'mean ratio' : 'mean difference (bias)'}; dashed lines: the 95% limits of agreement.</figcaption>

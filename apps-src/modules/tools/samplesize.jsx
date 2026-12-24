@@ -9,7 +9,7 @@ import { Report, Stats, Refs } from '../../ui/results.jsx';
 import { LinePlot } from '../../ui/plot.jsx';
 import { tex, texd } from '../../ui/tex.js';
 import { REFS } from '../refs.js';
-import { pick } from '../presets.js';
+import { pick, toolHref } from '../presets.js';
 
 const num = (s) => parseNumber(s);
 const pc = (s) => parseNumber(s) / 100;
@@ -242,7 +242,7 @@ function Field({ spec, value, onInput }) {
   return <NumberField label={label} value={value} onInput={(v) => onInput(key, v)} hint={hint || undefined} />;
 }
 
-export default function SampleSizeTool({ preset }) {
+export default function SampleSizeTool({ preset, modules = [] }) {
   const [id, setId] = useState(() => pick(preset, 'sample-size', 'design', 'prop'));
   const design = byId[id];
   const [vals, setVals] = useState(() => Object.fromEntries(DESIGNS.map((d) => [d.id, Object.fromEntries(d.fields.map((f) => [f[0], f[2] ?? '']))])));
@@ -326,6 +326,7 @@ export default function SampleSizeTool({ preset }) {
           <Seg label="Cluster sampling or randomisation" value={cluster} onChange={setCluster} options={[{ value: 'none', label: 'No' }, { value: 'icc', label: 'Cluster size and ICC' }, { value: 'de', label: 'Design effect' }]} />
           {cluster === 'icc' ? <div class="fields"><NumberField label="People per cluster (m)" value={mS} onInput={setM} /><NumberField label="ICC (ρ)" value={iccS} onInput={setIcc} hint="Often 0.01 to 0.1" /></div> : null}
           {cluster === 'de' ? <div class="fields"><NumberField label="Design effect" value={deS} onInput={setDe} hint="2 is a common assumption in cluster surveys" /></div> : null}
+          {cluster !== 'none' && modules.some((m) => m.id === 'stepped-wedge' && m.status === 'ready') ? <p class="small flush">A stepped-wedge trial needs its own calculation: <a href={toolHref('stepped-wedge')}>size a stepped-wedge trial</a>.</p> : null}
         </section>
 
         <section class="panel stack" aria-labelledby="ss-out" aria-live="polite">
@@ -338,7 +339,7 @@ export default function SampleSizeTool({ preset }) {
                 {res.events ? <p class="small" style="margin:8px 0 0">{count(res.events)} events needed.</p> : null}
               </div>
               <Stats items={[...(res.steps || []).filter(Boolean), c.de > 1 ? ['Design effect', fixed(c.de, 2)] : null, c.nr > 0 ? ['Non-response allowance', `${sig(100 * c.nr, 3)}%`] : null]} />
-              {curve ? <figure style="margin:0"><LinePlot xs={curve.xs} ys={curve.ys} target={c.power} mark={curve.mark} xLabel={res.perGroupCurve ? 'Participants per group' : res.n1 !== undefined ? (/^group/i.test(res.label1) ? `Participants in ${res.label1.toLowerCase()}` : `Number of ${res.label1.toLowerCase()}`) : res.unit === 'pairs' ? 'Pairs' : 'Participants'} label="Power against sample size" /><figcaption class="figcap">Power against sample size before adjustments; the dashed line is your target.</figcaption></figure> : null}
+              {curve ? <figure><LinePlot xs={curve.xs} ys={curve.ys} target={c.power} mark={curve.mark} xLabel={res.perGroupCurve ? 'Participants per group' : res.n1 !== undefined ? (/^group/i.test(res.label1) ? `Participants in ${res.label1.toLowerCase()}` : `Number of ${res.label1.toLowerCase()}`) : res.unit === 'pairs' ? 'Pairs' : 'Participants'} label="Power against sample size" /><figcaption class="figcap">Power against sample size before adjustments; the dashed line is your target.</figcaption></figure> : null}
               <Report text={sentence} label="For your protocol" />
               <Callout mark="Cite">
                 <p>Replace each [INSERT] with the study or pilot your assumptions come from. Reviewers and ethics committees look for it.</p>

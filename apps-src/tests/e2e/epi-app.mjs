@@ -8,6 +8,7 @@ import { createRequire } from 'node:module';
 import { extname, join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { olderBrowser } from './older-browser.mjs';
+import { allTools } from './all-tools.mjs';
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const args = process.argv.slice(2);
@@ -93,6 +94,22 @@ try {
     await page.goto(`${base}#/tool/design-chooser?tab=plan&goal=vaccine&vdata=tested`);
     await page.waitForSelector('#dc-h');
     check(`${label}: the design chooser opens from a link`, (await text(page, '#dc-h')) === 'Test-negative design');
+    // A link followed one frame after the chooser is drawn, which is when it writes its answers into the address.
+    const kept = await page.evaluate(async () => {
+      const frame = () => new Promise((ok) => requestAnimationFrame(() => ok())), wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+      let opened = 0;
+      for (let i = 0; i < 6; i++) {
+        location.hash = '#/'; while (document.querySelector('#dc-h')) await wait(5);
+        location.hash = `#/tool/design-chooser?tab=plan&goal=vaccine&vdata=${i % 2 ? 'tested' : 'coverage'}`;
+        while (!document.querySelector('#dc-h')) await new Promise((ok) => { const o = new MutationObserver(() => { o.disconnect(); ok(); }); o.observe(document.body, { childList: true, subtree: true }); });
+        await frame();
+        location.hash = '#/tool/sampling';
+        for (let t = 0; t < 100 && !document.querySelector('#sm-h'); t++) await wait(10);
+        opened += document.querySelector('#sm-h') ? 1 : 0;
+      }
+      return opened;
+    });
+    check(`${label}: a link followed as soon as the chooser is drawn opens`, kept === 6, `${kept} of 6`);
     await page.goto(`${base}#/tool/measures?tab=two&design=cross`);
     await page.waitForSelector('h1');
     check(`${label}: a shared tool opens with its preset`, (await page.getByRole('button', { name: 'Cross-sectional', exact: true }).getAttribute('aria-pressed')) === 'true');
@@ -128,6 +145,7 @@ try {
   await page.waitForSelector('#ec-h');
   check('offline: tools still compute', (await text(page, '#ec-h')) === '44 cases over 9.0 days');
   await context.close();
+  await allTools(browser, base, check);
   await olderBrowser(browser, base, check);
 } finally {
   await browser.close();

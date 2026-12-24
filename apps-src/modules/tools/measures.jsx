@@ -327,7 +327,7 @@ function TwoByTwoResult({ res, design, harmful, g1, g0, outcome, exposure, expPh
       <Stats items={cc
         ? [['Cases exposed', `${count(a)} of ${count(m1)} (${pc(a / m1)})`], ['Controls exposed', `${count(b)} of ${count(m0)} (${pc(b / m0)})`], ['Odds of exposure: cases, controls', `${s3(c ? a / c : Infinity)}, ${s3(d ? b / d : Infinity)}`], dropped ? ['Left out (missing)', count(dropped)] : null]
         : [[`${rLabel}, ${g1}`, `${pc(a / n1)} (${pcCI(r1.ci)})`], [`${rLabel}, ${g0}`, `${pc(c / n0)} (${pcCI(r0.ci)})`], [`${rLabel}, overall`, `${pc(m1 / N)} (${count(m1)} of ${count(N)})`], dropped ? ['Left out (missing)', count(dropped)] : null]} />
-      <figure style="margin:0">
+      <figure>
         <PercentBars items={cc
           ? [{ label: 'Cases', pct: (100 * a) / m1, ci: res.pCases.ci.map((x) => 100 * x) }, { label: 'Controls', pct: (100 * b) / m0, ci: res.pControls.ci.map((x) => 100 * x) }]
           : [{ label: g1, pct: (100 * a) / n1, ci: r1.ci.map((x) => 100 * x) }, { label: g0, pct: (100 * c) / n0, ci: r0.ci.map((x) => 100 * x) }]}

@@ -2,6 +2,42 @@
 
 Newest entry first. Each entry records what changed, how it was checked, and anything left open.
 
+## 2026-12-24 · Phase 3g-3: Stepped-Wedge Trials
+
+Branch `feature/research-app-3g3`, from `main` after pull request #30.
+
+### Built
+
+- **Engine** (`engine/stepped.js`): the number of clusters, the people in each, or the power, for proportions, means and rates; different people in each period or the same; a period left out after each switch; several periods before the first switch or between switches; a correlation that stays the same or fades; the smallest effect a design detects; the power if the correlations are not as assumed; what parallel trials would need; checks on weak spots; the dates of the roll-out; the figure; a published Indian trial as the example (SMARThealth India); and a random order of named clusters with equal shares of each group at every step, rebuilt from its seed.
+- **Tool**: *Stepped-Wedge Trials*, with tabs for sample size, schedule and random order. The plan as a Word file (design, roll-out table, dates, assumptions with a place for each source, sensitivity, parallel designs, randomisation, analysis), following the CONSORT extension; the order in a Word file of its own. The roll-out figure as PNG or SVG. R and Python scripts. Everything kept in the study plan, which also gives the intervention, comparison and outcome for the text. The design chooser, the Sample Size tool and the trials tool link to it.
+- **Shared**: shaded cells in Word tables; figures with a phone version shrink to fit a tablet; space above the figures, code, lists and plots that touched the block before them in nine tools.
+- **References**: 12 added and checked in PubMed, 236 in all.
+
+### Checked
+
+| Check | Result |
+|---|---|
+| Engine tests (`npm test`, with `WML_XSD` set) | 176 of 176 pass. New: 320 cases against generalised least squares on individual measurements and plain searches (`tools/refgen/stepped_ref.py`); the published design effects, study sizes and power of Hemming and Taljaard 2016 (tables 2, 3 and 5), of the tutorial of Hemming and colleagues 2020, of Hemming, Lilford and Girling 2015 and of Hughes-Gooding and colleagues 2026; Baio and colleagues 2015 within one cluster; Hussey and Hughes's and Hayes and Bennett's formulas; the power that Peiris and colleagues (2019) planned; every cluster as likely to fall at any step (6,000 seeds) |
+| Simulated trials (`tools/refgen/stepped_sim.R`: 5,000 for each design and effect, analysed with `lmerTest`) | Calculated against simulated power, by Satterthwaite's method: 4 clusters 73% and 74%; 6 clusters 79% and 80%; 10 clusters 89% and 89%; 12 clusters with a period left out 60% and 61%; 17 clusters 80% and 81%; 20 clusters 87% and 86%. False positives at a 5% level: normal distribution 9.6% with 4 clusters and 8.3% with 6; t distribution 7.4% and 6.5% |
+| Code export (`npm run test:code`) | 124 Python scripts (642 checks) and 124 R scripts (636 checks), 0 failed |
+| Browser smoke tests | #RESEARCH-APP 526 of 526 (new: 29 checks of the tool at two widths, with its Word and PNG downloads read back; the damaged plan extended to it); #EPI-APP 58 of 58. New for both: `all-tools.mjs`, which opens every tool on every tab at two widths (25 tools and 67 views; 8 tools and 23 views) for errors, sideways scroll and blocks that touch |
+| Word files | All valid against the ISO/IEC 29500 schema; pages looked at in LibreOffice |
+| Unusual use at 320 px, dark theme | Odd text in every box and random presses of every button, 356 steps: no page errors, no sideways scroll. Designs of 86 periods and long names in Odia hold at 320, 700 and 1280 px |
+
+### Found on the way
+
+- The degrees of freedom first chosen (clusters less periods less one, from a paper on GEE) are far too strict for a mixed model: 53% power against 89% in simulated trials with 10 clusters. The simulations showed it before anything was released.
+- Two steps with a period left out after each never have clusters in both conditions at once: the tool says so instead of giving a number.
+- **A lost link, in the live apps since the design chooser began to keep its answers in the address.** One browser run in seven stopped at a link that never opened. The chooser wrote its answers into the address one frame after it was drawn, even if a link had been followed in between, and so put the reader back on the chooser: 51 of 150 links followed at that moment were lost. It now writes only to its own address; none of 480 are lost, and both suites check it.
+- Figures, code blocks, numbered lists and plots stood against the block above them in nine tools, because their own `margin:0` cancelled the space between blocks. Fixed in the stylesheet and checked in every tool from now on.
+
+### Left open
+
+- The tutorial of Hemming and colleagues (2020) gives 69% power after one more cluster in one example; the same inputs give 65% here and in the reference. Its other results agree, so the tests leave that figure out.
+- Clusters of unequal size are handled by advice (enter the harmonic mean, which errs on the safe side), not by a calculation. Effects that grow with time since the switch are left to the analysis plan.
+- The app does not run mixed models. The R script gives the model as a comment.
+- Not tried in Microsoft Word itself, or on a real iPhone.
+
 ## 2026-12-24 · Phase 3g-2: Qualitative and Mixed Methods
 
 Branch `feature/research-app-3g2`, from `main` after pull request #29.

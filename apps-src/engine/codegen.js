@@ -1364,6 +1364,52 @@ G.incubation = (s) => ({
     'print(f"n {n_inc}; median {med:.2f} h (IQR {q1:.2f} to {q3:.2f}); range {h_min:.2f} to {h_max:.2f}; geometric mean {gm:.2f}; dispersion factor {disp:.3f}")'],
 });
 
+/* Power of a stepped-wedge trial, from its design matrix. spec: { outcome, rows, sizes, m, cac, iac, fade, alpha, test }. */
+G.stepped = (s) => {
+  const o = s.outcome, rate = o.kind === 'rate', z = s.test === 'z', gee = s.test === 'gee', cohort = s.iac > 0;
+  const cell = (na) => (v) => (v === null ? na : String(v));
+  const rows = s.rows.map((r) => `c(${r.map(cell('NA')).join(', ')})`), pyRows = s.rows.map((r) => `[${r.map(cell('np.nan')).join(', ')}]`);
+  const inputs = (c) => (o.kind === 'prop' ? [`p0${c} ${o.p0}`, `p1${c} ${o.p1}`, `icc${c} ${o.icc}`] : o.kind === 'mean' ? [`diff${c} ${o.diff}`, `sd${c} ${o.sd}`, `icc${c} ${o.icc}`] : [`r0${c} ${o.r0}`, `r1${c} ${o.r1}`, `k${c} ${o.k}`]);
+  const said = { prop: 'proportion without and with the intervention, and the ICC within a period', mean: 'difference to detect, standard deviation, and the ICC within a period', rate: 'rate without and with the intervention, and the coefficient of variation between clusters' }[o.kind];
+  const about = rate ? 'person-time in each cluster in each period' : 'people in each cluster in each period';
+  const dfNote = gee ? 'clusters less periods less one' : 'cluster-periods less periods less one';
+  return {
+    title: 'Power of a stepped-wedge cluster randomised trial', data: false,
+    r: [`clusters <- c(${s.sizes.join(', ')})   # clusters that switch at each step`,
+      '# One row for each step, one column for each period: 0 without the intervention, 1 with it, NA not analysed',
+      `X <- rbind(${rows.join(',\n           ')})`,
+      `m <- ${s.m}   # ${about}`, `${inputs(' <-').join('; ')}   # ${said}`,
+      `cac <- ${s.cac}${cohort ? `; iac <- ${s.iac}` : ''}   # cluster autocorrelation${cohort ? ', and individual autocorrelation' : ''}`, `alpha <- ${s.alpha}   # two-sided`, '',
+      ...(rate ? ['delta <- r1 - r0', 'between <- k^2 * (r0^2 + r1^2) / 2   # variance between clusters', 'within <- (r0 + r1) / 2 / m   # Poisson variance of a rate']
+        : [...(o.kind === 'prop' ? ['delta <- p1 - p0', 'total <- (p0 * (1 - p0) + p1 * (1 - p1)) / 2   # variance of one measurement, the mean of the two conditions'] : ['delta <- diff', 'total <- sd^2   # variance of one measurement']),
+          'between <- icc * total   # variance between clusters', 'within <- (1 - icc) * total / m   # variance of a mean within a cluster and period']),
+      'periods <- ncol(X)', `same <- ${s.fade ? 'cac^abs(outer(1:periods, 1:periods, "-"))   # fades with each period' : 'matrix(cac, periods, periods)   # the same between any two periods'}`, 'diag(same) <- 1',
+      `V <- between * same + within * ${cohort ? '((1 - iac) * diag(periods) + iac)' : 'diag(periods)'}   # covariance of the means of one cluster`, '',
+      "info <- matrix(0, periods + 1, periods + 1)   # Z'V^-1 Z: an effect for every period, and the intervention last",
+      'for (s in seq_along(clusters)) {', '  on <- which(!is.na(X[s, ]))', '  Z <- cbind(diag(periods)[on, , drop = FALSE], X[s, on])', '  info <- info + clusters[s] * t(Z) %*% solve(V[on, on], Z)', '}',
+      'se <- sqrt(solve(info)[periods + 1, periods + 1])   # standard error of the effect',
+      ...(z ? ['power <- pnorm(abs(delta) / se - qnorm(1 - alpha / 2))'] : [`df <- ${gee ? 'sum(clusters)' : 'sum(clusters * rowSums(!is.na(X)))'} - periods - 1   # ${dfNote}`, 'power <- pt(abs(delta) / se - qt(1 - alpha / 2, df), df)']),
+      `print(c(clusters = sum(clusters), se = se${z ? '' : ', df = df'}, power = power), digits = 4)`,
+      ...(gee ? [] : ['', '# The analysis this assumes, once the data are in d, one row for each measurement (packages lme4 and lmerTest):',
+        `# summary(${o.kind === 'rate' ? 'glmer(events ~ factor(period) + intervention + offset(log(person_years))' : 'lmer(y ~ factor(period) + intervention'} + (1 | cluster)${s.cac < 1 ? ' + (1 | cluster:period)' : ''}${cohort ? ' + (1 | person)' : ''}, ${o.kind === 'rate' ? 'family = poisson, ' : ''}data = d))`])],
+    py: [`clusters = np.array([${s.sizes.join(', ')}])  # clusters that switch at each step`,
+      '# One row for each step, one column for each period: 0 without the intervention, 1 with it, nan not analysed',
+      `X = np.array([${pyRows.join(',\n              ')}], dtype=float)`,
+      `m = ${s.m}  # ${about}`, `${inputs(' =').join('; ')}  # ${said}`,
+      `cac = ${s.cac}${cohort ? `; iac = ${s.iac}` : ''}  # cluster autocorrelation${cohort ? ', and individual autocorrelation' : ''}`, `alpha = ${s.alpha}  # two-sided`, '',
+      ...(rate ? ['delta = r1 - r0', 'between = k**2 * (r0**2 + r1**2) / 2  # variance between clusters', 'within = (r0 + r1) / 2 / m  # Poisson variance of a rate']
+        : [...(o.kind === 'prop' ? ['delta = p1 - p0', 'total = (p0 * (1 - p0) + p1 * (1 - p1)) / 2  # variance of one measurement, the mean of the two conditions'] : ['delta = diff', 'total = sd**2  # variance of one measurement']),
+          'between = icc * total  # variance between clusters', 'within = (1 - icc) * total / m  # variance of a mean within a cluster and period']),
+      'periods = X.shape[1]', `same = ${s.fade ? 'cac ** np.abs(np.subtract.outer(np.arange(periods), np.arange(periods)))  # fades with each period' : 'np.full((periods, periods), float(cac))  # the same between any two periods'}`, 'np.fill_diagonal(same, 1)',
+      `V = between * same + within * ${cohort ? '((1 - iac) * np.eye(periods) + iac)' : 'np.eye(periods)'}  # covariance of the means of one cluster`, '',
+      "info = np.zeros((periods + 1, periods + 1))  # Z'V^-1 Z: an effect for every period, and the intervention last",
+      'for n, x in zip(clusters, X):', '    on = np.flatnonzero(~np.isnan(x))', '    Z = np.column_stack([np.eye(periods)[on], x[on]])', '    info += n * Z.T @ np.linalg.solve(V[np.ix_(on, on)], Z)',
+      'se = np.sqrt(np.linalg.inv(info)[periods, periods])  # standard error of the effect',
+      ...(z ? ['power = stats.norm.cdf(abs(delta) / se - stats.norm.isf(alpha / 2))'] : [`df = ${gee ? 'clusters.sum()' : '(clusters * (~np.isnan(X)).sum(axis=1)).sum()'} - periods - 1  # ${dfNote}`, 'power = stats.t.cdf(abs(delta) / se - stats.t.isf(alpha / 2, df), df)']),
+      `print(f"clusters {clusters.sum()}; standard error {se:.4g}; ${z ? '' : 'df {df}; '}power {power:.3f}")`],
+  };
+};
+
 export function scriptFor(spec, lang) {
   const gen = G[spec?.kind];
   if (!gen) return null;

@@ -217,7 +217,7 @@ export default function MetaTool() {
           ['I² (95% CI)', `${pct(het.I2)}%${Number.isFinite(het.I2ci[0]) ? ` (${pct(het.I2ci[0])}% to ${pct(het.I2ci[1])}%)` : ''}`],
           common ? null : ['τ² (95% CI)', `${sig(fit.tau2, 3)} (${sig(fit.tau2ci[0], 3)} to ${sig(fit.tau2ci[1], 3)})`],
           random && k >= 3 ? ['95% prediction interval', showCI(fit.pi)] : null]} />
-        <figure style="margin:0">
+        <figure>
           <ForestPlot items={items} axis={isRatio ? 'log' : 'linear'} nullAt={nullAt} sides={sides} fmt={fmt} tickFmt={tickFmt} label="Forest plot" />
           <figcaption class="figcap">Squares: study estimates, sized by weight, with 95% CIs. Diamonds: pooled estimates{random && k >= 3 ? '; the dashed line across the overall diamond is the 95% prediction interval' : ''}.{isRatio ? ' Log scale.' : ''}{sides ? ` Left of the line of no effect: lower in ${groups[0] || 'group 1'}; right: higher.` : ''}</figcaption>
         </figure>
