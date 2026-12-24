@@ -23,6 +23,13 @@ const go = (tool, preset, label) => ({ tool, preset, label });
 
 const TWO = (design, label) => go('measures', { tab: 'two', design }, label);
 const STRAT = (design) => go('stratified', { tab: 'strat', design }, 'Adjust for a confounder (Mantel-Haenszel)');
+/** Protocol and reporting links: every randomised trial has the same three; other evaluations plan their indicators. */
+const TRIAL = [
+  go('trials', { tab: 'intervention' }, 'Describe the intervention (TIDieR)'),
+  go('trials', { tab: 'precis' }, 'How pragmatic the trial is (PRECIS-2)'),
+  go('trials', { tab: 'flow' }, 'The participant flow diagram and the CONSORT 2025 checklist'),
+];
+const EVALUATION = [go('trials', { tab: 'intervention' }, 'Describe the intervention (TIDieR)'), go('trials', { tab: 'implementation' }, 'Implementation outcomes and indicators')];
 
 export const DESIGNS = [
   /* ------------------------------------------------------------ trials --- */
@@ -38,7 +45,7 @@ export const DESIGNS = [
     select: [go('sampling', { tab: 'randomise' }, 'Make the allocation list in permuted blocks, with checks on concealment')],
     size: [size('two-props'), size('two-means'), size('survival')],
     report: { text: 'CONSORT 2025', refs: ['consort2025'] },
-    planned: ['trials'],
+    write: TRIAL,
     refs: ['grimesOverview', 'consort2025'],
     protocol: 'This will be a parallel-group randomised controlled trial among [INSERT: participants] in [INSERT: setting], comparing [INSERT: intervention] with [INSERT: comparison]. Participants will be allocated in a [INSERT: ratio, such as 1:1] ratio using [INSERT: method of random sequence generation], with allocation concealed by [INSERT: method]. The primary outcome is [INSERT: outcome and time point]. The trial will be registered with the Clinical Trials Registry - India before the first participant is enrolled and reported following CONSORT 2025.',
   },
@@ -53,7 +60,7 @@ export const DESIGNS = [
     select: [go('sampling', { tab: 'randomise' }, 'Make the allocation list in permuted blocks, with checks on concealment')],
     size: [size('ni-props'), size('ni-means')],
     report: { text: 'CONSORT 2025, with the extension for non-inferiority and equivalence trials (written for CONSORT 2010)', refs: ['consort2025', 'piaggioNI'] },
-    planned: ['trials'],
+    write: TRIAL,
     refs: ['piaggioNI', 'consort2025'],
     protocol: 'This will be a non-inferiority randomised controlled trial among [INSERT: participants] in [INSERT: setting], comparing [INSERT: new option] with [INSERT: standard]. The non-inferiority margin is [INSERT: margin and its justification], fixed before enrolment. The primary outcome is [INSERT: outcome and time point]; intention-to-treat and per-protocol analyses will both be reported, following CONSORT 2025 and its non-inferiority extension.',
   },
@@ -68,7 +75,7 @@ export const DESIGNS = [
     select: [go('sampling', { tab: 'randomise' }, 'Randomise the order of treatments: name the arms by sequence, such as AB and BA')],
     size: [size('paired-means'), size('paired-props')],
     report: { text: 'CONSORT 2025, with the extension for randomised crossover trials (written for CONSORT 2010)', refs: ['consort2025', 'dwanCrossover'] },
-    planned: ['trials'],
+    write: TRIAL,
     refs: ['dwanCrossover', 'consort2025'],
     protocol: 'This will be a randomised crossover trial among [INSERT: participants with a stable condition] in [INSERT: setting], in which each participant receives [INSERT: treatment A] and [INSERT: treatment B] in a random order, with a washout of [INSERT: duration] between periods. The primary outcome is [INSERT: outcome] at the end of each period.',
   },
@@ -85,7 +92,7 @@ export const DESIGNS = [
     analyseNote: 'Analyses that allow for clustering (cluster-level summaries, mixed models or GEE) are not in this app yet; the crude 2 × 2 analysis understates the uncertainty.',
     size: [size('two-props', 'icc'), size('two-means', 'icc')],
     report: { text: 'CONSORT 2025, with the extension for cluster randomised trials (written for CONSORT 2010)', refs: ['consort2025', 'consortCluster'] },
-    planned: ['trials'],
+    write: TRIAL,
     refs: ['consortCluster', 'consort2025', 'tripathy2010'],
     protocol: 'This will be a cluster randomised trial in [INSERT: number] [INSERT: clusters, such as villages] of [INSERT: district], allocated in a [INSERT: ratio] ratio to [INSERT: intervention] or [INSERT: comparison] by [INSERT: method, such as stratified randomisation]. Outcomes will be measured in [INSERT: participants]. The sample size allows for clustering with an intracluster correlation coefficient of [INSERT: value and its source].',
   },
@@ -102,7 +109,7 @@ export const DESIGNS = [
     size: [],
     sizeNote: 'Stepped-wedge sample sizes need methods made for the design (Hemming and colleagues 2015); the cluster design effect in the Sample Size tool does not cover them.',
     report: { text: 'The CONSORT extension for stepped-wedge cluster randomised trials', refs: ['hemmingSWReport'] },
-    planned: ['trials'],
+    write: TRIAL,
     refs: ['hemmingSW', 'hemmingSWReport'],
     protocol: 'This will be a stepped-wedge cluster randomised trial in which [INSERT: number] [INSERT: clusters] switch from [INSERT: comparison] to [INSERT: intervention] in [INSERT: number] steps of [INSERT: interval], the order of switching decided by [INSERT: method of randomisation]. Outcomes will be measured in [INSERT: participants] at [INSERT: each step or continuously].',
   },
@@ -119,7 +126,7 @@ export const DESIGNS = [
     analyse: [TWO('cohort', 'Risks and risk ratio between the groups'), STRAT('cohort'), go('regression', { kind: 'logistic' }, 'Adjust for several differences at once')],
     size: [size('two-props'), size('two-means')],
     report: { text: 'TREND', refs: ['trend'] },
-    planned: ['trials'],
+    write: EVALUATION,
     refs: ['trend', 'bang1999'],
     protocol: 'This will be a non-randomised controlled study comparing [INSERT: intervention areas or groups] with [INSERT: comparison areas or groups], chosen by [INSERT: how], with [INSERT: outcome] measured before and [INSERT: time] after the intervention in both. The effect will be estimated as the difference between the groups in their change over time, adjusted for [INSERT: baseline differences], and reported following TREND.',
   },
@@ -133,6 +140,7 @@ export const DESIGNS = [
     analyse: [go('tests', { tab: 'choose' }, 'Paired t-test, Wilcoxon or McNemar')],
     size: [size('paired-means'), size('paired-props')],
     report: { text: 'TREND', refs: ['trend'] },
+    write: EVALUATION,
     refs: ['grimesCohort', 'trend'],
     protocol: 'This will be a before-after study of [INSERT: intervention] among [INSERT: participants] in [INSERT: setting], measuring [INSERT: outcome] before and [INSERT: time] after the intervention. Without a comparison group, changes over time from other causes cannot be separated from the effect of the intervention.',
   },
@@ -148,6 +156,7 @@ export const DESIGNS = [
     size: [],
     sizeNote: 'There is no simple formula: power depends on the number of time points and how strongly neighbouring points are correlated.',
     report: { text: 'RECORD, for studies of routinely collected health data', refs: ['record'] },
+    write: EVALUATION,
     refs: ['bernalITS', 'record'],
     protocol: 'This will be an interrupted time series study of [INSERT: outcome] in [INSERT: setting], using [INSERT: number] [INSERT: monthly or weekly] observations before and [INSERT: number] after [INSERT: intervention] began in [INSERT: month and year], from [INSERT: data source, such as HMIS]. Changes in level and trend will be estimated by segmented regression, allowing for seasonality and autocorrelation.',
   },
@@ -434,6 +443,9 @@ export const DESIGNS = [
 ];
 
 export const designById = Object.fromEntries(DESIGNS.map((d) => [d.id, d]));
+
+/** The design named in a study plan, or null (also when what is saved is not one of the list). */
+export const planDesign = (plan) => DESIGNS.find((d) => d.id === plan?.design?.id) || null;
 
 /** The name to show for a design, with its variant when one applies. */
 export const designName = (d, variant) => (variant && d.variants?.[variant]) || d.name;

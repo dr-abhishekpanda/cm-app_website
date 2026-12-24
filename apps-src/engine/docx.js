@@ -51,7 +51,12 @@ export function zipStore(files) {
 
 /* ----------------------------------------------------------- Word --- */
 
-const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+/** Characters XML 1.0 does not allow: text copied from a PDF or from Word can carry them unseen, and one of them stops the file from opening. A vertical tab or form feed (a line or page break) becomes a space. */
+export const xmlSafe = (s) => [...String(s ?? '').replace(/[\u000B\u000C]/g, ' ')].filter((c) => { // one character at a time, so half of a surrogate pair is dropped
+  const p = c.codePointAt(0);
+  return p === 9 || p === 10 || p === 13 || (p >= 0x20 && p < 0xD800) || (p > 0xDFFF && p < 0xFFFE) || p > 0xFFFF;
+}).join('');
+const esc = (s) => xmlSafe(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
 
 /** Runs for a line of text, with [INSERT: ...] highlighted. */
@@ -64,6 +69,21 @@ function runs(text, { bold = false } = {}) {
 }
 
 const STYLE = { title: 'Title', h1: 'Heading1', h2: 'Heading2' };
+const WIDTH = 9638; // A4 (11 906 twips) less two 2 cm margins
+
+/** A table: a shaded header row repeated on each page, thin grey borders, column widths as fractions. */
+function table(b) {
+  const cols = b.columns || [], n = cols.length || (b.rows?.[0]?.length ?? 1);
+  const fr = b.widths && b.widths.length === n ? b.widths : Array(n).fill(1);
+  const sum = fr.reduce((a, x) => a + x, 0);
+  const w = fr.map((x) => Math.round((WIDTH * x) / sum));
+  const line = (side) => `<w:${side} w:val="single" w:sz="4" w:space="0" w:color="8C8C8C"/>`;
+  const cell = (text, i, head) => `<w:tc><w:tcPr><w:tcW w:w="${w[i]}" w:type="dxa"/>${head ? '<w:shd w:val="clear" w:color="auto" w:fill="E6E6E6"/>' : ''}</w:tcPr>${
+    String(text ?? '').split('\n').map((t) => `<w:p><w:pPr><w:spacing w:after="40"/></w:pPr>${runs(t, { bold: head })}</w:p>`).join('')}</w:tc>`;
+  const row = (cells, head) => `<w:tr><w:trPr><w:cantSplit/>${head ? '<w:tblHeader/>' : ''}</w:trPr>${Array.from({ length: n }, (_, i) => cell(cells[i], i, head)).join('')}</w:tr>`;
+  return `<w:tbl><w:tblPr><w:tblW w:w="${WIDTH}" w:type="dxa"/><w:tblBorders>${['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(line).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="85" w:type="dxa"/><w:right w:w="85" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${w.map((x) => `<w:gridCol w:w="${x}"/>`).join('')}</w:tblGrid>${
+    cols.length ? row(cols, true) : ''}${(b.rows || []).map((r) => row(r, false)).join('')}</w:tbl><w:p/>`;
+}
 
 function paragraph(b) {
   if (b.kind === 'bullet') return `<w:p><w:pPr><w:ind w:left="567" w:hanging="283"/><w:spacing w:after="80"/></w:pPr>${runs(`•\t${b.text}`)}</w:p>`;
@@ -81,11 +101,12 @@ const STYLES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 </w:styles>`;
 
 /**
- * A .docx file from blocks [{ kind: 'title' | 'h1' | 'h2' | 'p' | 'bullet' | 'sign' | 'break', text, bold }],
- * on A4 paper with 2 cm margins. Returns the bytes.
+ * A .docx file from blocks [{ kind: 'title' | 'h1' | 'h2' | 'p' | 'bullet' | 'sign' | 'break', text, bold }]
+ * and tables { kind: 'table', columns: [...], rows: [[...]], widths: [fractions] } (a cell's \n starts a
+ * new paragraph), on A4 paper with 2 cm margins. Returns the bytes.
  */
 export function docxBytes(blocks, { title = 'Document' } = {}) {
-  const body = blocks.map((b) => (b.kind === 'break' ? '<w:p><w:r><w:br w:type="page"/></w:r></w:p>' : paragraph(b))).join('');
+  const body = blocks.map((b) => (b.kind === 'break' ? '<w:p><w:r><w:br w:type="page"/></w:r></w:p>' : b.kind === 'table' ? table(b) : paragraph(b))).join('');
   const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:document ${W}><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
   return zipStore([
@@ -98,8 +119,10 @@ export function docxBytes(blocks, { title = 'Document' } = {}) {
   ]);
 }
 
-/** The blocks as plain text, for copying: one block per paragraph, bullets kept. */
-export const blocksText = (blocks) => blocks.filter((b) => b.kind !== 'break').map((b) => (b.kind === 'bullet' ? `• ${b.text}` : b.text)).join('\n\n');
+/** The blocks as plain text, for copying: one block per paragraph, bullets kept, tables as tab-separated rows. */
+export const blocksText = (blocks) => blocks.filter((b) => b.kind !== 'break').map((b) => (b.kind === 'bullet' ? `• ${b.text}`
+  : b.kind === 'table' ? [...(b.columns?.length ? [b.columns] : []), ...(b.rows || [])].map((r) => r.map((c) => String(c ?? '').replace(/\s*\n\s*/g, ' ')).join('\t')).join('\n')
+  : b.text)).join('\n\n');
 
 /** The MIME type to save .docx bytes with (ui/core.jsx downloadText takes bytes too). */
 export const DOCX_TYPE = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';

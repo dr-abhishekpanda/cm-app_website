@@ -76,7 +76,8 @@ const words = (s) => (String(s).match(/[A-Za-z'\u2019-]+/g) || []);
 const NEG = /\b(not|never|no|none|nobody|nothing|neither|nor|cannot)\b|n['\u2019]t\b/gi;
 const LEADING = /^(don['\u2019]t you|do you agree|isn['\u2019]t it|wouldn['\u2019]t you|shouldn['\u2019]t|aren['\u2019]t you|most people|everyone knows|surely)\b/i;
 // "How often" and "how many" are good question stems, so those words count as vague only elsewhere.
-const VAGUE = /(?<!how\s)\b(often|regularly|frequently|sometimes|usually|rarely|seldom|occasionally|recently|a lot|many|much|several|normally|generally)\b/i;
+const VAGUE = /(how\s)?\b(often|regularly|frequently|sometimes|usually|rarely|seldom|occasionally|recently|a lot|many|much|several|normally|generally)\b/gi;
+const vagueWord = (s) => { for (const m of s.matchAll(VAGUE)) if (!m[1]) return m[2]; return null; }; // no lookbehind: Safari before 16.4 cannot read one
 const ABSOLUTE = /\b(always|never|all|every|everyone|everything|only)\b/i;
 const TIMEFRAME = /\b(last|past|during|since|today|yesterday|tonight|week|weeks|month|months|year|years|day|days|ever|currently|now|at present|at the moment|this|before|after)\b/i;
 const BEHAVIOUR = /^(do|did|does|have|has|had|how often|how many|how much|when did)\b/i;
@@ -98,7 +99,8 @@ export function itemPrompts(item) {
   if (neg >= 2) out.push({ key: 'negative', text: 'Two negatives: hard to answer correctly. Word it positively.' });
   else if (neg === 1) out.push({ key: 'negative', text: 'Negatively worded: make sure yes means yes. Word it positively unless a reversed item is intended.' });
   if (LEADING.test(s)) out.push({ key: 'leading', text: 'Leading wording suggests the expected answer. Ask neutrally.' });
-  if (VAGUE.test(s)) out.push({ key: 'vague', text: `"${s.match(VAGUE)[0]}" means different things to different people. Give a time frame and a number instead.` });
+  const vague = vagueWord(s);
+  if (vague) out.push({ key: 'vague', text: `"${vague}" means different things to different people. Give a time frame and a number instead.` });
   if (ABSOLUTE.test(s) && !/^(have you ever|did you ever)/i.test(s)) out.push({ key: 'absolute', text: `"${s.match(ABSOLUTE)[0]}" is absolute; few people can agree honestly. Check that it is meant.` });
   const abbr = (s.match(/\b[A-Z]{2,6}s?\b/g) || []).filter((a) => !['I', 'OK', 'TV'].includes(a));
   if (abbr.length) out.push({ key: 'abbreviation', text: `${[...new Set(abbr)].join(', ')}: spell out unless every respondent knows it.` });

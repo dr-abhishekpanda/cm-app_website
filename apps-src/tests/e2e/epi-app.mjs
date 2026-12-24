@@ -7,6 +7,7 @@ import { readFile, stat, mkdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { extname, join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { olderBrowser } from './older-browser.mjs';
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const args = process.argv.slice(2);
@@ -127,6 +128,7 @@ try {
   await page.waitForSelector('#ec-h');
   check('offline: tools still compute', (await text(page, '#ec-h')) === '44 cases over 9.0 days');
   await context.close();
+  await olderBrowser(browser, base, check);
 } finally {
   await browser.close();
   server.close();

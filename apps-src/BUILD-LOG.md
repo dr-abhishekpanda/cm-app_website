@@ -2,6 +2,35 @@
 
 Newest entry first. Each entry records what changed, how it was checked, and anything left open.
 
+## 2026-12-24 · Phase 3g-1: Trials and Operational Research
+
+Branch `feature/research-app-3g1`, from `main` after pull request #27 (Phase 3e). Started on 12 December, finished on 24 December.
+
+### Built
+
+- **Trials engine** (`engine/trials.js`): participant flow read and checked (everyone assessed, randomised, allocated, lost, excluded and analysed must add up; reasons asked for; clusters counted at every stage in a cluster trial), a results paragraph, and the CONSORT flow diagram as SVG for two to four groups; the CONSORT 2025 checklist (30 items, 42 entries, as published); PRECIS-2's nine domains with a wheel and a sentence; TIDieR's 12 items for a protocol or a report; the eight implementation outcomes of Proctor and colleagues and the five RE-AIM dimensions; the three hybrid types of Curran and colleagues, and operational research that assigns nothing; checks on planned indicators.
+- **Tool**: *Trials and Operational Research*, with tabs for the intervention, PRECIS-2, implementation, participant flow and the CONSORT checklist, each with an example; Word files for the description, the indicators and the checklist; the figures as PNG for Word or SVG for a journal; everything kept in the study plan. The design chooser's trial and evaluation cards link to it, and it links back to design, sample size, randomisation and registration.
+- **Word tables** (`engine/docx.js`): a header row repeated on each page, rows that do not split across pages, column widths.
+- **Figures** (`ui/figure.jsx`): white paper in either theme, scrolled inside their frame on a phone starting from the middle, saved at three times their size.
+- **Layout**: cards, question groups and headings in stacked panels keep their distance from what is above them, on every page; long unbroken text wraps.
+- **References**: 7 added and checked: TIDieR, PRECIS-2, Proctor 2011, RE-AIM 2019, Curran 2012, StaRI and Zachariah 2009.
+
+### Checked
+
+| Check | Result |
+|---|---|
+| Engine tests (`npm test`) | 142 of 142 pass. New: the checklist against the published table; flow counts worked by hand, for individuals and for clusters; each kind of mismatch; the diagram's boxes; the wheel; TIDieR by stage; indicators; the examples pass their own checks; Word tables read back by python-docx; characters XML does not allow; nothing in the source newer than the oldest supported browsers |
+| Code export (`npm run test:code`) | 121 Python scripts (634 checks) and 121 R scripts (628 checks), 0 failed |
+| Browser smoke tests | #RESEARCH-APP 392 of 392 (new: 17 checks of the tool at two widths, with its Word and PNG downloads; the damaged plan extended to it; every page opened as on an older iPhone); #EPI-APP 50 of 50 |
+| Diagram text | Measured in a browser with Arial and a wider fallback: no line wider than its box, even with Odia names and very long words |
+| Unusual use at 320 px, dark theme | Odd text in every field, four groups, wrong counts, every checklist entry: no page errors, no sideways scroll |
+| Older pages | Ten pages compared before and after the spacing change |
+
+### Found on the way
+
+- **Both live apps failed to start on iPhones with iOS 16.3 or older, from 12 December (Phase 3d) until this release.** The questionnaire prompts used a regular expression with a lookbehind, which Safari reads only from 16.4. The build passed it on as a call that fails while the page loads, so the whole app stayed blank. The pattern is gone, `Object.hasOwn` with it, and two guards are new: `tests/engine/compat.test.mjs` keeps such code out of the source, and `tests/e2e/older-browser.mjs` opens every page of each app in a browser stripped of what Safari 15 lacks. Run against the old build, the second one fails, as it should. It imitates an old iPhone; it is not a test on one.
+- Text copied from a PDF can carry a control character that nobody sees, and one of them made the Word file impossible to open. This was already true of the consent documents from Phase 3e. The Word writer and the figures now drop such characters.
+
 ## 2026-12-12 · Phase 3e: Ethics and Registration
 
 Branch `feature/research-app-3e`, from `main` after pull requests #24 to #26 (Phases 3b to 3d) were reviewed and merged.

@@ -157,6 +157,8 @@ test('every design card is complete, and its links, presets and references exist
     assert.ok(d.report || d.reportNote, `${d.id} says how to report`);
     for (const h of d.analyse) checkHandover(h, d.id);
     for (const h of d.select || []) checkHandover(h, `${d.id} select`);
+    for (const h of d.write || []) checkHandover(h, `${d.id} write`);
+    if (d.family === 'trials') assert.deepEqual(d.write.map((h) => h.preset.tab), ['intervention', 'precis', 'flow'], `${d.id}: links to the trials tool`);
     assert.ok(READY.has('sample-size'));
     for (const s of d.size) {
       assert.ok(PRESETS['sample-size'].design.includes(s.design), `${d.id} size ${s.design}`);

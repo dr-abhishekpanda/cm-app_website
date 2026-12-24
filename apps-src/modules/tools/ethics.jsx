@@ -12,19 +12,18 @@ import { DataTable, Report, Refs, Disclose } from '../../ui/results.jsx';
 import { usePlan } from '../../ui/plan.jsx';
 import { REFS } from '../refs.js';
 import { pick, toolHref } from '../presets.js';
-import { designById, designName } from '../designs.js';
+import { planDesign, designName } from '../designs.js';
 
 const TABS = [{ value: 'review', label: 'Review category' }, { value: 'consent', label: 'Consent documents' }, { value: 'registration', label: 'Trial registration' }];
 const has = (s) => !!String(s ?? '').trim();
 const obj = (x) => (x && typeof x === 'object' && !Array.isArray(x) ? x : {});
 const list = (x) => (Array.isArray(x) ? x : []);
-const planDesign = (plan) => { const id = obj(plan.design).id; return typeof id === 'string' && Object.hasOwn(designById, id) ? designById[id] : null; };
 const planDesignName = (plan) => { const d = planDesign(plan); return d ? designName(d, plan.design.variant) : ''; };
 
 /** The descriptive title the question tool would offer, when the plan has a question. */
 function planTitle(plan) {
   const frame = plan.frame, vals = obj(obj(plan.values)[frame]);
-  if (typeof frame !== 'string' || !Object.hasOwn(FRAMES, frame) || !Object.values(vals).some(has)) return '';
+  if (!Object.keys(FRAMES).includes(frame) || !Object.values(vals).some(has)) return '';
   return titleOptions(frame, vals, { designName: planDesignName(plan), place: plan.place || '', measure: plan.measure || 'prevalence' })[0].text;
 }
 
@@ -78,7 +77,7 @@ function ReviewPanel({ a, set, plan, res }) {
     <>
       <section class="panel stack" aria-labelledby="er-h">
         <h2 id="er-h">About the study</h2>
-        {dn ? <p class="small" style="margin:0">Your study plan names {/^[aeiou]/i.test(dn) ? 'an' : 'a'} {dn.toLowerCase()}.</p> : null}
+        {dn ? <p class="small flush">Your study plan names {/^[aeiou]/i.test(dn) ? 'an' : 'a'} {dn.toLowerCase()}.</p> : null}
         <fieldset class="q">
           <legend>What will the study use?</legend>
           <div class="choices">
@@ -134,11 +133,11 @@ function ReviewResult({ res, a }) {
       </div>
       <div>
         <h3 class="sub">Risk: {r.name}</h3>
-        <p class="small" style="margin:0">{r.what}</p>
+        <p class="small flush">{r.what}</p>
       </div>
       <div>
         <h3 class="sub">Review: {v.name}</h3>
-        <p class="small" style="margin:0">{v.what}</p>
+        <p class="small flush">{v.what}</p>
       </div>
       <h3 class="sub">Why</h3>
       <ul class="tight">{res.why.map((w) => <li class="small">{w}</li>)}</ul>
@@ -228,7 +227,7 @@ function ConsentPanel({ E, setE, plan, res, a }) {
           {o.who === 'parent' ? <Check label="Children aged 12 to 17: written assent form" checked={o.assentOlder} onChange={(v) => setO({ assentOlder: v })} /> : null}
           {o.who === 'parent' ? <Check label="Children aged 7 to 11: record of oral assent" checked={o.assentYounger} onChange={(v) => setO({ assentYounger: v })} /> : null}
         </div>
-        {o.who === 'parent' ? <p class="small" style="margin:0">Under 7 years, the parent's consent alone; no assent form (ICMR 2017, Box 6.6).</p> : null}
+        {o.who === 'parent' ? <p class="small flush">Under 7 years, the parent's consent alone; no assent form (ICMR 2017, Box 6.6).</p> : null}
         <h3>In simple words</h3>
         <Area id="ec-purpose" label="Why the study is being done" {...fld('purpose')} placeholder="To find out how many adolescent girls in our district have anaemia, and how many take the weekly iron and folic acid tablet." />
         <Area id="ec-proc" label="What participants will do" {...fld('procedures')} rows={4} placeholder="You will answer questions about your diet and the iron tablets, which takes about 20 minutes. A drop of blood will be taken from your fingertip to measure haemoglobin." />
@@ -257,7 +256,7 @@ function ConsentPanel({ E, setE, plan, res, a }) {
           <p class="verdict-line mono">ICMR 2017, Box 5.1; [INSERT] marks what is left</p>
         </div>
         <div class="btn-row">
-          <button type="button" class="btn" onClick={save}>Download as Word (.docx)</button>
+          <button type="button" class="btn primary" onClick={save}>Download as Word (.docx)</button>
           <CopyButton text={() => blocksText(blocks)} label="Copy the text" />
         </div>
         {msg ? <p class="small" role="status">{msg}</p> : null}
@@ -323,9 +322,9 @@ function RegistrationPanel({ E, setE, plan }) {
           {worksheet ? (
             <>
               <h3>The WHO data set: what to enter</h3>
-              <p class="small" style="margin:0">{count(fromPlan)} of the 24 items come from your study plan and the Consent documents tab; [INSERT] marks the rest.</p>
+              <p class="small flush">{count(fromPlan)} of the 24 items come from your study plan and the Consent documents tab; [INSERT] marks the rest.</p>
               <DataTable wrap caption="WHO Trial Registration Data Set (version 1.3.1)" columns={['Item', 'What to enter']} rows={rows.map((r) => [`${r.n}. ${r.item}`, { text: r.value, cls: 'wn' }])} add={false} />
-              <div class="btn-row"><button type="button" class="btn" onClick={save}>Download the worksheet (.docx)</button></div>
+              <div class="btn-row"><button type="button" class="btn primary" onClick={save}>Download the worksheet (.docx)</button></div>
               {msg ? <p class="small" role="status">{msg}</p> : null}
               <p class="small">CTRI asks for these items and more, such as each site and its investigator: keep the protocol and the committee's approval letter at hand. Fill in the research question in the <a href={toolHref('question', { tab: 'frame' })}>Research Question Builder</a> to carry the population, intervention and outcome across.</p>
             </>

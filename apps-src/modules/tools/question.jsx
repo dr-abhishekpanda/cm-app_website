@@ -67,7 +67,7 @@ function FinerPanel({ plan, update }) {
     <>
       <section class="panel stack" aria-labelledby="fn-h">
         <h2 id="fn-h">FINER check</h2>
-        <p class="small" style="margin:0">Is the question Feasible, Interesting, Novel, Ethical and Relevant? Answer for your setting, not in general.</p>
+        <p class="small flush">Is the question Feasible, Interesting, Novel, Ethical and Relevant? Answer for your setting, not in general.</p>
         {FINER.map(([letter, name, items]) => (
           <div class="stack" style="gap:10px">
             <h3>{letter}: {name}</h3>
@@ -114,7 +114,7 @@ function TitlePanel({ plan, update }) {
         <TextField label="Place (for the title)" value={plan.place || ''} onInput={(v) => update({ place: v })} placeholder="Sundaragada district, Odisha" />
         <SelectField label="Study design" value={own || (chosen ? '__plan' : '')} onChange={(v) => setOwn(v === '__plan' ? '' : v)}
           options={[...(chosen ? [{ value: '__plan', label: `From your plan: ${chosen}` }] : [{ value: '', label: 'Choose the design' }]), ...DESIGNS.map((d) => ({ value: d.name, label: d.name }))]} />
-        {!chosen ? <p class="small" style="margin:0">Or choose it with the <a href={toolHref('design-chooser', { tab: 'plan', goal: FRAMES[frame].goal })}>Study Design Chooser</a> and press "Use this design in my study plan".</p> : null}
+        {!chosen ? <p class="small flush">Or choose it with the <a href={toolHref('design-chooser', { tab: 'plan', goal: FRAMES[frame].goal })}>Study Design Chooser</a> and press "Use this design in my study plan".</p> : null}
       </section>
       <section class="panel stack result-panel" aria-labelledby="tr-h" aria-live="polite">
         <div>
