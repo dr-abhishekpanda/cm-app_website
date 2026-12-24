@@ -80,7 +80,7 @@ export function ppsSystematic(clusters, m, rng, { start = null } = {}) {
 }
 
 /** Shuffle in place (Fisher-Yates). */
-function shuffle(a, rng) {
+export function shuffle(a, rng) {
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }

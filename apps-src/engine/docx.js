@@ -71,7 +71,7 @@ function runs(text, { bold = false } = {}) {
 const STYLE = { title: 'Title', h1: 'Heading1', h2: 'Heading2' };
 const WIDTH = 9638; // A4 (11 906 twips) less two 2 cm margins
 
-/** A cell is text, or { lead, text } to begin with a line in bold. */
+/** A cell is text, or { lead, text, fill }: a first line in bold, and a grey behind it (six hex digits). */
 const cellParts = (c) => (c && typeof c === 'object' ? [{ t: String(c.lead ?? ''), bold: true }, ...String(c.text ?? '').split('\n').map((t) => ({ t }))].filter((x, i, xs) => x.t !== '' || xs.length === 1) : String(c ?? '').split('\n').map((t) => ({ t })));
 
 /** A table: a shaded header row repeated on each page, thin grey borders, column widths as fractions. */
@@ -81,8 +81,11 @@ function table(b) {
   const sum = fr.reduce((a, x) => a + x, 0);
   const w = fr.map((x) => Math.round((WIDTH * x) / sum));
   const line = (side) => `<w:${side} w:val="single" w:sz="4" w:space="0" w:color="8C8C8C"/>`;
-  const cell = (text, i, head) => `<w:tc><w:tcPr><w:tcW w:w="${w[i]}" w:type="dxa"/>${head ? '<w:shd w:val="clear" w:color="auto" w:fill="E6E6E6"/>' : ''}</w:tcPr>${
-    cellParts(text).map((x) => `<w:p><w:pPr><w:spacing w:after="40"/></w:pPr>${runs(x.t, { bold: head || x.bold })}</w:p>`).join('')}</w:tc>`;
+  const cell = (text, i, head) => {
+    const fill = head ? 'E6E6E6' : text?.fill;
+    return `<w:tc><w:tcPr><w:tcW w:w="${w[i]}" w:type="dxa"/>${fill ? `<w:shd w:val="clear" w:color="auto" w:fill="${fill}"/>` : ''}</w:tcPr>${
+      cellParts(text).map((x) => `<w:p><w:pPr><w:spacing w:after="40"/></w:pPr>${runs(x.t, { bold: head || x.bold })}</w:p>`).join('')}</w:tc>`;
+  };
   const row = (cells, head) => `<w:tr><w:trPr><w:cantSplit/>${head ? '<w:tblHeader/>' : ''}</w:trPr>${Array.from({ length: n }, (_, i) => cell(cells[i], i, head)).join('')}</w:tr>`;
   return `<w:tbl><w:tblPr><w:tblW w:w="${WIDTH}" w:type="dxa"/><w:tblBorders>${['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(line).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="85" w:type="dxa"/><w:right w:w="85" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${w.map((x) => `<w:gridCol w:w="${x}"/>`).join('')}</w:tblGrid>${
     cols.length ? row(cols, true) : ''}${(b.rows || []).map((r) => row(r, false)).join('')}</w:tbl><w:p/>`;
@@ -108,7 +111,7 @@ const STYLES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 /**
  * A .docx file from blocks [{ kind: 'title' | 'h1' | 'h2' | 'p' | 'bullet' | 'sign' | 'break', text, bold, keep }]
  * (keep holds a paragraph on the page of the next one) and tables { kind: 'table', columns: [...], rows: [[...]],
- * widths: [fractions] } (a cell's \n starts a new paragraph; { lead, text } begins with a line in bold), on A4
+ * widths: [fractions] } (a cell's \n starts a new paragraph; { lead, text, fill } begins with a line in bold and can be shaded), on A4
  * paper with 2 cm margins. Returns the bytes.
  */
 export function docxBytes(blocks, { title = 'Document' } = {}) {

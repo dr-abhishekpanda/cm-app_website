@@ -39,9 +39,9 @@ Five apps from one shared source. #RESEARCH-APP leads; the other four are subset
 | 3f | Protocol and synopsis builder, in the formats you send | Waiting for the formats |
 | 3g-1 | Trials and operational research: TIDieR, PRECIS-2, implementation outcomes, participant flow, CONSORT 2025 | Done |
 | 3g-2 | Qualitative and mixed methods: approach and sample, topic guide, saturation, analysis and themes, joint display, COREQ and SRQR | Done |
-| 3g-3 | Sample size and schedule for stepped-wedge trials | Next |
-| 3h | Systematic review workflow (from your SOP); reporting checklists and appraisal | Planned |
-| 3i | Writing and publishing; grant tools; health economics basics | Planned |
+| 3g-3 | Stepped-wedge trials: clusters, people or power; the schedule with its figure; the random order | Done |
+| 3h | Systematic review workflow, from your SOP | Waiting for the SOP |
+| 3i | Writing and publishing; grant tools; health economics basics; reporting checklists and appraisal, which need no SOP | Next |
 
 ## Inputs Needed From You
 
@@ -69,6 +69,7 @@ Five apps from one shared source. #RESEARCH-APP leads; the other four are subset
 - Codebook names are lowercase letters, digits and _, starting with a letter and at most 26 characters, which suits REDCap, ODK and the statistics packages. The codebook is kept in the study plan. XLSForms come as two CSV sheets to paste into a workbook; an .xlsx writer can follow if the owner wants one.
 - Ethics: the tool says what to expect under the ICMR 2017 guidelines (risk by Table 2.1; review by section 4.8 and Table 4.2) and says each time that the committee decides. Table 2.1 lists a small blood sample as a minor increase over minimal risk, so a survey with a finger-prick test shows full review. Consent documents follow the order of Box 5.1 and the assent rules of Box 6.6; the app writes them as a Word file itself (no library), with [INSERT] placeholders highlighted. Any study that assigns people or groups to an intervention is a trial (ICMJE) and is registered in CTRI before the first enrolment; the WHO data set is filled in from the study plan.
 - Trials: the CONSORT 2025 checklist is reproduced word for word with credit (open access, Creative Commons Attribution); TIDieR, PRECIS-2 and the hybrid types of Curran and colleagues are described in the app's own words under their item names. The flow diagram is for parallel groups, with clusters counted at every stage when groups are randomised (cluster extension, items 13a, 13b and 16); crossover and stepped-wedge trials are pointed to their own extensions. In the implementation tab, a study that assigns nothing is called operational research on a running programme and sent to STROBE, not CONSORT.
+- Stepped-wedge trials: power comes from generalised least squares on the means of each cluster in each period, with a fixed effect for every period (Hussey and Hughes 2007; Hooper and colleagues 2016). The default test is t with cluster-periods less periods less one degrees of freedom, for a mixed model: in simulated trials it stayed within two percentage points of Satterthwaite's method, while the normal distribution gave 8 to 10% false positives with 4 to 6 clusters. The stricter choice for GEE (clusters less periods less one; Li, Turner and Preisser 2018) and the normal distribution are options. Clusters left over after equal steps go to the first and last steps. Rates use the coefficient of variation between clusters. The random order comes from a seed and goes in a Word file of its own, marked confidential; the plan says only how it will be drawn.
 - Figures and Word files made for users' own papers are black, white and grey, not EWS colours: the brand is for the owner's pages, not for other people's work.
 - A page that fails to render shows a message and a way back, not a blank app; tools read a damaged study plan without failing.
 - Old builds retire when their replacements go live.

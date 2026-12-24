@@ -28,6 +28,7 @@ import QuestionnaireTool from './tools/questionnaire.jsx';
 import DataManagementTool from './tools/datamanagement.jsx';
 import EthicsTool from './tools/ethics.jsx';
 import TrialsTool from './tools/trials.jsx';
+import SteppedTool from './tools/stepped.jsx';
 import QualitativeTool from './tools/qualitative.jsx';
 
 export const STAGES = [
@@ -97,6 +98,12 @@ export const MODULES = [
     summary: 'The intervention described by TIDieR, the PRECIS-2 wheel, implementation outcomes and indicators, the participant flow diagram and the CONSORT 2025 checklist.',
     keywords: 'trial clinical trial randomised controlled trial rct cluster pragmatic explanatory precis precis-2 wheel tidier intervention description replication consort 2025 checklist flow diagram participant flow flowchart enrolment allocation follow-up analysis lost to follow-up operational research or implementation research implementation outcomes proctor acceptability adoption appropriateness feasibility fidelity cost penetration sustainability re-aim reach effectiveness maintenance hybrid design effectiveness-implementation indicators monitoring evaluation programme ntep',
     tool: TrialsTool,
+  },
+  {
+    id: 'stepped-wedge', stage: 'design', status: 'ready', apps: R, tag: 'Statistics', title: 'Stepped-Wedge Trials',
+    summary: 'Clusters, people or power for a programme rolled out in steps, the schedule with its figure, the random order of the clusters, and the plan as a Word file.',
+    keywords: 'stepped wedge stepped-wedge cluster randomised trial sample size power roll-out rollout roll out phased staged implementation sequence steps schedule gantt transition period random order randomise clusters stratified blocks phc icc intracluster correlation cluster autocorrelation cac individual autocorrelation closed cohort repeated cross-section hussey hughes hooper gee mixed model parallel cluster trial design effect',
+    tool: SteppedTool,
   },
   {
     id: 'qualitative', stage: 'design', status: 'ready', apps: R, tag: 'Workflow', title: 'Qualitative and Mixed Methods',

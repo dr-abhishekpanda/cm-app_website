@@ -209,7 +209,7 @@ function TestResult({ res, prev, prevSrc, skipped, spec, testLabel, refLabel, co
           mrow('Probability of the condition after a negative test', '1 − NPV', pc(atP.postNeg.est), pcCI(atP.postNeg.ci)),
         ]} /> : cross ? <p class="small">The predictive values above are this sample's. Give the prevalence where the test will be used to see them there.</p>
           : <Callout mark="Prevalence">Give the prevalence where the test will be used to see predictive values: with people recruited by condition, the sample's own prevalence means nothing.</Callout>}
-        <figure style="margin:0">
+        <figure>
           <ProportionCurves xs={xs} series={series} mark={markP !== null ? { x: markP, label: pc(markP) } : null} xLabel="Prevalence (pre-test probability)" label="Positive and negative predictive values against prevalence, with 95% CIs" />
           <figcaption class="figcap">Predictive values across prevalence for this sensitivity and specificity, with 95% CIs from the likelihood ratios{markP !== null ? `; the dashed line marks ${prev !== null ? 'the prevalence you gave' : 'the sample prevalence'}` : ''}.</figcaption>
         </figure>
@@ -336,7 +336,7 @@ function RocResult({ res, ord, auto, skipped, spec, marker, refLabel, cond, targ
         <p class="verdict-line mono">95% CI {ciText} (DeLong); {count(m)} with the condition, {count(n)} without</p></div>
       <Stats items={[['Best cut-off (Youden)', yo ? `${words(yo)}: Se ${pc(yo.se)}, Sp ${pc(yo.sp)}` : 'None better than chance'], ["Youden's J at that cut-off", yo ? fixed(yo.j, 2) : '—'],
         ['Direction', `${higher ? 'Higher' : 'Lower'} values mean the condition${auto ? ' (from the data)' : ''}`], skipped ? ['Left out (missing)', count(skipped)] : null]} />
-      <figure style="margin:0">
+      <figure>
         <RocPlot curves={[{ label: marker, path: res.path }]} marks={yo ? [{ fpr: 1 - yo.sp, tpr: yo.se, label: words(yo), i: 0 }] : []} label={`ROC curve of ${marker}, AUC ${fixed(auc, 2)}`} />
         <figcaption class="figcap">Sensitivity against 1 − specificity at every cut-off; the dot marks the largest Youden's J; the dashed diagonal is chance (AUC 0.5).</figcaption>
       </figure>
@@ -491,7 +491,7 @@ function CompareResult({ out, labels, spec, cond }) {
       <div><h2 id="cmp-h" style="margin-bottom:6px">Difference in AUC = {f2(out.diff)}</h2>
         <p class="verdict-line mono">95% CI {ciT(out.ci)}; {testText}</p></div>
       {out.kind !== 'summary' ? (
-        <figure style="margin:0">
+        <figure>
           <RocPlot curves={[{ label: labels[0], path: out.A.path }, { label: labels[1], path: out.B.path }]} label={`ROC curves of ${labels[0]} and ${labels[1]}`} />
           <figcaption class="figcap">The two ROC curves; the dashed diagonal is chance.</figcaption>
         </figure>

@@ -227,7 +227,7 @@ function FlowPanel({ T, setT, plan }) {
     <>
       <section class="panel stack" aria-labelledby="fl-h">
         <h2 id="fl-h">Counts at each stage</h2>
-        {d && ['crossover', 'stepped-wedge'].includes(d.id) ? <Callout mark="Note"><p>Your study plan names a {designName(d).toLowerCase()}. This diagram is for parallel groups; follow the diagram in the design's own CONSORT extension (CONSORT checklist tab).</p></Callout> : null}
+        {d && ['crossover', 'stepped-wedge'].includes(d.id) ? <Callout mark="Note"><p>Your study plan names a {designName(d).toLowerCase()}. This diagram is for parallel groups; follow the diagram in the design's own CONSORT extension (CONSORT checklist tab).{d.id === 'stepped-wedge' ? ' The Stepped-Wedge Trials tool draws the roll-out.' : ''}</p></Callout> : null}
         <div class="checklist"><label class="check"><input type="checkbox" checked={cluster} onChange={(e) => set({ cluster: e.currentTarget.checked })} /> Groups were randomised, such as villages or schools (count clusters too)</label></div>
         {blank ? <div><button type="button" class="btn ghost small" onClick={() => setT({ flow: { ...FLOW_EXAMPLE, arms: FLOW_EXAMPLE.arms.map((a) => ({ ...a })), cluster } })}>Load an example (invented counts)</button></div> : null}
         <fieldset class="varcard">
@@ -333,11 +333,13 @@ function ChecklistPanel({ T, setT, plan }) {
 
 /** The other steps of a trial in this app, so that this page need not repeat them. */
 function otherSteps(design) {
-  const cluster = ['cluster-rct', 'stepped-wedge'].includes(design?.id);
+  const cluster = design?.id === 'cluster-rct';
   return [
     ['design-chooser', {}, 'Study Design Chooser', 'Parallel, cluster, crossover, non-inferiority or stepped-wedge, and what each needs'],
-    ['sample-size', { design: 'two-props', cluster: cluster ? 'icc' : null }, 'Sample Size and Power', cluster ? 'Two proportions, with the design effect for clusters' : 'Two proportions, and the other trial designs'],
-    ['sampling', { tab: 'randomise' }, 'Sampling and Randomisation', 'The allocation list, in permuted blocks and strata, with concealment'],
+    ...(design?.id === 'stepped-wedge' ? [['stepped-wedge', {}, 'Stepped-Wedge Trials', 'Clusters, people or power, the schedule of the roll-out, and the random order']] : [
+      ['sample-size', { design: 'two-props', cluster: cluster ? 'icc' : null }, 'Sample Size and Power', cluster ? 'Two proportions, with the design effect for clusters' : 'Two proportions, and the other trial designs'],
+      ['sampling', { tab: 'randomise' }, 'Sampling and Randomisation', 'The allocation list, in permuted blocks and strata, with concealment'],
+    ]),
     ['ethics', { tab: 'registration' }, 'Ethics and Registration', 'Registration in CTRI before the first participant is enrolled'],
     ['qualitative', { tab: 'mixed' }, 'Qualitative and Mixed Methods', 'Interviews before, during or after the trial, joined with its results'],
   ];

@@ -27,6 +27,7 @@ import { mhTables, mhPersonTime, directStandard, dsrRatio, indirectStandard } fr
 import { testAccuracy, atPrevalence, classifyValue, countTable, rocAnalysis, rocCutoffs, rocPaired, rocUnpaired, expandGrouped, compareBinaryTests } from '../../engine/diag.js';
 import { vaccineEffectiveness, screeningMethod } from '../../engine/vaccine.js';
 import { parseDateTime, epiCurve, attackRates, foodTable, foodCounts, readYesNo, incubation } from '../../engine/outbreak.js';
+import { planStepped } from '../../engine/stepped.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const DS = { A: readDataset(exampleCsv()), T: readDataset(exampleTbCsv()), G: readDataset(exampleAgreementCsv()), M: readDataset(exampleMeaslesCsv()), O: readDataset(exampleOutbreakCsv()) };
@@ -455,7 +456,7 @@ const add = (name, data, spec, checks) => cases.push({ name, data, spec, checks 
 
 /* ------------------------------------------- the same checks in R --- */
 // Each Python check has an R twin; null where the R script reports the number differently.
-const SAME_NAMES = new Set(['freqP', 'freqR', 'epi2x2', 'eptime', 'epmatch', 'mh', 'dsr', 'smr', 'diag', 'roc', 'roc2', 've', 'tests2', 'epicurve', 'attack', 'foodtable', 'incubation']);
+const SAME_NAMES = new Set(['freqP', 'freqR', 'epi2x2', 'eptime', 'epmatch', 'mh', 'dsr', 'smr', 'diag', 'roc', 'roc2', 've', 'tests2', 'epicurve', 'attack', 'foodtable', 'incubation', 'stepped']);
 function rExpr(spec, e) {
   if (SAME_NAMES.has(spec.kind)) return e;
   const k = spec.kind;
@@ -527,6 +528,19 @@ const rTol = (spec, e, rel) => (spec.kind === 'meta' && spec.method !== 'DL' && 
     const tol = (r) => (design === 'case-control' && Math.min(r.a, r.b, r.c, r.d) < 5 ? 2e-3 : 1e-9);
     add(`food-specific table, typed, ${design}`, null, { kind: 'foodtable', typed, design },
       t2.rows.flatMap((r) => [[`ratio["${r.name}"]`, r.ratio], [`ratio_lo["${r.name}"]`, r.ci[0], tol(r)], [`ratio_hi["${r.name}"]`, r.ci[1], tol(r)], [`p_value["${r.name}"]`, r.test.p]]));
+  }
+}
+
+/* Stepped-wedge trials (Phase 3g-3): power from the design matrix. */
+{
+  const base = { steps: 3, before: 1, per: 1, gap: 0, cac: 0.8, iac: 0, same: false, fade: false, alpha: 0.05, power: 0.8, test: 't' };
+  for (const [name, x] of [
+    ['proportions, t', { find: 'clusters', outcome: { kind: 'prop', p0: 0.4, p1: 0.5, icc: 0.05 }, m: 60 }],
+    ['means, the same people, a period left out, GEE', { find: 'people', outcome: { kind: 'mean', diff: -5, sd: 18, icc: 0.04 }, steps: 4, gap: 1, clusters: 18, same: true, iac: 0.6, test: 'gee' }],
+    ['rates, fading correlation, normal', { find: 'power', outcome: { kind: 'rate', r0: 0.02, r1: 0.012, k: 0.25 }, steps: 5, before: 2, per: 2, clusters: 13, m: 1500, cac: 0.9, fade: true, test: 'z' }],
+  ]) {
+    const q = { ...base, ...x }, r = planStepped(q);
+    add(`stepped wedge: ${name}`, null, { kind: 'stepped', outcome: q.outcome, rows: r.shape.rows, sizes: r.sizes, m: r.m, cac: q.cac, iac: q.same ? q.iac : 0, fade: q.fade, alpha: q.alpha, test: q.test }, [['se', r.se], ['power', r.power], ...(r.df === null ? [] : [['df', r.df]])]);
   }
 }
 

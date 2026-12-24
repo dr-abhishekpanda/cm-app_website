@@ -18,8 +18,10 @@ const SIZE = {
   'two-means': 'Two means', 'paired-means': 'Paired means (before and after)', 'paired-props': 'Paired proportions (McNemar)',
   corr: 'Correlation', survival: 'Survival: log-rank test (hazard ratio)', 'ni-props': 'Non-inferiority: proportions', 'ni-means': 'Non-inferiority: means',
 };
+/** A link to the Sample Size tool. A design sized elsewhere gives a go() link in its place. */
 const size = (design, cluster) => ({ design, cluster: cluster || null, label: SIZE[design] });
-const go = (tool, preset, label) => ({ tool, preset, label });
+/** A link to a tool; `unless` names another tool that makes it unnecessary in the apps that have that one. */
+const go = (tool, preset, label, unless = null) => ({ tool, preset, label, unless });
 
 const TWO = (design, label) => go('measures', { tab: 'two', design }, label);
 const STRAT = (design) => go('stratified', { tab: 'strat', design }, 'Adjust for a confounder (Mantel-Haenszel)');
@@ -102,15 +104,16 @@ export const DESIGNS = [
     chosen: 'All clusters start without the intervention and switch to it a few at a time, at regular steps, in a randomly allocated order, until every cluster has it.',
     answers: 'The effect of a programme that will reach every cluster anyway, but has to be rolled out in stages because of staff, supplies or funds.',
     measures: ['Effect of the intervention adjusted for calendar time, from mixed models'],
-    watch: ['Trends over calendar time confound the effect unless time is in the model', 'A long study with many rounds of measurement', 'Sample size needs methods made for the design'],
+    watch: ['Trends over calendar time confound the effect unless time is in the model', 'Seasons and events that touch some clusters more than others: a model cannot remove them', 'A long study with many rounds of measurement', 'Sample size needs methods made for the design'],
+    example: { text: 'SMARThealth India randomised 18 primary health centres in rural Andhra Pradesh, in three steps of six months, to blood pressure care guided by health workers with tablets; a heatwave during the second step made the result harder to read.', ref: 'peiris2019' },
     analyse: [],
-    select: [go('sampling', { tab: 'randomise' }, 'Randomise clusters to steps: name the arms Step 1, Step 2 and so on')],
+    select: [go('stepped-wedge', { tab: 'order' }, 'Draw the order in which the clusters switch, balanced on what matters'), go('sampling', { tab: 'randomise' }, 'Randomise clusters to steps: name the arms Step 1, Step 2 and so on', 'stepped-wedge')],
     analyseNote: 'The analysis needs mixed models adjusted for time, which this app does not run yet.',
-    size: [],
-    sizeNote: 'Stepped-wedge sample sizes need methods made for the design (Hemming and colleagues 2015); the cluster design effect in the Sample Size tool does not cover them.',
+    size: [go('stepped-wedge', { tab: 'size' }, 'Clusters, people in each, or power, with the schedule of the roll-out')],
+    sizeNote: 'Stepped-wedge sample sizes need methods made for the design (Hooper and colleagues 2016); the design effect for clusters in the Sample Size tool does not cover them.',
     report: { text: 'The CONSORT extension for stepped-wedge cluster randomised trials', refs: ['hemmingSWReport'] },
     write: TRIAL,
-    refs: ['hemmingSW', 'hemmingSWReport'],
+    refs: ['hemmingSW', 'hooper2016', 'hemmingTaljaard2020', 'hemmingSWReport'],
     protocol: 'This will be a stepped-wedge cluster randomised trial in which [INSERT: number] [INSERT: clusters] switch from [INSERT: comparison] to [INSERT: intervention] in [INSERT: number] steps of [INSERT: interval], the order of switching decided by [INSERT: method of randomisation]. Outcomes will be measured in [INSERT: participants] at [INSERT: each step or continuously].',
   },
 

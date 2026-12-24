@@ -22,7 +22,7 @@ const orList = (xs) => (xs.length < 3 ? xs.join(' or ') : `${xs.slice(0, -1).joi
 const g = (x, d = 1) => (Math.abs(x - Math.round(x)) < 0.5 * 10 ** -d ? count(x) : x.toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d }));
 const shown = (rows) => (rows.length > SHOW ? `Showing the first ${count(SHOW)} of ${count(rows.length)} rows; the CSV has them all.` : undefined);
 
-function SeedField({ seed, setSeed }) {
+export function SeedField({ seed, setSeed }) {
   return (
     <div class="fields">
       <NumberField label="Seed" value={seed} onInput={setSeed} inputMode="numeric" hint="The same seed gives the same list. Record it with the list." />

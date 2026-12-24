@@ -167,7 +167,7 @@ function LogisticResult({ des, outcome, event, code }) {
           {!f.converged ? <li class="no"><span class="mk">Check</span><span>The fitting did not fully converge; treat the estimates with caution.</span></li> : null}
         </ul>
       </div>
-      <figure style="margin:0"><LinePlot xs={rp.xs} ys={rp.ys} xLabel="1 − specificity" yFmt={(t) => `${Math.round(t * 100)}%`} label="ROC curve of the fitted model" /><figcaption class="figcap">ROC curve of the predicted risks; the area is {fixed(roc.auc, 2)}.</figcaption></figure>
+      <figure><LinePlot xs={rp.xs} ys={rp.ys} xLabel="1 − specificity" yFmt={(t) => `${Math.round(t * 100)}%`} label="ROC curve of the fitted model" /><figcaption class="figcap">ROC curve of the predicted risks; the area is {fixed(roc.auc, 2)}.</figcaption></figure>
       <Report text={say} />
       <CodeExport spec={code} />
       <AtLevel min="intermediate"><p class="small">Odds ratios compare the odds of "{event}" for a one-unit increase, or against the reference category, holding the other predictors fixed. CIs are Wald intervals; with sparse data, profile-likelihood or exact methods are safer.</p></AtLevel>

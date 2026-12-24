@@ -240,7 +240,8 @@ dl.stats dd{margin:2px 0 0;font-family:var(--font-mono);font-size:.95rem;color:v
 .checks .no .mk{background:var(--accent-tint);color:var(--accent)}
 .checks .info .mk{background:var(--paper-2);color:var(--ink-soft)}
 .plotgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
-.plotgrid figure{margin:0;min-width:0}
+figure{margin:0}
+.plotgrid figure{min-width:0}
 .plotgrid figcaption{font-size:.8rem;color:var(--ink-faint);margin-top:4px}
 .varpick{display:flex;flex-wrap:wrap;gap:6px}
 .varpick label{display:inline-flex;align-items:center;gap:6px;font-size:.86rem;padding:6px 10px;border:1px solid var(--line);border-radius:100px;background:var(--paper);cursor:pointer}
@@ -360,6 +361,7 @@ mark.ins{background:var(--accent-tint);color:inherit;padding:0 2px;border-radius
 .svgfig .paper svg{display:block;max-width:none;margin-inline:auto}
 .svgfig .paper.fit svg,.svgfig .paper .n svg{width:100%;height:auto;max-width:440px}
 .svgfig .paper .n{display:none}
+.svgfig .paper .w svg{max-width:100%;height:auto}
 @media (max-width:560px){ .svgfig .paper.two .w{display:none} .svgfig .paper.two .n{display:block} }
 .ckl{display:grid;gap:14px}
 .ckrow{display:grid;gap:6px;padding-bottom:14px;border-bottom:1px solid var(--line-soft)}
@@ -371,6 +373,8 @@ mark.ins{background:var(--accent-tint);color:inherit;padding:0 2px;border-radius
 .flush{margin-bottom:0}
 .stack > * + .varcard,.stack > * + fieldset.q{margin-top:20px}
 .stack > * + h3{margin-top:22px}
+.stack > * + dl.stats,.stack > * + pre.code,.stack > * + .rq,.stack > * + ol.reflist,.stack > * + .handovers,.stack > * + figure{margin-top:14px}
+.stack > * + label.check{margin-top:10px}
 /* Short counts side by side, two to a row on a phone, inputs level with each other. */
 .fields.nums{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px;align-items:end}
 .stack > * + .svgfig{margin-top:16px}

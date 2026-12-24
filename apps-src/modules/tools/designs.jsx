@@ -5,7 +5,7 @@
  * guideline, and a sentence to start the protocol. The answers live in the address, so the browser's
  * Back button returns to them and a link to the page keeps them. */
 import { useState, useEffect } from 'preact/hooks';
-import { PageHead, Seg, Icon } from '../../ui/core.jsx';
+import { PageHead, Seg, Icon, parseRoute } from '../../ui/core.jsx';
 import { Report, Refs, Disclose } from '../../ui/results.jsx';
 import { usePlan } from '../../ui/plan.jsx';
 import { REFS } from '../refs.js';
@@ -104,10 +104,12 @@ function DesignBody({ d, extra = [], cluster = null, modules }) {
   const titleOf = (id) => modules.find((m) => m.id === id)?.title || id;
   const analyse = [...extra, ...d.analyse].filter((h) => ready.has(h.tool))
     .map((h) => ({ href: toolHref(h.tool, h.preset), title: titleOf(h.tool), label: h.label }));
-  const sizes = ready.has('sample-size') ? d.size.map((s) => ({ href: toolHref('sample-size', { design: s.design, cluster: cluster || s.cluster }), title: titleOf('sample-size'), label: s.label })) : [];
+  const has = (h) => ready.has(h.tool) && !(h.unless && ready.has(h.unless));
+  const sizes = d.size.map((s) => (s.tool ? s : { ...s, tool: 'sample-size', preset: { design: s.design, cluster: cluster || s.cluster } })).filter(has)
+    .map((s) => ({ href: toolHref(s.tool, s.preset), title: titleOf(s.tool), label: s.label }));
   const planned = (d.planned || []).map((id) => modules.find((m) => m.id === id && m.status !== 'ready')).filter(Boolean);
   // Sampling or allocation; a cluster survey opens the sampling tool at PPS selection.
-  const select = (d.select || []).filter((h) => ready.has(h.tool))
+  const select = (d.select || []).filter(has)
     .map((h) => ({ href: toolHref(h.tool, cluster === 'de' && h.preset.tab === 'sample' ? { ...h.preset, method: 'pps' } : h.preset), title: titleOf(h.tool), label: h.label }));
   const write = (d.write || []).filter((h) => ready.has(h.tool)).map((h) => ({ href: toolHref(h.tool, h.preset), title: titleOf(h.tool), label: h.label }));
   return (
@@ -129,7 +131,7 @@ function DesignBody({ d, extra = [], cluster = null, modules }) {
       <HandoverList items={sizes} />
       {d.sizeNote ? <p class="small">{d.sizeNote}</p> : null}
       {cluster === 'de' && sizes.length ? <p class="small">The links set the design effect for cluster sampling; enter it from a pilot or a similar survey.</p> : null}
-      {select.length ? <h3>{(d.select || []).every((h) => h.preset.tab === 'randomise') ? 'Randomisation in this app' : 'Sampling in this app'}</h3> : null}
+      {select.length ? <h3>{(d.select || []).every((h) => ['randomise', 'order'].includes(h.preset.tab)) ? 'Randomisation in this app' : 'Sampling in this app'}</h3> : null}
       <HandoverList items={select} />
       {write.length ? <h3>Protocol and reporting in this app</h3> : null}
       <HandoverList items={write} />
@@ -256,11 +258,12 @@ export default function DesignTool({ preset, modules = [], config }) {
   const open = preset?.open && designById[preset.open] ? preset.open : null;
 
   // Keep the answers in the address without adding history entries, so Back from a linked tool returns here.
+  // By the time this runs a link may have been followed: only the chooser's own address is rewritten, or the link would be lost.
   useEffect(() => {
     try {
       const q = Object.entries({ tab, ...planA, ...name }).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&');
       const url = `#/tool/design-chooser?${q}`;
-      if (location.hash !== url) history.replaceState(history.state, '', url);
+      if (location.hash !== url && parseRoute(location.hash).id === 'design-chooser') history.replaceState(history.state, '', url);
     } catch { /* the address is a convenience; the tool works without it */ }
   }, [tab, JSON.stringify(planA), JSON.stringify(name)]);
 

@@ -24,6 +24,7 @@ export const PRESETS = {
   'data-management': { tab: ['codebook', 'check'] },
   ethics: { tab: ['review', 'consent', 'registration'] },
   trials: { tab: ['intervention', 'precis', 'implementation', 'flow', 'checklist'] },
+  'stepped-wedge': { tab: ['size', 'schedule', 'order'] },
   qualitative: { tab: ['approach', 'guide', 'saturation', 'analysis', 'mixed', 'checklist'] },
   survival: {},
   'meta-analysis': {},

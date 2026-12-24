@@ -186,7 +186,7 @@ function CurveResult({ curve, interval, why, win, exposure, setup, grouped, spec
         <h2 id="ec-h" style="margin-bottom:6px">{count(curve.n)} cases over {span(curve.last - curve.first)}</h2>
         <p class="verdict-line mono">Peak {peakText} ({count(peaks[0].count)} cases); {intervalAdj(interval)} intervals</p>
       </div>
-      <figure style="margin:0">
+      <figure>
         <EpiCurvePlot curve={curve} marks={marks} band={band} label={`Epidemic curve: cases by time of onset in ${intervalAdj(interval)} intervals${grouped ? `, stacked by ${pretty(grouped)}` : ''}`} />
         <figcaption class="figcap">Cases by time of onset in {intervalAdj(interval)} intervals{why ? ` (${why})` : ''}{grouped ? `, stacked by ${pretty(grouped)}` : ''}.{exposure ? ' Dashed line: the common exposure.' : ''}{band ? ' Shaded: the probable period of exposure.' : ''}</figcaption>
       </figure>
@@ -401,7 +401,7 @@ function FoodResult({ res, counts, event, spec }) {
         <p class="verdict-line mono">{R} {ratio(top.ratio)} (95% CI {rCI(top.ci)}, {method(top)}); {cc ? `${pc(top.casesExposed)} of cases exposed` : `eaten by ${pc(top.shareOfCases, 0)} of cases`}</p>
       </div>
       {items.length ? (
-        <figure style="margin:0">
+        <figure>
           <ForestPlot items={items} axis="log" nullAt={1} head="Item" fmt={(v) => ratio(v)} tickFmt={(t) => sig(t, 2)} label={`${cap1(Rname)} for each item with its 95% CI`} />
           <figcaption class="figcap">{cap1(Rname)} for each item with its 95% CI, highest first. Log scale; the line marks no difference.</figcaption>
         </figure>
@@ -452,7 +452,7 @@ function IncubationPanel({ ds, setup, line }) {
         <h2 id="inc-h" style="margin-bottom:6px">Median incubation {hrs(res.median)} hours</h2>
         <p class="verdict-line mono">IQR {hrs(res.q1)} to {hrs(res.q3)}; range {hrs(res.min)} to {hrs(res.max)} hours (n = {count(res.n)})</p>
       </div>
-      <figure style="margin:0">
+      <figure>
         <Histogram x={res.hours} unit=" h" label="Histogram of incubation periods in hours" />
         <figcaption class="figcap">Incubation periods in hours, from the common exposure to onset.</figcaption>
       </figure>

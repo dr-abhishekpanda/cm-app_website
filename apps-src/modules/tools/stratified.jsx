@@ -174,7 +174,7 @@ function StratifiedResult({ res, design, stratifier, sayStrat, g1, dropped, spec
       <Stats items={[['Crude (collapsed)', `${ratio(crudeEst)} (${rCI(crudeCI)})`], [`Adjusted for ${stratifier}`, `${ratio(adj.est)} (${rCI(adj.ci)})`],
         ['Crude against adjusted', `${change.change >= 0 ? '+' : '−'}${fixed(Math.abs(change.change), 1)}%`], ['Homogeneity across strata', P(homog.p)],
         dropped ? ['Left out (missing)', count(dropped)] : null]} />
-      <figure style="margin:0">
+      <figure>
         <ForestPlot items={items} axis="log" nullAt={1} head="Stratum" fmt={(v) => ratio(v)} tickFmt={(t) => sig(t, 2)} label={`${name} in each stratum, crude and Mantel-Haenszel`} />
         <figcaption class="figcap">{name} in each stratum (squares sized by Mantel-Haenszel weight) with 95% CIs; diamonds: crude and adjusted. Log scale.</figcaption>
       </figure>

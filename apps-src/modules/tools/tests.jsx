@@ -133,7 +133,7 @@ function ResultView({ res, onAlt }) {
       {res.effects?.length ? <Stats items={res.effects} /> : null}
       {res.tables?.map((t) => <DataTable caption={t.caption} columns={t.columns} rows={t.rows} numeric={t.columns.map((_, i) => i).slice(1)} />)}
       {plot?.kind === 'box' ? <BoxPlot groups={plot.groups} labels={plot.labels} label="Box plots by group" /> : null}
-      {plot?.kind === 'hist' ? <figure style="margin:0"><Histogram x={plot.x} normal label={plot.label || 'Histogram'} /><figcaption class="figcap">{plot.label || 'Distribution of the values'}, with a fitted normal curve.</figcaption></figure> : null}
+      {plot?.kind === 'hist' ? <figure><Histogram x={plot.x} normal label={plot.label || 'Histogram'} /><figcaption class="figcap">{plot.label || 'Distribution of the values'}, with a fitted normal curve.</figcaption></figure> : null}
       {plot?.kind === 'pct' ? <PercentBars items={plot.items} label={`Percentage ${plot.what} by group, with 95% CIs`} /> : null}
       {plot?.kind === 'scatter' ? <ScatterPlot x={plot.x} y={plot.y} xLabel={pretty(plot.names[0])} yLabel={pretty(plot.names[1])} line={plot.line} label={`Scatter plot of ${pretty(plot.names[1])} against ${pretty(plot.names[0])}`} /> : null}
       {res.posthoc ? <DataTable caption={res.posthoc.caption} columns={res.posthoc.columns} rows={res.posthoc.rows} numeric={res.posthoc.columns.map((_, i) => i).slice(1)} /> : null}
