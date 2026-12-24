@@ -62,7 +62,7 @@ function SetupPanel({ ds, setup, set, line }) {
   return (
     <section class="panel stack" aria-labelledby="ll-h">
       <h2 id="ll-h">Your line list</h2>
-      <p class="small" style="margin:0">One row per person: everyone exposed (a meal, a village) when you have them, or the cases alone. Dates written day first, as in India, unless you say otherwise.</p>
+      <p class="small flush">One row per person: everyone exposed (a meal, a village) when you have them, or the cases alone. Dates written day first, as in India, unless you say otherwise.</p>
       <BinaryFrom ds={ds} label="Case column" value={setup.ill} onChange={(v) => set({ ill: v })} rule={setup.illRule} onRule={(r) => set({ illRule: r })} what="Case" />
       <div class="fields">
         <ColumnSelect ds={ds} label="Date of onset" value={setup.date} onChange={(v) => set({ date: v })} kind="any" allowNone />
@@ -75,7 +75,7 @@ function SetupPanel({ ds, setup, set, line }) {
         <TextField label="Case definition (for the sentences)" value={setup.def} onInput={(v) => set({ def: v })} placeholder="vomiting or diarrhoea within 72 hours of the lunch" />
       </div>
       {line ? (
-        <p class="small" style="margin:0">
+        <p class="small flush">
           {count(ds.n)} people listed; {line.isCase ? `${count(line.cases)} cases` : 'choose the case column'}
           {setup.date ? `; onset read for ${count(line.read)}${setup.time || line.timed ? ` (${count(line.timed)} with a time)` : ''}` : ''}.
           {line.exposure ? ` Common exposure: ${when(line.exposure.t, line.exposure.timed)}.` : setup.exposure.trim() ? ' The common exposure did not read as a date: write it as 14/03/2026 13:00.' : ''}
@@ -145,7 +145,7 @@ function CurvePanel({ ds, setup, line }) {
         <h2 id="cv-h">Epidemic curve</h2>
         {mode === 'typed' ? (
           <>
-            <p class="small" style="margin:0">Without a line list, enter the number of cases by date of onset (or load the example outbreak above).</p>
+            <p class="small flush">Without a line list, enter the number of cases by date of onset (or load the example outbreak above).</p>
             <RowsTable cols={['Cases']} rows={rows} setRows={setRows} what="date" numeric="numeric" />
           </>
         ) : null}
@@ -263,7 +263,7 @@ function AttackPanel({ ds, setup, line }) {
             <Seg label="People at risk" value={denom} onChange={setDenom} options={[{ value: 'data', label: 'Everyone at risk is in the line list' }, { value: 'typed', label: 'Only cases are listed: enter the population' }]} />
             {denom === 'data' ? <ColumnSelect ds={ds} label="Attack rate by" value={by} onChange={setBy} kind="group" maxLevels={15} allowNone exclude={[setup.ill, setup.date, setup.time].filter(Boolean)} /> : null}
           </>
-        ) : <p class="small" style="margin:0">Enter the cases and the people at risk in each group (or load the example outbreak above).</p>}
+        ) : <p class="small flush">Enter the cases and the people at risk in each group (or load the example outbreak above).</p>}
         {mode === 'typed' || denom === 'typed' ? (
           <>
             <RowsTable cols={['Cases', 'People at risk']} rows={rows} setRows={setRows} what="group" numeric="numeric" />
@@ -360,7 +360,7 @@ function FoodPanel({ ds, setup, line }) {
           </div>
         ) : (
           <>
-            <p class="small" style="margin:0">One row per item: the numbers who ate it and fell ill, ate it and stayed well, did not eat it and fell ill, and did not eat it and stayed well (or load the example outbreak above).</p>
+            <p class="small flush">One row per item: the numbers who ate it and fell ill, ate it and stayed well, did not eat it and fell ill, and did not eat it and stayed well (or load the example outbreak above).</p>
             <RowsTable cols={heads} rows={rows} setRows={setRows} what="item" numeric="numeric" />
           </>
         )}

@@ -23,6 +23,7 @@ export const PRESETS = {
   questionnaire: { tab: ['wording', 'validity', 'translation', 'reliability'], method: ['cvi', 'cvr'] },
   'data-management': { tab: ['codebook', 'check'] },
   ethics: { tab: ['review', 'consent', 'registration'] },
+  trials: { tab: ['intervention', 'precis', 'implementation', 'flow', 'checklist'] },
   survival: {},
   'meta-analysis': {},
   describe: {},

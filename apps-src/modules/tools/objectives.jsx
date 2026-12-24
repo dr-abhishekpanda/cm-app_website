@@ -31,7 +31,7 @@ function ObjectivesPanel({ plan, update }) {
   const text = [`Primary objective: ${primary || '[INSERT: primary objective]'}`, ...(secondary.filter((s) => s.trim()).length ? ['Secondary objectives:', ...secondary.filter((s) => s.trim()).map((s, i) => `${i + 1}. ${s}`)] : [])].join('\n');
   return (
     <>
-      {!frame ? <NoQuestion /> : <p class="small" style="margin:0">From your question: <em>{questionText(frame, vals, { measure })}</em></p>}
+      {!frame ? <NoQuestion /> : <p class="small flush">From your question: <em>{questionText(frame, vals, { measure })}</em></p>}
       <section class="panel stack" aria-labelledby="ob-h">
         <h2 id="ob-h">Objectives</h2>
         <div class="field">
@@ -124,7 +124,7 @@ function VariablesPanel({ plan, update }) {
       {!frame && !rows.length ? <NoQuestion /> : null}
       <section class="panel stack" aria-labelledby="va-h">
         <h2 id="va-h">Variables</h2>
-        <p class="small" style="margin:0">Every outcome, exposure and confounder, with a definition precise enough that two people would record the same value.</p>
+        <p class="small flush">Every outcome, exposure and confounder, with a definition precise enough that two people would record the same value.</p>
         {rows.map((r, i) => (
           <fieldset class="varcard">
             <legend>{r.name || `Variable ${i + 1}`}</legend>
@@ -169,7 +169,7 @@ export default function ObjectivesTool({ preset, config }) {
       <PageHead crumbs={[{ label: 'Tools', href: '#/' }, { label: 'Plan' }]} title="Objectives, Hypotheses and Variables"
         lede="Draft the primary and secondary objectives, the null and alternative hypotheses, and the list of variables with their definitions, from your research question." />
       <div class="stack">
-        {d ? <p class="small" style="margin:0">Design in your plan: <strong>{designName(d, plan.design.variant)}</strong>.</p> : null}
+        {d ? <p class="small flush">Design in your plan: <strong>{designName(d, plan.design.variant)}</strong>.</p> : null}
         <div><Seg wide value={tab} onChange={setTab} options={TABS} /></div>
         {tab === 'objectives' ? <ObjectivesPanel plan={plan} update={update} /> : tab === 'hypotheses' ? <HypothesesPanel plan={plan} update={update} /> : <VariablesPanel plan={plan} update={update} />}
       </div>

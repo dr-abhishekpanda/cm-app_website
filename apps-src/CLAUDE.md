@@ -54,6 +54,8 @@ A tool can be opened ready for a design from its address, such as `#/tool/measur
 9. **Storage** goes through `store` in `ui/core.jsx` (wrapped in try/catch); keys start with the app id (`research:`).
 10. **Layouts** must not scroll sideways at 320 px; the e2e test checks 360 px and 1280 px.
 11. **Shared code never names an app.** Tools read `config.name`; exported scripts take the app's name and file names from `setCodeApp` (called in `ui/app.jsx`).
+12. **Oldest browsers: Safari 15, Chrome 87, Firefox 78.** The build converts newer syntax but not newer functions, and one unreadable regular expression blanks the whole app. No lookbehind, `Object.hasOwn`, `Array.at`, `structuredClone` or the like; `tests/engine/compat.test.mjs` and `tests/e2e/older-browser.mjs` check this.
+13. **Exports are neutral.** Figures and Word files that users put in their own papers are black, white and grey, without EWS colours.
 
 ## Git
 

@@ -38,7 +38,7 @@ function ConceptCard({ c, i, edit, remove }) {
   return (
     <fieldset class="varcard">
       <legend>{c.label || `Concept ${i + 1}`}</legend>
-      {c.from ? <p class="small" style="margin:0">From your question: <em>{c.from}</em></p> : null}
+      {c.from ? <p class="small flush">From your question: <em>{c.from}</em></p> : null}
       <div class="fields">
         <TextField label="Concept" value={c.label} onInput={(v) => edit({ label: v })} placeholder="Population, intervention, condition" />
         <label class="check" style="align-self:end"><input type="checkbox" checked={c.on !== false} onChange={(e) => edit({ on: e.currentTarget.checked })} /> Include in the search</label>
@@ -96,7 +96,7 @@ function SearchPanel({ plan, update }) {
     <>
       <section class="panel stack" aria-labelledby="ls-h">
         <h2 id="ls-h">Build the search</h2>
-        <p class="small" style="margin:0">One concept per card. Synonyms in a card are joined with OR, and the cards are joined with AND.</p>
+        <p class="small flush">One concept per card. Synonyms in a card are joined with OR, and the cards are joined with AND.</p>
         <div class="btn-row">
           {frame && Object.values(vals).some((v) => String(v ?? '').trim()) ? <button type="button" class="btn ghost small" onClick={fromQuestion}>Start from my question</button> : null}
           <button type="button" class="btn ghost small" onClick={() => set({ concepts: EXAMPLE.map((c) => ({ ...c, id: newId() })) })}>Fill in the example</button>
@@ -126,7 +126,7 @@ function SearchPanel({ plan, update }) {
             <CopyButton text={s.query} label="Copy search" />
             <a class="btn primary small" href={pubmedUrl(s.query)} target="_blank" rel="noopener">Run in PubMed <Icon name="arrow" /></a>
           </div>
-          <p class="small" style="margin:0">PubMed opens in a new tab with this search. Nothing leaves this app until you click.</p>
+          <p class="small flush">PubMed opens in a new tab with this search. Nothing leaves this app until you click.</p>
           <DataTable wrap caption="Search history, line by line, for your appendix" columns={['#', 'Search']} rows={s.lines.map((l) => [String(l.n), { text: l.text, cls: 'wn brk' }])} />
           <Checks items={checks.map((c) => ({ text: c.text }))} />
           <Report label="For your methods section" text={say} />

@@ -27,6 +27,7 @@ import LiteratureTool from './tools/literature.jsx';
 import QuestionnaireTool from './tools/questionnaire.jsx';
 import DataManagementTool from './tools/datamanagement.jsx';
 import EthicsTool from './tools/ethics.jsx';
+import TrialsTool from './tools/trials.jsx';
 
 export const STAGES = [
   { id: 'plan', label: 'Plan', blurb: 'Frame the question, search the literature, set objectives.' },
@@ -90,7 +91,12 @@ export const MODULES = [
     keywords: 'sample size power prevalence proportion mean case control cohort odds ratio risk ratio trial survival log rank anova correlation regression non-inferiority design effect cluster icc non response fleiss',
     tool: SampleSizeTool,
   },
-  { id: 'trials', stage: 'design', phase: 3, apps: R, tag: 'Workflow', title: 'Trials and Operational Research', summary: 'Parallel, cluster, crossover and stepped-wedge trials; OR and implementation frameworks.' },
+  {
+    id: 'trials', stage: 'design', status: 'ready', apps: R, tag: 'Workflow', title: 'Trials and Operational Research',
+    summary: 'The intervention described by TIDieR, the PRECIS-2 wheel, implementation outcomes and indicators, the participant flow diagram and the CONSORT 2025 checklist.',
+    keywords: 'trial clinical trial randomised controlled trial rct cluster pragmatic explanatory precis precis-2 wheel tidier intervention description replication consort 2025 checklist flow diagram participant flow flowchart enrolment allocation follow-up analysis lost to follow-up operational research or implementation research implementation outcomes proctor acceptability adoption appropriateness feasibility fidelity cost penetration sustainability re-aim reach effectiveness maintenance hybrid design effectiveness-implementation indicators monitoring evaluation programme ntep',
+    tool: TrialsTool,
+  },
   { id: 'qualitative', stage: 'design', phase: 3, apps: R, tag: 'Workflow', title: 'Qualitative and Mixed Methods', summary: 'Designs, saturation, interview and FGD guides, thematic analysis, COREQ and SRQR.' },
 
   {

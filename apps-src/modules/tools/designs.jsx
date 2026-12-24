@@ -109,6 +109,7 @@ function DesignBody({ d, extra = [], cluster = null, modules }) {
   // Sampling or allocation; a cluster survey opens the sampling tool at PPS selection.
   const select = (d.select || []).filter((h) => ready.has(h.tool))
     .map((h) => ({ href: toolHref(h.tool, cluster === 'de' && h.preset.tab === 'sample' ? { ...h.preset, method: 'pps' } : h.preset), title: titleOf(h.tool), label: h.label }));
+  const write = (d.write || []).filter((h) => ready.has(h.tool)).map((h) => ({ href: toolHref(h.tool, h.preset), title: titleOf(h.tool), label: h.label }));
   return (
     <div class="dcard">
       <h3>How participants are chosen</h3>
@@ -130,6 +131,8 @@ function DesignBody({ d, extra = [], cluster = null, modules }) {
       {cluster === 'de' && sizes.length ? <p class="small">The links set the design effect for cluster sampling; enter it from a pilot or a similar survey.</p> : null}
       {select.length ? <h3>{(d.select || []).every((h) => h.preset.tab === 'randomise') ? 'Randomisation in this app' : 'Sampling in this app'}</h3> : null}
       <HandoverList items={select} />
+      {write.length ? <h3>Protocol and reporting in this app</h3> : null}
+      <HandoverList items={write} />
       {planned.length ? <p class="small">Coming later in this app: {planned.map((m) => m.title).join('; ')}.</p> : null}
       <h3>Report it with</h3>
       <p>{d.report ? d.report.text : d.reportNote}</p>
@@ -191,7 +194,7 @@ function PlanPanel({ answers, setAnswers, modules, plan }) {
     <>
       <section class="panel stack" aria-labelledby="plan-h">
         <h2 id="plan-h">Plan my study</h2>
-        <p class="small" style="margin:0">Answer each question; the design, with links to analyse it and work out its sample size, appears below.</p>
+        <p class="small flush">Answer each question; the design, with links to analyse it and work out its sample size, appears below.</p>
         {keys.map((k) => <Question key={k} q={PLAN_Q[k]} value={answers[k]} onChange={(v) => set(k, v)} />)}
         {keys.length > 1 ? <div><button type="button" class="btn ghost small" onClick={() => setAnswers({})}>Start again</button></div> : null}
       </section>
@@ -208,7 +211,7 @@ function NamePanel({ answers, setAnswers, modules, plan }) {
     <>
       <section class="panel stack" aria-labelledby="name-h">
         <h2 id="name-h">Name a study's design</h2>
-        <p class="small" style="margin:0">For a paper you are reading or a study already done: answer from what the investigators did, not from what the paper calls itself.</p>
+        <p class="small flush">For a paper you are reading or a study already done: answer from what the investigators did, not from what the paper calls itself.</p>
         {keys.map((k) => <Question key={k} q={NAME_Q[k]} value={answers[k]} onChange={(v) => set(k, v)} />)}
         {answers.aim === 'effect' ? <DesignTree path={treePath(answers)} /> : null}
         {keys.length > 1 ? <div><button type="button" class="btn ghost small" onClick={() => setAnswers({})}>Start again</button></div> : null}
@@ -222,7 +225,7 @@ function AllPanel({ modules, open }) {
   return (
     <section class="panel stack" aria-labelledby="all-h">
       <h2 id="all-h">All designs</h2>
-      <p class="small" style="margin:0">Each design with the measures it gives, its main threats, where to analyse it here, and how to report it.</p>
+      <p class="small flush">Each design with the measures it gives, its main threats, where to analyse it here, and how to report it.</p>
       {FAMILIES.map(([fid, label]) => (
         <div class="stack-tight">
           <h3>{label}</h3>

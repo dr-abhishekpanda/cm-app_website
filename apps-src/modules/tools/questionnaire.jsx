@@ -196,7 +196,7 @@ function TranslationPanel() {
   return (
     <section class="panel stack" aria-labelledby="tr2-h">
       <h2 id="tr2-h">Translation and cross-cultural adaptation</h2>
-      <p class="small" style="margin:0">Six stages for a questionnaire written in one language and used in another, such as an English scale used in Odia (Beaton and colleagues 2000).</p>
+      <p class="small flush">Six stages for a questionnaire written in one language and used in another, such as an English scale used in Odia (Beaton and colleagues 2000).</p>
       <ol class="reflist">
         {ADAPTATION.map((s) => (
           <li><span class="refnum mono">{s.stage}</span><div><p><strong>{s.name}.</strong> {s.what}</p></div></li>
@@ -220,7 +220,7 @@ function ReliabilityPanel({ ready }) {
   return (
     <section class="panel stack" aria-labelledby="rl3-h">
       <h2 id="rl3-h">Reliability</h2>
-      <p class="small" style="margin:0">Load the pilot data once; the agreement tool computes each of these with its interval, a report sentence and R and Python code.</p>
+      <p class="small flush">Load the pilot data once; the agreement tool computes each of these with its interval, a report sentence and R and Python code.</p>
       {ready.has('agreement') ? (
         <ul class="handovers">
           {links.map(([tab, d]) => <li><a class="handover" href={toolHref('agreement', { tab })}><span class="t">Agreement and Reliability</span><span class="d">{d}</span><Icon name="arrow" /></a></li>)}

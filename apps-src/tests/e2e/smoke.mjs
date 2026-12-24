@@ -5,12 +5,14 @@
  * Serves the site folder over http://localhost (service workers need a secure origin), then checks,
  * at phone (360 px) and desktop (1280 px) widths: the app renders with no console errors, the page
  * never scrolls sideways, the fonts load, a worked example gives the published answer, formulas
- * render as MathML, settings persist, and the app reopens offline from its saved copy. */
+ * render as MathML, settings persist, the app reopens offline from its saved copy, and it starts on
+ * an older iPhone (older-browser.mjs). */
 import { createServer } from 'node:http';
 import { readFile, stat, mkdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { extname, join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { olderBrowser } from './older-browser.mjs';
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const args = process.argv.slice(2);
@@ -575,9 +577,54 @@ try {
     check(`${label}: the 24 WHO data set items, with the title carried over`, (await page.locator('.result-panel tbody tr').count()) === 24 && (await page.locator('.result-panel tbody tr').nth(9).innerText()).includes('Anaemia among adolescent girls'));
     check(`${label}: the registration worksheet fits its width`, await tablesFit());
     await shot(page, `${label}-registration`);
+
+    // Phase 3g-1: trials and operational research.
+    const saved = async (button) => { const [d] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: button, exact: true }).click()]); return { name: d.suggestedFilename(), head: (await readFile(await d.path())).subarray(0, 4).toString('latin1') }; };
+    await page.goto(`${base}#/tool/trials`);
+    await page.waitForSelector('#ti-h');
+    await page.getByRole('button', { name: 'Load an example', exact: true }).click();
+    check(`${label}: TIDieR counts the items that are complete`, (await text(page, '#tir-h')) === '8 of 10 items complete', await text(page, '#tir-h'));
+    const td = await saved('Download as Word (.docx)');
+    check(`${label}: the TIDieR description downloads as a Word file`, td.name === 'intervention-tidier.docx' && td.head.startsWith('PK'));
+    await page.getByRole('button', { name: 'PRECIS-2', exact: true }).click();
+    await page.getByRole('group', { name: /^Eligibility: 1 very explanatory/ }).getByRole('button', { name: '4' }).click();
+    check(`${label}: PRECIS-2 says what is still to score`, (await text(page, '#prr-h')) === '1 of 9 domains scored' && (await page.locator('.svgfig polygon').count()) === 0);
+    await page.getByRole('button', { name: 'Clear the scores' }).click();
+    await page.getByRole('button', { name: 'Load an example', exact: true }).click();
+    check(`${label}: the PRECIS-2 wheel and its sentence`, (await page.locator('.svgfig polygon').count()) === 1 && (await text(page, '.result-panel .report .say')).includes('7 of the 9 domains scored sat at the pragmatic end'));
+    await page.getByRole('button', { name: 'Implementation', exact: true }).click();
+    await page.getByRole('button', { name: /^How best to deliver it/ }).click();
+    check(`${label}: a study of delivery is a hybrid type 3`, (await text(page, '#imr-h')) === 'Hybrid type 3');
+    await page.getByRole('button', { name: 'Load an example', exact: true }).click();
+    check(`${label}: six indicators planned, with no gaps`, (await text(page, '#inr-h')) === '6 indicators planned' && (await page.locator('.checks li.no').count()) === 0);
+    check(`${label}: the implementation tables fit their width`, await tablesFit());
+    await page.getByRole('button', { name: 'Participant flow', exact: true }).click();
+    check(`${label}: a blank flow diagram to print`, (await text(page, '#flr-h')) === 'A blank flow diagram' && (await page.locator('.svgfig svg').count()) === 1);
+    await page.getByRole('button', { name: /^Load an example/ }).click();
+    check(`${label}: every participant accounted for in the example`, (await text(page, '#flr-h')) === 'Participant flow' && (await page.locator('.checks li.ok').count()) === 4 && (await page.locator('.checks li.no').count()) === 0);
+    await page.getByLabel('Groups were randomised').check();
+    check(`${label}: a cluster trial counts clusters in the diagram and the text`, (await page.locator('.svgfig').innerHTML()).replace(/\u00a0|&nbsp;/g, ' ').includes('Randomised: 24 clusters') && (await text(page, '.result-panel .report .say')).includes('356 in 24 clusters were randomised'));
+    const png = await saved('Download for Word (.png)');
+    check(`${label}: the flow diagram downloads as a PNG`, png.name === 'participant-flow.png' && png.head === '\u0089PNG', `${png.name} ${png.head}`);
+    await page.getByLabel('Randomised', { exact: true }).fill('350');
+    check(`${label}: counts that do not add up are named`, (await text(page, '#flr-h')) === 'Some counts need checking' && (await page.locator('.checks').innerText()).includes('350 were randomised, but the groups add up to 356.'));
+    await page.getByLabel('Randomised', { exact: true }).fill('35o');
+    check(`${label}: a count that is not a whole number is flagged beside the box`, (await page.locator('.field .err').first().innerText()) === 'Enter a whole number' && (await page.locator('.svgfig').count()) === 0);
+    check(`${label}: no sideways scroll on the participant flow`, await noSideScroll(page));
+    await page.getByLabel('Randomised', { exact: true }).fill('356');
+    await shot(page, `${label}-participant-flow`);
+    await page.getByRole('button', { name: 'CONSORT checklist', exact: true }).click();
+    await page.getByLabel('Item 1a, Title and structured abstract: reported in').fill('Title page');
+    check(`${label}: the CONSORT 2025 checklist counts its entries`, (await text(page, '#ckr-h')) === '1 of 42 entries filled in');
+    const ck = await saved('Download the checklist (.docx)');
+    check(`${label}: the checklist downloads as a Word file`, ck.name === 'consort-2025-checklist.docx' && ck.head.startsWith('PK'));
+    await page.reload();
+    await page.waitForSelector('#ti-h');
+    check(`${label}: the trial's answers are kept in the study plan`, (await text(page, '#tir-h')) === '8 of 10 items complete');
+
     // A damaged plan in storage must not break the tools that read it.
-    await page.evaluate(() => localStorage.setItem('research:plan', JSON.stringify({ frame: 'pico', values: { pico: 'x' }, objectives: 'x', variables: 5, codebook: { a: 1 }, design: { id: 'constructor' }, ethics: 9 })));
-    const planTools = [['objectives?tab=variables', 'Objectives, Hypotheses and Variables'], ['data-management', 'Data Management'], ['ethics?tab=registration', 'Ethics and Registration'], ['question?tab=title', 'Research Question Builder']];
+    await page.evaluate(() => localStorage.setItem('research:plan', JSON.stringify({ frame: 'pico', values: { pico: 'x' }, objectives: 'x', variables: 5, codebook: { a: 1 }, design: { id: 'constructor' }, ethics: 9, trials: { tidier: 'x', precis: [1], flow: { arms: [3, null] }, where: 7, hybrid: {}, indicators: { a: 1 } } })));
+    const planTools = [['objectives?tab=variables', 'Objectives, Hypotheses and Variables'], ['data-management', 'Data Management'], ['ethics?tab=registration', 'Ethics and Registration'], ['question?tab=title', 'Research Question Builder'], ...['intervention', 'precis', 'implementation', 'flow', 'checklist'].map((t) => [`trials?tab=${t}`, 'Trials and Operational Research'])];
     let survived = 0;
     for (const [t, h] of planTools) { await page.goto(`${base}#/tool/${t}`); await page.reload(); if ((await text(page, 'h1')) === h) survived += 1; }
     check(`${label}: a damaged study plan does not break the planning tools`, survived === planTools.length, `${survived} of ${planTools.length}`);
@@ -617,6 +664,7 @@ try {
   await page.waitForSelector('.result .big');
   check('offline: tools still compute', (await text(page, '.result .big')) === 'p = 0.050');
   await context.close();
+  await olderBrowser(browser, base, check);
 } finally {
   await browser.close();
   server.close();

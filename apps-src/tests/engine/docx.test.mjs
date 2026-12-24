@@ -7,7 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { crc32, zipStore, docxBytes, blocksText } from '../../engine/docx.js';
+import { crc32, zipStore, docxBytes, blocksText, xmlSafe } from '../../engine/docx.js';
 
 const enc = new TextEncoder(), dec = new TextDecoder();
 
@@ -77,4 +77,42 @@ test('python-docx opens the file and reads the same paragraphs (skipped without 
     ['Normal', 'This study is about [INSERT: purpose in simple words] & its benefits.'], ['Normal', '•\tYou may stop at any time.'],
     ['Normal', 'Signature or thumb impression: ______________'], ['Heading 2', 'Consent'],
   ]);
+});
+
+test('tables: header row repeated on each page, widths from fractions, read back by python-docx', (t) => {
+  const TB = [{ kind: 'p', text: 'Before' }, { kind: 'table', columns: ['Item', 'Where reported'], widths: [3, 1], rows: [['1a. Identification as a randomised trial', 'Title'], ['Two\nlines', '[INSERT: page]']] }];
+  const zip = docxBytes(TB);
+  const doc = dec.decode(unzip(zip).find((f) => f.name === 'word/document.xml').data);
+  assert.equal((doc.match(/<w:tbl>/g) || []).length, 1);
+  assert.equal((doc.match(/<w:tr>/g) || []).length, 3);
+  assert.ok(doc.includes('<w:trPr><w:cantSplit/><w:tblHeader/></w:trPr>'));
+  assert.equal((doc.match(/<w:cantSplit\/>/g) || []).length, 3, 'no row splits across pages');
+  assert.ok(doc.includes('<w:gridCol w:w="7229"/><w:gridCol w:w="2410"/>'));
+  assert.ok(doc.includes('<w:highlight w:val="yellow"/></w:rPr><w:t xml:space="preserve">[INSERT: page]</w:t>'));
+  assert.ok(/<\/w:tbl><w:p\/>/.test(doc), 'a paragraph follows each table');
+  assert.equal(blocksText(TB), 'Before\n\nItem\tWhere reported\n1a. Identification as a randomised trial\tTitle\nTwo lines\t[INSERT: page]');
+  const py = spawnSync('python3', ['-I', '-c', 'import docx'], { encoding: 'utf8' });
+  if (py.status !== 0) { t.skip('python-docx is not installed'); return; }
+  const dir = mkdtempSync(join(tmpdir(), 'docx-'));
+  const file = join(dir, 'table.docx');
+  writeFileSync(file, zip);
+  const r = spawnSync('python3', ['-I', '-c', 'import docx,sys,json; d=docx.Document(sys.argv[1]); print(json.dumps([[c.text for c in row.cells] for row in d.tables[0].rows]))', file], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  assert.deepEqual(JSON.parse(r.stdout), [['Item', 'Where reported'], ['1a. Identification as a randomised trial', 'Title'], ['Two\nlines', '[INSERT: page]']]);
+});
+
+test('characters XML does not allow are dropped, so pasted text cannot stop the file from opening', (t) => {
+  assert.equal(xmlSafe('a\u0007b\u0000c'), 'abc');
+  assert.equal(xmlSafe('line one\u000Bline two\u000Cpage two'), 'line one line two page two');
+  assert.equal(xmlSafe('tab\tand\nnewline'), 'tab\tand\nnewline');
+  assert.equal(xmlSafe('ଓଡ଼ିଆ \u{1F9EA} \uD83E'), 'ଓଡ଼ିଆ \u{1F9EA} '); // a whole pair stays; half of one goes
+  const bytes = docxBytes([{ kind: 'title', text: 'T\u0007' }, { kind: 'p', text: 'Copied\u000Bfrom a PDF \uFFFF' }, { kind: 'table', columns: ['A\u0001'], rows: [['b\u001F']] }], { title: 'x\u0002' });
+  for (const f of unzip(bytes)) assert.ok(!/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/.test(dec.decode(f.data)), f.name);
+  const py = spawnSync('python3', ['-I', '-c', 'import docx'], { encoding: 'utf8' });
+  if (py.status !== 0) { t.skip('python-docx is not installed'); return; }
+  const file = join(mkdtempSync(join(tmpdir(), 'docx-')), 'ctrl.docx');
+  writeFileSync(file, bytes);
+  const r = spawnSync('python3', ['-I', '-c', 'import docx,sys; d=docx.Document(sys.argv[1]); print(d.paragraphs[1].text.strip(), "|", d.tables[0].rows[1].cells[0].text)', file], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(r.stdout.trim(), 'Copied from a PDF | b');
 });

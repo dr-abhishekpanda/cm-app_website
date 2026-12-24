@@ -59,7 +59,7 @@ function VarCard({ v, i, problems, edit, remove }) {
           <textarea id={`codes-${i}`} class="paste" rows={3} value={v.codes} onInput={(e) => edit({ codes: e.currentTarget.value })} placeholder={'1 = Government\n2 = Private'} />
         </div>
       ) : null}
-      {v.type === 'yesno' ? <p class="small" style="margin:0">Coded 1 = Yes, 0 = No.</p> : null}
+      {v.type === 'yesno' ? <p class="small flush">Coded 1 = Yes, 0 = No.</p> : null}
       {numeric ? (
         <div class="fields">
           <TextField label="Unit" value={v.unit} onInput={(x) => edit({ unit: x })} placeholder="g/dL" />
@@ -96,7 +96,7 @@ function CodebookPanel({ plan, update }) {
     <>
       <section class="panel stack" aria-labelledby="cb-h">
         <h2 id="cb-h">Codebook</h2>
-        <p class="small" style="margin:0">One card per variable: its name in the data, the question, the type, the codes or the permitted range. The codebook is kept with your study plan.</p>
+        <p class="small flush">One card per variable: its name in the data, the question, the type, the codes or the permitted range. The codebook is kept with your study plan.</p>
         <div class="btn-row">
           {planVars.length ? <button type="button" class="btn ghost small" onClick={() => set(fromPlanVariables(planVars).map((v) => ({ ...BLANK, ...v })))}>Start from my study plan ({planVars.length} variables)</button> : null}
           <button type="button" class="btn ghost small" onClick={() => set(EXAMPLE)}>Fill in the example</button>
