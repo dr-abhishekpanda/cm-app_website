@@ -98,9 +98,9 @@ export function Icon({ name, title }) {
 let uid = 0;
 export const useId = (prefix = 'f') => useRef(`${prefix}${++uid}`).current;
 
-export function Field({ label, hint, error, children, id }) {
+export function Field({ label, hint, error, children, id, long }) {
   return (
-    <div class="field">
+    <div class={`field${long ? ' long' : ''}`}>
       <label for={id}>{label}</label>
       {children}
       {error ? <div class="err" id={`${id}-err`} role="alert">{error}</div> : hint ? <div class="hint" id={`${id}-hint`}>{hint}</div> : null}
@@ -121,14 +121,33 @@ export function NumberField({ label, value, onInput, hint, error, placeholder, i
   );
 }
 
-/** A labelled text box (names, units, free text). */
-export function TextField({ label, value, onInput, hint, placeholder }) {
+/** A labelled text box (names, units, free text); `long` makes room for a sentence. */
+export function TextField({ label, value, onInput, hint, placeholder, long }) {
   const id = useId('t');
   return (
-    <Field label={label} hint={hint} id={id}>
+    <Field label={label} hint={hint} id={id} long={long}>
       <input id={id} type="text" value={value} placeholder={placeholder} aria-describedby={hint ? `${id}-hint` : undefined} onInput={(e) => onInput(e.currentTarget.value)} />
     </Field>
   );
+}
+
+/** For a textarea: it grows with what is typed, up to `max` pixels, so that nothing is hidden. */
+export function useGrow(value, max = 440) {
+  const ref = useRef(null);
+  useLayoutEffect(() => {
+    const fit = () => {
+      const el = ref.current;
+      if (!el) return;
+      const y = window.scrollY;
+      el.style.height = 'auto';
+      el.style.height = `${Math.min(max, el.scrollHeight + el.offsetHeight - el.clientHeight)}px`;
+      if (window.scrollY !== y) window.scrollTo(0, y); // the page was shorter for a moment
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, [value]);
+  return ref;
 }
 
 export function SelectField({ label, value, onChange, options, hint }) {

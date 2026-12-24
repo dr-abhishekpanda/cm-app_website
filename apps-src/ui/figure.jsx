@@ -22,8 +22,9 @@ export function savePng(name, svg, scale = 3) {
   });
 }
 
-/** An SVG figure with its downloads. `label` describes it to screen readers; `file` is the name without an extension. */
-export function SvgFigure({ svg, label, file, fit = false }) {
+/** An SVG figure with its downloads. `label` describes it to screen readers; `file` is the name without an extension;
+ * `narrow` is the same figure drawn for a phone, shown there in its place. The downloads are always of `svg`. */
+export function SvgFigure({ svg, narrow, label, file, fit = false }) {
   const [msg, setMsg] = useState(''), [wide, setWide] = useState(false);
   const box = useRef(null), centred = useRef(false);
   // On a phone a wide figure scrolls inside its frame: start in the middle, and say so.
@@ -38,7 +39,7 @@ export function SvgFigure({ svg, label, file, fit = false }) {
   const say = (ok, name) => setMsg(ok ? `Saved ${name}.` : 'This browser did not allow the download.');
   return (
     <figure class="svgfig">
-      <div ref={box} class={`paper${fit ? ' fit' : ''}`} role="img" aria-label={label} tabindex={fit ? undefined : '0'} dangerouslySetInnerHTML={{ __html: svg }} />
+      <div ref={box} class={`paper${fit ? ' fit' : ''}${narrow ? ' two' : ''}`} role="img" aria-label={label} tabindex={fit ? undefined : '0'} dangerouslySetInnerHTML={{ __html: narrow ? `<div class="w">${svg}</div><div class="n">${narrow}</div>` : svg }} />
       {wide ? <p class="small flush">Swipe sideways to see the whole figure; the downloads have all of it.</p> : null}
       <div class="btn-row">
         <button type="button" class="btn primary small" onClick={async () => say(await savePng(`${file}.png`, svg), `${file}.png`)}>Download for Word (.png)</button>

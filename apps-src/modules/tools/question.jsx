@@ -47,6 +47,7 @@ function FramePanel({ plan, update }) {
         <h3>Next steps</h3>
         <ul class="handovers">
           <li><a class="handover" href={toolHref('design-chooser', { tab: 'plan', goal })}><span class="t">Study Design Chooser</span><span class="d">Choose the design for this question</span><Icon name="arrow" /></a></li>
+          {frame === 'spider' ? <li><a class="handover" href={toolHref('qualitative', { tab: 'approach' })}><span class="t">Qualitative and Mixed Methods</span><span class="d">The approach, whom to interview and how many, and the topic guide</span><Icon name="arrow" /></a></li> : null}
           <li><a class="handover" href="#/tool/objectives"><span class="t">Objectives, Hypotheses and Variables</span><span class="d">Objectives, hypotheses and the list of variables, from this question</span><Icon name="arrow" /></a></li>
           <li><a class="handover" href="#/tool/literature"><span class="t">Literature Search and References</span><span class="d">A PubMed search built from this question</span><Icon name="arrow" /></a></li>
         </ul>

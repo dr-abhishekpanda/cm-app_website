@@ -2,6 +2,41 @@
 
 Newest entry first. Each entry records what changed, how it was checked, and anything left open.
 
+## 2026-12-24 · Phase 3g-2: Qualitative and Mixed Methods
+
+Branch `feature/research-app-3g2`, from `main` after pull request #29.
+
+### Built
+
+- **Engine** (`engine/qualitative.js`): five approaches with whom to choose, what to collect and how many; nine ways of sampling; information power; a sampling plan by kind of participant, with the hours, pages and days it brings; prompts on the wording of interview questions; a timetable for the guide; thematic saturation by base size, run length and threshold, from counts or from lists of codes, with 1,000 random orders of the interviews; six ways to analyse and seven strategies for trustworthiness; themes, codes and quotations read from pasted lines; four mixed methods designs with a diagram, the joint display and its checks; COREQ (32 items), SRQR (21) and GRAMMS (6), described in our words.
+- **Tool**: *Qualitative and Mixed Methods*, with tabs for approach and sample, topic guide, saturation, analysis and themes, mixed methods and checklists. Word files for the sampling plan, the guide, the themes with the codebook, the joint display and each checklist; the saturation chart and the design diagram as PNG or SVG; everything kept in the study plan. A SPIDER question carries over, and the planned sample carries into the mixed methods design. The design chooser, the question builder and the trials tool link to it.
+- **Kept consistent**: the protocol text and the checks do not claim saturation for reflexive thematic analysis (Braun and Clarke 2021), phenomenology or case studies, or apply the rule tested on interviews to group discussions.
+- **Shared**: `modules/tools/planshared.jsx` (pieces of the planning tools), `engine/svgtext.js` (text in figures), text boxes that grow with what is typed, wider boxes for sentences on a desktop (consent form and TIDieR too), figures with a version drawn for a phone, a bold first line in Word table cells, and questions kept on the page of their probes.
+- **References**: 15 added and checked, 224 in all.
+
+### Checked
+
+| Check | Result |
+|---|---|
+| Engine tests (`npm test`, with `WML_XSD` set) | 158 of 158 pass. New: the worked example of Guest and colleagues (6+2 at 5%, 10+2 at 0%); a second implementation on 2,000 random sets; published ranges at their limits; the group-discussion timetable of Moser and Korstjens; each wording prompt, and good questions that raise none; what each protocol text may and may not claim; item counts of the checklists; no text outside a figure at either width; odd entries in every function |
+| Code export (`npm run test:code`) | 121 Python scripts (634 checks) and 121 R scripts (628 checks), 0 failed |
+| Browser smoke tests | #RESEARCH-APP 462 of 462 (new: 35 checks of the tool at two widths, with its Word and PNG downloads read back; the damaged plan extended to it); #EPI-APP 50 of 50 |
+| Word files | All valid against the ISO/IEC 29500 schema; pages looked at in LibreOffice |
+| Unusual use at 320 px, dark theme | Odd text in every box and random presses of every button, 348 steps: no page errors, no sideways scroll |
+| Trial figures | Identical to before the text helpers moved |
+
+### Found on the way
+
+- Word files with two properties out of order: shipped first, as pull request #29.
+- Long DOIs ran past the edge of their panel at 320 px, on every page with references: they wrap now.
+- A figure hidden on phones held the arrowhead that the phone version pointed to: each has its own.
+
+### Left open
+
+- The sources give no usual number for case studies, and the ranges for the other approaches are tentative, as their authors say; the tool says so too.
+- Saturation is worked out for one kind of participant at a time; the app keeps one set of counts.
+- Not tried in Microsoft Word itself, or on a real iPhone.
+
 ## 2026-12-24 · Fix: Word files in the order the Word schema fixes
 
 Branch `fix/word-file-order`, from `main` after pull request #28.

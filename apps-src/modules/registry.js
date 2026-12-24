@@ -28,6 +28,7 @@ import QuestionnaireTool from './tools/questionnaire.jsx';
 import DataManagementTool from './tools/datamanagement.jsx';
 import EthicsTool from './tools/ethics.jsx';
 import TrialsTool from './tools/trials.jsx';
+import QualitativeTool from './tools/qualitative.jsx';
 
 export const STAGES = [
   { id: 'plan', label: 'Plan', blurb: 'Frame the question, search the literature, set objectives.' },
@@ -97,7 +98,12 @@ export const MODULES = [
     keywords: 'trial clinical trial randomised controlled trial rct cluster pragmatic explanatory precis precis-2 wheel tidier intervention description replication consort 2025 checklist flow diagram participant flow flowchart enrolment allocation follow-up analysis lost to follow-up operational research or implementation research implementation outcomes proctor acceptability adoption appropriateness feasibility fidelity cost penetration sustainability re-aim reach effectiveness maintenance hybrid design effectiveness-implementation indicators monitoring evaluation programme ntep',
     tool: TrialsTool,
   },
-  { id: 'qualitative', stage: 'design', phase: 3, apps: R, tag: 'Workflow', title: 'Qualitative and Mixed Methods', summary: 'Designs, saturation, interview and FGD guides, thematic analysis, COREQ and SRQR.' },
+  {
+    id: 'qualitative', stage: 'design', status: 'ready', apps: R, tag: 'Workflow', title: 'Qualitative and Mixed Methods',
+    summary: 'The approach, whom to interview and how many; a topic guide with prompts on wording; saturation; themes with quotations; mixed methods designs and the joint display; COREQ and SRQR.',
+    keywords: 'qualitative research interview in-depth interview idi focus group discussion fgd key informant kii topic guide discussion guide probes phenomenology grounded theory ethnography case study descriptive purposive sampling maximum variation snowball sample size how many interviews saturation information power thematic analysis framework method content analysis codebook codes coding themes quotations trustworthiness credibility triangulation member check reflexivity audit trail mixed methods convergent explanatory exploratory sequential embedded joint display integration gramms coreq srqr checklist',
+    tool: QualitativeTool,
+  },
 
   {
     id: 'questionnaire', stage: 'prepare', status: 'ready', apps: R, tag: 'Workflow', title: 'Questionnaire Design and Validation',

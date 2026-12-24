@@ -579,7 +579,7 @@ try {
     await shot(page, `${label}-registration`);
 
     // Phase 3g-1: trials and operational research.
-    const saved = async (button) => { const [d] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: button, exact: true }).click()]); return { name: d.suggestedFilename(), head: (await readFile(await d.path())).subarray(0, 4).toString('latin1') }; };
+    const saved = async (button) => { const [d] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: button, exact: true }).click()]); const bytes = await readFile(await d.path()); return { name: d.suggestedFilename(), head: bytes.subarray(0, 4).toString('latin1'), text: bytes.toString('utf8') }; }; // a .docx here is not compressed, so its words can be read
     await page.goto(`${base}#/tool/trials`);
     await page.waitForSelector('#ti-h');
     await page.getByRole('button', { name: 'Load an example', exact: true }).click();
@@ -622,9 +622,105 @@ try {
     await page.waitForSelector('#ti-h');
     check(`${label}: the trial's answers are kept in the study plan`, (await text(page, '#tir-h')) === '8 of 10 items complete');
 
+    // Phase 3g-2: qualitative and mixed methods.
+    const notes = (kind) => page.locator(`.checks li${kind ? `.${kind}` : ''}`);
+    await page.evaluate(() => localStorage.setItem('research:plan', JSON.stringify({ frame: 'spider', values: { spider: { S: 'mothers in tribal villages', PI: 'late registration for antenatal care', E: 'Experiences' } } })));
+    await page.goto(`${base}#/tool/question`);
+    await page.reload();
+    await page.locator('a.handover[href="#/tool/qualitative?tab=approach"]').click();
+    await page.waitForSelector('#ap-h');
+    await page.getByRole('button', { name: /^What do people think/ }).click();
+    await page.getByRole('button', { name: 'Use my research question' }).click();
+    check(`${label}: the approach is named, with what it needs`, (await text(page, '#apr-h')) === 'Qualitative description' && (await page.locator('.result-panel').first().innerText()).includes('9 to 17 interviews or 4 to 8 focus group discussions with each kind of participant (Hennink and Kaiser 2022)'));
+    await page.getByRole('button', { name: 'Load an example', exact: true }).click();
+    check(`${label}: the planned sample adds up, each group within the published range`, (await text(page, '#sar-h')) === '22 interviews and 4 group discussions' && (await notes('ok').count()) === 3 && (await notes('no').count()) === 0, await text(page, '#sar-h'));
+    const says = page.locator('.report .say');
+    check(`${label}: the protocol text states the saturation rule`, (await says.innerText()).includes('assessed in each group as Guest and colleagues (2020) describe: when 2 further interviews add no more than 5% to the themes of the first 4.'));
+    check(`${label}: the SPIDER question carries over into it`, (await says.innerText()).includes('to explore the experiences of mothers in tribal villages regarding late registration for antenatal care.'));
+    await page.getByLabel('What will end the sampling').selectOption('power');
+    for (const b of ['Narrow', 'All have the exact experience', 'Not used', 'Strong', 'Comparison across accounts']) await page.getByRole('button', { name: b, exact: true }).click();
+    const viaPower = await says.innerText();
+    check(`${label}: information power replaces saturation when chosen`, viaPower.includes('judged by information power (Malterud and colleagues 2016)') && !viaPower.includes('saturation'));
+    await page.getByLabel('What will end the sampling').selectOption('saturation');
+    await page.getByLabel('In-depth interviews').first().fill('12x');
+    check(`${label}: an interview count that is not a number is flagged`, (await page.locator('.field .err').first().innerText()) === 'Enter a whole number' && (await page.locator('#sar-h').count()) === 0);
+    await page.getByLabel('In-depth interviews').first().fill('12');
+    const qs = await saved('Download as Word (.docx)');
+    check(`${label}: the sampling plan downloads as a Word file`, qs.name === 'qualitative-sample.docx' && qs.head.startsWith('PK') && qs.text.includes('Mothers-in-law'));
+    check(`${label}: the approach page fits its width`, (await tablesFit()) && (await noSideScroll(page)));
+    await shot(page, `${label}-qualitative-sample`);
+
+    await page.getByRole('button', { name: 'Topic guide', exact: true }).click();
+    await page.getByRole('button', { name: 'Load an example', exact: true }).click();
+    check(`${label}: the example guide has six key questions and nothing to correct`, (await text(page, '#gur-h')) === '6 key questions' && (await notes('no').count()) === 0);
+    await page.getByRole('button', { name: 'Add a key question' }).click();
+    await page.locator('#gu-q6').fill('Why did you not come earlier, and what problems did you face at the PHC?');
+    check(`${label}: a poor question is prompted on: blame, two in one, an abbreviation`, (await notes('no').count()) === 3 && (await text(page, '#gur-h')) === '7 key questions', String(await notes('no').count()));
+    check(`${label}: text boxes grow so that no question is cut off`, await page.locator('textarea').evaluateAll((xs) => xs.every((t) => t.scrollHeight <= t.clientHeight + 2)));
+    await page.getByRole('button', { name: 'Remove key question 7' }).click();
+    await page.getByRole('button', { name: 'Focus group discussion', exact: true }).click();
+    const dg = await saved('Download the guide (.docx)');
+    check(`${label}: the discussion guide downloads with its probes and what to say first`, dg.name === 'discussion-guide.docx' && dg.text.includes('Whom did you tell first?') && dg.text.includes('Number the seats'));
+    check(`${label}: no sideways scroll on the topic guide`, await noSideScroll(page));
+
+    await page.getByRole('button', { name: 'Saturation', exact: true }).click();
+    await page.getByRole('button', { name: 'Load the example in the paper' }).click();
+    check(`${label}: saturation as in the paper's example: 6+2, at 3%`, (await text(page, '#str-h')) === 'Reached at interview 6 (6+2)' && (await text(page, '.result-panel .verdict-line')) === 'New information 3% in interviews 7 and 8');
+    check(`${label}: the saturation figure is drawn for the screen, all of it in view`, (await page.locator('.svgfig .paper svg:visible').count()) === 1 && (await page.locator('.svgfig .paper').evaluate((e) => e.scrollWidth <= e.clientWidth + 1)));
+    const sp = await saved('Download for Word (.png)');
+    check(`${label}: the saturation figure downloads as a PNG`, sp.name === 'saturation.png' && sp.head === '\u0089PNG');
+    await page.getByRole('button', { name: 'None', exact: true }).click();
+    check(`${label}: a stricter threshold is not reached yet`, (await text(page, '#str-h')) === 'Not reached in 8 interviews');
+    await page.getByRole('button', { name: '5% or less', exact: true }).click();
+    await page.getByRole('button', { name: 'The codes in each', exact: true }).click();
+    await page.getByRole('button', { name: /^Load an example/ }).click();
+    check(`${label}: new codes are found from the lists, with a check on the order of interviews`, (await text(page, '#str-h')) === 'Reached at interview 7 (7+2)' && (await page.locator('.checks').innerText()).includes('In 1,000 random orders of the same interviews, the threshold was reached in 67%'));
+    check(`${label}: the saturation page fits its width`, (await tablesFit()) && (await noSideScroll(page)));
+    await shot(page, `${label}-saturation`);
+
+    await page.getByRole('button', { name: 'Analysis and themes', exact: true }).click();
+    check(`${label}: the usual analysis for the approach is offered first`, (await text(page, '#anr-h')) === 'Thematic analysis');
+    await page.getByRole('button', { name: 'Reflexive', exact: true }).click();
+    check(`${label}: reflexive thematic analysis with saturation is questioned`, (await page.locator('.callout.warn').innerText()).includes('does not fit reflexive thematic analysis'));
+    await page.getByRole('button', { name: 'With an agreed codebook', exact: true }).click();
+    await page.getByLabel(/Audit trail/).check();
+    check(`${label}: the analysis text names the strategy chosen`, (await page.locator('.callout.warn').count()) === 0 && (await says.innerText()).includes('(audit trail)'));
+    await page.getByRole('button', { name: /^Load an example/ }).click();
+    check(`${label}: two themes, with nothing to correct`, (await text(page, '#thr-h')) === '2 themes' && (await notes().count()) === 0);
+    await page.locator('#th-q0').fill('Dr Patel spoke kindly');
+    check(`${label}: a quotation with a name and no code is flagged`, (await page.locator('.checks').innerText()).includes('no participant code') && (await page.locator('.checks').innerText()).includes('may name someone'));
+    const tb = await saved('Download the tables (.docx)');
+    check(`${label}: themes and codebook download as a Word file`, tb.name === 'themes-and-codebook.docx' && tb.text.includes('Table 2. Codebook') && tb.text.includes('The family decides, and the news is kept quiet'));
+    check(`${label}: no sideways scroll on the analysis page`, await noSideScroll(page));
+
+    await page.getByRole('button', { name: 'Mixed methods', exact: true }).click();
+    await page.getByRole('button', { name: /^Numbers first/ }).click();
+    await page.getByRole('button', { name: /^Use my planned sample/ }).click();
+    check(`${label}: the planned sample carries over to the mixed methods design`, (await text(page, '#mmr-h')) === 'Explanatory sequential design' && (await says.innerText()).includes('22 in-depth interviews and 4 focus group discussions'));
+    await page.getByRole('button', { name: /^Load an example/ }).click();
+    check(`${label}: a joint display of three topics`, (await text(page, '#jdr-h')) === '3 topics side by side' && (await notes('no').count()) === 0);
+    check(`${label}: the design diagram has its arrowheads at this width`, await page.locator('.svgfig .paper svg:visible').evaluate((s) => { const l = s.querySelector('line[marker-end]'), id = l.getAttribute('marker-end').slice(5, -1), m = document.getElementById(id); return !!m && s.contains(m); }));
+    await page.getByLabel('How the two fit').nth(1).selectOption('');
+    check(`${label}: a topic with no verdict is flagged`, (await page.locator('.checks').innerText()).includes('Who decides: do the two confirm, expand or disagree?'));
+    await page.getByLabel('How the two fit').nth(1).selectOption('discordance');
+    const jd = await saved('Download the joint display (.docx)');
+    check(`${label}: the joint display downloads with the GRAMMS items`, jd.name === 'joint-display.docx' && jd.text.includes('Discordance') && jd.text.includes('GRAMMS'));
+    check(`${label}: no sideways scroll on the mixed methods page`, await noSideScroll(page));
+    await shot(page, `${label}-mixed-methods`);
+
+    await page.getByRole('button', { name: 'Checklists', exact: true }).click();
+    await page.getByLabel('Item 1, Interviewer or facilitator: reported in').fill('Methods, page 4');
+    check(`${label}: COREQ counts its items`, (await text(page, '#qlr-h')) === '1 of 32 items filled in');
+    await page.getByRole('button', { name: /^SRQR/ }).click();
+    const sr = await saved('Download the checklist (.docx)');
+    check(`${label}: SRQR is kept apart and downloads as a Word file`, (await text(page, '#qlr-h')) === '0 of 21 items filled in' && sr.name === 'srqr-checklist.docx' && sr.text.includes('Techniques to enhance trustworthiness'));
+    await page.reload();
+    await page.waitForSelector('#sar-h');
+    check(`${label}: the qualitative entries are kept in the study plan`, (await text(page, '#sar-h')) === '22 interviews and 4 group discussions');
+
     // A damaged plan in storage must not break the tools that read it.
-    await page.evaluate(() => localStorage.setItem('research:plan', JSON.stringify({ frame: 'pico', values: { pico: 'x' }, objectives: 'x', variables: 5, codebook: { a: 1 }, design: { id: 'constructor' }, ethics: 9, trials: { tidier: 'x', precis: [1], flow: { arms: [3, null] }, where: 7, hybrid: {}, indicators: { a: 1 } } })));
-    const planTools = [['objectives?tab=variables', 'Objectives, Hypotheses and Variables'], ['data-management', 'Data Management'], ['ethics?tab=registration', 'Ethics and Registration'], ['question?tab=title', 'Research Question Builder'], ...['intervention', 'precis', 'implementation', 'flow', 'checklist'].map((t) => [`trials?tab=${t}`, 'Trials and Operational Research'])];
+    await page.evaluate(() => localStorage.setItem('research:plan', JSON.stringify({ frame: 'pico', values: { pico: 'x' }, objectives: 'x', variables: 5, codebook: { a: 1 }, design: { id: 'constructor' }, ethics: 9, trials: { tidier: 'x', precis: [1], flow: { arms: [3, null] }, where: 7, hybrid: {}, indicators: { a: 1 } }, qualitative: { approach: 'descriptive', plan: { rows: [null, 3, { idi: {} }], people: [] }, power: 'x', guide: { questions: [4, null, { q: 7, probes: {} }], kind: 9 }, sat: { mode: 'codes', codes: 5, base: 'x' }, trust: [1], themes: [null, { quotes: 3, codes: {} }], mixed: { design: 'convergent', rows: ['x', { fit: 1, topic: 2 }] }, where: 'x', list: {} } })));
+    const planTools = [['objectives?tab=variables', 'Objectives, Hypotheses and Variables'], ['data-management', 'Data Management'], ['ethics?tab=registration', 'Ethics and Registration'], ['question?tab=title', 'Research Question Builder'], ...['intervention', 'precis', 'implementation', 'flow', 'checklist'].map((t) => [`trials?tab=${t}`, 'Trials and Operational Research']), ...['approach', 'guide', 'saturation', 'analysis', 'mixed', 'checklist'].map((t) => [`qualitative?tab=${t}`, 'Qualitative and Mixed Methods'])];
     let survived = 0;
     for (const [t, h] of planTools) { await page.goto(`${base}#/tool/${t}`); await page.reload(); if ((await text(page, 'h1')) === h) survived += 1; }
     check(`${label}: a damaged study plan does not break the planning tools`, survived === planTools.length, `${survived} of ${planTools.length}`);

@@ -7,7 +7,7 @@ import { ethicsReview, ethicsReport, RISKS, REVIEWS, SOURCES, PROCEDURES, VULNER
 import { docxBytes, blocksText, DOCX_TYPE } from '../../engine/docx.js';
 import { FRAMES, titleOptions } from '../../engine/question.js';
 import { count } from '../../engine/format.js';
-import { PageHead, Seg, Callout, TextField, SelectField, CopyButton, downloadText } from '../../ui/core.jsx';
+import { PageHead, Seg, Callout, TextField, SelectField, CopyButton, downloadText, useGrow } from '../../ui/core.jsx';
 import { DataTable, Report, Refs, Disclose } from '../../ui/results.jsx';
 import { usePlan } from '../../ui/plan.jsx';
 import { REFS } from '../refs.js';
@@ -51,10 +51,11 @@ function Check({ label, checked, onChange }) {
 }
 
 function Area({ id, label, value, onInput, rows = 3, placeholder, hint, reset }) {
+  const box = useGrow(value);
   return (
-    <div class="field">
+    <div class="field long">
       <label for={id}>{label}</label>
-      <textarea id={id} rows={rows} value={value} onInput={(e) => onInput(e.currentTarget.value)} placeholder={placeholder} />
+      <textarea ref={box} id={id} rows={rows} value={value} onInput={(e) => onInput(e.currentTarget.value)} placeholder={placeholder} />
       {hint || reset ? <p class="small hintrow">{hint ? <span>{hint}</span> : null}{reset ? <button type="button" class="btn ghost small" onClick={reset}>Use the standard wording</button> : null}</p> : null}
     </div>
   );
@@ -199,13 +200,13 @@ function ConsentPanel({ E, setE, plan, res, a }) {
     <>
       <section class="panel stack" aria-labelledby="ec-h">
         <h2 id="ec-h">The study and the team</h2>
-        <TextField label="Title of the study" {...fld('title')} placeholder="Anaemia and adherence to iron and folic acid among adolescent girls in Sundaragada district" />
+        <TextField long label="Title of the study" {...fld('title')} placeholder="Anaemia and adherence to iron and folic acid among adolescent girls in Sundaragada district" />
         {title && title !== c.title ? <div><button type="button" class="btn ghost small" onClick={() => setC({ title })}>Use the title from my study plan</button></div> : null}
         <div class="fields">
           <TextField label="Principal investigator" {...fld('pi')} placeholder="Dr [name]" />
           <TextField label="Designation" {...fld('designation')} placeholder="Assistant Professor, Community Medicine" />
         </div>
-        <TextField label="Institution" {...fld('institution')} placeholder="Government Medical College and Hospital, Sundaragada" />
+        <TextField long label="Institution" {...fld('institution')} placeholder="Government Medical College and Hospital, Sundaragada" />
         <div class="fields">
           <TextField label="Phone" {...fld('phone')} placeholder="Mobile number for participants" />
           <TextField label="Email (optional)" {...fld('email')} />
