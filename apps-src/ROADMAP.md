@@ -38,8 +38,8 @@ Five apps from one shared source. #RESEARCH-APP leads; the other four are subset
 | 3e | Ethics and registration (ICMR 2017, consent forms, CTRI) | Done |
 | 3f | Protocol and synopsis builder, in the formats you send | Waiting for the formats |
 | 3g-1 | Trials and operational research: TIDieR, PRECIS-2, implementation outcomes, participant flow, CONSORT 2025 | Done |
-| 3g-2 | Qualitative and mixed methods | Next |
-| 3g-3 | Sample size and schedule for stepped-wedge trials | Planned |
+| 3g-2 | Qualitative and mixed methods: approach and sample, topic guide, saturation, analysis and themes, joint display, COREQ and SRQR | Done |
+| 3g-3 | Sample size and schedule for stepped-wedge trials | Next |
 | 3h | Systematic review workflow (from your SOP); reporting checklists and appraisal | Planned |
 | 3i | Writing and publishing; grant tools; health economics basics | Planned |
 

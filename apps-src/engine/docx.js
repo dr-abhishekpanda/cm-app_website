@@ -71,6 +71,9 @@ function runs(text, { bold = false } = {}) {
 const STYLE = { title: 'Title', h1: 'Heading1', h2: 'Heading2' };
 const WIDTH = 9638; // A4 (11 906 twips) less two 2 cm margins
 
+/** A cell is text, or { lead, text } to begin with a line in bold. */
+const cellParts = (c) => (c && typeof c === 'object' ? [{ t: String(c.lead ?? ''), bold: true }, ...String(c.text ?? '').split('\n').map((t) => ({ t }))].filter((x, i, xs) => x.t !== '' || xs.length === 1) : String(c ?? '').split('\n').map((t) => ({ t })));
+
 /** A table: a shaded header row repeated on each page, thin grey borders, column widths as fractions. */
 function table(b) {
   const cols = b.columns || [], n = cols.length || (b.rows?.[0]?.length ?? 1);
@@ -79,7 +82,7 @@ function table(b) {
   const w = fr.map((x) => Math.round((WIDTH * x) / sum));
   const line = (side) => `<w:${side} w:val="single" w:sz="4" w:space="0" w:color="8C8C8C"/>`;
   const cell = (text, i, head) => `<w:tc><w:tcPr><w:tcW w:w="${w[i]}" w:type="dxa"/>${head ? '<w:shd w:val="clear" w:color="auto" w:fill="E6E6E6"/>' : ''}</w:tcPr>${
-    String(text ?? '').split('\n').map((t) => `<w:p><w:pPr><w:spacing w:after="40"/></w:pPr>${runs(t, { bold: head })}</w:p>`).join('')}</w:tc>`;
+    cellParts(text).map((x) => `<w:p><w:pPr><w:spacing w:after="40"/></w:pPr>${runs(x.t, { bold: head || x.bold })}</w:p>`).join('')}</w:tc>`;
   const row = (cells, head) => `<w:tr><w:trPr><w:cantSplit/>${head ? '<w:tblHeader/>' : ''}</w:trPr>${Array.from({ length: n }, (_, i) => cell(cells[i], i, head)).join('')}</w:tr>`;
   return `<w:tbl><w:tblPr><w:tblW w:w="${WIDTH}" w:type="dxa"/><w:tblBorders>${['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(line).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="85" w:type="dxa"/><w:right w:w="85" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${w.map((x) => `<w:gridCol w:w="${x}"/>`).join('')}</w:tblGrid>${
     cols.length ? row(cols, true) : ''}${(b.rows || []).map((r) => row(r, false)).join('')}</w:tbl><w:p/>`;
@@ -91,7 +94,7 @@ function paragraph(b) {
   if (b.kind === 'bullet') return `<w:p><w:pPr><w:spacing w:after="80"/><w:ind w:left="567" w:hanging="283"/></w:pPr>${runs(`•\t${b.text}`)}</w:p>`;
   if (b.kind === 'sign') return `<w:p><w:pPr><w:spacing w:before="360" w:after="60"/></w:pPr>${runs(b.text)}</w:p>`;
   const style = STYLE[b.kind];
-  return `<w:p>${style ? `<w:pPr><w:pStyle w:val="${style}"/></w:pPr>` : '<w:pPr><w:spacing w:after="120"/></w:pPr>'}${runs(b.text, { bold: b.bold })}</w:p>`;
+  return `<w:p>${style ? `<w:pPr><w:pStyle w:val="${style}"/></w:pPr>` : `<w:pPr>${b.keep ? '<w:keepNext/>' : ''}<w:spacing w:after="120"/></w:pPr>`}${runs(b.text, { bold: b.bold })}</w:p>`;
 }
 
 const STYLES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -103,9 +106,10 @@ const STYLES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 </w:styles>`;
 
 /**
- * A .docx file from blocks [{ kind: 'title' | 'h1' | 'h2' | 'p' | 'bullet' | 'sign' | 'break', text, bold }]
- * and tables { kind: 'table', columns: [...], rows: [[...]], widths: [fractions] } (a cell's \n starts a
- * new paragraph), on A4 paper with 2 cm margins. Returns the bytes.
+ * A .docx file from blocks [{ kind: 'title' | 'h1' | 'h2' | 'p' | 'bullet' | 'sign' | 'break', text, bold, keep }]
+ * (keep holds a paragraph on the page of the next one) and tables { kind: 'table', columns: [...], rows: [[...]],
+ * widths: [fractions] } (a cell's \n starts a new paragraph; { lead, text } begins with a line in bold), on A4
+ * paper with 2 cm margins. Returns the bytes.
  */
 export function docxBytes(blocks, { title = 'Document' } = {}) {
   const body = blocks.map((b) => (b.kind === 'break' ? '<w:p><w:r><w:br w:type="page"/></w:r></w:p>' : b.kind === 'table' ? table(b) : paragraph(b))).join('');
@@ -123,7 +127,7 @@ export function docxBytes(blocks, { title = 'Document' } = {}) {
 
 /** The blocks as plain text, for copying: one block per paragraph, bullets kept, tables as tab-separated rows. */
 export const blocksText = (blocks) => blocks.filter((b) => b.kind !== 'break').map((b) => (b.kind === 'bullet' ? `• ${b.text}`
-  : b.kind === 'table' ? [...(b.columns?.length ? [b.columns] : []), ...(b.rows || [])].map((r) => r.map((c) => String(c ?? '').replace(/\s*\n\s*/g, ' ')).join('\t')).join('\n')
+  : b.kind === 'table' ? [...(b.columns?.length ? [b.columns] : []), ...(b.rows || [])].map((r) => r.map((c) => cellParts(c).map((x) => x.t).join(' ').replace(/\s+/g, ' ').trim()).join('\t')).join('\n')
   : b.text)).join('\n\n');
 
 /** The MIME type to save .docx bytes with (ui/core.jsx downloadText takes bytes too). */

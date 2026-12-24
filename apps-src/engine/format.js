@@ -85,3 +85,6 @@ export function ratio(x) {
   if (x < 10) return fixed(x, 2);
   return fixed(x, 1);
 }
+
+/** "a, b and c". */
+export const andList = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);

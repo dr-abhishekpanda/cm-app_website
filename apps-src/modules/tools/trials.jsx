@@ -9,52 +9,22 @@ import {
   TIDIER, tidierBlocks, tidierCount, TIDIER_EXAMPLE,
   PROCTOR, REAIM, HYBRIDS, hybridReport, outcomeName, indicatorChecks, indicatorBlocks, INDICATOR_EXAMPLE,
 } from '../../engine/trials.js';
-import { docxBytes, blocksText, DOCX_TYPE } from '../../engine/docx.js';
 import { count } from '../../engine/format.js';
-import { PageHead, Seg, Callout, TextField, NumberField, SelectField, CopyButton, Icon, downloadText } from '../../ui/core.jsx';
+import { PageHead, Seg, Callout, TextField, NumberField, SelectField, Icon } from '../../ui/core.jsx';
 import { DataTable, Report, Refs, Disclose } from '../../ui/results.jsx';
 import { SvgFigure } from '../../ui/figure.jsx';
 import { usePlan } from '../../ui/plan.jsx';
 import { REFS } from '../refs.js';
-import { pick, toolHref } from '../presets.js';
+import { pick } from '../presets.js';
 import { planDesign, designName } from '../designs.js';
 import { Checks, cap } from './epishared.jsx';
+import { obj, list, str, has, studyTitle, Area, SaveWord, StepLinks } from './planshared.jsx';
 
 const TABS = [
   { value: 'intervention', label: 'Intervention' }, { value: 'precis', label: 'PRECIS-2' }, { value: 'implementation', label: 'Implementation' },
   { value: 'flow', label: 'Participant flow' }, { value: 'checklist', label: 'CONSORT checklist' },
 ];
-const obj = (x) => (x && typeof x === 'object' && !Array.isArray(x) ? x : {});
-const list = (x) => (Array.isArray(x) ? x : []);
-const str = (x) => (typeof x === 'string' ? x : typeof x === 'number' ? String(x) : '');
-const has = (x) => str(x).trim() !== '';
 const pico = (plan) => obj(obj(plan.values).pico);
-const studyTitle = (plan) => str(obj(obj(plan.ethics).consent).title);
-
-function Area({ id, label, value, onInput, hint, rows = 3 }) {
-  return (
-    <div class="field">
-      <label for={id}>{label}</label>
-      <textarea id={id} rows={rows} value={value} aria-describedby={`${id}-h`} onInput={(e) => onInput(e.currentTarget.value)} />
-      <div class="hint" id={`${id}-h`}>{hint}</div>
-    </div>
-  );
-}
-
-/** Buttons that save blocks as a Word file, or copy them as text. */
-function SaveWord({ blocks, file, title, label = 'Download as Word (.docx)' }) {
-  const [msg, setMsg] = useState('');
-  const save = () => setMsg(downloadText(file, docxBytes(blocks, { title }), DOCX_TYPE) ? `Saved ${file}.` : 'This browser did not allow the download; copy the text instead.');
-  return (
-    <>
-      <div class="btn-row">
-        <button type="button" class="btn primary" onClick={save}>{label}</button>
-        <CopyButton text={() => blocksText(blocks)} label="Copy the text" />
-      </div>
-      {msg ? <p class="small" role="status">{msg}</p> : null}
-    </>
-  );
-}
 
 /* ------------------------------------------------------ intervention --- */
 
@@ -362,24 +332,15 @@ function ChecklistPanel({ T, setT, plan }) {
 /* -------------------------------------------------------------- page --- */
 
 /** The other steps of a trial in this app, so that this page need not repeat them. */
-function OtherSteps({ modules, design }) {
-  const ready = (id) => list(modules).some((m) => m.id === id && m.status === 'ready');
+function otherSteps(design) {
   const cluster = ['cluster-rct', 'stepped-wedge'].includes(design?.id);
-  const steps = [
+  return [
     ['design-chooser', {}, 'Study Design Chooser', 'Parallel, cluster, crossover, non-inferiority or stepped-wedge, and what each needs'],
     ['sample-size', { design: 'two-props', cluster: cluster ? 'icc' : null }, 'Sample Size and Power', cluster ? 'Two proportions, with the design effect for clusters' : 'Two proportions, and the other trial designs'],
     ['sampling', { tab: 'randomise' }, 'Sampling and Randomisation', 'The allocation list, in permuted blocks and strata, with concealment'],
     ['ethics', { tab: 'registration' }, 'Ethics and Registration', 'Registration in CTRI before the first participant is enrolled'],
-  ].filter(([id]) => ready(id));
-  if (!steps.length) return null;
-  return (
-    <section class="panel" aria-labelledby="os-h">
-      <h2 id="os-h">Other steps for a trial</h2>
-      <ul class="handovers">
-        {steps.map(([id, preset, t, text]) => <li><a class="handover" href={toolHref(id, preset)}><span class="t">{t}</span><span class="d">{text}</span><Icon name="arrow" /></a></li>)}
-      </ul>
-    </section>
-  );
+    ['qualitative', { tab: 'mixed' }, 'Qualitative and Mixed Methods', 'Interviews before, during or after the trial, joined with its results'],
+  ];
 }
 
 export default function TrialsTool({ preset, config, modules }) {
@@ -399,7 +360,7 @@ export default function TrialsTool({ preset, config, modules }) {
           : tab === 'implementation' ? <ImplementationPanel {...props} />
           : tab === 'flow' ? <FlowPanel {...props} />
           : <ChecklistPanel {...props} />}
-        <OtherSteps modules={modules} design={planDesign(plan)} />
+        <StepLinks modules={modules} title="Other steps for a trial" steps={otherSteps(planDesign(plan))} />
       </div>
     </div>
   );

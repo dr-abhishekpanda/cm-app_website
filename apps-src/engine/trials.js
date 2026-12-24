@@ -10,9 +10,9 @@
  * effectiveness-implementation hybrid types (Curran and colleagues 2012) for studies that ask both
  * whether an intervention works and how best to deliver it.
  */
-import { xmlSafe } from './docx.js';
+import { andList } from './format.js';
+import { FONT, LINE, PAD, wrap, boxHeight, svgEsc as esc } from './svgtext.js';
 
-const esc = (s) => xmlSafe(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const has = (s) => String(s ?? '').trim() !== '';
 
 /* --------------------------------------------------- CONSORT 2025 --- */
@@ -159,7 +159,6 @@ export function consortFlow(f = {}) {
 }
 
 const N = (x) => (x === null || x === undefined ? '[INSERT]' : x.toLocaleString('en-IN'));
-const andList = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 const why = (s) => (s ? ` (${s})` : '');
 const was = (x) => (x === 1 ? 'was' : 'were');
 
@@ -181,28 +180,7 @@ export function flowReport(r) {
   return parts.join(' ');
 }
 
-/* SVG drawing, in black on white with grey bands: these figures go into papers and theses. Text is
- * wrapped by Arial's character widths (in thousandths of the font size) with a small margin for
- * other fonts, and boxes grow to fit. A line that carries on a bullet is indented under it. */
-const FONT = 13, LINE = 17, PAD = 9, HANG = 9;
-const WIDTHS = [["ijl'|", 222], [' \u00a0ftI!.,:;/[]', 278], ['r()-', 333], ['\u2022', 350], ['ckvxyzsJ', 500], ['=+<>', 584], ['TFZL', 611], ['ABEKPSVXY&', 667], ['CDHNRUw', 722], ['GOQ', 778], ['mM', 833], ['W%', 920]];
-const WIDTH_OF = Object.fromEntries(WIDTHS.flatMap(([chars, w]) => [...chars].map((c) => [c, w])));
-const textWidth = (t) => [...t].reduce((sum, c) => sum + (WIDTH_OF[c] ?? (c.charCodeAt(0) < 0x250 ? 556 : 750)), 0) * FONT * 0.00104;
-function wrap(text, width) {
-  const bullet = /^\u2022 /.test(text), out = [];
-  const max = width - 2 * PAD - (bullet ? HANG : 0);
-  let line = '';
-  const push = () => { out.push({ t: line, dx: bullet && out.length ? HANG : 0 }); line = ''; };
-  for (let word of String(text).split(/[ \n]+/).filter(Boolean)) { // no-break spaces keep "(n = 38)" on one line
-    if (line && textWidth(`${line} ${word}`) > max) push();
-    while (textWidth(word) > max) { let i = word.length - 1; while (i > 1 && textWidth(word.slice(0, i)) > max) i -= 1; line = word.slice(0, i); push(); word = word.slice(i); }
-    line = line ? `${line} ${word}` : word;
-  }
-  push();
-  return out;
-}
 const nn = (x) => (x === null || x === undefined ? '(n\u00a0=\u00a0\u00a0)' : `(n\u00a0=\u00a0${x.toLocaleString('en-IN')})`);
-const boxHeight = (ls) => ls.length * LINE + 2 * PAD - 4;
 
 /** The flow diagram as an SVG string, ready to save or paste. */
 export function flowSvg(r) {

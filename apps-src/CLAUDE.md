@@ -56,6 +56,8 @@ A tool can be opened ready for a design from its address, such as `#/tool/measur
 11. **Shared code never names an app.** Tools read `config.name`; exported scripts take the app's name and file names from `setCodeApp` (called in `ui/app.jsx`).
 12. **Oldest browsers: Safari 15, Chrome 87, Firefox 78.** The build converts newer syntax but not newer functions, and one unreadable regular expression blanks the whole app. No lookbehind, `Object.hasOwn`, `Array.at`, `structuredClone` or the like; `tests/engine/compat.test.mjs` and `tests/e2e/older-browser.mjs` check this.
 13. **Exports are neutral.** Figures and Word files that users put in their own papers are black, white and grey, without EWS colours.
+14. **Word files follow the schema.** Word can refuse a file whose elements are out of order, and LibreOffice does not notice. After a change to `engine/docx.js`, run `npm test` with `WML_XSD` set to the ISO/IEC 29500 transitional `wml.xsd`.
+15. **Copyrighted checklists** (COREQ, SRQR, TIDieR and others not under an open licence): item names as published, descriptions in our own words, with the source credited.
 
 ## Git
 
