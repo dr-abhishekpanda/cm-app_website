@@ -42,8 +42,8 @@ Five apps from one shared source. #RESEARCH-APP leads; the other four are subset
 | 3g-3 | Stepped-wedge trials: clusters, people or power; the schedule with its figure; the random order | Done |
 | 3h | Systematic review workflow, from your SOP | Waiting for the SOP |
 | 3i-1 | Reporting checklists: the guideline for each design, 15 checklists with STROBE by design and RECORD, a check of a draft, the PRISMA 2020 flow diagram | Done |
-| 3i-2 | Critical appraisal of a study; risk of bias across studies, with its figure; certainty of evidence (GRADE) | Next |
-| 3i-3 | Writing and publishing; grant tools | Planned |
+| 3i-2 | Critical appraisal with 19 tools; risk of bias across studies, with its figure; two reviewers compared; certainty of evidence (GRADE) and the summary of findings | Done |
+| 3i-3 | Writing and publishing; grant tools | Next |
 | 3i-4 | Health economics basics | Planned |
 
 ## Inputs Needed From You

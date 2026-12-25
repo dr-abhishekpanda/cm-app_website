@@ -23,17 +23,18 @@ export function savePng(name, svg, scale = 3) {
 }
 
 /** An SVG figure with its downloads. `label` describes it to screen readers; `file` is the name without an extension;
- * `narrow` is the same figure drawn for a phone, shown there in its place. The downloads are always of `svg`. */
-export function SvgFigure({ svg, narrow, label, file, fit = false }) {
+ * `narrow` is the same figure drawn for a phone, shown there in its place; `left` starts a wide figure at its left
+ * edge, where the names of its rows are. The downloads are always of `svg`. */
+export function SvgFigure({ svg, narrow, label, file, fit = false, left = false }) {
   const [msg, setMsg] = useState(''), [wide, setWide] = useState(false);
   const box = useRef(null), centred = useRef(false);
-  // On a phone a wide figure scrolls inside its frame: start in the middle, and say so.
+  // On a phone a wide figure scrolls inside its frame: start in the middle (or at the left), and say so.
   useEffect(() => {
     const el = box.current;
     if (!el || fit) return;
     const over = el.scrollWidth > el.clientWidth + 1;
     setWide(over);
-    if (over && !centred.current) { el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2; centred.current = true; }
+    if (over && !left && !centred.current) { el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2; centred.current = true; }
   }, [svg, fit]);
   if (!svg) return null;
   const say = (ok, name) => setMsg(ok ? `Saved ${name}.` : 'This browser did not allow the download.');

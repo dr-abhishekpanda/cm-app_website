@@ -306,7 +306,7 @@ export function twoByTwo(t, { conf = 0.95, design = 'cohort' } = {}) {
 /** Events a in person-time t1 (exposed) and c in t0 (unexposed). */
 export function personTime(a, t1, c, t0, { conf = 0.95 } = {}) {
   const z = zOf(conf), m = a + c, T = t1 + t0;
-  const ir1 = a / t1, ir0 = c / t0, irt = m / T;
+  const ir1 = a / t1, ir0 = c / t0;
   const out = { a, c, t1, t0, m, T, conf, ir1: rate(a, t1, { conf }), ir0: rate(c, t0, { conf }), irt: rate(m, T, { conf }) };
   const se = Math.sqrt(a / (t1 * t1) + c / (t0 * t0));
   out.ird = { est: ir1 - ir0, wald: [ir1 - ir0 - z * se, ir1 - ir0 + z * se] };

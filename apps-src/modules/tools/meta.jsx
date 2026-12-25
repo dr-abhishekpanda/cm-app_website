@@ -2,18 +2,23 @@
  * estimates with CIs (typed or pasted from Excel); inverse-variance fixed-effect and random-effects
  * pooling (Paule-Mandel, REML or DerSimonian-Laird tau-squared, optional Hartung-Knapp-Sidik-Jonkman
  * CI), or Mantel-Haenszel and Peto pooling for 2 x 2 counts; heterogeneity with intervals; the
- * prediction interval; subgroups; leave-one-out; forest and funnel plots; Egger's test; a sentence for
- * the results section. */
+ * prediction interval; subgroups, which can be the risk of bias judged in the appraisal tool;
+ * leave-one-out; forest and funnel plots; Egger's test; a sentence for the results section; and the
+ * pooled result carried to the GRADE tool. */
 import { useState } from 'preact/hooks';
 import { binaryEffect, continuousEffect, proportionEffect, reportedEffect, pool, subgroups, leaveOneOut, egger, poolMH, poolPeto, subgroupsMH } from '../../engine/meta.js';
 import { parseDelimited } from '../../engine/data.js';
 import { fixed, pValue, count, sig, parseNumber, ratio } from '../../engine/format.js';
+import { fromMeta, isBlank } from '../../engine/grade.js';
+import { riskByName } from '../../engine/appraisal.js';
 import { PageHead, Seg, Callout, AtLevel, TextField } from '../../ui/core.jsx';
 import { DataTable, Report, Stats, Refs, Disclose } from '../../ui/results.jsx';
 import { ForestPlot, FunnelPlot } from '../../ui/plot.jsx';
 import { CodeExport } from '../../ui/code.jsx';
+import { usePlan } from '../../ui/plan.jsx';
 import { REFS } from '../refs.js';
-import { StepLinks } from './planshared.jsx';
+import { toolHref } from '../presets.js';
+import { obj, list, has, StepLinks } from './planshared.jsx';
 
 const Z = 1.959963984540054;
 const P = (p) => pValue(p).report;
@@ -137,7 +142,8 @@ function PasteBox({ ncols, onRows }) {
   );
 }
 
-export default function MetaTool({ modules }) {
+export default function MetaTool({ config, modules }) {
+  const [plan, updatePlan] = usePlan(config?.id || 'research');
   const [type, setTypeRaw] = useState('binary');
   const [measures, setMeasures] = useState({ binary: 'OR', continuous: 'MD', proportion: 'PLO', reported: 'ratio' });
   const measure = measures[type];
@@ -208,6 +214,15 @@ export default function MetaTool({ modules }) {
     const tickFmt = isRatio ? (t) => sig(t, 2) : isProp ? (t) => `${Math.round(100 * t)}%` : (t) => sig(t, 3);
     const modelText = common ? `fixed-effect meta-analysis (${POOL_NAME[pooling]} method)` : random ? `random-effects meta-analysis (${METHOD_NAME[method]} estimate of τ²${hksj ? ', Hartung-Knapp-Sidik-Jonkman CI' : ''})` : 'fixed-effect (inverse-variance) meta-analysis';
     const say = `A ${modelText} of ${count(k)} studies${N ? ` (${count(N)} participants)` : ''} gave a pooled ${mName} of ${show(est)} (95% CI ${showCI(ci)}${isProp ? '' : `; ${P(p)}`}), with I² = ${pct(het.I2)}%${Number.isFinite(het.I2ci[0]) ? ` (95% CI ${pct(het.I2ci[0])}% to ${pct(het.I2ci[1])}%)` : ''}${random ? ` and τ² = ${sig(fit.tau2, 3)}` : ''}.${random && k >= 3 ? ` The 95% prediction interval for the ${isProp ? 'proportion in a new setting' : 'effect in a new study'} was ${showCI(fit.pi)}.` : ''}${sg ? ` The test for subgroup differences gave χ² = ${fixed(sg.Q, 2)}, df = ${sg.df} (${P(sg.p)}).` : ''}`;
+    /* To the GRADE tool, as a new outcome: the numbers as printed here, and the comparison groups' median risk. */
+    const toGrade = () => {
+      const G = obj(plan.grade), kept = list(G.outcomes).filter((o) => !isBlank(o)), risks = type === 'binary' ? studies.map((s) => s.counts[2] / s.counts[3]).sort((a, b) => a - b) : [], named = (g) => (['intervention', 'control', 'exposed', 'unexposed', ''].includes(g.trim().toLowerCase()) ? '' : g.trim());
+      const o = fromMeta({ measure, name: type === 'reported' ? repName[measure] : '', groups, est: disp(est), ci: ci.map(disp), studies: k, people: N ?? NaN, risk: risks.length ? (risks[(k - 1) >> 1] + risks[k >> 1]) / 2 : NaN,
+        het: `I² = ${pct(het.I2)}%${random && k >= 3 ? `, and the 95% prediction interval runs from ${showCI(fit.pi)}` : ''}` });
+      const same = kept.findIndex((x) => ['measure', 'est', 'lo', 'hi', 'studies'].every((f) => String(obj(x)[f]) === String(o[f]))); // sent before: open it again
+      updatePlan({ grade: { ...G, intervention: has(G.intervention) ? G.intervention : named(groups[0]), comparator: has(G.comparator) ? G.comparator : named(groups[1]), outcomes: same < 0 ? [...kept, o] : kept, at: same < 0 ? kept.length : same } });
+      location.hash = toolHref('grade', { tab: 'rate' });
+    };
     const arms = common ? studies.map((s) => s.counts[1] / s.counts[3]) : [];
     const unbalanced = arms.some((r) => r > 2 || r < 0.5);
     body = (
@@ -267,6 +282,12 @@ export default function MetaTool({ modules }) {
           </ul>
         </div>
         <Report text={say} />
+        {list(modules).some((m) => m.id === 'grade' && m.status === 'ready') ? (
+          <div>
+            <div class="btn-row"><button type="button" class="btn primary" onClick={toGrade}>Rate its certainty with GRADE</button></div>
+            <p class="small flush" style="margin-top:8px">The pooled estimate and its interval go to the GRADE tool with the number of studies{N ? ' and participants' : ''}{type === 'binary' ? ', and the median risk in the comparison groups' : ''}.</p>
+          </div>
+        ) : null}
         <CodeExport spec={{
           kind: 'meta', type, measure, model: common ? 'fixed' : model, method, hksj, subgroups: !!sg, pooling,
           studies: rows.filter((r) => r.study.trim() || r.vals.some((x) => String(x).trim())).map((r, i) => ({ name: r.study.trim() || `Study ${i + 1}`, vals: r.vals.map((x) => parseNumber(x)), sub: useSub ? r.sub.trim() || 'Not given' : '' })),
@@ -278,6 +299,9 @@ export default function MetaTool({ modules }) {
     );
   }
 
+  /* The overall risk of bias judged in the appraisal tool, as the subgroup of the studies with the same name. */
+  const riskOf = riskByName(obj(plan.appraisal).sets), judged = rows.filter((r) => riskOf(r.study)).length;
+  const byRisk = () => { setRows(rows.map((r) => ({ ...r, sub: r.study.trim() ? riskOf(r.study) || 'Not judged' : r.sub }))); setSubBy({ ...subBy, [type]: true }); };
   const setType = (t) => setTypeRaw(t);
   const loadExample = () => setRows(toRows(EX[exKey(type, measure)]));
   return (
@@ -300,6 +324,7 @@ export default function MetaTool({ modules }) {
           <div class="btn-row">
             <button type="button" class="btn ghost small" onClick={() => setRows([...rows, blankRow(ncols)])}>Add a study</button>
             <button type="button" class="btn ghost small" onClick={() => setSubBy({ ...subBy, [type]: !useSub })} aria-pressed={useSub ? 'true' : 'false'}>{useSub ? 'Remove subgroups' : 'Add subgroups'}</button>
+            {judged > 1 ? <button type="button" class="btn ghost small" onClick={byRisk}>Group by risk of bias</button> : null}
             <button type="button" class="btn ghost small" onClick={loadExample}>Load example</button>
             <button type="button" class="btn ghost small" onClick={() => setRows([blankRow(ncols), blankRow(ncols)])}>Clear</button>
           </div>
@@ -320,7 +345,8 @@ export default function MetaTool({ modules }) {
           ) : <p class="small">A fixed-effect model assumes every study estimates one common effect.{type === 'binary' ? ' For 2 × 2 counts, the Mantel-Haenszel method is usually preferred to inverse variance under a fixed effect.' : ''}</p>}
         </section>
         {body}
-        <StepLinks modules={modules} title="To report the review" steps={[
+        <StepLinks modules={modules} title="Other steps of a systematic review" steps={[
+          ['appraisal', { tab: 'one' }, 'Critical Appraisal and Risk of Bias', 'Judge each study; the judgements can then be the subgroups here'],
           ['reporting', { tab: 'checklist', list: 'prisma' }, 'PRISMA 2020 checklist', 'Where each of the 27 items is reported'],
           ['reporting', { tab: 'flow' }, 'PRISMA 2020 flow diagram', 'From records found to studies included'],
         ]} />

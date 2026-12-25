@@ -8,9 +8,9 @@ export const AIDS = {
   stard: { 18: ['sample-size', { design: 'diag' }], 23: ['diagnostic', { tab: 'test' }] },
   grras: { 13: ['agreement'] },
   tripod: { '23a': ['diagnostic', { tab: 'roc' }] },
-  prisma: { 7: ['literature', { tab: 'search' }], '13d': ['meta-analysis'], '16a': ['reporting', { tab: 'flow' }, 'Draw the flow diagram'], '20b': ['meta-analysis'] },
-  'prisma-p': { 6: ['question'], 10: ['literature', { tab: 'search' }] },
-  'prisma-scr': { 8: ['literature', { tab: 'search' }], 14: ['reporting', { tab: 'flow' }, 'Draw the flow diagram'] },
-  'prisma-dta': { 8: ['literature', { tab: 'search' }], 17: ['reporting', { tab: 'flow' }, 'Draw the flow diagram'] },
+  prisma: { 7: ['literature', { tab: 'search' }], 11: ['appraisal', { tab: 'one' }], '13d': ['meta-analysis'], 15: ['grade', { tab: 'rate' }], '16a': ['reporting', { tab: 'flow' }, 'Draw the flow diagram'], 18: ['appraisal', { tab: 'all' }], '20b': ['meta-analysis'], 22: ['grade', { tab: 'table' }] },
+  'prisma-p': { 6: ['question'], 10: ['literature', { tab: 'search' }], 14: ['appraisal', { tab: 'one' }], 17: ['grade', { tab: 'rate' }] },
+  'prisma-scr': { 8: ['literature', { tab: 'search' }], 12: ['appraisal', { tab: 'one' }], 14: ['reporting', { tab: 'flow' }, 'Draw the flow diagram'], 16: ['appraisal', { tab: 'all' }] },
+  'prisma-dta': { 8: ['literature', { tab: 'search' }], 12: ['appraisal', { tab: 'one', form: 'quadas3' }], 17: ['reporting', { tab: 'flow' }, 'Draw the flow diagram'], 19: ['appraisal', { tab: 'all', form: 'quadas3' }] },
   'prisma-s': { 8: ['literature', { tab: 'search' }], 16: ['literature', { tab: 'refs' }] },
 };

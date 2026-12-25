@@ -161,13 +161,13 @@ export function SelectField({ label, value, onChange, options, hint }) {
   );
 }
 
-/** Segmented choice; aria-pressed buttons in a labelled group. */
-export function Seg({ label, value, onChange, options, wide }) {
+/** Segmented choice; aria-pressed buttons in a labelled group. `name` labels a group that has no visible label of its own. */
+export function Seg({ label, name, value, onChange, options, wide }) {
   const id = useId('g');
   return (
     <div>
       {label ? <span class="label" id={id}>{label}</span> : null}
-      <div class={`seg${wide ? ' wide' : ''}`} role="group" aria-labelledby={label ? id : undefined}>
+      <div class={`seg${wide ? ' wide' : ''}`} role="group" aria-labelledby={label ? id : undefined} aria-label={label ? undefined : name}>
         {options.map((o) => (
           <button type="button" aria-pressed={value === o.value ? 'true' : 'false'} disabled={o.disabled}
             title={o.title} onClick={() => !o.disabled && onChange(o.value)}>{o.label}</button>

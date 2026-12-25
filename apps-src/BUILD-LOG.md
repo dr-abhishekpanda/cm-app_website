@@ -2,6 +2,45 @@
 
 Newest entry first. Each entry records what changed, how it was checked, and anything left open.
 
+## 2026-12-26 · Phase 3i-2: Critical Appraisal, Risk of Bias and GRADE
+
+Branch `feature/research-app-3i2`, from `main` after pull request #32.
+
+### Built
+
+- **Engine** (`engine/appraisal.js`): 19 appraisal tools. RoB 2 with its versions for cluster and crossover trials; ROBINS-I (the seven domains of 2016) and ROBINS-E; QUADAS-3 and QUADAS-2; PROBAST+AI for evaluating a model; the Newcastle-Ottawa Scale for cohort and case-control studies; AMSTAR 2; and eight JBI checklists (randomised trials, quasi-experimental, cross-sectional as revised in 2026, case-control, prevalence, case series, case report, qualitative). Domains, order, judgements and the rule for an overall judgement as published; the questions in our own words. The figure for all studies (each study, or the share with each judgement) in black, white and grey, with green, yellow and red as a choice; sentences for the methods and the results; a Word form for one study and a Word file for all.
+- **Two reviewers** (same file): one reviewer's judgements copied as a table and pasted by the other, or brought from Excel (words, first letters or marks, in the tool's order or under headings, robvis files included); the agreement and kappa before discussion; each difference settled by keeping one judgement or taking the other.
+- **Engine** (`engine/grade.js`): GRADE for each outcome. The absolute effect from a risk, odds or hazard ratio or a risk difference and a baseline risk; hints on imprecision (the interval against the smallest difference that matters, or no effect; the optimal information size), large effects, publication bias and, from the other tools, risk of bias and heterogeneity; the rating for trials, non-randomised studies with or without ROBINS-I, prognostic factors, and prevalence or risk; the conclusion in GRADE's words for its certainty and size; results that were not pooled; the summary of findings table with its footnotes and the evidence profile.
+- **Tools**: *Critical Appraisal and Risk of Bias* and *Certainty of Evidence (GRADE)*, both kept in the study plan. The meta-analysis tool sends its pooled result to GRADE (with the participants, the median risk in the comparison groups, I² and the prediction interval) and can take the overall risk of bias as its subgroups. The review card in the design chooser, the PRISMA checklists and the reporting tool lead to both.
+- **Shared**: smaller type in Word tables with many columns; tables of words wrap in every cell; a figure can start at its left edge on a phone; long unbroken names wrap in headings, rows and buttons.
+- **References**: 27 added and checked in PubMed or at JBI, 280 in all.
+
+### Checked
+
+| Check | Result |
+|---|---|
+| Appraisal tools against their sources | Domains, judgements and overall rules read in the papers or official pages: PMC11795937 (RoB 2), PMC9536247 (its domain for clusters), the abstracts of CD002769.pub6 and CD014871.pub2 (for crossover trials), PMC5062054 (ROBINS-I), PMC11098530 (ROBINS-E), the QUADAS website and the QUADAS-3 explanation paper, PMC11931409 (PROBAST+AI), PMC5833365 (AMSTAR 2), and open papers that print the JBI questions. The items of the Newcastle-Ottawa Scale, and the order of the questions in the 2023 JBI checklist for trials, are from knowledge: its official page could not be read |
+| Overall judgement | Every combination of judgements for the domain-based tools (about 96,000) against a rule written the other way round |
+| GRADE | 135 risks against a calculation from 2 x 2 cells, a search and a constant hazard (`tools/refgen/grade_ref.py`); the optimal information size; nine published rows from three Cochrane reviews (CD013398.pub3 and pub4, CD015890.pub2); 15,360 combinations of reasons; the two conclusions of CD013398.pub4 word for word |
+| Engine tests (`npm test`, with `WML_XSD` set) | 227 of 227 pass (32 new) |
+| Browser smoke tests | #RESEARCH-APP 680 of 680 (new: 41 checks of the two tools at two widths, with their Word and PNG downloads read back; the damaged plan extended to both); #EPI-APP 58 of 58 |
+| Word files | 41 files (every tool, all studies and one study; three summaries of findings), and 18 more saved while odd text was in every box, all valid against the ISO/IEC 29500 schema; pages looked at in LibreOffice |
+| Unusual use at 320 px, dark theme | Odd text in every box and random presses of every button, 981 steps: no page errors; four places scrolled sideways with a name of 300 letters, and were corrected; none on the second run |
+
+### Found on the way
+
+- Two headings of the PRISMA study-selection file of phase 3i-1 came out as plain text, because their kind of block had been given a name that the Word writer does not know. Corrected; the tests now check every kind of block.
+- A new style for the order of outcomes had the name of one in use, and would have changed the agreement and diagnostic tools. The old style is used instead.
+- By our calculation, the absolute effects from hazard and odds ratios in the summary of findings table of CD015890.pub2 (undernutrition and tuberculosis) are those of a baseline of 111 per 1,000, though the table says per 100,000: a hazard ratio of 12.43 is given as 657 more per 100,000, and its stated baseline gives about 1,260 more. The reference file notes it.
+
+### Left open
+
+- ROBINS-I version 2 was a draft in November 2025. When it is final, the seven domains here become six.
+- JBI's cohort checklist, revised in 2025, is left out: its questions could not be read. ROBINS-E and the Newcastle-Ottawa Scale cover cohorts.
+- The tools give the domains and the judgement, without the signalling questions and algorithms of the official forms; the page says so and links to them.
+- PROBAST+AI's part on the quality of model development is not included.
+- Not tried in Microsoft Word itself, or on a real iPhone.
+
 ## 2026-12-26 · Phase 3i-1: Reporting Checklists
 
 Branch `feature/research-app-3i1`, from `main` after pull request #31. Phase 3i now runs in four waves: checklists; appraisal, risk of bias and GRADE; writing, publishing and grants; health economics.
