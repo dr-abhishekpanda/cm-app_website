@@ -114,6 +114,7 @@ export default function ProofTool({ config, modules }) {
       <StepLinks modules={modules} title="Other steps" steps={[
         ['reporting', { tab: 'draft' }, 'What the draft leaves out', 'Check it against STROBE or PRISMA 2020'],
         ['results-text', {}, 'Sentences and tables for the results', 'Built from your data, so that the numbers agree'],
+        ['publishing', { tab: 'journal' }, 'The journal and the cover letter', 'Its limits, its indexes and the signs of a predatory one'],
         ['p-values', {}, 'A p-value from a test statistic', 'Work out one of them by hand'],
       ]} />
     </article>

@@ -92,10 +92,12 @@ const PROPER = new Set(('India Indian Odisha Odia Orissa Sundaragada Sundargarh 
   + 'Asia Asian Africa African America American Europe European Bangladesh Nepal Nepali Pakistan China Chinese English Japan Japanese Hindu Muslim Christian Sikh '
   + 'Plasmodium Mycobacterium Escherichia Staphylococcus Streptococcus Enterococcus Salmonella Vibrio Shigella Klebsiella Pseudomonas Acinetobacter Candida Helicobacter Haemophilus Neisseria Clostridium Clostridioides Leptospira Orientia Rickettsia Wuchereria Leishmania Toxoplasma Aedes Anopheles Culex '
   + 'Alzheimer Apgar Bell Chagas Crohn Cushing Down Glasgow Graves Hansen Hodgkin Kaposi Kawasaki Mantoux Pap Papanicolaou Parkinson Turner Wernicke Widal Wilson Ziehl Xpert Truenat Covaxin Covishield Corbevax Nikshay Ayushman Mission Janani Pradhan Poshan').split(' '));
-/** A name or phrase inside a sentence: "Anaemia" becomes "anaemia"; "BMI", "HbA1c", "ASHA workers", "Indian women", "X-ray" and "Kangaroo Mother Care" stay. */
+/** The value under a key that comes from storage: only a key of the object itself counts, so "constructor" gives undefined. */
+export const oneOf = (map, key) => (Object.prototype.hasOwnProperty.call(map, key) ? map[key] : undefined);
+/** A name or phrase inside a sentence: "Anaemia" becomes "anaemia"; "BMI", "HbA1c", "ASHA workers", "Bio-Rad", "Indian women", "X-ray" and "Kangaroo Mother Care" stay. */
 export function inner(text) {
   const t = String(text ?? '').trim(), m = /^(?:A|[A-Z][a-z]+)(?=$|[^A-Za-z0-9])/.exec(t);
-  if (!m || (m[0] === 'A' && !/^A\s+[a-z]/.test(t)) || PROPER.has(m[0]) || /^[A-Z][a-z]+\s+[A-Z][a-z]+(?![A-Za-z0-9])/.test(t)) return t;
+  if (!m || (m[0] === 'A' && !/^A\s+[a-z]/.test(t)) || PROPER.has(m[0]) || /^\S+[-/][A-Z][a-z]/.test(t) || /^[A-Z][a-z]+\s+[A-Z][a-z]+(?![A-Za-z0-9])/.test(t)) return t;
   return t[0].toLowerCase() + t.slice(1);
 }
 

@@ -373,8 +373,8 @@ mark.ins{background:var(--accent-tint);color:inherit;padding:0 2px;border-radius
 .ckrow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding-bottom:14px;border-bottom:1px solid var(--line-soft)}
 .ckrow:last-child{border-bottom:0;padding-bottom:0}
 .ckrow p{margin:0;max-width:none}
-.ckrow input,.nrow input{width:100%;box-sizing:border-box;min-height:44px;padding:9px 12px;border-radius:var(--r-sm);border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
-.ckrow input:focus,.nrow input:focus{border-color:var(--primary);outline:none}
+.ckrow input:not([type="checkbox"]),.nrow input{width:100%;box-sizing:border-box;min-height:44px;padding:9px 12px;border-radius:var(--r-sm);border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.ckrow input:not([type="checkbox"]):focus,.nrow input:focus{border-color:var(--primary);outline:none}
 .ckrow textarea.note{width:100%;box-sizing:border-box;min-height:44px;padding:9px 12px;border-radius:var(--r-sm);border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;line-height:1.4;resize:none}
 .ckrow textarea.note:focus{border-color:var(--primary);outline:none}
 .ckrow p + p.small{margin-top:-2px}
@@ -407,6 +407,13 @@ mark.ins{background:var(--accent-tint);color:inherit;padding:0 2px;border-radius
 @media (max-width:560px){ .nrow.long{grid-template-columns:minmax(0,1fr) 44px;margin-bottom:6px} .nrow.long input:first-child{grid-column:1 / -1} }
 .nrow input[aria-invalid="true"]{border-color:var(--danger)}
 /* Spacing in stacked panels: cards, question groups and headings keep their distance from what is above them. */
+/* A reviewer's comment, set apart from the reply; the parts of a manuscript. */
+.said{margin:0;padding:8px 12px;border-left:3px solid var(--line);background:var(--paper-2);border-radius:0 var(--r-sm) var(--r-sm) 0;font-size:.92rem}
+.ckrow .said p,.said p{margin:0;overflow-wrap:anywhere}
+.said p + p{margin-top:6px}
+.msec p{max-width:72ch;overflow-wrap:anywhere}
+.msec h3.sub{margin:0}
+.ckrow .field{max-width:26rem}
 .flush{margin-bottom:0}
 .stack > * + .varcard,.stack > * + fieldset.q{margin-top:20px}
 .stack > * + h3{margin-top:22px}

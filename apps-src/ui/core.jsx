@@ -122,14 +122,17 @@ export function NumberField({ label, value, onInput, hint, error, placeholder, i
 }
 
 /** A labelled text box (names, units, free text); `long` makes room for a sentence. */
-export function TextField({ label, value, onInput, hint, placeholder, long }) {
+export function TextField({ label, value, onInput, hint, error, placeholder, long }) {
   const id = useId('t');
   return (
-    <Field label={label} hint={hint} id={id} long={long}>
-      <input id={id} type="text" value={value} placeholder={placeholder} aria-describedby={hint ? `${id}-hint` : undefined} onInput={(e) => onInput(e.currentTarget.value)} />
+    <Field label={label} hint={hint} error={error} id={id} long={long}>
+      <input id={id} type="text" value={value} placeholder={placeholder} aria-invalid={error ? 'true' : undefined} aria-describedby={error ? `${id}-err` : hint ? `${id}-hint` : undefined} onInput={(e) => onInput(e.currentTarget.value)} />
     </Field>
   );
 }
+
+/** A labelled tick box. */
+export const Tick = ({ label, checked, onChange }) => <label class="check"><input type="checkbox" checked={!!checked} onChange={(e) => onChange(e.currentTarget.checked)} /> <span>{label}</span></label>;
 
 /** For a textarea: it grows with what is typed, up to `max` pixels, so that nothing is hidden. */
 export function useGrow(value, max = 440) {

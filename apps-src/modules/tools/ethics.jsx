@@ -13,6 +13,7 @@ import { usePlan } from '../../ui/plan.jsx';
 import { REFS } from '../refs.js';
 import { pick, toolHref } from '../presets.js';
 import { planDesign, designName } from '../designs.js';
+import { DocPreview } from './planshared.jsx';
 
 const TABS = [{ value: 'review', label: 'Review category' }, { value: 'consent', label: 'Consent documents' }, { value: 'registration', label: 'Trial registration' }];
 const has = (s) => !!String(s ?? '').trim();
@@ -155,19 +156,6 @@ function ReviewResult({ res, a }) {
 }
 
 /* ----------------------------------------------------------- consent --- */
-
-const mark = (s) => String(s).split(/(\[INSERT:[^\]]*\])/).map((x) => (/^\[INSERT:/.test(x) ? <mark class="ins">{x}</mark> : x));
-
-function DocPreview({ blocks }) {
-  return (
-    <div class="docprev" tabindex="0" role="region" aria-label="Preview of the document">
-      {blocks.map((b) => (b.kind === 'title' ? <p class="dt">{b.text}</p>
-        : b.kind === 'h2' ? <h4>{b.text}</h4>
-        : b.kind === 'break' ? <hr />
-        : <p class={b.kind === 'sign' ? 'sign' : undefined}>{b.bold ? <strong>{mark(b.text)}</strong> : mark(b.text)}</p>))}
-    </div>
-  );
-}
 
 const WHO_OPTS = [{ value: 'adult', label: 'Adult participants' }, { value: 'parent', label: 'Parents of children' }, { value: 'lar', label: 'Representatives (LAR)' }];
 

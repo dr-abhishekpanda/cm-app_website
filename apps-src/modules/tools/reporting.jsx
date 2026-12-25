@@ -281,6 +281,7 @@ function FlowPanel({ R, setR, plan }) {
 /* ------------------------------------------------------------------ page --- */
 
 const STEPS = [
+  ['writing', { tab: 'manuscript' }, 'Writing the Paper', 'A manuscript with a prompt for every item that is still open'],
   ['results-text', {}, 'Results to Text and Table 1', 'Table 1 and the sentences for the results section'],
   ['ethics', { tab: 'registration' }, 'Ethics and Registration', 'CTRI registration, which several guidelines ask you to report'],
   ['literature', { tab: 'search' }, 'Literature Search and References', 'The full search strategy, and the reference list'],

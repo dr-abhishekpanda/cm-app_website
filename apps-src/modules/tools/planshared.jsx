@@ -67,10 +67,26 @@ export function WhereList({ items, prefix = '', where, setWhere }) {
   );
 }
 
+/** A text with its places to fill in, [INSERT: ...], marked. */
+export const mark = (s) => String(s).split(/(\[INSERT:[^\]]*\])/).map((x) => (/^\[INSERT:/.test(x) ? <mark class="ins">{x}</mark> : x));
+
+/** The blocks of a Word file as they will read. */
+export function DocPreview({ blocks }) {
+  return (
+    <div class="docprev" tabindex="0" role="region" aria-label="Preview of the document">
+      {blocks.map((b) => (b.kind === 'title' ? <p class="dt">{b.text}</p>
+        : b.kind === 'h1' || b.kind === 'h2' ? <h4>{b.text}</h4>
+        : b.kind === 'break' ? <hr />
+        : b.kind === 'table' ? (b.rows || []).map((r) => <p>{r.map((c, i) => <>{i ? ': ' : ''}{mark(typeof c === 'object' && c ? [c.lead, c.text].filter(Boolean).join(' ') : c)}</>)}</p>)
+        : <p class={b.kind === 'sign' ? 'sign' : undefined}>{b.kind === 'bullet' ? '\u2022 ' : ''}{b.lead ? <strong>{b.lead}</strong> : null}{b.bold ? <strong>{mark(b.text)}</strong> : mark(b.text)}</p>))}
+    </div>
+  );
+}
+
 /** Buttons that save blocks as a Word file, or copy them as text. */
-export function SaveWord({ blocks, file, title, label = 'Download as Word (.docx)' }) {
+export function SaveWord({ blocks, file, title, label = 'Download as Word (.docx)', layout }) {
   const [msg, setMsg] = useState('');
-  const save = () => setMsg(downloadText(file, docxBytes(blocks, { title }), DOCX_TYPE) ? `Saved ${file}.` : 'This browser did not allow the download; copy the text instead.');
+  const save = () => setMsg(downloadText(file, docxBytes(blocks, { title, layout }), DOCX_TYPE) ? `Saved ${file}.` : 'This browser did not allow the download; copy the text instead.');
   return (
     <>
       <div class="btn-row">

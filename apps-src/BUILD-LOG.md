@@ -2,6 +2,37 @@
 
 Newest entry first. Each entry records what changed, how it was checked, and anything left open.
 
+## 2026-12-26 · Phase 3i-3b: Writing and Publishing
+
+Branch `feature/research-app-3i3b`, from `main` after pull request #35.
+
+### Built
+
+- **Engine** (`engine/manuscript.js`): the manuscript as a skeleton for 12 kinds of paper. The headings hold what the study plan and My results already give (the design, the people, the place and the time in one sentence; the objectives; the variables by role; sample size and sampling; ethics; the tests that the results name; tables numbered as they appear; results in the order of the objectives), and every entry of the reporting guideline that is still open becomes a prompt with its number. The introduction and the discussion follow Leboeuf-Yde and Gudex (2026); the prompts for the limitations are the points to watch of the design. A design without a guideline (narrative review, case series, screening method) is not said to follow one.
+- **Engine** (`engine/authors.js`): the 14 CRediT roles and the four ICMJE conditions, with checks (a role that does not make an author, an analyst or writer nobody named, an AI tool among the authors); ORCID iDs and ISSNs checked by their last digit; the line of authors with numbered affiliations; statements on ethics, registration (and whether it came before the first participant), funding, conflicts, data sharing (the seven ICMJE questions for a trial), earlier versions and thanks; the use of AI placed as the ICMJE asks (acknowledgements, methods, cover letter) or in a section of its own as Elsevier asks, with the nine GAMER items as a table.
+- **Engine** (`engine/peer.js`): journals side by side, with six indexes, the 13 signs of Shamseer (2017) and unwanted invitations, and the limits against the pasted draft; a decision letter split into its reviewers and points; checks of the replies (missing, rude, vague, without a page); the reply as a Word file, each comment in a grey box with the reply and the change.
+- **Tools**: *Writing the Paper* (manuscript, authors, statements and title page) and *Journal and Peer Review* (choosing a journal, cover letter, reply to reviewers), both in #RESEARCH-APP and kept in the study plan. The chosen journal sets the limits of the draft check; the counts on the title page come from the pasted draft. For reviewers who must not see the names, the manuscript leaves out the statements and the name and number of the ethics approval.
+- **Word files** (`engine/docx.js`): a manuscript layout (12-point Times New Roman, double spacing, line and page numbers); paragraphs that open with words in bold.
+- **References**: 12 added and checked in PubMed, 304 in all.
+
+### Checked
+
+| Check | Result |
+|---|---|
+| Reporting guidelines | Every entry of all 12, in every version and with RECORD, has exactly one place; each design leads to the guideline its card names |
+| Check digits | 63 ORCID iDs and 64 ISSNs against python-stdnum; every single wrong digit and exchanged pair tried was found |
+| Engine tests (`npm test`, with `WML_XSD` set) | 280 of 280 pass (28 new) |
+| Browser smoke tests | #RESEARCH-APP 768 of 768 (new: 27 checks of the two tools at two widths; the damaged plan extended to them); #EPI-APP 58 of 58 |
+| Word files | Seven kinds, valid against the ISO/IEC 29500 schema; pages looked at in LibreOffice |
+| Pages | Looked at at 1280, 360 and 320 px with every section open: no errors, no sideways scroll |
+
+### Left open
+
+- The splitting of decision letters was tested on 17 made-up letters laid out as five systems send them, not on real ones. A letter that is split wrongly can be mended by numbering its points.
+- The regulations on publications for promotion are described as they stood in 2022 (Mondal 2022). A later version could not be read, so the page tells the reader to look up the one in force.
+- The skeleton gives sentences and prompts; it does not write the introduction or the discussion. Drafting waits for AI Mode (Phase 5).
+- Not tried in Microsoft Word itself, or on a real iPhone.
+
 ## 2026-12-26 · Fix: Capitals in Questions, Objectives and Titles
 
 Branch `fix/capitals-in-questions`, from `main` after pull request #34.

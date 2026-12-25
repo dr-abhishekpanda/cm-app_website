@@ -57,7 +57,10 @@ export const xmlSafe = (s) => [...String(s ?? '').replace(/[\u000B\u000C]/g, ' '
   return p === 9 || p === 10 || p === 13 || (p >= 0x20 && p < 0xD800) || (p > 0xDFFF && p < 0xFFFE) || p > 0xFFFF;
 }).join('');
 const esc = (s) => xmlSafe(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
+const W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"', R = 'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+/** The page number in the middle of the foot, outside the line numbers. */
+const FOOTER = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:ftr ${W}><w:p><w:pPr><w:suppressLineNumbers/><w:jc w:val="center"/></w:pPr><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p></w:ftr>`;
 
 /** Runs for a line of text, with [INSERT: ...] highlighted; `size` in half points. */
 function runs(text, { bold = false, size = 0 } = {}) {
@@ -87,7 +90,7 @@ function table(b) {
   const cell = (text, i, head) => {
     const fill = head ? 'E6E6E6' : text?.fill;
     return `<w:tc><w:tcPr><w:tcW w:w="${w[i]}" w:type="dxa"/>${fill ? `<w:shd w:val="clear" w:color="auto" w:fill="${fill}"/>` : ''}</w:tcPr>${
-      cellParts(text).map((x) => `<w:p><w:pPr><w:spacing w:after="40"/></w:pPr>${runs(x.t, { bold: head || x.bold, size })}</w:p>`).join('')}</w:tc>`;
+      cellParts(text).map((x) => `<w:p><w:pPr><w:spacing w:after="40" w:line="276" w:lineRule="auto"/></w:pPr>${runs(x.t, { bold: head || x.bold, size })}</w:p>`).join('')}</w:tc>`;
   };
   const row = (cells, head) => `<w:tr><w:trPr><w:cantSplit/>${head ? '<w:tblHeader/>' : ''}</w:trPr>${Array.from({ length: n }, (_, i) => cell(cells[i], i, head)).join('')}</w:tr>`;
   return `<w:tbl><w:tblPr><w:tblW w:w="${WIDTH}" w:type="dxa"/><w:tblBorders>${['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(line).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="${gap}" w:type="dxa"/><w:right w:w="${gap}" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${w.map((x) => `<w:gridCol w:w="${x}"/>`).join('')}</w:tblGrid>${
@@ -100,11 +103,13 @@ function paragraph(b) {
   if (b.kind === 'bullet') return `<w:p><w:pPr><w:spacing w:after="80"/><w:ind w:left="567" w:hanging="283"/></w:pPr>${runs(`•\t${b.text}`)}</w:p>`;
   if (b.kind === 'sign') return `<w:p><w:pPr><w:spacing w:before="360" w:after="60"/></w:pPr>${runs(b.text)}</w:p>`;
   const style = STYLE[b.kind];
-  return `<w:p>${style ? `<w:pPr><w:pStyle w:val="${style}"/></w:pPr>` : `<w:pPr>${b.keep ? '<w:keepNext/>' : ''}<w:spacing w:after="120"/></w:pPr>`}${runs(b.text, { bold: b.bold })}</w:p>`;
+  return `<w:p>${style ? `<w:pPr><w:pStyle w:val="${style}"/></w:pPr>` : `<w:pPr>${b.keep ? '<w:keepNext/>' : ''}<w:spacing w:after="120"/></w:pPr>`}${b.lead ? runs(b.lead, { bold: true }) : ''}${runs(b.text, { bold: b.bold })}</w:p>`;
 }
 
-const STYLES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-IN"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>
+/* Two layouts: 'plain', and 'manuscript' as many journals ask for it: 12-point Times New Roman, double spacing, line and page numbers. */
+const LAYOUTS = { plain: { font: 'Calibri', size: 22, line: 276 }, manuscript: { font: 'Times New Roman', size: 24, line: 480, numbers: true } };
+const styles = ({ font, size, line }) => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="${font}" w:hAnsi="${font}" w:cs="${font}"/><w:sz w:val="${size}"/><w:szCs w:val="${size}"/><w:lang w:val="en-IN"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="${line}" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>
 <w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>
 <w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:spacing w:after="240"/><w:jc w:val="center"/></w:pPr><w:rPr><w:b/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:style>
 <w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:spacing w:before="240" w:after="120"/><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:b/><w:sz w:val="28"/><w:szCs w:val="28"/></w:rPr></w:style>
@@ -112,21 +117,24 @@ const STYLES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 </w:styles>`;
 
 /**
- * A .docx file from blocks [{ kind: 'title' | 'h1' | 'h2' | 'p' | 'bullet' | 'sign' | 'break', text, bold, keep }]
- * (keep holds a paragraph on the page of the next one) and tables { kind: 'table', columns: [...], rows: [[...]],
+ * A .docx file from blocks [{ kind: 'title' | 'h1' | 'h2' | 'p' | 'bullet' | 'sign' | 'break', text, bold, keep, lead }]
+ * (keep holds a paragraph on the page of the next one; lead opens it with words in bold) and tables { kind: 'table', columns: [...], rows: [[...]],
  * widths: [fractions], small: true for 9 points } (a cell's \n starts a new paragraph; { lead, text, fill } begins with a line in bold
- * and can be shaded), on A4 paper with 2 cm margins. Returns the bytes.
+ * and can be shaded), on A4 paper with 2 cm margins. layout 'manuscript' is double-spaced, with line and page numbers.
+ * Returns the bytes.
  */
-export function docxBytes(blocks, { title = 'Document' } = {}) {
+export function docxBytes(blocks, { title = 'Document', layout = 'plain' } = {}) {
+  const look = LAYOUTS[layout] || LAYOUTS.plain;
   const body = blocks.map((b) => (b.kind === 'break' ? '<w:p><w:r><w:br w:type="page"/></w:r></w:p>' : b.kind === 'table' ? table(b) : paragraph(b))).join('');
   const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<w:document ${W}><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+<w:document ${W}${look.numbers ? ` ${R}` : ''}><w:body>${body}<w:sectPr>${look.numbers ? '<w:footerReference w:type="default" r:id="rId2"/>' : ''}<w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/>${look.numbers ? '<w:lnNumType w:countBy="1" w:restart="continuous"/>' : ''}</w:sectPr></w:body></w:document>`;
   return zipStore([
-    { name: '[Content_Types].xml', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>' },
+    { name: '[Content_Types].xml', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>' + (look.numbers ? '<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>' : '') + '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>' },
     { name: '_rels/.rels', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>' },
     { name: 'docProps/core.xml', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${esc(title)}</dc:title><dc:language>en-IN</dc:language></cp:coreProperties>` },
-    { name: 'word/_rels/document.xml.rels', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>' },
-    { name: 'word/styles.xml', data: STYLES },
+    { name: 'word/_rels/document.xml.rels', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' + (look.numbers ? '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>' : '') + '</Relationships>' },
+    { name: 'word/styles.xml', data: styles(look) },
+    ...(look.numbers ? [{ name: 'word/footer1.xml', data: FOOTER }] : []),
     { name: 'word/document.xml', data: doc },
   ]);
 }
@@ -134,7 +142,7 @@ export function docxBytes(blocks, { title = 'Document' } = {}) {
 /** The blocks as plain text, for copying: one block per paragraph, bullets kept, tables as tab-separated rows. */
 export const blocksText = (blocks) => blocks.filter((b) => b.kind !== 'break').map((b) => (b.kind === 'bullet' ? `• ${b.text}`
   : b.kind === 'table' ? [...(b.columns?.length ? [b.columns] : []), ...(b.rows || [])].map((r) => r.map((c) => cellParts(c).map((x) => x.t).join(' ').replace(/\s+/g, ' ').trim()).join('\t')).join('\n')
-  : b.text)).join('\n\n');
+  : `${b.lead || ''}${b.text}`)).join('\n\n');
 
 /** The MIME type to save .docx bytes with (ui/core.jsx downloadText takes bytes too). */
 export const DOCX_TYPE = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';

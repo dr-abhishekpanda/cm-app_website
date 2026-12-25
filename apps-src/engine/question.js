@@ -61,7 +61,7 @@ export const FRAMES = {
 const ins = (v, what) => (String(v ?? '').trim() ? String(v).trim() : `[INSERT: ${what}]`);
 const up = (s) => s.replace(/^[a-z]/, (c) => c.toUpperCase());
 /** " in Sundaragada district, Odisha", or only what is missing when the text names the place already. */
-function placeAfter(text, place) {
+export function placeAfter(text, place) {
   const [first] = place.split(','), word = place.match(/[^\s,]{4,}/)?.[0];
   if (text.toLowerCase().endsWith(first.toLowerCase())) return place.slice(first.length);
   return word && text.toLowerCase().includes(word.toLowerCase()) ? '' : ` in ${place}`;
