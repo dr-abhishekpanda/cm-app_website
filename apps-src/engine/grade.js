@@ -1,7 +1,7 @@
 /* The certainty of evidence, by GRADE: absolute effects from a relative effect and a baseline risk, hints
  * for each reason to rate down or up, the rating, a plain statement of what the evidence shows, and the
  * summary of findings table. The hints follow GRADE's guidance; the rating is always the reader's. */
-import { andList, count, fixed, parseNumber } from './format.js';
+import { andList, count, fixed, inner, parseNumber } from './format.js';
 import { twoProportions } from './samplesize.js';
 
 const obj = (x) => (x && typeof x === 'object' && !Array.isArray(x) ? x : {});
@@ -189,7 +189,7 @@ export function sizeOf(o, r = readOutcome(o)) {
   return Math.abs(d) < 1e-9 ? 'none' : 'plain';
 }
 /** A name inside a sentence: "Anaemia" becomes "anaemia", "BMI" and "HbA1c" stay. */
-export const inside = (s) => { const t = str(s).trim(); return /^[A-Z][a-z]+(?![A-Z0-9])/.test(t) ? t[0].toLowerCase() + t.slice(1) : t; };
+export const inside = (s) => inner(str(s));
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 /** "House modifications" and "zinc and iron" take "reduce"; "counselling by ASHAs" takes "reduces". */
 export function isPlural(name) {

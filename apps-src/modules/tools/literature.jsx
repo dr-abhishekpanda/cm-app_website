@@ -6,7 +6,7 @@ import { useState } from 'preact/hooks';
 import { buildSearch, searchChecks, conceptLine, pubmedUrl, meshUrl, spellingVariants, TEXT_FIELDS, MESH_MODES, RCT_FILTERS } from '../../engine/literature.js';
 import { parseReferences, vancouver, toRis, findDuplicates, referenceChecks, parseName, citedToday } from '../../engine/references.js';
 import { FRAMES } from '../../engine/question.js';
-import { count } from '../../engine/format.js';
+import { count, inner } from '../../engine/format.js';
 import { PageHead, Seg, Callout, NumberField, TextField, SelectField, CopyButton, Icon, downloadText } from '../../ui/core.jsx';
 import { DataTable, Report, Refs, Disclose } from '../../ui/results.jsx';
 import { usePlan } from '../../ui/plan.jsx';
@@ -87,7 +87,7 @@ function SearchPanel({ plan, update }) {
   const checks = searchChecks(concepts, filters);
   const terms = s.used.reduce((a, c) => a + c.nFree + c.nMesh, 0);
   // Labels as typed, with a capital dropped only from an ordinary word (IFA stays IFA).
-  const labels = s.used.map((c, i) => { const l = c.label || `concept ${i + 1}`; return /^[A-Z][a-z]/.test(l) ? l[0].toLowerCase() + l.slice(1) : l; });
+  const labels = s.used.map((c, i) => inner(c.label || `concept ${i + 1}`));
   const NUM = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
   const anyMesh = s.used.some((c) => c.nMesh), anyFree = s.used.some((c) => c.nFree);
   const span = s.dates?.from || s.dates?.to ? ` for records published ${s.dates.from && s.dates.to ? `from ${s.dates.from} to ${s.dates.to}` : s.dates.from ? `from ${s.dates.from}` : `up to ${s.dates.to}`}` : '';
