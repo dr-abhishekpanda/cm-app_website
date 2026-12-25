@@ -38,6 +38,7 @@ export const PRESETS = {
   },
   grade: { tab: ['rate', 'table'] },
   'results-text': { tab: ['table1', 'mine'] },
+  grant: { tab: ['field', 'timeline', 'budget'] },
   proof: {},
   writing: { tab: ['manuscript', 'authors', 'statements'] },
   publishing: { tab: ['journal', 'letter', 'reply'] },

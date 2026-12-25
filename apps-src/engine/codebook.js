@@ -142,6 +142,15 @@ export function xlsformRows(vars) {
   return { survey, choices };
 }
 
+/** The XLSForm as a workbook with the sheets survey, choices and settings: [{ name, rows }] for xlsxBytes. */
+export function xlsformSheets(vars, { title = '', form = '' } = {}) {
+  const x = xlsformRows(vars), cell = (c) => (/^-?\d{1,9}$/.test(String(c)) ? Number(c) : c);
+  return [
+    { name: 'survey', rows: x.survey, cols: [26, 20, 44, 14, 10, 24, 28] }, { name: 'choices', rows: x.choices.map((r, i) => (i ? [r[0], cell(r[1]), r[2]] : r)), cols: [20, 12, 40] },
+    { name: 'settings', rows: [['form_title', 'form_id'], [title || 'Study form', machineName(form || title || 'study_form')]], cols: [44, 24] },
+  ];
+}
+
 /* -------------------------------------------------- case record form --- */
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

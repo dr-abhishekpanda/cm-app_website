@@ -88,7 +88,8 @@ function misplaced(xml) {
   }
   return bad;
 }
-const EVERY = [...BLOCKS, { kind: 'p', text: 'Bold [INSERT: x]', bold: true }, { kind: 'p', lead: 'Methods: ', text: 'We asked [INSERT: whom].' }, { kind: 'table', columns: ['Item', 'Text'], widths: [1, 3], rows: [['1', 'One\nTwo'], ['2', '[INSERT: y]'], ['', '']] }, { kind: 'table', rows: [['Date', '']] }];
+const EVERY = [...BLOCKS, { kind: 'p', text: 'Bold [INSERT: x]', bold: true }, { kind: 'p', lead: 'Methods: ', text: 'We asked [INSERT: whom].' }, { kind: 'table', columns: ['Item', 'Text'], widths: [1, 3], rows: [['1', 'One\nTwo'], ['2', '[INSERT: y]'], ['', '']] }, { kind: 'table', rows: [['Date', '']] },
+  { kind: 'table', tight: true, columns: ['Activity', '1', '2'], rows: [['Pilot', { text: '', fill: 'BFBFBF' }, { fill: '7F7F7F' }], ['Report', null, { lead: 'x', fill: 'BFBFBF' }]] }];
 
 test('every element is in the order the Word schema fixes', () => {
   for (const layout of ['plain', 'manuscript']) {
@@ -97,6 +98,9 @@ test('every element is in the order the Word schema fixes', () => {
     for (const n of parts) assert.deepEqual(misplaced(dec.decode(files.find((f) => f.name === n).data)), [], n);
   }
   assert.deepEqual(misplaced('<w:p><w:pPr><w:ind/><w:spacing/></w:pPr></w:p>'), ['w:spacing after w:ind in w:pPr']); // the check itself works
+  // A cell without a paragraph passes the schema, and Word still calls the file damaged.
+  const cells = dec.decode(unzip(docxBytes(EVERY)).find((f) => f.name === 'word/document.xml').data).split('<w:tc>').slice(1);
+  assert.ok(cells.length > 15 && cells.every((c) => c.slice(0, c.indexOf('</w:tc>')).includes('<w:p>')));
 });
 
 test('the parts validate against the ISO/IEC 29500 schema (when WML_XSD names it)', (t) => {

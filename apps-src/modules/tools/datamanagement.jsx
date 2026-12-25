@@ -2,7 +2,8 @@
  * or typed), with the forms made from it (REDCap data dictionary, XLSForm for ODK or KoboToolbox,
  * spreadsheet template, printable case record form); and checks of a dataset against it. */
 import { useState } from 'preact/hooks';
-import { FIELD_TYPES, machineName, codebookChecks, codebookRows, templateRows, redcapRows, xlsformRows, crfHtml, checkData, fromPlanVariables, codesOf, toCsv } from '../../engine/codebook.js';
+import { FIELD_TYPES, machineName, codebookChecks, codebookRows, templateRows, redcapRows, xlsformSheets, crfHtml, checkData, fromPlanVariables, codesOf, toCsv } from '../../engine/codebook.js';
+import { xlsxBytes, XLSX_TYPE } from '../../engine/xlsx.js';
 import { count } from '../../engine/format.js';
 import { PageHead, Seg, Callout, TextField, SelectField, downloadText } from '../../ui/core.jsx';
 import { DataTable, Report, Refs } from '../../ui/results.jsx';
@@ -121,14 +122,14 @@ function CodebookPanel({ plan, update }) {
             <button type="button" class="btn ghost small" onClick={() => save('codebook.csv', toCsv(codebookRows(vars)), 'text/csv')}>Codebook (CSV)</button>
             <button type="button" class="btn ghost small" onClick={() => save('data-entry-template.csv', toCsv(templateRows(vars)), 'text/csv')}>Data entry sheet (CSV)</button>
             <button type="button" class="btn ghost small" onClick={() => save('redcap-data-dictionary.csv', toCsv(redcapRows(vars, form), { bom: false }), 'text/csv')}>REDCap data dictionary</button>
-            <button type="button" class="btn ghost small" onClick={() => { const x = xlsformRows(vars); save('xlsform-survey.csv', toCsv(x.survey, { bom: false }), 'text/csv'); setTimeout(() => save('xlsform-choices.csv', toCsv(x.choices, { bom: false }), 'text/csv'), 400); }}>XLSForm sheets (ODK, Kobo)</button>
+            <button type="button" class="btn ghost small" onClick={() => save('xlsform.xlsx', xlsxBytes(xlsformSheets(vars, { title: title.trim(), form }), { title: title.trim() || 'Study form' }), XLSX_TYPE)}>XLSForm (ODK, Kobo)</button>
             <button type="button" class="btn ghost small" onClick={() => save('case-record-form.html', crfHtml(vars, { title: title.trim() || undefined }), 'text/html')}>Paper form (HTML to print)</button>
           </div>
           {msg ? <p class="small" role="status">{msg}</p> : null}
           <Checks items={[
             flagged ? { ok: false, text: `${flagged} variable${flagged > 1 ? 's need' : ' needs'} correcting (see the cards above).` } : null,
             { text: 'REDCap: the first variable becomes the record ID, so put the participant ID first. Upload the file in Project Setup, Data Dictionary; or paste these rows under the header of your project\'s own downloaded dictionary.' },
-            { text: 'ODK and KoboToolbox read XLSForms as Excel workbooks: paste the two files into sheets named survey and choices.' },
+            { text: 'ODK and KoboToolbox: upload the XLSForm as it is, and fill it in once on a phone before the pilot. To add skips and other languages, open it in Excel.' },
             { text: 'Open the paper form in a browser and print it, or save it as PDF. Pilot it before printing in bulk.' },
             vars.some((v) => v.identifier) ? { text: 'Variables marked as identifying a person are flagged in REDCap, so exports can leave them out. Keep names and phone numbers out of the analysis file.' } : null,
           ]} />

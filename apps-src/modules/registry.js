@@ -15,6 +15,7 @@ import MetaTool from './tools/meta.jsx';
 import AppraisalTool from './tools/appraisal.jsx';
 import ProofTool from './tools/proof.jsx';
 import WritingTool from './tools/writing.jsx';
+import GrantTool from './tools/grant.jsx';
 import PublishingTool from './tools/publishing.jsx';
 import GradeTool from './tools/grade.jsx';
 import ResultsTool from './tools/results.jsx';
@@ -137,7 +138,12 @@ export const MODULES = [
     tool: EthicsTool,
   },
   { id: 'protocol', stage: 'prepare', phase: 3, apps: R, tag: 'Workflow', title: 'Protocol and Synopsis Builder', summary: 'Section by section, exported as DOCX in the format your university or IEC uses.' },
-  { id: 'grant', stage: 'prepare', phase: 3, apps: R, tag: 'Workflow', title: 'Grant and Project Tools', summary: 'Timeline, budget, and ICMR proposal structures.' },
+  {
+    id: 'grant', stage: 'prepare', status: 'ready', apps: R, tag: 'Workflow', title: 'Timeline and Budget',
+    summary: 'Months of field work, a timeline with its figure, and a budget by head and year with a reason for every line: as a Word file, and as a workbook with formulas.',
+    keywords: 'grant proposal project plan timeline gantt chart schedule work plan activities milestones months weeks field work teams investigators recruitment rate enrolment feasibility budget cost justification rupees lakh icmr dst dbt extramural intramural sts salary staff travel equipment consumables contingency overhead institutional charges funder excel workbook',
+    tool: GrantTool,
+  },
 
   {
     id: 'describe', stage: 'analyse', status: 'ready', apps: RB, tag: 'Statistics', title: 'Describe Your Data',
