@@ -16,7 +16,7 @@ import { pick, toolHref } from '../presets.js';
 import { planDesign, designName } from '../designs.js';
 import { AIDS } from '../aids.js';
 import { Checks } from './epishared.jsx';
-import { obj, list, str, has, studyTitle, Area, Clear, SaveWord, StepLinks, WhereList } from './planshared.jsx';
+import { obj, list, str, has, studyTitle, Area, Clear, SaveWord, StepLinks, WhereList, useDraft } from './planshared.jsx';
 
 const TABS = [
   { value: 'find', label: 'Find the guideline' }, { value: 'checklist', label: 'Checklist' },
@@ -131,7 +131,7 @@ function ChecklistPanel({ R, setR, plan, modules, open }) {
 
 const CHECKED = GUIDELINES.filter(canCheck);
 
-function DraftPanel({ R, setR, plan, draft, setDraft, open }) {
+function DraftPanel({ R, setR, plan, modules, draft, setDraft, open }) {
   const picked = inForce(R, plan), now = canCheck(picked.g) ? picked : inForce({ ...R, list: CHECKED[0].id }, plan), { g, opts } = now;
   const r = useMemo(() => checkDraft(g, opts, draft), [g, opts.variant, opts.addOn, draft]);
   const [msg, setMsg] = useState(''), [before, setBefore] = useState(null);
@@ -174,6 +174,7 @@ function DraftPanel({ R, setR, plan, draft, setDraft, open }) {
           {hits.length ? <div class="btn-row"><button type="button" class="btn primary" onClick={fill}>Put these places in the checklist</button></div> : null}
           {msg ? <p class="small flush" role="status">{msg} <a href={toolHref('reporting', { tab: 'checklist', list: g.id })} onClick={(e) => open(e, 'checklist')}>Open the checklist</a></p> : null}
           {msg ? <div><button type="button" class="btn ghost small" onClick={() => { setR({ where: { ...obj(R.where), [g.id]: before } }); setMsg(''); }}>Undo</button></div> : null}
+          {list(modules).some((m) => m.id === 'proof' && m.status === 'ready') ? <p class="small flush">The same draft can be checked for its numbers and its style: <a href={toolHref('proof', {})}>open Numbers and Style of a Draft</a>.</p> : null}
           {sections.map((s, i) => {
             const items = r.rows.filter((x) => x.section === s);
             return (
@@ -290,7 +291,7 @@ const STEPS = [
 
 export default function ReportingTool({ preset, config, modules }) {
   const [tab, setTab] = useState(() => pick(preset, 'reporting', 'tab', 'find'));
-  const [draft, setDraft] = useState('');
+  const [draft, setDraft] = useDraft();
   const [plan, update] = usePlan(config?.id || 'research');
   const asked = { list: pick(preset, 'reporting', 'list', null), variant: pick(preset, 'reporting', 'variant', null), record: pick(preset, 'reporting', 'record', null) };
   /* A link can ask for a checklist: it opens with that one, which is then the one in the study plan. */

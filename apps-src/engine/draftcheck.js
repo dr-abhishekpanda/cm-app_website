@@ -10,7 +10,7 @@ const PARTS = [
   ['introduction', /^(introduction|background|background and (objectives?|rationale)|rationale)$/],
   ['methods', /^((materials?|patients?|subjects?|participants?) (and|&) methods?|methods? (and|&) materials?|methods?|methodology)$/],
   ['results', /^(results?|findings|observations?|results? and (analysis|discussion))$/],
-  ['discussion', /^(discussion|conclusions?|discussion and conclusions?|(strengths? and )?limitations?( of (the|this|our)( present)? study)?|recommendations?)$/],
+  ['discussion', /^(discussions?|conclusions?|discussion and conclusions?|(strengths? and )?limitations?( of (the|this|our)( present)? study)?|recommendations?)$/],
   ['other', /^(funding|financial (support|disclosure)s?|financial support and sponsorship|sources? of (funding|support)|conflicts? of interests?|competing interests?|declarations?|acknowledge?ments?|authors?'? contributions?|contributors|data (availability|sharing)( statement)?|availability of data.*|trial registration|registration|ethic(s|al).*)$/],
   ['end', /^(references|bibliography|appendi(x|ces)|supplementary (material|information|data)s?|supporting information)$/],
 ];
@@ -21,7 +21,7 @@ const plain = (line) => line.replace(/^\s*(\d+(\.\d+)*[.)]?|[ivx]+[.)])\s+/i, ''
 const partOf = (line) => { const t = plain(line); return t.length < 60 ? PARTS.find(([, re]) => re.test(t))?.[0] || null : null; };
 
 /** The same text for matching, letter for letter: long dashes, no-break spaces and curly quotes made plain. */
-const even = (t) => t.replace(/[\u2010-\u2014\u2212]/g, '-').replace(/[\u00a0\u2009\u202f]/g, ' ').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"');
+export const even = (t) => t.replace(/[\u2010-\u2014\u2212]/g, '-').replace(/[\u00a0\u2009\u202f]/g, ' ').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"');
 /** Words whose full stop does not end a sentence, and initials ("S. typhi"); a unit ("12 g.") does end one. */
 const SHORT = /\b(?:e\.g|i\.e|et al|vs|fig|figs|dr|no|nos|approx|viz|cf|ca|st|vol|ref|refs|reg|eq|inc|ltd|resp|dept|govt)\.$/i, INITIAL = /\b[A-Z]\.$/;
 /** The sentences of a paragraph. */
@@ -247,7 +247,7 @@ export const canCheck = (g) => !!SIGNALS[g?.id];
 /* -------------------------------------------------------- the check --- */
 
 /** A sentence with the words that matched set apart, shortened to about `max` characters around them. */
-function excerpt(s, m, max = 240) {
+export function excerpt(s, m, max = 240) {
   const at = m.index, end = at + m[0].length;
   let from = 0, to = s.length;
   if (s.length > max) {

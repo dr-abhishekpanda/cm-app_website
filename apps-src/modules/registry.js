@@ -13,6 +13,7 @@ import SurvivalTool from './tools/survival.jsx';
 import AgreementTool from './tools/agreement.jsx';
 import MetaTool from './tools/meta.jsx';
 import AppraisalTool from './tools/appraisal.jsx';
+import ProofTool from './tools/proof.jsx';
 import GradeTool from './tools/grade.jsx';
 import ResultsTool from './tools/results.jsx';
 import CodeTool from './tools/code.jsx';
@@ -229,6 +230,12 @@ export const MODULES = [
     summary: 'The guideline for your study and its checklist (STROBE, PRISMA 2020, STARD, SPIRIT and more), a check of your draft for what it leaves out, and the PRISMA flow diagram.',
     keywords: 'reporting guideline checklist equator strobe record prisma prisma-p prisma-scr prisma-dta prisma-s scoping review systematic review protocol prospero stard diagnostic accuracy tripod ai prediction model grras spirit trial protocol trend squire quality improvement care case report cheers economic evaluation consort coreq srqr flow diagram study selection records screened draft manuscript check missing items journal submission peer review',
     tool: ReportingTool,
+  },
+  {
+    id: 'proof', stage: 'report', status: 'ready', apps: RB, tag: 'Workflow', title: 'Numbers and Style of a Draft',
+    summary: 'Paste a paper or a chapter: percentages, p-values, intervals and tables are checked against each other, with the points of style that editors and reviewers raise.',
+    keywords: 'draft check proofread numbers percentages p-value test statistic confidence interval table totals statcheck sampl statistical reporting errors inconsistent abstract word count abbreviations spelling british american significant multivariate multivariable plus minus sd causal language reviewer editor thesis dissertation manuscript before submission',
+    tool: ProofTool,
   },
   { id: 'writing', stage: 'report', phase: 3, apps: R, tag: 'Workflow', title: 'Writing and Publishing', summary: 'IMRAD scaffold, journal checks, authorship and AI-disclosure statements.' },
   {

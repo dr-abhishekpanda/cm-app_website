@@ -203,6 +203,17 @@ function a2bWord(w) {
   return w;
 }
 
+const IZE_AM = IZE.map((x) => `${x.slice(0, -1)}z`);
+/** The spelling of one word in lower case: { kind: 'british', 'american', 'ise' or 'ize', other: the other spelling }, or null if it has only one. */
+export function spellingOf(w) {
+  const am = b2aWord(w);
+  if (am !== w) return { kind: /is(ation|ed|e|es|er|ers|ing|able|ations)$/.test(w) && am === w.replace(/is(?=(ation|ed|e|es|er|ers|ing|able|ations)$)/, 'iz') ? 'ise' : 'british', other: am };
+  const k = IZE_AM.findIndex((x) => w.startsWith(x) && w.length > x.length && IZE_END.test(w.slice(x.length)));
+  if (k >= 0) return { kind: 'ize', other: IZE[k] + w.slice(IZE[k].length) };
+  const br = A2B.get(w);
+  return br ? { kind: 'american', other: br } : null;
+}
+
 /** The other spelling of a term (British or American), or [] when there is none. */
 export function spellingVariants(term) {
   const t = String(term).trim();

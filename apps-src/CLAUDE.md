@@ -58,6 +58,7 @@ A tool can be opened ready for a design from its address, such as `#/tool/measur
 13. **Exports are neutral.** Figures and Word files that users put in their own papers are black, white and grey, without EWS colours.
 14. **Word files follow the schema.** Word can refuse a file whose elements are out of order, and LibreOffice does not notice. After a change to `engine/docx.js`, run `npm test` with `WML_XSD` set to the ISO/IEC 29500 transitional `wml.xsd`.
 15. **Checklists** keep the numbers, order and item names of the source, with descriptions in our own words and the source credited, whatever the licence: several (COREQ, SRQR, TIDieR, CARE, TREND, SQUIRE, GRRAS) are not open to change or copy. `engine/guidelines.js` holds the reporting guidelines; `tests/ref/guidelines.json` holds the numbers and names read from the original tables, and the tests compare the two. The appraisal tools in `engine/appraisal.js` follow the same rule: domains, judgements and the overall rule as published, questions in our own words.
+16. **Checks that read a pasted text** (`engine/draftcheck.js`, `numbercheck.js`, `stylecheck.js`) are patterns, tuned on published papers. A figure for their accuracy comes only from papers not used for tuning, read once by the finished check; `tests/ref/numbercheck-papers.json` lists the PMC numbers used so far, and the full texts are not kept in the repository. A finding quotes the sentence, and the page says that it can be a misreading.
 
 ## Git
 
