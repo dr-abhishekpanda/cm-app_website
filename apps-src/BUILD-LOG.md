@@ -2,6 +2,33 @@
 
 Newest entry first. Each entry records what changed, how it was checked, and anything left open.
 
+## 2026-12-26 · Phase 3i-3a: Numbers and Style of a Draft
+
+Branch `feature/research-app-3i3`, from `main` after pull request #33. Wave 3i-3 now comes in three parts: this check; writing and publishing; grants.
+
+### Built
+
+- **Engine** (`engine/numbercheck.js`): the numbers of a pasted draft against each other. Percentages with their count and total, whether the total stands beside them, elsewhere in the text, in a table, or is only the one that most percentages share; p-values worked out again from t, F, chi-square or z, after the rules of statcheck (rounding allowed for, one-sided tests if the text says so, a change across 5% named); estimates against their interval, and intervals against their p-value; the cells of pasted tables as shares of the column, the row, a group of rows or a row above; numbers of the abstract that the paper does not have. Each finding is wrong, to look at again, a last digit off, or not to be checked, and quotes its sentence.
+- **Engine** (`engine/stylecheck.js`): the points that editors and statistical reviewers raise, each with its reason and source: p = 0.000, p < 0.05 for the value, NS, idle digits, "significant" without a number, trends, "no difference", odds read as risks, multivariate, mean ± SD, correlation, incidence and words of cause by design, claims of priority, gender for sex; abbreviations; the order of tables, figures and numbered references; mixed spelling; and the length against the limits of a journal.
+- **Tool**: *Numbers and Style of a Draft*, in #RESEARCH-APP (and later #BIOSTATS-APP and #CM-EPI-BIO-APP). The points download as a Word list, for the author or for a student. The reporting tool and this one share the pasted draft in memory; it is never stored.
+- **References**: 12 added and checked in PubMed, 292 in all.
+
+### Checked
+
+| Check | Result |
+|---|---|
+| Accuracy on papers not used for tuning | The check was tuned on published papers in rounds, each time on new ones. The contradictions it reported were there in print in 8 of 16, 3 of 7, 5 of 5, 15 of 38 and 9 of 12; the finished check, in 137 papers read once (Indian studies, 2020 to 2026), 11 of 13. The two misreadings were then corrected. The page gives the last figure |
+| Engine tests (`npm test`, with `WML_XSD` set) | 251 of 251 pass (24 new): every count and total up to 60 at three roundings; statistics and their own p-values; the examples of statcheck; the misreadings found on the way |
+| Browser smoke tests | #RESEARCH-APP 714 of 714 (new: 17 checks of the tool at two widths; the damaged plan extended to it); #EPI-APP 58 of 58 |
+| Word files | Three lists, valid against the ISO/IEC 29500 schema; pages looked at in LibreOffice |
+| Speed | 17,000 words with 660 numbers in about 0.2 s on this machine |
+
+### Left open
+
+- Tables pasted as pictures are not read, and superscript citations lose their place when text is copied, so the order of references is checked only when they stand in square brackets.
+- The page can miss a contradiction: how many was not measured.
+- Not tried in Microsoft Word itself, or on a real iPhone.
+
 ## 2026-12-26 · Phase 3i-2: Critical Appraisal, Risk of Bias and GRADE
 
 Branch `feature/research-app-3i2`, from `main` after pull request #32.

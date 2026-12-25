@@ -15,6 +15,13 @@ export const has = (x) => str(x).trim() !== '';
 /** The title given in the ethics tool, for the heading of Word files. */
 export const studyTitle = (plan) => str(obj(obj(plan.ethics).consent).title);
 
+/** A pasted draft. It stays in memory while the app is open, so that the tools that read a draft share it, and is never stored. */
+let pasted = '';
+export function useDraft() {
+  const [text, setText] = useState(pasted);
+  return [text, (t) => { pasted = t; setText(t); }];
+}
+
 export function Area({ id, label, value, onInput, hint, rows = 3, placeholder }) {
   const box = useGrow(value);
   return (
