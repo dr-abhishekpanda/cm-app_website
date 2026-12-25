@@ -13,6 +13,7 @@ import { DataTable, Report, Stats, Refs, Disclose } from '../../ui/results.jsx';
 import { ForestPlot, FunnelPlot } from '../../ui/plot.jsx';
 import { CodeExport } from '../../ui/code.jsx';
 import { REFS } from '../refs.js';
+import { StepLinks } from './planshared.jsx';
 
 const Z = 1.959963984540054;
 const P = (p) => pValue(p).report;
@@ -136,7 +137,7 @@ function PasteBox({ ncols, onRows }) {
   );
 }
 
-export default function MetaTool() {
+export default function MetaTool({ modules }) {
   const [type, setTypeRaw] = useState('binary');
   const [measures, setMeasures] = useState({ binary: 'OR', continuous: 'MD', proportion: 'PLO', reported: 'ratio' });
   const measure = measures[type];
@@ -319,6 +320,10 @@ export default function MetaTool() {
           ) : <p class="small">A fixed-effect model assumes every study estimates one common effect.{type === 'binary' ? ' For 2 × 2 counts, the Mantel-Haenszel method is usually preferred to inverse variance under a fixed effect.' : ''}</p>}
         </section>
         {body}
+        <StepLinks modules={modules} title="To report the review" steps={[
+          ['reporting', { tab: 'checklist', list: 'prisma' }, 'PRISMA 2020 checklist', 'Where each of the 27 items is reported'],
+          ['reporting', { tab: 'flow' }, 'PRISMA 2020 flow diagram', 'From records found to studies included'],
+        ]} />
       </div>
     </div>
   );

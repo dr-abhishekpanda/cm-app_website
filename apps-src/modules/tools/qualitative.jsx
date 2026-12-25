@@ -18,7 +18,7 @@ import { usePlan } from '../../ui/plan.jsx';
 import { REFS } from '../refs.js';
 import { pick } from '../presets.js';
 import { Checks, cap } from './epishared.jsx';
-import { obj, list, str, has, studyTitle, Area, SaveWord, StepLinks } from './planshared.jsx';
+import { obj, list, str, has, studyTitle, Area, SaveWord, StepLinks, WhereList } from './planshared.jsx';
 
 const TABS = [
   { value: 'approach', label: 'Approach and sample' }, { value: 'guide', label: 'Topic guide' }, { value: 'saturation', label: 'Saturation' },
@@ -350,21 +350,6 @@ function AnalysisPanel({ Q, setQ, plan }) {
 }
 
 /* ---------------------------------------------------- mixed methods --- */
-
-function WhereList({ items, prefix, where, setWhere }) {
-  return (
-    <div class="ckl">{items.map((x) => {
-      const id = x.id || `${prefix}${x.n}`;
-      return (
-        <div class="ckrow">
-          <p><strong>{x.n}</strong> {x.name}</p>
-          <p class="small">{x.what}</p>
-          <input type="text" aria-label={`Item ${x.n}, ${x.name}: reported in`} placeholder="Page or section" value={str(where[id])} onInput={(e) => setWhere({ ...where, [id]: e.currentTarget.value })} />
-        </div>
-      );
-    })}</div>
-  );
-}
 
 function MixedPanel({ Q, setQ, plan }) {
   const M = obj(Q.mixed), d = MIXED.find((x) => x.id === M.design), where = obj(Q.where);

@@ -111,6 +111,7 @@ function DesignBody({ d, extra = [], cluster = null, modules }) {
   // Sampling or allocation; a cluster survey opens the sampling tool at PPS selection.
   const select = (d.select || []).filter(has)
     .map((h) => ({ href: toolHref(h.tool, cluster === 'de' && h.preset.tab === 'sample' ? { ...h.preset, method: 'pps' } : h.preset), title: titleOf(h.tool), label: h.label }));
+  const lists = (d.report?.fill || []).filter((h) => ready.has(h.tool)).map((h) => ({ href: toolHref(h.tool, h.preset), title: titleOf(h.tool), label: h.label }));
   const write = (d.write || []).filter((h) => ready.has(h.tool)).map((h) => ({ href: toolHref(h.tool, h.preset), title: titleOf(h.tool), label: h.label }));
   return (
     <div class="dcard">
@@ -138,6 +139,7 @@ function DesignBody({ d, extra = [], cluster = null, modules }) {
       {planned.length ? <p class="small">Coming later in this app: {planned.map((m) => m.title).join('; ')}.</p> : null}
       <h3>Report it with</h3>
       <p>{d.report ? d.report.text : d.reportNote}</p>
+      <HandoverList items={lists} />
       {d.report && d.reportNote ? <p class="small">{d.reportNote}</p> : null}
     </div>
   );

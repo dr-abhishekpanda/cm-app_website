@@ -13,6 +13,7 @@ import { usePlan } from '../../ui/plan.jsx';
 import { REFS } from '../refs.js';
 import { pick } from '../presets.js';
 import { Checks } from './epishared.jsx';
+import { StepLinks } from './planshared.jsx';
 
 const TABS = [{ value: 'search', label: 'Build the search' }, { value: 'refs', label: 'Format references' }];
 let nextId = 1;
@@ -330,7 +331,7 @@ function RefsPanel() {
   );
 }
 
-export default function LiteratureTool({ preset, config }) {
+export default function LiteratureTool({ preset, config, modules }) {
   const [tab, setTab] = useState(() => pick(preset, 'literature', 'tab', 'search'));
   const [plan, update] = usePlan(config?.id || 'research');
   return (
@@ -340,6 +341,10 @@ export default function LiteratureTool({ preset, config }) {
       <div class="stack">
         <div><Seg wide value={tab} onChange={setTab} options={TABS} /></div>
         {tab === 'search' ? <SearchPanel plan={plan} update={update} /> : <RefsPanel />}
+        <StepLinks modules={modules} title="For a systematic review" steps={[
+          ['reporting', { tab: 'flow' }, 'PRISMA 2020 flow diagram', 'From records found to studies included'],
+          ['reporting', { tab: 'checklist', list: 'prisma-s' }, 'PRISMA-S checklist', 'What to report about the search'],
+        ]} />
       </div>
     </div>
   );

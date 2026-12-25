@@ -1,6 +1,6 @@
-/* Small pieces shared by the planning tools that keep their entries in the study plan (trials;
- * qualitative and mixed methods): safe reading of what is saved, a text box with its hint, the Word
- * download, and the links to the other steps. */
+/* Small pieces shared by the tools that keep their entries in the study plan (trials; stepped-wedge
+ * trials; qualitative and mixed methods; reporting checklists): safe reading of what is saved, a text box
+ * with its hint, the rows of a checklist, the Word download, and the links to the other steps. */
 import { useState } from 'preact/hooks';
 import { docxBytes, blocksText, DOCX_TYPE } from '../../engine/docx.js';
 import { CopyButton, Icon, downloadText, useGrow } from '../../ui/core.jsx';
@@ -22,6 +22,22 @@ export function Area({ id, label, value, onInput, hint, rows = 3, placeholder })
       <textarea ref={box} id={id} rows={rows} value={value} placeholder={placeholder} aria-describedby={hint ? `${id}-h` : undefined} onInput={(e) => onInput(e.currentTarget.value)} />
       {hint ? <div class="hint" id={`${id}-h`}>{hint}</div> : null}
     </div>
+  );
+}
+
+/** Entries of a checklist, each with a box for the place where it is reported: [{ id or n, name, what, link }]. */
+export function WhereList({ items, prefix = '', where, setWhere }) {
+  return (
+    <div class="ckl">{items.map((x) => {
+      const id = x.id || `${prefix}${x.n}`;
+      return (
+        <div class="ckrow">
+          <p><strong>{x.n}</strong> {x.name}</p>
+          <p class="small">{x.what}{x.link ? <> <a href={x.link.href}>{x.link.label}</a></> : null}</p>
+          <input type="text" aria-label={`Item ${x.n}, ${x.name}: reported in`} placeholder="Page or section" value={str(where[id])} onInput={(e) => setWhere({ ...where, [id]: e.currentTarget.value })} />
+        </div>
+      );
+    })}</div>
   );
 }
 

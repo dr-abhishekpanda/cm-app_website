@@ -29,6 +29,7 @@ import DataManagementTool from './tools/datamanagement.jsx';
 import EthicsTool from './tools/ethics.jsx';
 import TrialsTool from './tools/trials.jsx';
 import SteppedTool from './tools/stepped.jsx';
+import ReportingTool from './tools/reporting.jsx';
 import QualitativeTool from './tools/qualitative.jsx';
 
 export const STAGES = [
@@ -195,7 +196,8 @@ export const MODULES = [
   },
   { id: 'economics', stage: 'analyse', phase: 3, apps: R, tag: 'Workflow', title: 'Health Economics Basics', summary: 'Costing, ICER, DALYs and QALYs.' },
 
-  { id: 'srma', stage: 'synthesise', phase: 3, apps: R, tag: 'Workflow', title: 'Systematic Review Workflow', summary: 'Protocol, search, screening, extraction, risk of bias, GRADE and the PRISMA flow diagram.' },
+  { id: 'srma', stage: 'synthesise', phase: 3, apps: R, tag: 'Workflow', title: 'Systematic Review Workflow', summary: 'From protocol to manuscript in guided steps: search, screening, extraction and synthesis.' },
+  { id: 'appraisal', stage: 'synthesise', phase: 3, apps: R, tag: 'Workflow', title: 'Critical Appraisal and Certainty', summary: 'Appraise a study, show risk of bias across studies, and judge the certainty of the evidence.' },
   {
     id: 'meta-analysis', stage: 'synthesise', status: 'ready', apps: R, tag: 'Statistics', title: 'Meta-Analysis',
     summary: 'Pool odds ratios, risk ratios, mean differences, SMDs, proportions or reported estimates: fixed and random effects, heterogeneity, subgroups, forest and funnel plots.',
@@ -209,7 +211,12 @@ export const MODULES = [
     keywords: 'table 1 baseline characteristics participants demographic table results section write up word copy report sentences my results thesis dissertation manuscript',
     tool: ResultsTool,
   },
-  { id: 'reporting', stage: 'report', phase: 3, apps: R, tag: 'Workflow', title: 'Reporting Checklists and Appraisal', summary: 'STROBE, CONSORT, STARD, PRISMA and more; critical appraisal checklists.' },
+  {
+    id: 'reporting', stage: 'report', status: 'ready', apps: R, tag: 'Workflow', title: 'Reporting Checklists',
+    summary: 'The guideline for your study and its checklist (STROBE, PRISMA 2020, STARD, SPIRIT and more), a check of your draft for what it leaves out, and the PRISMA flow diagram.',
+    keywords: 'reporting guideline checklist equator strobe record prisma prisma-p prisma-scr prisma-dta prisma-s scoping review systematic review protocol prospero stard diagnostic accuracy tripod ai prediction model grras spirit trial protocol trend squire quality improvement care case report cheers economic evaluation consort coreq srqr flow diagram study selection records screened draft manuscript check missing items journal submission peer review',
+    tool: ReportingTool,
+  },
   { id: 'writing', stage: 'report', phase: 3, apps: R, tag: 'Workflow', title: 'Writing and Publishing', summary: 'IMRAD scaffold, journal checks, authorship and AI-disclosure statements.' },
   {
     id: 'code-export', stage: 'report', status: 'ready', apps: RB, tag: 'Statistics', title: 'Code Export',

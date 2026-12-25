@@ -15,10 +15,10 @@ import { DataTable, Report, Refs, Disclose } from '../../ui/results.jsx';
 import { SvgFigure } from '../../ui/figure.jsx';
 import { usePlan } from '../../ui/plan.jsx';
 import { REFS } from '../refs.js';
-import { pick } from '../presets.js';
+import { pick, toolHref } from '../presets.js';
 import { planDesign, designName } from '../designs.js';
 import { Checks, cap } from './epishared.jsx';
-import { obj, list, str, has, studyTitle, Area, SaveWord, StepLinks } from './planshared.jsx';
+import { obj, list, str, has, studyTitle, Area, SaveWord, StepLinks, WhereList } from './planshared.jsx';
 
 const TABS = [
   { value: 'intervention', label: 'Intervention' }, { value: 'precis', label: 'PRECIS-2' }, { value: 'implementation', label: 'Implementation' },
@@ -149,7 +149,7 @@ function ImplementationPanel({ T, setT, plan }) {
           </div>
           <Report label="For your protocol" text={hybridReport(h.id)} />
           <p class="small flush">{h.id === 'programme'
-            ? 'Report it with STROBE. No intervention is assigned, so registration is optional; ethics review is still needed.'
+            ? <>Report it with <a href={toolHref('reporting', { tab: 'checklist', list: 'strobe' })}>STROBE</a>. No intervention is assigned, so registration is optional; ethics review is still needed.</>
             : 'If the investigators assign people or groups to anything, it is a trial: register it in CTRI before the first enrolment, and report it with CONSORT 2025. Report the implementation side with StaRI, which asks about both the intervention and the strategy for delivering it.'}</p>
           <h3>References</h3>
           <Refs ids={h.id === 'programme' ? ['zachariah2009', 'strobe'] : ['curran2012', 'stari2017', 'zachariah2009']} refs={REFS} />
@@ -303,13 +303,7 @@ function ChecklistPanel({ T, setT, plan }) {
           const n = items.filter((c) => has(where[c.item])).length;
           return (
             <Disclose title={`${s}: ${n} of ${items.length}`} open={i === 0}>
-              <div class="ckl">{items.map((c) => (
-                <div class="ckrow">
-                  <p><strong>{c.item}</strong> {c.topic}</p>
-                  <p class="small">{c.text}</p>
-                  <input type="text" aria-label={`Item ${c.item}, ${c.topic}: reported in`} placeholder="Page or section" value={str(where[c.item])} onInput={(e) => setT({ where: { ...where, [c.item]: e.currentTarget.value } })} />
-                </div>
-              ))}</div>
+              <WhereList items={items.map((c) => ({ n: c.item, name: c.topic, what: c.text }))} where={where} setWhere={(w) => setT({ where: w })} />
             </Disclose>
           );
         })}
@@ -340,6 +334,7 @@ function otherSteps(design) {
       ['sample-size', { design: 'two-props', cluster: cluster ? 'icc' : null }, 'Sample Size and Power', cluster ? 'Two proportions, with the design effect for clusters' : 'Two proportions, and the other trial designs'],
       ['sampling', { tab: 'randomise' }, 'Sampling and Randomisation', 'The allocation list, in permuted blocks and strata, with concealment'],
     ]),
+    ['reporting', { tab: 'checklist', list: 'spirit' }, 'SPIRIT 2025 checklist', 'What the protocol of a randomised trial should contain'],
     ['ethics', { tab: 'registration' }, 'Ethics and Registration', 'Registration in CTRI before the first participant is enrolled'],
     ['qualitative', { tab: 'mixed' }, 'Qualitative and Mixed Methods', 'Interviews before, during or after the trial, joined with its results'],
   ];
