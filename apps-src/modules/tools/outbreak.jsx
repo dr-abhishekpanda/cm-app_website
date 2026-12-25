@@ -16,7 +16,6 @@ import { pick } from '../presets.js';
 import { pretty, P, pc, pcCI, rCI, Checks, RowsTable, readRows, mkRows, needData, BinaryFrom, defaultRule, readBinary } from './epishared.jsx';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const two = (x) => String(x).padStart(2, '0');
 const dateLong = (t) => { const d = new Date(t); return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
 const when = (t, timed = true) => (timed ? `${timeLabel(t)} on ${dateLong(t)}` : dateLong(t));
 const hrs = (h) => (Number.isFinite(h) ? fixed(h, 1) : '—');
@@ -26,7 +25,6 @@ const span = (ms) => { const h = ms / HOUR; return h < 48 ? `${fixed(h, h < 10 ?
 const INTERVALS = [['auto', 'Suggested'], ['h1', '1 hour'], ['h2', '2 hours'], ['h3', '3 hours'], ['h4', '4 hours'], ['h6', '6 hours'], ['h8', '8 hours'], ['h12', '12 hours'], ['d1', '1 day'], ['d2', '2 days'], ['d3', '3 days'], ['w1', '1 week']];
 const readInterval = (v) => ({ unit: v[0] === 'h' ? 'hour' : v[0] === 'd' ? 'day' : 'week', width: Number(v.slice(1)) });
 const intervalAdj = ({ unit, width }) => `${width}-${unit}`;
-const intervalLabel = ({ unit, width }) => (unit === 'hour' ? `${width} ${width === 1 ? 'hour' : 'hours'}` : unit === 'day' ? `${width} ${width === 1 ? 'day' : 'days'}` : `${width} ${width === 1 ? 'week' : 'weeks'}`);
 const binText = (b, unit) => (unit === 'hour' ? `${dayLabel(b.start)} ${timeLabel(b.start)} to ${timeLabel(b.end)}` : unit === 'day' && b.end - b.start === DAY ? dayLabel(b.start) : `${dayLabel(b.start)} to ${dayLabel(b.end - DAY)}`);
 
 /* ------------------------------------------------------------ line list --- */

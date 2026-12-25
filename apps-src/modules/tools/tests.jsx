@@ -4,7 +4,6 @@
 import { useState } from 'preact/hooks';
 import { parseNumber, dpFor } from '../../engine/format.js';
 import { splitBy, completeRows, crossTab, isMissing } from '../../engine/data.js';
-import { normal } from '../../engine/dist.js';
 import { ADJUST_METHODS } from '../../engine/multiplicity.js';
 import { PageHead, Seg, Callout, AtLevel, NumberField, SelectField, TextField, useId } from '../../ui/core.jsx';
 import { DataPanel, useDataset, ColumnSelect, col } from '../../ui/data.jsx';

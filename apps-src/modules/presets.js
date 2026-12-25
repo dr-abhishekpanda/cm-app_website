@@ -32,6 +32,11 @@ export const PRESETS = {
   },
   survival: {},
   'meta-analysis': {},
+  appraisal: {
+    tab: ['one', 'all', 'two'],
+    form: ['rob2', 'rob2-cluster', 'rob2-cross', 'robins-i', 'robins-e', 'quadas3', 'quadas2', 'probast', 'nos-cohort', 'nos-cc', 'amstar2', 'jbi-rct', 'jbi-qe', 'jbi-cs', 'jbi-cc', 'jbi-prev', 'jbi-series', 'jbi-report', 'jbi-qual'],
+  },
+  grade: { tab: ['rate', 'table'] },
   describe: {},
 };
 

@@ -17,7 +17,7 @@
  */
 import { normal, studentT } from './dist.js';
 import { invSPD, solveSPD, zeros } from './linalg.js';
-import { andList, count, fixed, sig } from './format.js';
+import { andList, count, sig } from './format.js';
 import { rngFrom, shuffle } from './sampling.js';
 import { FONT, LINE, svgEsc as esc, textWidth } from './svgtext.js';
 

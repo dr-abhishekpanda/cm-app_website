@@ -5,7 +5,7 @@ import { useState, useMemo } from 'preact/hooks';
 import { kaplanMeier, logRank, cox } from '../../engine/survival.js';
 import { buildDesign } from '../../engine/regression.js';
 import { isMissing, parseNumberList } from '../../engine/data.js';
-import { fixed, pValue, count, interval, sig, ratio } from '../../engine/format.js';
+import { fixed, pValue, count, sig, ratio } from '../../engine/format.js';
 import { PageHead, Callout, AtLevel, SelectField, TextField } from '../../ui/core.jsx';
 import { DataPanel, useDataset, ColumnSelect, col, exampleCsv, exampleTbCsv } from '../../ui/data.jsx';
 import { DataTable, Report, Stats, Refs } from '../../ui/results.jsx';

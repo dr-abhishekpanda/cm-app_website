@@ -410,7 +410,7 @@ export const DESIGNS = [
     answers: 'What the body of evidence shows, how consistent it is, and how certain.',
     measures: ['Pooled estimate with its confidence interval', 'Heterogeneity (I² and τ²) and the prediction interval', 'Certainty of the evidence (GRADE)'],
     watch: ['Searches that miss unpublished or non-English studies (publication bias)', 'Pooling studies too different to combine', 'No registered protocol: register it in PROSPERO'],
-    analyse: [go('meta-analysis', {}, 'Pool the studies; forest and funnel plots')],
+    analyse: [go('appraisal', { tab: 'one' }, 'Judge the risk of bias in each study'), go('meta-analysis', {}, 'Pool the studies; forest and funnel plots'), go('grade', { tab: 'rate' }, 'Rate the certainty of each outcome (GRADE)')],
     size: [],
     sizeNote: 'Not applicable: all eligible studies are included.',
     report: { text: 'PRISMA 2020', refs: ['prisma2020'], fill: [fill('prisma-p', 'The PRISMA-P checklist, for the protocol'), fill('prisma', 'The PRISMA 2020 checklist'), go('reporting', { tab: 'flow' }, 'The PRISMA 2020 flow diagram')] },

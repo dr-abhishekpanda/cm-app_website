@@ -12,6 +12,8 @@ import RegressionTool from './tools/regression.jsx';
 import SurvivalTool from './tools/survival.jsx';
 import AgreementTool from './tools/agreement.jsx';
 import MetaTool from './tools/meta.jsx';
+import AppraisalTool from './tools/appraisal.jsx';
+import GradeTool from './tools/grade.jsx';
 import ResultsTool from './tools/results.jsx';
 import CodeTool from './tools/code.jsx';
 import MeasuresTool from './tools/measures.jsx';
@@ -197,12 +199,23 @@ export const MODULES = [
   { id: 'economics', stage: 'analyse', phase: 3, apps: R, tag: 'Workflow', title: 'Health Economics Basics', summary: 'Costing, ICER, DALYs and QALYs.' },
 
   { id: 'srma', stage: 'synthesise', phase: 3, apps: R, tag: 'Workflow', title: 'Systematic Review Workflow', summary: 'From protocol to manuscript in guided steps: search, screening, extraction and synthesis.' },
-  { id: 'appraisal', stage: 'synthesise', phase: 3, apps: R, tag: 'Workflow', title: 'Critical Appraisal and Certainty', summary: 'Appraise a study, show risk of bias across studies, and judge the certainty of the evidence.' },
+  {
+    id: 'appraisal', stage: 'synthesise', status: 'ready', apps: R, tag: 'Workflow', title: 'Critical Appraisal and Risk of Bias',
+    summary: 'Nineteen appraisal tools (RoB 2, ROBINS-I and ROBINS-E, QUADAS-3, PROBAST+AI, AMSTAR 2, Newcastle-Ottawa, JBI), the figure for all studies, and two reviewers compared.',
+    keywords: 'critical appraisal risk of bias quality assessment rob 2 rob2 cluster crossover robins-i robins-e quadas quadas-2 quadas-3 probast amstar amstar 2 newcastle ottawa scale nos jbi joanna briggs checklist traffic light plot robvis summary plot journal club study quality internal validity applicability two reviewers kappa consensus prevalence case report case series qualitative cross-sectional randomised trial cohort case-control diagnostic accuracy prediction model systematic review',
+    tool: AppraisalTool,
+  },
   {
     id: 'meta-analysis', stage: 'synthesise', status: 'ready', apps: R, tag: 'Statistics', title: 'Meta-Analysis',
     summary: 'Pool odds ratios, risk ratios, mean differences, SMDs, proportions or reported estimates: fixed and random effects, heterogeneity, subgroups, forest and funnel plots.',
     keywords: 'meta-analysis meta analysis systematic review srma pooled forest plot funnel plot heterogeneity i2 tau random effects fixed effect dersimonian laird paule mandel reml hartung knapp prediction interval subgroup egger publication bias prevalence pooled proportion',
     tool: MetaTool,
+  },
+  {
+    id: 'grade', stage: 'synthesise', status: 'ready', apps: R, tag: 'Workflow', title: 'Certainty of Evidence (GRADE)',
+    summary: 'For each outcome: the effect in people per 1,000, the reasons to rate down or up with hints from the numbers, a plain statement, and the summary of findings table for Word.',
+    keywords: 'grade certainty of evidence quality of evidence summary of findings table sof evidence profile absolute effect risk per 1000 nnt baseline risk rate down rate up imprecision inconsistency indirectness publication bias optimal information size minimal important difference mid gradepro core grade guideline recommendation cochrane plain language statement',
+    tool: GradeTool,
   },
 
   {

@@ -1,6 +1,7 @@
 /* Small pieces shared by the tools that keep their entries in the study plan (trials; stepped-wedge
- * trials; qualitative and mixed methods; reporting checklists): safe reading of what is saved, a text box
- * with its hint, the rows of a checklist, the Word download, and the links to the other steps. */
+ * trials; qualitative and mixed methods; critical appraisal; GRADE; reporting checklists): safe reading of
+ * what is saved, text boxes, the rows of a checklist, the button that asks before it clears, the Word
+ * download, and the links to the other steps. */
 import { useState } from 'preact/hooks';
 import { docxBytes, blocksText, DOCX_TYPE } from '../../engine/docx.js';
 import { CopyButton, Icon, downloadText, useGrow } from '../../ui/core.jsx';
@@ -23,6 +24,24 @@ export function Area({ id, label, value, onInput, hint, rows = 3, placeholder })
       {hint ? <div class="hint" id={`${id}-h`}>{hint}</div> : null}
     </div>
   );
+}
+
+/** A button that asks once more before it clears what was typed. */
+export function Clear({ label, yes, no = 'Keep them', onClear }) {
+  const [asked, setAsked] = useState(false);
+  if (!asked) return <div><button type="button" class="btn ghost small" onClick={() => setAsked(true)}>{label}</button></div>;
+  return (
+    <div class="btn-row" role="group" aria-label={`${label}?`}>
+      <button type="button" class="btn small" onClick={() => { setAsked(false); onClear(); }}>{yes}</button>
+      <button type="button" class="btn ghost small" onClick={() => setAsked(false)}>{no}</button>
+    </div>
+  );
+}
+
+/** A box for a short text that grows with it: a reason, a place, a footnote. */
+export function Note({ label, value, onInput, placeholder }) {
+  const box = useGrow(value);
+  return <textarea ref={box} class="note" rows={1} aria-label={label} placeholder={placeholder} value={value} onInput={(e) => onInput(e.currentTarget.value)} />;
 }
 
 /** Entries of a checklist, each with a box for the place where it is reported: [{ id or n, name, what, link }]. */

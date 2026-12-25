@@ -59,16 +59,18 @@ export const xmlSafe = (s) => [...String(s ?? '').replace(/[\u000B\u000C]/g, ' '
 const esc = (s) => xmlSafe(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
 
-/** Runs for a line of text, with [INSERT: ...] highlighted. */
-function runs(text, { bold = false } = {}) {
+/** Runs for a line of text, with [INSERT: ...] highlighted; `size` in half points. */
+function runs(text, { bold = false, size = 0 } = {}) {
   return String(text).split(/(\[INSERT:[^\]]*\])/).filter((s) => s !== '').map((s) => {
     const mark = /^\[INSERT:/.test(s);
-    const pr = `${bold ? '<w:b/>' : ''}${mark ? '<w:highlight w:val="yellow"/>' : ''}`;
+    const pr = `${bold ? '<w:b/>' : ''}${size ? `<w:sz w:val="${size}"/><w:szCs w:val="${size}"/>` : ''}${mark ? '<w:highlight w:val="yellow"/>' : ''}`;
     return `<w:r>${pr ? `<w:rPr>${pr}</w:rPr>` : ''}<w:t xml:space="preserve">${esc(s)}</w:t></w:r>`;
   }).join('');
 }
 
 const STYLE = { title: 'Title', h1: 'Heading1', h2: 'Heading2' };
+/** Every kind of block there is: the tests check that no other is used, because Word would show it as plain text. */
+export const BLOCK_KINDS = ['title', 'h1', 'h2', 'p', 'bullet', 'sign', 'break', 'table'];
 const WIDTH = 9638; // A4 (11 906 twips) less two 2 cm margins
 
 /** A cell is text, or { lead, text, fill }: a first line in bold, and a grey behind it (six hex digits). */
@@ -80,14 +82,15 @@ function table(b) {
   const fr = b.widths && b.widths.length === n ? b.widths : Array(n).fill(1);
   const sum = fr.reduce((a, x) => a + x, 0);
   const w = fr.map((x) => Math.round((WIDTH * x) / sum));
+  const size = b.small ? 18 : 0, gap = b.small ? 55 : 85; // 9 points and a narrower margin, for tables with many columns
   const line = (side) => `<w:${side} w:val="single" w:sz="4" w:space="0" w:color="8C8C8C"/>`;
   const cell = (text, i, head) => {
     const fill = head ? 'E6E6E6' : text?.fill;
     return `<w:tc><w:tcPr><w:tcW w:w="${w[i]}" w:type="dxa"/>${fill ? `<w:shd w:val="clear" w:color="auto" w:fill="${fill}"/>` : ''}</w:tcPr>${
-      cellParts(text).map((x) => `<w:p><w:pPr><w:spacing w:after="40"/></w:pPr>${runs(x.t, { bold: head || x.bold })}</w:p>`).join('')}</w:tc>`;
+      cellParts(text).map((x) => `<w:p><w:pPr><w:spacing w:after="40"/></w:pPr>${runs(x.t, { bold: head || x.bold, size })}</w:p>`).join('')}</w:tc>`;
   };
   const row = (cells, head) => `<w:tr><w:trPr><w:cantSplit/>${head ? '<w:tblHeader/>' : ''}</w:trPr>${Array.from({ length: n }, (_, i) => cell(cells[i], i, head)).join('')}</w:tr>`;
-  return `<w:tbl><w:tblPr><w:tblW w:w="${WIDTH}" w:type="dxa"/><w:tblBorders>${['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(line).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="85" w:type="dxa"/><w:right w:w="85" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${w.map((x) => `<w:gridCol w:w="${x}"/>`).join('')}</w:tblGrid>${
+  return `<w:tbl><w:tblPr><w:tblW w:w="${WIDTH}" w:type="dxa"/><w:tblBorders>${['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(line).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="${gap}" w:type="dxa"/><w:right w:w="${gap}" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${w.map((x) => `<w:gridCol w:w="${x}"/>`).join('')}</w:tblGrid>${
     cols.length ? row(cols, true) : ''}${(b.rows || []).map((r) => row(r, false)).join('')}</w:tbl><w:p/>`;
 }
 
@@ -111,8 +114,8 @@ const STYLES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 /**
  * A .docx file from blocks [{ kind: 'title' | 'h1' | 'h2' | 'p' | 'bullet' | 'sign' | 'break', text, bold, keep }]
  * (keep holds a paragraph on the page of the next one) and tables { kind: 'table', columns: [...], rows: [[...]],
- * widths: [fractions] } (a cell's \n starts a new paragraph; { lead, text, fill } begins with a line in bold and can be shaded), on A4
- * paper with 2 cm margins. Returns the bytes.
+ * widths: [fractions], small: true for 9 points } (a cell's \n starts a new paragraph; { lead, text, fill } begins with a line in bold
+ * and can be shaded), on A4 paper with 2 cm margins. Returns the bytes.
  */
 export function docxBytes(blocks, { title = 'Document' } = {}) {
   const body = blocks.map((b) => (b.kind === 'break' ? '<w:p><w:r><w:br w:type="page"/></w:r></w:p>' : b.kind === 'table' ? table(b) : paragraph(b))).join('');

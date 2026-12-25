@@ -13,7 +13,7 @@ import { ForestPlot } from '../../ui/plot.jsx';
 import { CodeExport } from '../../ui/code.jsx';
 import { REFS } from '../refs.js';
 import { pick } from '../presets.js';
-import { pretty, P, isInt, pc, pp, rCI, s3, ptx, mrow, MCOLS, guessLevel, other, needData, Checks, LevelPick, PER_RATE, UNITS, RowsTable, readRows, mkRows, newRowId } from './epishared.jsx';
+import { pretty, P, isInt, pc, pp, rCI, s3, ptx, mrow, MCOLS, guessLevel, needData, Checks, LevelPick, PER_RATE, UNITS, RowsTable, readRows, mkRows, newRowId } from './epishared.jsx';
 
 /* -------------------------------------------------- stratified analysis --- */
 
@@ -126,7 +126,6 @@ function StratifiedResult({ res, design, stratifier, sayStrat, g1, dropped, spec
   const modified = Number.isFinite(homog.p) && homog.p < 0.05;
   const test = pt ? res.test : res.cmh;
   const testName = pt ? 'Mantel-Haenszel test for person-time' : 'Cochran-Mantel-Haenszel test';
-  const informative = res.strata.filter((s) => s.informative);
   const stratumEst = (s) => (pt ? { est: s.res.irr.est, ci: s.res.irr.exact } : cc ? { est: s.res.or.est, ci: s.res.or[s.res.or.auto] } : { est: s.res.rr.est, ci: s.res.rr[s.res.rr.auto] });
   // Each stratum's share of the Mantel-Haenszel weight, for the size of its square.
   const mhW = res.strata.map((s) => {

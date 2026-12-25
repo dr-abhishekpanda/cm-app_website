@@ -16,7 +16,7 @@ import { pick, toolHref } from '../presets.js';
 import { planDesign, designName } from '../designs.js';
 import { AIDS } from '../aids.js';
 import { Checks } from './epishared.jsx';
-import { obj, list, str, has, studyTitle, Area, SaveWord, StepLinks, WhereList } from './planshared.jsx';
+import { obj, list, str, has, studyTitle, Area, Clear, SaveWord, StepLinks, WhereList } from './planshared.jsx';
 
 const TABS = [
   { value: 'find', label: 'Find the guideline' }, { value: 'checklist', label: 'Checklist' },
@@ -32,18 +32,6 @@ function inForce(R, plan) {
   const own = obj(R.variant)[g.id] || (fromDesign.list === g.id ? fromDesign.variant : null);
   const variant = variantOf(g, own)?.id, addOn = !!g.addOn && (typeof R.record === 'boolean' ? R.record : fromDesign.record === 'yes');
   return { g, variant, addOn, opts: { variant, addOn } };
-}
-
-/** A button that asks once more before it clears what was typed. */
-function Clear({ label, yes, onClear }) {
-  const [asked, setAsked] = useState(false);
-  if (!asked) return <div><button type="button" class="btn ghost small" onClick={() => setAsked(true)}>{label}</button></div>;
-  return (
-    <div class="btn-row" role="group" aria-label={`${label}?`}>
-      <button type="button" class="btn small" onClick={() => { setAsked(false); onClear(); }}>{yes}</button>
-      <button type="button" class="btn ghost small" onClick={() => setAsked(false)}>Keep them</button>
-    </div>
-  );
 }
 
 /** The variant of a guideline and its add-on, where it has them. */
@@ -295,6 +283,8 @@ const STEPS = [
   ['results-text', {}, 'Results to Text and Table 1', 'Table 1 and the sentences for the results section'],
   ['ethics', { tab: 'registration' }, 'Ethics and Registration', 'CTRI registration, which several guidelines ask you to report'],
   ['literature', { tab: 'search' }, 'Literature Search and References', 'The full search strategy, and the reference list'],
+  ['appraisal', { tab: 'all' }, 'Critical Appraisal and Risk of Bias', 'The judgements for each study, as PRISMA items 11 and 18 ask'],
+  ['grade', { tab: 'table' }, 'Certainty of Evidence (GRADE)', 'The summary of findings table, for PRISMA items 15 and 22'],
   ['meta-analysis', {}, 'Meta-Analysis', 'Pooled estimates, heterogeneity, forest and funnel plots'],
 ];
 
