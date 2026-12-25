@@ -181,6 +181,8 @@ math[display="block"]{display:block math}
 
 /* Icons inside buttons stay text-sized. */
 .btn svg{width:16px;height:16px;flex:none}
+/* Labels of notes in normal case, like every other label (no eyebrow labels). */
+.callout .mk{font-family:var(--font-body);font-size:.92rem;font-weight:600;letter-spacing:0;text-transform:none;padding-top:0}
 /* Narrow screens: the callout label sits above its text instead of squeezing it. */
 @media (max-width:560px){ .callout{flex-direction:column;gap:6px} }
 .plotbox{width:100%;min-width:0}
@@ -235,7 +237,7 @@ dl.stats dd{margin:2px 0 0;font-family:var(--font-mono);font-size:.95rem;color:v
 .disclose .dbody{padding:0 14px 14px}
 .checks{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .checks li{display:flex;gap:10px;align-items:flex-start;font-size:.9rem}
-.checks .mk{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:100px;white-space:nowrap;margin-top:2px}
+.checks .mk{font-size:.74rem;font-weight:600;padding:1px 8px;border-radius:100px;white-space:nowrap;margin-top:2px}
 .checks .ok .mk{background:var(--ok-tint);color:var(--primary)}
 .checks .no .mk{background:var(--accent-tint);color:var(--accent)}
 .checks .info .mk{background:var(--paper-2);color:var(--ink-soft)}
@@ -321,6 +323,8 @@ h3.dsec{margin-top:4px}
 .dcard .example{margin-top:8px}
 .why ul{margin:0}
 .handovers{list-style:none;padding:0;margin:4px 0 6px;display:grid;gap:6px}
+.handovers.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.handovers.two .handover{height:100%;box-sizing:border-box;align-content:start}
 .handover{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);text-decoration:none;color:var(--ink)}
 .handover:hover{border-color:var(--primary)}
 .handover .t{font-weight:600;grid-column:1}
@@ -367,8 +371,16 @@ mark.ins{background:var(--accent-tint);color:inherit;padding:0 2px;border-radius
 .ckrow{display:grid;gap:6px;padding-bottom:14px;border-bottom:1px solid var(--line-soft)}
 .ckrow:last-child{border-bottom:0;padding-bottom:0}
 .ckrow p{margin:0;max-width:none}
-.ckrow input{width:100%;box-sizing:border-box;min-height:44px;padding:9px 12px;border-radius:var(--r-sm);border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
-.ckrow input:focus{border-color:var(--primary);outline:none}
+.ckrow input,.nrow input{width:100%;box-sizing:border-box;min-height:44px;padding:9px 12px;border-radius:var(--r-sm);border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.ckrow input:focus,.nrow input:focus{border-color:var(--primary);outline:none}
+.ckrow .place{font-weight:600;color:var(--ink)}
+.ckrow .missing .place{color:var(--warn)}
+.ckrow mark{background:var(--accent-tint);color:inherit;border-radius:3px;padding:0 2px}
+.nrows{display:grid;gap:8px;margin:4px 0 8px;max-width:620px}
+.nrow{display:grid;grid-template-columns:minmax(0,1fr) 92px 44px;gap:8px}
+.nrow .btn{padding:0;min-height:44px;justify-content:center;font-size:1.1rem}
+@media (max-width:560px){ .nrow.long{grid-template-columns:minmax(0,1fr) 44px;margin-bottom:6px} .nrow.long input:first-child{grid-column:1 / -1} }
+.nrow input[aria-invalid="true"]{border-color:var(--danger)}
 /* Spacing in stacked panels: cards, question groups and headings keep their distance from what is above them. */
 .flush{margin-bottom:0}
 .stack > * + .varcard,.stack > * + fieldset.q{margin-top:20px}

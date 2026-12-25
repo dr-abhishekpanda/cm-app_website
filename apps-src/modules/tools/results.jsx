@@ -10,6 +10,7 @@ import { DataPanel, useDataset, ColumnSelect, col } from '../../ui/data.jsx';
 import { DataTable, Report, Refs } from '../../ui/results.jsx';
 import { useNotebook, notebookText, notebookHtml } from '../../ui/notebook.jsx';
 import { REFS } from '../refs.js';
+import { StepLinks } from './planshared.jsx';
 
 const pretty = (s) => String(s).replace(/_/g, ' ');
 const KIND_LABEL = { mean: 'Mean (SD)', median: 'Median (IQR)', cat: 'Categories, n (%)' };
@@ -161,7 +162,7 @@ function NotebookPanel() {
   );
 }
 
-export default function ResultsTool() {
+export default function ResultsTool({ modules }) {
   const ds = useDataset();
   const nb = useNotebook();
   const [tab, setTab] = useState('table1');
@@ -173,6 +174,10 @@ export default function ResultsTool() {
         <div><Seg wide value={tab} onChange={setTab} options={[{ value: 'table1', label: 'Table 1' }, { value: 'mine', label: `My results (${nb.items.length})` }]} /></div>
         {tab === 'table1' ? <><DataPanel /><Table1Panel ds={ds} /></> : <NotebookPanel />}
         <p class="small"><Icon name="check" /> Copying for Word puts real tables on the clipboard: paste into Word or Google Docs and the rows and columns arrive intact.</p>
+        <StepLinks modules={modules} title="When the paper is written" steps={[
+          ['reporting', { tab: 'draft' }, 'Check the draft', 'What a STROBE or PRISMA 2020 checklist finds in it, and what it leaves out'],
+          ['reporting', {}, 'Reporting checklists', 'The guideline for your kind of study'],
+        ]} />
       </div>
     </div>
   );

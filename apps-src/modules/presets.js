@@ -26,6 +26,10 @@ export const PRESETS = {
   trials: { tab: ['intervention', 'precis', 'implementation', 'flow', 'checklist'] },
   'stepped-wedge': { tab: ['size', 'schedule', 'order'] },
   qualitative: { tab: ['approach', 'guide', 'saturation', 'analysis', 'mixed', 'checklist'] },
+  reporting: {
+    tab: ['find', 'checklist', 'draft', 'flow'], record: ['yes'], variant: ['cross-sectional', 'case-control', 'cohort', 'develop', 'evaluate', 'both'],
+    list: ['strobe', 'care', 'spirit', 'trend', 'squire', 'stard', 'grras', 'tripod', 'prisma', 'prisma-abstract', 'prisma-p', 'prisma-scr', 'prisma-dta', 'prisma-s', 'cheers'],
+  },
   survival: {},
   'meta-analysis': {},
   describe: {},

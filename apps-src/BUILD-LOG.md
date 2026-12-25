@@ -2,6 +2,41 @@
 
 Newest entry first. Each entry records what changed, how it was checked, and anything left open.
 
+## 2026-12-26 · Phase 3i-1: Reporting Checklists
+
+Branch `feature/research-app-3i1`, from `main` after pull request #31. Phase 3i now runs in four waves: checklists; appraisal, risk of bias and GRADE; writing, publishing and grants; health economics.
+
+### Built
+
+- **Engine** (`engine/guidelines.js`, `engine/reporting.js`): 15 checklists. STROBE for cross-sectional, case-control and cohort studies, with RECORD beside the items it extends; SPIRIT 2025; TREND; SQUIRE 2.0; CARE; STARD 2015; GRRAS; TRIPOD+AI for developing or evaluating a model; PRISMA 2020, its abstract, PRISMA-P, PRISMA-ScR, PRISMA-DTA and PRISMA-S; CHEERS 2022. Numbers, order and names as published; what to report in our own words. CONSORT, TIDieR, COREQ, SRQR and GRAMMS stay in the trials and qualitative tools and are linked.
+- **Check of a draft** (`engine/draftcheck.js`): a pasted paper is read by its headings, and for each entry of STROBE (with RECORD) or PRISMA 2020 the tool shows the sentence that seems to report it, where it stands and the words that matched, or what to add. The places can go into the blank entries of the checklist, with an undo. The draft is not saved and does not leave the device.
+- **PRISMA 2020 flow diagram** (`engine/prismaflow.js`): numbers left blank are worked out from the others, and typed numbers that do not fit are named with the sum they break; other sources and updated reviews; the paragraph for the results; a Word file with the records from each source and the reasons for exclusion.
+- **Tool**: *Reporting Checklists*, with tabs to find the guideline, fill in the checklist, check a draft and draw the diagram. Kept in the study plan, except the draft. Every design card in the chooser now opens its checklist; the search, meta-analysis, results and trials tools lead here; and entries link to the tool that produces what they ask for.
+- **Shared**: labels of notes and checks in normal case instead of small capitals, in both apps (no eyebrow labels).
+- **References**: 17 added and checked in PubMed, 253 in all.
+
+### Checked
+
+| Check | Result |
+|---|---|
+| Checklists against their sources | Every number, its order and, where the source names its items, every name, read from the original tables by script (`tools/refgen/guidelines_ref.py`); TREND, GRRAS, PRISMA-ScR and PRISMA-DTA were read page by page from the official forms. TRIPOD+AI's marks for development and evaluation match. Each description was read again against the item |
+| Engine tests (`npm test`, with `WML_XSD` set) | 195 of 195 pass (19 new), with 300 random reviews through the flow diagram and one number changed in each |
+| Check of a draft on published papers | Tuned on 14 papers from PubMed Central, then tried on eight kept apart (PMC10771138, PMC6150969, PMC7014305, PMC7649635, PMC8275413, PMC8575193, PMC8740801, PMC9210525): 145 of the 158 sentences shown (92%) were about the right entry, judged by reading each one. The causes of the other 13 were then corrected, so 92% is the figure to quote; the tool quotes it |
+| Browser smoke tests | #RESEARCH-APP 598 of 598 (new: 36 checks of the tool at two widths, with its Word and PNG downloads read back; the damaged plan extended to it); #EPI-APP 58 of 58 |
+| Word files | 22 files (every checklist and variant, three flow diagrams), all valid against the ISO/IEC 29500 schema; pages looked at in LibreOffice |
+
+### Found on the way
+
+- "Funding: Nil" without a full stop was taken for a subheading, so the entry on funding was reported missing. Short answers under such headings now count as text.
+- A trial's checklist tab would have opened with STROBE: it opens with SPIRIT, and points to CONSORT in the trials tool.
+
+### Left open
+
+- The check matches words. It cannot judge reporting, and how often it misses an entry that is worded differently has not been measured.
+- Only STROBE and PRISMA 2020 can be checked against a draft. The other lists would need rules of their own, tuned on papers of each kind.
+- PRISMA-NMA, CROSS, CHERRIES, StaRI, GATHER, CONSORT-AI, STARD-AI and TRIPOD-LLM are named with their references, without a checklist.
+- Not tried in Microsoft Word itself, or on a real iPhone.
+
 ## 2026-12-24 · Phase 3g-3: Stepped-Wedge Trials
 
 Branch `feature/research-app-3g3`, from `main` after pull request #30.
