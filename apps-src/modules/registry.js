@@ -14,6 +14,8 @@ import AgreementTool from './tools/agreement.jsx';
 import MetaTool from './tools/meta.jsx';
 import AppraisalTool from './tools/appraisal.jsx';
 import ProofTool from './tools/proof.jsx';
+import WritingTool from './tools/writing.jsx';
+import PublishingTool from './tools/publishing.jsx';
 import GradeTool from './tools/grade.jsx';
 import ResultsTool from './tools/results.jsx';
 import CodeTool from './tools/code.jsx';
@@ -237,7 +239,18 @@ export const MODULES = [
     keywords: 'draft check proofread numbers percentages p-value test statistic confidence interval table totals statcheck sampl statistical reporting errors inconsistent abstract word count abbreviations spelling british american significant multivariate multivariable plus minus sd causal language reviewer editor thesis dissertation manuscript before submission',
     tool: ProofTool,
   },
-  { id: 'writing', stage: 'report', phase: 3, apps: R, tag: 'Workflow', title: 'Writing and Publishing', summary: 'IMRAD scaffold, journal checks, authorship and AI-disclosure statements.' },
+  {
+    id: 'writing', stage: 'report', status: 'ready', apps: R, tag: 'Workflow', title: 'Writing the Paper',
+    summary: 'The manuscript, filled from your study plan and results, with a prompt for every item of its reporting guideline; the authors and what each did; the statements, with the use of AI, and the title page.',
+    keywords: 'manuscript paper article imrad introduction methods results discussion abstract skeleton scaffold draft word authors authorship icmje credit contributions contributor roles orcid corresponding guarantor title page first page file declarations statements ethics funding conflicts of interest data sharing availability ai disclosure chatgpt generative gamer elsevier acknowledgements thesis publish',
+    tool: WritingTool,
+  },
+  {
+    id: 'publishing', stage: 'report', status: 'ready', apps: R, tag: 'Workflow', title: 'Journal and Peer Review',
+    summary: 'Journals side by side, with the signs of a predatory one; the cover letter; and the reply to the reviewers, point by point, as a Word file.',
+    keywords: 'journal choose target predatory indexed medline pubmed scopus doaj embase issn impact word limit article processing charge apc cover letter editor submission submit peer review reviewer comments response rebuttal revise revision resubmit decision letter',
+    tool: PublishingTool,
+  },
   {
     id: 'code-export', stage: 'report', status: 'ready', apps: RB, tag: 'Statistics', title: 'Code Export',
     summary: 'Every analysis as an R or Python script that reproduces the result, with the data file it reads.',

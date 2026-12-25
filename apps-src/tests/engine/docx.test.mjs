@@ -68,12 +68,12 @@ test('a .docx has the parts Word needs, styled headings and highlighted placehol
 /* Word can refuse a file whose elements are out of order; LibreOffice and python-docx do not notice.
  * These are the sequences of ISO/IEC 29500-1 for the elements the app writes. */
 const ORDER = {
-  'w:document': ['w:body'], 'w:p': ['w:pPr', 'w:r'], 'w:r': ['w:rPr', 'w:br', 'w:t'],
-  'w:pPr': ['w:pStyle', 'w:keepNext', 'w:spacing', 'w:ind', 'w:jc', 'w:outlineLvl'],
+  'w:document': ['w:body'], 'w:p': ['w:pPr', 'w:r'], 'w:r': ['w:rPr', 'w:br', 'w:fldChar', 'w:instrText', 'w:t'], 'w:ftr': ['w:p'],
+  'w:pPr': ['w:pStyle', 'w:keepNext', 'w:suppressLineNumbers', 'w:spacing', 'w:ind', 'w:jc', 'w:outlineLvl'],
   'w:rPr': ['w:rFonts', 'w:b', 'w:sz', 'w:szCs', 'w:highlight', 'w:lang'],
   'w:tbl': ['w:tblPr', 'w:tblGrid', 'w:tr'], 'w:tblPr': ['w:tblW', 'w:tblBorders', 'w:tblLayout', 'w:tblCellMar'],
   'w:tblBorders': ['w:top', 'w:left', 'w:bottom', 'w:right', 'w:insideH', 'w:insideV'], 'w:tblCellMar': ['w:left', 'w:right'],
-  'w:tr': ['w:trPr', 'w:tc'], 'w:tc': ['w:tcPr', 'w:p'], 'w:tcPr': ['w:tcW', 'w:shd'], 'w:sectPr': ['w:pgSz', 'w:pgMar'],
+  'w:tr': ['w:trPr', 'w:tc'], 'w:tc': ['w:tcPr', 'w:p'], 'w:tcPr': ['w:tcW', 'w:shd'], 'w:sectPr': ['w:footerReference', 'w:pgSz', 'w:pgMar', 'w:lnNumType'],
   'w:style': ['w:name', 'w:basedOn', 'w:next', 'w:qFormat', 'w:pPr', 'w:rPr'], 'w:docDefaults': ['w:rPrDefault', 'w:pPrDefault'], 'w:styles': ['w:docDefaults', 'w:style'],
 };
 /** Elements whose children are out of order, or not in the list above. */
@@ -88,20 +88,36 @@ function misplaced(xml) {
   }
   return bad;
 }
-const EVERY = [...BLOCKS, { kind: 'p', text: 'Bold [INSERT: x]', bold: true }, { kind: 'table', columns: ['Item', 'Text'], widths: [1, 3], rows: [['1', 'One\nTwo'], ['2', '[INSERT: y]'], ['', '']] }, { kind: 'table', rows: [['Date', '']] }];
+const EVERY = [...BLOCKS, { kind: 'p', text: 'Bold [INSERT: x]', bold: true }, { kind: 'p', lead: 'Methods: ', text: 'We asked [INSERT: whom].' }, { kind: 'table', columns: ['Item', 'Text'], widths: [1, 3], rows: [['1', 'One\nTwo'], ['2', '[INSERT: y]'], ['', '']] }, { kind: 'table', rows: [['Date', '']] }];
 
 test('every element is in the order the Word schema fixes', () => {
-  const files = unzip(docxBytes(EVERY));
-  for (const n of ['word/document.xml', 'word/styles.xml']) assert.deepEqual(misplaced(dec.decode(files.find((f) => f.name === n).data)), [], n);
+  for (const layout of ['plain', 'manuscript']) {
+    const files = unzip(docxBytes(EVERY, { layout })), parts = files.map((f) => f.name).filter((n) => /^word\/(document|styles|footer1)\.xml$/.test(n));
+    assert.equal(parts.length, layout === 'plain' ? 2 : 3);
+    for (const n of parts) assert.deepEqual(misplaced(dec.decode(files.find((f) => f.name === n).data)), [], n);
+  }
   assert.deepEqual(misplaced('<w:p><w:pPr><w:ind/><w:spacing/></w:pPr></w:p>'), ['w:spacing after w:ind in w:pPr']); // the check itself works
 });
 
 test('the parts validate against the ISO/IEC 29500 schema (when WML_XSD names it)', (t) => {
   if (!process.env.WML_XSD) { t.skip('WML_XSD is not set'); return; }
-  const file = join(mkdtempSync(join(tmpdir(), 'docx-')), 'every.docx');
-  writeFileSync(file, docxBytes(EVERY));
-  const r = spawnSync('python3', ['-I', '-c', "import sys,io,zipfile\nfrom lxml import etree\nx=etree.XMLSchema(etree.parse(sys.argv[2])); z=zipfile.ZipFile(sys.argv[1])\nfor n in ('word/document.xml','word/styles.xml'):\n  x.assertValid(etree.parse(io.BytesIO(z.read(n))))", file, process.env.WML_XSD], { encoding: 'utf8' });
-  assert.equal(r.status, 0, r.stderr);
+  for (const layout of ['plain', 'manuscript']) {
+    const file = join(mkdtempSync(join(tmpdir(), 'docx-')), 'every.docx');
+    writeFileSync(file, docxBytes(EVERY, { layout }));
+    const r = spawnSync('python3', ['-I', '-c', "import sys,io,zipfile\nfrom lxml import etree\nx=etree.XMLSchema(etree.parse(sys.argv[2])); z=zipfile.ZipFile(sys.argv[1])\nfor n in z.namelist():\n  if n.startswith('word/') and n.endswith('.xml'): x.assertValid(etree.parse(io.BytesIO(z.read(n)))); print(n)", file, process.env.WML_XSD], { encoding: 'utf8' });
+    assert.equal(r.status, 0, r.stderr);
+    assert.equal(r.stdout.trim().split('\n').length, layout === 'plain' ? 2 : 3);
+  }
+});
+
+test('the layout of a manuscript: double spacing, page and line numbers, and every part named', () => {
+  const files = unzip(docxBytes(EVERY, { layout: 'manuscript' })), read = (n) => dec.decode(files.find((f) => f.name === n).data);
+  assert.ok(read('word/styles.xml').includes('w:ascii="Times New Roman"') && read('word/styles.xml').includes('<w:sz w:val="24"/>') && read('word/styles.xml').includes('w:line="480"'));
+  assert.ok(read('word/document.xml').includes('<w:lnNumType w:countBy="1" w:restart="continuous"/>') && read('word/document.xml').includes('<w:footerReference w:type="default" r:id="rId2"/>'));
+  assert.ok(read('word/footer1.xml').includes(' PAGE ') && read('[Content_Types].xml').includes('/word/footer1.xml') && read('word/_rels/document.xml.rels').includes('Id="rId2"'));
+  const plain = unzip(docxBytes(EVERY));
+  assert.ok(!plain.some((f) => /footer1|footerReference|lnNumType/.test(f.name + dec.decode(f.data))));
+  assert.ok(blocksText(EVERY).includes('Methods: We asked [INSERT: whom].') && read('word/document.xml').includes('<w:rPr><w:b/></w:rPr><w:t xml:space="preserve">Methods: </w:t>'));
 });
 
 test('python-docx opens the file and reads the same paragraphs (skipped without it)', (t) => {

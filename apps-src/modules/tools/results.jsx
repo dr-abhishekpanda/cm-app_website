@@ -10,6 +10,7 @@ import { DataPanel, useDataset, ColumnSelect, col } from '../../ui/data.jsx';
 import { DataTable, Report, Refs } from '../../ui/results.jsx';
 import { useNotebook, notebookText, notebookHtml } from '../../ui/notebook.jsx';
 import { REFS } from '../refs.js';
+import { pick } from '../presets.js';
 import { StepLinks } from './planshared.jsx';
 
 const pretty = (s) => String(s).replace(/_/g, ' ');
@@ -162,10 +163,10 @@ function NotebookPanel() {
   );
 }
 
-export default function ResultsTool({ modules }) {
+export default function ResultsTool({ preset, modules }) {
   const ds = useDataset();
   const nb = useNotebook();
-  const [tab, setTab] = useState('table1');
+  const [tab, setTab] = useState(() => pick(preset, 'results-text', 'tab', 'table1'));
   return (
     <div>
       <PageHead crumbs={[{ label: 'Tools', href: '#/' }, { label: 'Report' }]} title="Results to Text and Table 1"
@@ -174,7 +175,8 @@ export default function ResultsTool({ modules }) {
         <div><Seg wide value={tab} onChange={setTab} options={[{ value: 'table1', label: 'Table 1' }, { value: 'mine', label: `My results (${nb.items.length})` }]} /></div>
         {tab === 'table1' ? <><DataPanel /><Table1Panel ds={ds} /></> : <NotebookPanel />}
         <p class="small"><Icon name="check" /> Copying for Word puts real tables on the clipboard: paste into Word or Google Docs and the rows and columns arrive intact.</p>
-        <StepLinks modules={modules} title="When the paper is written" steps={[
+        <StepLinks modules={modules} title="From results to a paper" steps={[
+          ['writing', { tab: 'manuscript' }, 'Writing the paper', 'Each result goes to its place in the manuscript, beside your question and methods'],
           ['reporting', { tab: 'draft' }, 'Check the draft', 'What a STROBE or PRISMA 2020 checklist finds in it, and what it leaves out'],
           ['reporting', {}, 'Reporting checklists', 'The guideline for your kind of study'],
         ]} />

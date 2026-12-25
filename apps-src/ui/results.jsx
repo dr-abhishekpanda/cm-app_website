@@ -34,14 +34,16 @@ export function DataTable({ columns, rows, caption, note, numeric = [], add = tr
   );
 }
 
-/** The sentence to paste into a results section. */
-export function Report({ text, label = 'For your results section' }) {
+/** The sentence to paste into a results section, a protocol or the methods: the label says which, and "My results" keeps it with the
+ * sentence. add: false for words that belong nowhere else, such as a statement on funding. */
+export function Report({ text, label = 'For your results section', add = true }) {
   if (!text) return null;
+  const part = /protocol|methods/i.test(label) ? 'methods' : /results/i.test(label) ? 'results' : undefined;
   return (
     <div class="report">
       <p class="label">{label}</p>
       <p class="say">{text}</p>
-      <div class="copyrow"><CopyButton text={text} /><AddToResults item={{ kind: 'text', text }} /></div>
+      <div class="copyrow"><CopyButton text={text} label={add ? undefined : 'Copy'} />{add ? <AddToResults item={{ kind: 'text', text, ...(part ? { part } : {}) }} /> : null}</div>
     </div>
   );
 }
