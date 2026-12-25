@@ -45,8 +45,8 @@ Five apps from one shared source. #RESEARCH-APP leads; the other four are subset
 | 3i-2 | Critical appraisal with 19 tools; risk of bias across studies, with its figure; two reviewers compared; certainty of evidence (GRADE) and the summary of findings | Done |
 | 3i-3a | Numbers and style of a draft: percentages, p-values, intervals and tables checked against each other; points of style; length | Done |
 | 3i-3b | Writing and publishing: the manuscript from your study plan and results, authors and statements, the title page; choosing a journal, the cover letter, the reply to reviewers | Done |
-| 3i-3c | Grant and project tools: timeline, budget and justification | Next |
-| 3i-4 | Health economics basics | Planned |
+| 3i-3c | Grant and project tools: field work, timeline with its figure, budget by head and year with its justification, as Word and Excel files | Done |
+| 3i-4 | Health economics basics | Next |
 
 ## Inputs Needed From You
 

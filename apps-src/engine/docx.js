@@ -76,8 +76,12 @@ const STYLE = { title: 'Title', h1: 'Heading1', h2: 'Heading2' };
 export const BLOCK_KINDS = ['title', 'h1', 'h2', 'p', 'bullet', 'sign', 'break', 'table'];
 const WIDTH = 9638; // A4 (11 906 twips) less two 2 cm margins
 
-/** A cell is text, or { lead, text, fill }: a first line in bold, and a grey behind it (six hex digits). */
-const cellParts = (c) => (c && typeof c === 'object' ? [{ t: String(c.lead ?? ''), bold: true }, ...String(c.text ?? '').split('\n').map((t) => ({ t }))].filter((x, i, xs) => x.t !== '' || xs.length === 1) : String(c ?? '').split('\n').map((t) => ({ t })));
+/** A cell is text, or { lead, text, fill }: a first line in bold, and a grey behind it (six hex digits). An empty cell keeps one empty line: Word refuses a cell without a paragraph. */
+function cellParts(c) {
+  if (!c || typeof c !== 'object') return String(c ?? '').split('\n').map((t) => ({ t }));
+  const parts = [{ t: String(c.lead ?? ''), bold: true }, ...String(c.text ?? '').split('\n').map((t) => ({ t }))].filter((x) => x.t !== '');
+  return parts.length ? parts : [{ t: '' }];
+}
 
 /** A table: a shaded header row repeated on each page, thin grey borders, column widths as fractions. */
 function table(b) {
@@ -85,7 +89,7 @@ function table(b) {
   const fr = b.widths && b.widths.length === n ? b.widths : Array(n).fill(1);
   const sum = fr.reduce((a, x) => a + x, 0);
   const w = fr.map((x) => Math.round((WIDTH * x) / sum));
-  const size = b.small ? 18 : 0, gap = b.small ? 55 : 85; // 9 points and a narrower margin, for tables with many columns
+  const size = b.tight ? 16 : b.small ? 18 : 0, gap = b.tight ? 20 : b.small ? 55 : 85; // 9 or 8 points and a narrower margin, for tables with many columns
   const line = (side) => `<w:${side} w:val="single" w:sz="4" w:space="0" w:color="8C8C8C"/>`;
   const cell = (text, i, head) => {
     const fill = head ? 'E6E6E6' : text?.fill;
@@ -119,7 +123,7 @@ const styles = ({ font, size, line }) => `<?xml version="1.0" encoding="UTF-8" s
 /**
  * A .docx file from blocks [{ kind: 'title' | 'h1' | 'h2' | 'p' | 'bullet' | 'sign' | 'break', text, bold, keep, lead }]
  * (keep holds a paragraph on the page of the next one; lead opens it with words in bold) and tables { kind: 'table', columns: [...], rows: [[...]],
- * widths: [fractions], small: true for 9 points } (a cell's \n starts a new paragraph; { lead, text, fill } begins with a line in bold
+ * widths: [fractions], small: true for 9 points, tight: true for 8 points and a column for each month } (a cell's \n starts a new paragraph; { lead, text, fill } begins with a line in bold
  * and can be shaded), on A4 paper with 2 cm margins. layout 'manuscript' is double-spaced, with line and page numbers.
  * Returns the bytes.
  */

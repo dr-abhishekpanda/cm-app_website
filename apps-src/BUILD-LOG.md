@@ -2,6 +2,37 @@
 
 Newest entry first. Each entry records what changed, how it was checked, and anything left open.
 
+## 2026-12-26 · Phase 3i-3c: Timeline and Budget
+
+Branch `feature/research-app-3i3c`, from `main` after pull request #36.
+
+### Built
+
+- **Engine** (`engine/project.js`). *Field work*: the people to approach, the team-days and the months for visits to villages, homes or schools (a team does not share a day between two places; refusals and lost days are allowed for), or the months for patients who come to a clinic; the teams or sites needed for the time there is. *Timeline*: a first draft for seven kinds of study; checks of the order (nobody enrolled before ethics approval, CTRI before the first participant, analysis after the last), of the length against the field work and the grant, and of field work in the monsoon, with the starting months that avoid it; a Gantt figure in black, white and grey for the page and for a phone; the same timeline as an editable shaded table. *Budget*: heads as Indian funders ask for them (Patil 2019), lines with their numbers from the field work and the timeline but never a price, a rise in pay, contingency and overheads, totals by head and year in figures and in words (crore, lakh), checks, and the justification in the same order.
+- **Engine** (`engine/xlsx.js`): a small writer of Excel workbooks, with formulas, styles, frozen headings and lists to choose from.
+- **Tool**: *Timeline and Budget*, in #RESEARCH-APP, kept in the study plan. Word files for the timeline and the budget; a workbook with a formula behind every sum.
+- **Data management**: the form for ODK and KoboToolbox is now one workbook that can be uploaded as it is, instead of two CSV files to paste together.
+- **Fix** (`engine/docx.js`): a shaded table cell without text would have been written without a paragraph, which Word refuses. No earlier file had such a cell; a test now looks at every cell.
+- **References**: 3 added and checked in PubMed, 307 in all. The first draft allows four months for ethics approval, because approval took a median of 102 days at one Mumbai hospital (Shetty 2024). All other durations are guesses, and the page says so.
+
+### Checked
+
+| Check | Result |
+|---|---|
+| Team-days | 120 plans against a diary kept day by day (`tools/refgen/project_ref.py`) |
+| Budgets | 60 random budgets against exact fractions; the formulas of 12 worked out by LibreOffice from files with wrong stored sums (in a trial run before, 25 other budgets with 220 sums, all equal) |
+| Amounts in words | 351 numbers against num2words (en_IN) |
+| Form for ODK | Turned into an XForm by pyxform without a warning |
+| Engine tests (`npm test`, with `WML_XSD` set) | 296 of 296 pass (16 new) |
+| Browser smoke tests | #RESEARCH-APP 802 of 802 (new: 17 checks at two widths; the damaged plan extended to it); #EPI-APP 58 of 58 |
+| Word files and workbooks | Valid against the ISO/IEC 29500 schema; pages looked at in LibreOffice |
+
+### Left open
+
+- The forms of ICMR (extramural, STS) are not built in: they wait for the current formats (3f).
+- The pay scales of project staff are not given: funders change them.
+- Not opened in Microsoft Word or Excel themselves.
+
 ## 2026-12-26 · Phase 3i-3b: Writing and Publishing
 
 Branch `feature/research-app-3i3b`, from `main` after pull request #35.
