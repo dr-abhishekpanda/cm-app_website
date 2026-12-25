@@ -2,6 +2,14 @@
 
 Newest entry first. Each entry records what changed, how it was checked, and anything left open.
 
+## 2026-12-26 · Fix: Capitals in Questions, Objectives and Titles
+
+Branch `fix/capitals-in-questions`, from `main` after pull request #34.
+
+- A population, exposure or outcome that began with an acronym lost its first capital ("aSHA workers", "hIV infection", "tB treatment success") in the research question, the objectives, the hypotheses and the titles, since phase 3a. One function now decides this for every tool (`inner` in `engine/format.js`): acronyms, "X-ray", places and peoples, organisms, and names in title case keep their capital.
+- A title no longer names the place twice when the population names it already, and always starts with a capital.
+- Engine tests 252 of 252 (one new); browser checks 714 of 714 and 58 of 58.
+
 ## 2026-12-26 · Phase 3i-3a: Numbers and Style of a Draft
 
 Branch `feature/research-app-3i3`, from `main` after pull request #33. Wave 3i-3 now comes in three parts: this check; writing and publishing; grants.

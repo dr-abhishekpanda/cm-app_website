@@ -2,7 +2,7 @@
  * what became of them. The numbers are checked against each other, a box left empty is worked out where
  * the others allow it, and the diagram comes as an SVG in black, white and grey, in our own drawing. */
 import { FONT, LINE, PAD, wrap, boxHeight, svgEsc as esc } from './svgtext.js';
-import { count as say, andList } from './format.js';
+import { count as say, andList, inner } from './format.js';
 
 const has = (x) => String(x ?? '').trim() !== '';
 const trim = (x) => String(x ?? '').trim();
@@ -102,7 +102,7 @@ function flowChecks({ v, made, databases, registers, reasons, xreasons, more }) 
 /** A paragraph for the results section (PRISMA 2020, item 16a). */
 export function flowText(r) {
   const { v } = r, s = [], were = (n) => (n === 1 ? 'was' : 'were'), one = (n, x) => `${say(n)} ${n === 1 ? x : `${x}s`}`;
-  const low = (t) => (/^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t), why = (xs) => andList(xs.filter((x) => x.n).map((x) => `${low(x.name)} (n\u00a0=\u00a0${say(x.n)})`));
+  const why = (xs) => andList(xs.filter((x) => x.n).map((x) => `${inner(x.name)} (n\u00a0=\u00a0${say(x.n)})`));
   const named = (xs) => andList(xs.filter((x) => x.n !== null).map((x) => `${x.name} ${say(x.n)}`));
   if (v.found === null) return '';
   const src = [...r.databases, ...r.registers].filter((x) => x.n !== null);

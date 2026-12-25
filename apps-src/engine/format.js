@@ -86,5 +86,18 @@ export function ratio(x) {
   return fixed(x, 1);
 }
 
+/* Words that keep their capital inside a sentence: places and peoples, organisms, and what is named after a person or is a brand. */
+const PROPER = new Set(('India Indian Odisha Odia Orissa Sundaragada Sundargarh Rourkela Cuttack Bhubaneswar Berhampur Brahmapur Balangir Koraput Kalahandi Mayurbhanj Keonjhar Kendujhar Sambalpur Jharsuguda Bargarh Deogarh Angul Dhenkanal Jajpur Balasore Baleshwar Bhadrak Kendrapara Jagatsinghpur Puri Khordha Nayagarh Ganjam Gajapati Kandhamal Rayagada Nabarangpur Malkangiri Nuapada Boudh Subarnapur '
+  + 'Andhra Arunachal Assam Assamese Bihar Bihari Chhattisgarh Goa Gujarat Gujarati Haryana Himachal Jharkhand Jammu Kashmir Karnataka Kerala Ladakh Lakshadweep Madhya Maharashtra Manipur Meghalaya Mizoram Nagaland Puducherry Punjab Punjabi Rajasthan Sikkim Tamil Telangana Tripura Uttar Uttarakhand Bengal Bengali Hindi Telugu Marathi Delhi Mumbai Kolkata Chennai Bengaluru Hyderabad Santal Santali Santhal Oraon Munda Kharia Gond Khond Kandha Ho '
+  + 'Asia Asian Africa African America American Europe European Bangladesh Nepal Nepali Pakistan China Chinese English Japan Japanese Hindu Muslim Christian Sikh '
+  + 'Plasmodium Mycobacterium Escherichia Staphylococcus Streptococcus Enterococcus Salmonella Vibrio Shigella Klebsiella Pseudomonas Acinetobacter Candida Helicobacter Haemophilus Neisseria Clostridium Clostridioides Leptospira Orientia Rickettsia Wuchereria Leishmania Toxoplasma Aedes Anopheles Culex '
+  + 'Alzheimer Apgar Bell Chagas Crohn Cushing Down Glasgow Graves Hansen Hodgkin Kaposi Kawasaki Mantoux Pap Papanicolaou Parkinson Turner Wernicke Widal Wilson Ziehl Xpert Truenat Covaxin Covishield Corbevax Nikshay Ayushman Mission Janani Pradhan Poshan').split(' '));
+/** A name or phrase inside a sentence: "Anaemia" becomes "anaemia"; "BMI", "HbA1c", "ASHA workers", "Indian women", "X-ray" and "Kangaroo Mother Care" stay. */
+export function inner(text) {
+  const t = String(text ?? '').trim(), m = /^(?:A|[A-Z][a-z]+)(?=$|[^A-Za-z0-9])/.exec(t);
+  if (!m || (m[0] === 'A' && !/^A\s+[a-z]/.test(t)) || PROPER.has(m[0]) || /^[A-Z][a-z]+\s+[A-Z][a-z]+(?![A-Za-z0-9])/.test(t)) return t;
+  return t[0].toLowerCase() + t.slice(1);
+}
+
 /** "a, b and c". */
 export const andList = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);

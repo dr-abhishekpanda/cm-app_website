@@ -7,6 +7,7 @@
  * colleagues (2010). Every sentence keeps an [INSERT: ...] placeholder where an element is blank, so a
  * draft never reads as finished when it is not.
  */
+import { inner as lc } from './format.js';
 
 export const FRAMES = {
   pico: {
@@ -58,7 +59,13 @@ export const FRAMES = {
 };
 
 const ins = (v, what) => (String(v ?? '').trim() ? String(v).trim() : `[INSERT: ${what}]`);
-const lc = (s) => (s.startsWith('[INSERT') ? s : s[0].toLowerCase() + s.slice(1));
+const up = (s) => s.replace(/^[a-z]/, (c) => c.toUpperCase());
+/** " in Sundaragada district, Odisha", or only what is missing when the text names the place already. */
+function placeAfter(text, place) {
+  const [first] = place.split(','), word = place.match(/[^\s,]{4,}/)?.[0];
+  if (text.toLowerCase().endsWith(first.toLowerCase())) return place.slice(first.length);
+  return word && text.toLowerCase().includes(word.toLowerCase()) ? '' : ` in ${place}`;
+}
 
 /** The research question as a sentence. */
 export function questionText(frame, v = {}, { measure = 'prevalence' } = {}) {
@@ -91,16 +98,15 @@ const who = (frame, v) => lc(ins(frame === 'cocopop' ? v.Pop : frame === 'spider
  * such as "a cross-sectional study"; place may be blank.
  */
 export function titleOptions(frame, v = {}, { designName = '', place = '', measure = 'prevalence' } = {}) {
-  const t = topic(frame, v, measure);
+  const t = up(topic(frame, v, measure));
   const where = String(place).trim() || (frame === 'cocopop' ? String(v.Ct ?? '').trim() : '');
-  const pl = where ? ` in ${where}` : '';
   const d = String(designName).trim() ? designName.trim() : '[INSERT: study design]';
   const article = /^[aeiou]/i.test(d) ? 'an' : 'a';
   const design = d.startsWith('[INSERT') ? d : `${article} ${lc(d)}`;
-  const amongWho = frame === 'spider' ? '' : ` among ${who(frame, v)}`;
+  const main = `${t}${frame === 'spider' ? '' : ` among ${who(frame, v)}`}`, asked = questionText(frame, v, { measure }).replace(/\?$/, '');
   return [
-    { kind: 'Descriptive', text: `${t}${amongWho}${pl}: ${design}` },
-    { kind: 'Question', text: `${questionText(frame, v, { measure }).replace(/\?$/, '')}${pl && frame !== 'cocopop' ? pl : ''}? ${design[0].toUpperCase() + design.slice(1)}` },
+    { kind: 'Descriptive', text: `${main}${where ? placeAfter(main, where) : ''}: ${design}` },
+    { kind: 'Question', text: `${asked}${where && frame !== 'cocopop' ? placeAfter(asked, where) : ''}? ${up(design)}` },
   ];
 }
 

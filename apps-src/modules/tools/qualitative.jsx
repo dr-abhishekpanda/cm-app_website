@@ -10,7 +10,7 @@ import {
   ANALYSES, CODING, clash, TRUST, analysisReport, parseCodes, parseQuotes, themeChecks, themeBlocks, THEMES_EXAMPLE,
   MIXED, FIT, PRIORITY, mixedReport, mixedSvg, jointChecks, mixedBlocks, GRAMMS, JOINT_EXAMPLE, COREQ, SRQR, checklistBlocks,
 } from '../../engine/qualitative.js';
-import { count } from '../../engine/format.js';
+import { count, inner } from '../../engine/format.js';
 import { PageHead, Seg, Callout, TextField, NumberField, SelectField, Icon } from '../../ui/core.jsx';
 import { DataTable, Report, Refs, Disclose, Stats } from '../../ui/results.jsx';
 import { SvgFigure } from '../../ui/figure.jsx';
@@ -31,7 +31,7 @@ const ruleOf = (S) => ({ base: [4, 5, 6].includes(Number(S.base)) ? Number(S.bas
 /** The analysis in force: the one chosen, if it goes with the approach, or the usual one for the approach. */
 const analysisIn = (Q) => ANALYSES.find((x) => x.id === Q.analysis && (!x.only || x.only === Q.approach)) || ANALYSES.find((x) => x.id === APPROACHES.find((y) => y.id === Q.approach)?.analysis);
 /** The SPIDER question in the study plan, as what the study explores; empty until its parts are filled in. */
-const fromQuestion = (plan) => { const v = obj(obj(plan.values).spider), lc = (s) => { const t = str(s).trim(); return /^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t; }; return has(v.S) && has(v.PI) && has(v.E) ? `the ${lc(v.E).replace(/^the /, '')} of ${lc(v.S)} regarding ${lc(v.PI)}` : ''; };
+const fromQuestion = (plan) => { const v = obj(obj(plan.values).spider), lc = (s) => inner(str(s)); return has(v.S) && has(v.PI) && has(v.E) ? `the ${lc(v.E).replace(/^the /, '')} of ${lc(v.S)} regarding ${lc(v.PI)}` : ''; };
 const swap = (xs, i, j) => xs.map((x, k) => (k === i ? xs[j] : k === j ? xs[i] : x));
 
 /** One choice from cards with a line of explanation. */
