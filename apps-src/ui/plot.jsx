@@ -376,23 +376,26 @@ export function LinePlot(props) {
   return <div class="plotbox" ref={ref}><LineSvg {...props} width={w} height={heightFor(w, 220)} /></div>;
 }
 
-function LineSvg({ xs, ys, label, xLabel, yLabel, target, mark, yMax = 1, yFmt = (v) => `${Math.round(v * 100)}%`, width, height }) {
-  const pad = { l: 44, r: 14, t: 12, b: 40 };
+/* `others` adds lines, [{ ys, label }], and then `name` is the first one's name in the key below the plot. */
+function LineSvg({ xs, ys, name, others = [], label, xLabel, yLabel, target, mark, yMax = 1, yFmt = (v) => `${Math.round(v * 100)}%`, width, height }) {
+  const pad = { l: 44, r: 14, t: 12, b: 40 }, key = others.length ? [{ label: name }, ...others] : [], DASH = ['none', '6 4', '2 3', '9 3 2 3'];
   const W = width - pad.l - pad.r, H = height - pad.t - pad.b;
   const x0 = xs[0], x1 = xs[xs.length - 1];
   const X = (v) => pad.l + ((v - x0) / (x1 - x0 || 1)) * W;
   const Y = (v) => pad.t + H - (Math.max(0, Math.min(yMax, v)) / yMax) * H;
-  const path = xs.map((x, i) => `${i ? 'L' : 'M'}${X(x).toFixed(1)},${Y(ys[i]).toFixed(1)}`).join('');
+  const line = (v) => xs.map((x, i) => (v[i] == null ? '' : `${i && v[i - 1] != null ? 'L' : 'M'}${X(x).toFixed(1)},${Y(v[i]).toFixed(1)}`)).join('');
   return (
-    <svg class="plot" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}>
+    <svg class="plot" viewBox={`0 0 ${width} ${height + (key.length ? 18 * key.length + 8 : 0)}`} role="img" aria-label={label}>
       <title>{label}</title>
       {[0, 0.25, 0.5, 0.75, 1].map((t) => <g><line class="grid" x1={pad.l} x2={pad.l + W} y1={Y(t * yMax)} y2={Y(t * yMax)} /><text class="tick" x={pad.l - 6} y={Y(t * yMax) + 4} text-anchor="end">{yFmt(t * yMax)}</text></g>)}
       {target != null ? <line class="ref" x1={pad.l} x2={pad.l + W} y1={Y(target)} y2={Y(target)} /> : null}
-      <path class="curve" d={path} />
+      {others.map((o, i) => <path d={line(o.ys)} fill="none" stroke={seriesColour(i + 1)} stroke-width="2" stroke-dasharray={DASH[(i + 1) % 4]} />)}
+      <path class="curve" d={line(ys)} />
       {mark ? <g><line class="mark" x1={X(mark.x)} x2={X(mark.x)} y1={pad.t} y2={pad.t + H} /><circle class="pt" cx={X(mark.x)} cy={Y(mark.y)} r="4" /><text class="lab" x={X(mark.x) + (X(mark.x) > pad.l + W * 0.7 ? -6 : 6)} y={pad.t + 12} text-anchor={X(mark.x) > pad.l + W * 0.7 ? 'end' : 'start'}>{mark.label}</text></g> : null}
       <line class="axis" x1={pad.l} x2={pad.l + W} y1={pad.t + H} y2={pad.t + H} />
       {niceTicks(x0, x1, width < 420 ? 4 : 7).map((t) => <text class="tick" x={X(t)} y={pad.t + H + 16} text-anchor="middle">{sig(t, 4)}</text>)}
       {xLabel ? <text class="lab" x={pad.l + W / 2} y={height - 4} text-anchor="middle">{xLabel}</text> : null}
+      {key.map((o, i) => <g><line x1={pad.l} x2={pad.l + 26} y1={height + 12 + 18 * i} y2={height + 12 + 18 * i} stroke={seriesColour(i)} stroke-width="2.5" stroke-dasharray={DASH[i % 4]} /><text class="lab" x={pad.l + 34} y={height + 16 + 18 * i}>{o.label}</text></g>)}
     </svg>
   );
 }
@@ -468,7 +471,7 @@ function RocSvg({ curves, marks = [], label, width }) {
       {curves.map((c, i) => <path d={c.path.map(([x, y], k) => `${k ? 'L' : 'M'}${X(x).toFixed(1)},${Y(y).toFixed(1)}`).join('')} fill="none" stroke={seriesColour(i)} stroke-width="2" class={`roc roc${i}`} />)}
       {marks.map((m) => <g>
         <circle cx={X(m.fpr)} cy={Y(m.tpr)} r="4.5" fill={seriesColour(m.i || 0)} stroke="var(--card)" stroke-width="1.5" />
-        {m.label ? <text class="lab" x={X(m.fpr) + (m.fpr > 0.6 ? -8 : 8)} y={Y(m.tpr) + (m.tpr > 0.9 ? 16 : -8)} text-anchor={m.fpr > 0.6 ? 'end' : 'start'}>{m.label}</text> : null}
+        {m.label ? <text class="lab" x={X(m.fpr) + (m.fpr > 0.6 ? -8 : 8)} y={Y(m.tpr) + 16} text-anchor={m.fpr > 0.6 ? 'end' : 'start'}>{m.label}</text> : null}
       </g>)}
       <text class="lab" x={X(0.5)} y={pad.t + side + 34} text-anchor="middle">1 − specificity</text>
       <text class="lab" x={12} y={Y(0.5)} text-anchor="middle" transform={`rotate(-90 12 ${Y(0.5)})`}>Sensitivity</text>
