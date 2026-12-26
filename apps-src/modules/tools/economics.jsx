@@ -155,7 +155,7 @@ function EffectFields({ e, X, set, unit = 'QALYs' }) {
           <p>The most that one more unit of health may cost. India has not adopted an official figure (December 2026), so name the one you use, and its year.</p>
           <ul>
             <li><strong>One GDP per head, about {rupees(WTP_INDIA)} per QALY</strong>: the base that the national threshold study recommends, and up to 1.5 times that in some contexts (Department of Health Research, December 2026). The Indian reference case allows one GDP per head too (Sharma 2023).</li>
-            <li><strong>{'\u20b9'}{'\u00a0'}2,12,307 per QALY</strong>: what people in six states would pay for a year in full health, as that study was published (Chugh 2026).</li>
+            <li><strong>{'\u20b9'}{'\u00a0'}2,12,307 per QALY</strong>: what people in six states would pay for a year in full health, or 1 to 1.52 times GDP per head (Chugh 2026).</li>
             <li><strong>30% of GDP per head</strong>: closer to what the same money would do elsewhere in the health system, and used for HPV vaccination in India (de Carvalho 2023).</li>
           </ul>
           {ofHealth(X.unit) ? <div class="btn-row"><button type="button" class="btn ghost small" onClick={() => set({ wtp: count(WTP_INDIA), ...(X.unit ? {} : { unit: 'QALYs' }) })}>Use {rupees(WTP_INDIA)}</button></div>
