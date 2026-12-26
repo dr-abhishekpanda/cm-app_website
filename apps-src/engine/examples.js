@@ -118,6 +118,20 @@ export function exampleOutbreakCsv() {
   return rows.map((row) => row.join(',')).join('\n');
 }
 
+/** A simulated trial of monthly home visits against usual care for 300 adults with high blood pressure (not real people): what
+ * each cost over 12 months in rupees, the QALYs over the same months, and whether blood pressure was controlled at the end. */
+export function exampleCostCsv() {
+  const r = mulberry32(2212), rows = [['ID', 'Arm', 'Age', 'Sex', 'Cost_12_months', 'QALYs_12_months', 'BP_controlled']];
+  const gauss = () => { const u = Math.max(r(), 1e-12), v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  for (let i = 1; i <= 300; i++) {
+    const visits = i % 2 === 1, ill = gauss(), age = Math.min(79, Math.max(30, Math.round(54 + 10 * gauss()))), admitted = r() < (visits ? 0.04 : 0.07);
+    const cost = (visits ? 1850 : 0) + Math.exp(Math.log(3300) + 0.42 * (0.4 * ill + 0.92 * gauss())) + (admitted ? 9000 + 21000 * r() : 0);
+    const qaly = Math.min(1, Math.max(0.1, (visits ? 0.83 : 0.79) - 0.0015 * (age - 54) - 0.11 * (0.45 * ill + 0.89 * gauss()) - (admitted ? 0.05 : 0)));
+    rows.push([`H${String(i).padStart(3, '0')}`, visits ? 'Home visits' : 'Usual care', age, r() < 0.47 ? 'Male' : 'Female', Math.round(cost), r() < 0.015 ? '' : qaly.toFixed(3), r() < (visits ? 0.57 : 0.4) ? 'Yes' : 'No']);
+  }
+  return rows.map((row) => row.join(',')).join('\n');
+}
+
 /** A small IFA adherence survey with entry errors of each kind, for checking data against the
  * example codebook in Data Management (simulated, not real girls). */
 export const exampleIfaCsv = () => `id,age,school,visit_date,hb,ifa_days,side_effects,counselled

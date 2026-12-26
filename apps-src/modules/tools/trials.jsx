@@ -337,6 +337,7 @@ function otherSteps(design) {
     ['reporting', { tab: 'checklist', list: 'spirit' }, 'SPIRIT 2025 checklist', 'What the protocol of a randomised trial should contain'],
     ['ethics', { tab: 'registration' }, 'Ethics and Registration', 'Registration in CTRI before the first participant is enrolled'],
     ['qualitative', { tab: 'mixed' }, 'Qualitative and Mixed Methods', 'Interviews before, during or after the trial, joined with its results'],
+    ['economics', { tab: 'cost' }, 'Costs and Cost-Effectiveness', 'What the intervention costs, and later what its effect costs'],
   ];
 }
 

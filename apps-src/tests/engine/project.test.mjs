@@ -3,7 +3,7 @@
  * workbook are worked out by LibreOffice where it is installed, from a file whose stored sums are wrong. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -11,12 +11,11 @@ import * as P from '../../engine/project.js';
 import { xlsxBytes, colName, ref, sheetName } from '../../engine/xlsx.js';
 import { blocksText, docxBytes } from '../../engine/docx.js';
 import { xlsformSheets } from '../../engine/codebook.js';
-import { loadRef } from './helpers.mjs';
+import { calculated, canCalculate, has, loadRef } from './helpers.mjs';
 
 const REF = loadRef('project.json'), said = (checks) => checks.filter((x) => !x.ok).map((x) => x.text).join(' | ');
 const VISIT = { mode: 'visit', n: 385, nr: 10, places: 30, teams: 2, workers: 2, perDay: 8, days: 20, lost: 10, follow: 0, within: NaN };
 const CLINIC = { mode: 'clinic', n: 385, sites: 2, eligible: 40, agree: 50, follow: 6, within: NaN };
-const has = (cmd) => spawnSync(cmd, ['--version'], { encoding: 'utf8' }).status === 0;
 
 test('team-days agree with a diary kept day by day', () => {
   for (const r of REF.fields) {
@@ -199,19 +198,10 @@ test('the workbooks validate against the ISO/IEC 29500 schema (when WML_XSD name
 });
 
 test('LibreOffice works out the same sums from the formulas (skipped without it)', (t) => {
-  if (!has('soffice') || spawnSync('python3', ['-c', 'import openpyxl']).status !== 0) { t.skip('soffice or openpyxl is not installed'); return; }
-  const dir = mkdtempSync(join(tmpdir(), 'calc-')), user = join(dir, 'user', 'user'), wrong = (s) => ({ ...s, rows: s.rows.map((r) => r.map((c) => (c && c.f ? { ...c, v: -1 } : c))) });
-  mkdirSync(user, { recursive: true }); mkdirSync(join(dir, 'in'));
-  // Ask for every formula to be worked out on opening.
-  writeFileSync(join(user, 'registrymodifications.xcu'), '<?xml version="1.0" encoding="UTF-8"?>\n<oor:items xmlns:oor="http://openoffice.org/2001/registry"><item oor:path="/org.openoffice.Office.Calc/Formula/Load"><prop oor:name="OOXMLRecalcMode" oor:op="fuse"><value>0</value></prop></item></oor:items>');
-  const want = REF.budgets.slice(0, 12).map(({ budget, want: w }, k) => { const b = P.readBudget({ ...budget, lines: budget.lines.map((l) => ({ ...l, rate: String(l.rate), n: String(l.n), qty: l.qty.map(String) })), rise: String(budget.rise), cont: String(budget.cont), over: String(budget.over) }); writeFileSync(join(dir, 'in', `b${k}.xlsx`), xlsxBytes(P.budgetSheets(b, P.budgetTotals(b)).map(wrong))); return w; });
-  const names = want.map((_, k) => join(dir, 'in', `b${k}.xlsx`)), run = spawnSync('soffice', [`-env:UserInstallation=file://${join(dir, 'user')}`, '--headless', '--convert-to', 'ods', '--outdir', join(dir, 'ods'), ...names], { encoding: 'utf8', timeout: 120000 });
-  assert.equal(run.status, 0, run.stderr);
-  spawnSync('soffice', [`-env:UserInstallation=file://${join(dir, 'user')}`, '--headless', '--convert-to', 'xlsx', '--outdir', join(dir, 'back'), ...want.map((_, k) => join(dir, 'ods', `b${k}.ods`))], { timeout: 120000 });
-  const py = spawnSync('python3', ['-c', "import sys,json,openpyxl\nout=[]\nfor k in range(int(sys.argv[2])):\n  s=openpyxl.load_workbook(f'{sys.argv[1]}/back/b{k}.xlsx',data_only=True)['Summary']\n  out.append([[c for c in r[2:] if c is not None] for r in s.iter_rows(min_row=9,max_row=12,values_only=True)])\nprint(json.dumps(out))", dir, String(want.length)], { encoding: 'utf8' });
-  assert.equal(py.status, 0, py.stderr);
-  const sum = (xs) => xs.reduce((a, b) => a + b, 0);
-  JSON.parse(py.stdout).forEach((rows, k) => assert.deepEqual(rows, [want[k].direct, want[k].cont, want[k].over, want[k].total].map((xs) => [...xs, sum(xs)]), `budget ${k}`));
+  if (!canCalculate()) { t.skip('soffice or openpyxl is not installed'); return; }
+  const some = REF.budgets.slice(0, 12), sum = (xs) => xs.reduce((a, b) => a + b, 0);
+  const books = some.map(({ budget }) => { const b = P.readBudget({ ...budget, lines: budget.lines.map((l) => ({ ...l, rate: String(l.rate), n: String(l.n), qty: l.qty.map(String) })), rise: String(budget.rise), cont: String(budget.cont), over: String(budget.over) }); return P.budgetSheets(b, P.budgetTotals(b)); });
+  calculated(books, 'Summary').forEach((rows, k) => { const w = some[k].want; assert.deepEqual(rows.slice(8, 12).map((r) => r.slice(2).filter((c) => c !== null)), [w.direct, w.cont, w.over, w.total].map((xs) => [...xs, sum(xs)]), `budget ${k}`); });
 });
 
 test('pyxform turns the ODK workbook into a form (skipped without it)', (t) => {

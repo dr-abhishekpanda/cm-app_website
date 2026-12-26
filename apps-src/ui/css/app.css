@@ -424,6 +424,11 @@ mark.ins{background:var(--accent-tint);color:inherit;padding:0 2px;border-radius
 .fields.nums select{height:44px;padding-block:0}
 /* An estimate with its two limits stays on one line. */
 .fields.trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;max-width:30rem}
+.fields.lead{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.fields.lead>.field{flex:1 1 112px;max-width:11rem}
+.fields.lead>.field:first-child{flex:3 1 230px;max-width:24rem}
+.fields.lead select{height:44px;padding-block:0}
+@media (max-width:480px){ .fields.lead>.field{max-width:none} .fields.lead>.field:first-child{flex-basis:100%} }
 .stack > * + .svgfig{margin-top:16px}
 /* Long unbroken text (a pasted link, a DOI, a name without spaces) wraps instead of widening the page. */
 .checks li > span:last-child,.report .say,.varcard legend,.callout > div,.refs li,.ckrow p,.panel h2,.sofcard,.btn-row .btn,label.check,.verdict-line,.field .hint{min-width:0;max-width:100%;overflow-wrap:anywhere}
