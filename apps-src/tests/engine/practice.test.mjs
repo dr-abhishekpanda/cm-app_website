@@ -50,6 +50,9 @@ test('marking: numbers with units, commas, percentages, slips and rounding', () 
   assert.equal(answerText(n), '₹1,25,000'); assert.equal(howTo(n), 'A whole number');
   const e = { kind: 'number', exact: true, answer: 12, unit: 'percentage points' };
   assert.equal(mark(e, '12').ok, true); assert.equal(mark(e, '12.0').ok, true); assert.equal(mark(e, '12.2').ok, false); assert.equal(mark(e, '12 percentage points').ok, true);
+  const r = { kind: 'number', dp: 1, unit: 'per 100', answer: 3.5 };
+  for (const t of ['3.5', '3.5 per 100', '3.5 cases per 100 workers', '35 per 1,000', '0.35 per 10']) assert.equal(mark(r, t).ok, true, t);
+  assert.equal(mark(r, '35 per 100').ok, false); assert.equal(mark(r, 'per 100').error, 'Enter a number, such as 12.5');
   const p = { kind: 'p', answer: 0.0312 };
   for (const t of ['0.031', 'p = 0.031', '.0312', '0.0315']) assert.equal(mark(p, t).ok, true, t);
   assert.equal(mark(p, '< 0.001').ok, false); assert.equal(mark(p, '0.04').ok, false);

@@ -16,9 +16,10 @@ ANSWER = {}
 
 
 def answers(bank):
+    """Files the functions that follow under their bank. Two banks may use one name, so no answer calls another: helpers stand alone."""
     def add(f):
         ANSWER[f"{bank}:{f.__name__.replace('_', '-')}"] = f
-        return f
+        return None
     return add
 
 
@@ -149,18 +150,19 @@ ZA, ZB = 1.96, 0.84
 
 
 def up(x): return math.ceil(x - 1e-9)
+def survey_n(p, L): return up(ZA ** 2 * (p / 100) * (1 - p / 100) / (L / 100) ** 2)
 
 
 @d
-def prevalence(p, L): return up(ZA ** 2 * (p / 100) * (1 - p / 100) / (L / 100) ** 2)
+def prevalence(p, L): return survey_n(p, L)
 @d
 def refusals(n, r): return up(n / (1 - r / 100))
 @d
-def halve(p, L): return prevalence(p, L)
+def halve(p, L): return survey_n(p, L)
 @d
 def margin(n, p): return 100 * ZA * math.sqrt((p / 100) * (1 - p / 100) / n)
 @d
-def relative(p, L): return prevalence(p, L)
+def relative(p, L): return survey_n(p, L)
 @d
 def deff(m, icc): return 1 + (m - 1) * icc
 @d
@@ -198,6 +200,181 @@ def controls(n, r):
     return up((1 + 1 / r) / (2 / n))
 @d
 def non_inferiority(p, m): return up((ZA + ZB) ** 2 * 2 * (p / 100) * (1 - p / 100) / (m / 100) ** 2)
+
+
+# ------------------------------------------ frequency, association and impact
+d = answers('measures')
+
+
+@d
+def prevalence(x, n): return 1000 * x / n
+@d
+def incidence(fresh, n): return 1000 * fresh / n
+@d
+def relative_risk(a, b, c, e): return stats.contingency.relative_risk(a, a + b, c, c + e).relative_risk
+@d
+def odds_ratio(a, b, c, d): return stats.contingency.odds_ratio([[a, b], [c, d]], kind='sample').statistic
+@d
+def attributable(a, n1, c, n0): return 100 * (a / n1 - c / n0)
+@d
+def nnt(p0, p1): return math.ceil(1 / ((p0 - p1) / 100) - 1e-9)
+@d
+def fatality(deaths, cases): return 100 * deaths / cases
+@d
+def person_time(x, t): return 100 * x / math.fsum(t)
+@d
+def rate_ratio(a, t1, c, t0): return (a / t1) / (c / t0)
+@d
+def paf(pe, rr):
+    # Share of the cases that would not arise if the exposed had the risk of the others
+    p = pe / 100; crude = p * rr + (1 - p)
+    return 100 * (crude - 1) / crude
+@d
+def af_exposed(rr): return 100 * (1 - 1 / rr)
+@d
+def or_to_rr(p0, **k):
+    o = p0 / (100 - p0) * k['or']
+    return (o / (1 + o)) / (p0 / 100)
+@d
+def pool(inc, months): return inc * months / 12
+@d
+def matched(f, g): return f / g
+@d
+def rr_limits(a, n1, c, n0): return math.exp(math.log((a / n1) / (c / n0)) - 1.96 * math.sqrt((1 - a / n1) / a + (1 - c / n0) / c))
+@d
+def or_limits(a, b, c, d): return math.exp(math.log(a) + math.log(d) - math.log(b) - math.log(c) + 1.96 * math.sqrt(sum(1 / x for x in (a, b, c, d))))
+@d
+def rate_to_risk(r, y): return 100 * stats.expon(scale=1000 / r).cdf(y)
+@d
+def miettinen(pc, rr): return pc * (1 - 1 / rr)
+
+
+# -------------------------------------------- confounding and standardisation
+d = answers('stratified')
+
+
+@d
+def crude_rate(n1, r1, n2, r2): return np.average([r1, r2], weights=[n1, n2])
+@d
+def direct(w, r1, r2): return np.average([r1, r2], weights=[w, 100 - w])
+@d
+def expected(n1, r1, n2, r2, y): return y * np.dot([n1, n2], [r1 / 1000, r2 / 1000])
+@d
+def smr(o, e): return 100 * o / e
+@d
+def mh(s):
+    from statsmodels.stats.contingency_tables import StratifiedTable
+    return StratifiedTable([np.array([[x['a'], x['b']], [x['c'], x['d']]], dtype=float) for x in s]).oddsratio_pooled
+@d
+def change(crude, adj): return 100 * (crude / adj - 1)
+@d
+def direct_three(w, r): return np.average(r, weights=w)
+@d
+def e_value(rr): return rr + math.sqrt(rr * rr - rr)
+@d
+def smr_limit(o, e): return 100 * stats.gamma.ppf(0.025, o) / e
+
+
+# ------------------------------------------------------- diagnostic accuracy
+d = answers('diagnostic')
+
+
+def four(tp, fp, fn, tn, k):
+    return 100 * {'se': tp / (tp + fn), 'sp': tn / (tn + fp), 'ppv': tp / (tp + fp), 'npv': tn / (tn + fn)}[k]
+
+
+@d
+def accuracy(tp, fp, fn, tn, D, H, k): return four(tp, fp, fn, tn, k)
+@d
+def predictive(tp, fp, fn, tn, D, H, k): return four(tp, fp, fn, tn, k)
+@d
+def false_alarms(N, p, sp): return N * (1 - p / 100) * (1 - sp / 100)
+@d
+def missed(D, se): return D * (1 - se / 100)
+def bayes_ppv(se, sp, p): return p * se / (p * se + (1 - p) * (1 - sp))
+@d
+def bayes(se, sp, p): return 100 * bayes_ppv(se / 100, sp / 100, p / 100)
+@d
+def lr_plus(se, sp): return (se / 100) / (1 - sp / 100)
+@d
+def lr_minus(se, sp): return (1 - se / 100) / (sp / 100)
+@d
+def post_test(p, lr): p /= 100; return 100 * p * lr / (p * lr + 1 - p)
+@d
+def dor(se, sp): return (se / (100 - se)) * (sp / (100 - sp))
+@d
+def chain(p, l1, l2): p /= 100; return 100 * p * l1 * l2 / (p * l1 * l2 + 1 - p)
+@d
+def net_benefit(n, tp, fp, pt): return (tp - fp * (pt / 100) / (1 - pt / 100)) / n
+@d
+def threshold(r): return round(100 / (1 + r))
+
+
+# ---------------------------------------------------- vaccines and screening
+d = answers('vaccines')
+
+
+@d
+def ve(a1, n1, a0, n0): return 100 * (1 - stats.contingency.relative_risk(a1, n1, a0, n0).relative_risk)
+@d
+def herd(r): return 100 * (r - 1) / r
+@d
+def finds(N, p, se): return N * p / 100 * se / 100
+@d
+def screening_method(pcv, ppv): return 100 * (1 - (pcv * (100 - ppv)) / ((100 - pcv) * ppv))
+@d
+def critical(r, e): return 100 * ((r - 1) / r) / (e / 100)
+@d
+def nnv(ar, ve): return math.ceil(1000 * 100 / (ar * ve) - 1e-9)
+@d
+def series(s1, s2, par): return 100 * (s1 / 100 + s2 / 100 - s1 * s2 / 1e4) if par else s1 * s2 / 100
+@d
+def programme_ppv(N, p, se, sp): return N * (p / 100 * se / 100 + (1 - p / 100) * (1 - sp / 100))
+@d
+def or_ve(a, b, c, d): return 100 * (1 - stats.contingency.odds_ratio([[a, b], [c, d]], kind='sample').statistic)
+@d
+def indirect(u0, u1, v1, total): return 100 * (1 - (v1 if total else u1) / u0)
+@d
+def nns(m, rr): return math.ceil(1000 / (m * (1 - rr)) - 1e-9)
+@d
+def post_serial(p, a, b):
+    q = bayes_ppv(a[0] / 100, a[1] / 100, p / 100)
+    return 100 * bayes_ppv(b[0] / 100, b[1] / 100, q)
+
+
+# ---------------------------------------------------------------- outbreaks
+d = answers('outbreak')
+
+
+@d
+def attack(x, n): return 100 * x / n
+@d
+def secondary(h, people, im, s): return 100 * s / (people - h - im)
+@d
+def median(x): return np.median(x)
+@d
+def food_ratio(a, ate, c, **k): return stats.contingency.relative_risk(a, ate, c, k['not']).relative_risk
+@d
+def explained(a, T): return 100 * a / T
+@d
+def final_size(ar):
+    from scipy.optimize import brentq
+    z = ar / 100
+    return brentq(lambda r: 1 - math.exp(-r * z) - z, 0.5, 20)
+@d
+def doubling(a, b, t): return t / math.log2(b / a)
+@d
+def r_now(r0, im): return r0 * (100 - im) / 100
+
+
+# ------------------------------------------------------------- study designs
+d = answers('design-chooser')
+
+
+@d
+def lost(n, f): return 100 * (1 - f / n)
+@d
+def to_the_mean(m, hi, r): return m + r * (hi - m)
 
 
 if __name__ == '__main__':

@@ -118,7 +118,10 @@ export function mark(q, given) {
   const text = String(given ?? '').trim();
   if (!text) return { error: 'Type your answer first' };
   if (q.kind === 'p' && /^(p\s*)?<\s*0?\.001$/i.test(text)) return { ok: q.answer < 0.001, note: '' };
-  const v = parseNumber(text.replace(/^(p\s*=|n\s*=|rs\.?|₹|inr)\s*/i, '').replace(/\s*[a-z%₹][a-z%/₹ .-]*$/i, ''));
+  // "3.5 per 100" is read as 3.5, and "35 per 1,000" as the same when the question asks for cases per 100.
+  const per = (t) => Number((/\bper\s+(\d[\d,]*)/i.exec(t || '')?.[1] || '').replace(/,/g, '')) || 0;
+  const scale = per(text) && per(q.unit) ? per(q.unit) / per(text) : 1;
+  const v = scale * parseNumber(text.replace(/\s*(?:[a-z]+\s+)*per\s.*$/i, '').replace(/^(p\s*=|n\s*=|rs\.?|₹|inr)\s*/i, '').replace(/\s*[a-z%₹][a-z%/₹ .-]*$/i, ''));
   if (!Number.isFinite(v)) return { error: q.exact ? 'Enter a whole number' : `Enter a number, such as ${q.kind === 'p' ? '0.034' : '12.5'}` };
   const off = Math.abs(v - q.answer), tol = toleranceOf(q);
   if (off <= tol + 1e-12) return { ok: true, note: '' };

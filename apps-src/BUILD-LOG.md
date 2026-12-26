@@ -2,6 +2,33 @@
 
 Newest entry first. Each entry records what changed, how it was checked, and anything left open.
 
+## 2026-12-26 · Phase 4b: Lessons and Practice Sets on Epidemiology
+
+Branch `feature/research-app-4b`, from `main` after pull request #39.
+
+### Built
+
+- **Lessons and banks**, in both apps: *Frequency, Association and Impact* (11 sections, 31 templates), *Confounding and Standardisation* (10, 28), *How Good Is a Test?* (10, 26), *Vaccines and Screening Programmes* (9, 26), *Choosing a Study Design* (10, 26). In #EPI-APP only, beside its tool: *Investigating an Outbreak* (11, 27).
+- **Figures to try**: the pool of prevalence, an odds ratio against the relative risk behind it, the same people standardised to other ages, a thousand people tested, a cut-off with its ROC curve, net benefit against the threshold, herd immunity, lead time, three epidemic curves, the size of an epidemic left alone, a design named by two questions, regression to the mean.
+- **Marking**: "3.5 per 100" is read as 3.5, and "35 per 1,000" is accepted for the same answer.
+- **Tables**: the frame around a table was drawn twice, which showed on phones; it is drawn once now, in the tools as well. The label of a point on a ROC curve stands clear of the curve.
+- **References**: 23 added, all checked in PubMed, 372 in all.
+
+### Checked
+
+| Check | Result |
+|---|---|
+| Answers | 61 calculated templates worked out again in Python from the numbers in the question, 60 questions each (SciPy; statsmodels for the Mantel-Haenszel odds ratio; a root finder for the final size of an epidemic) |
+| Reading | One question of every template read through, with its answer, its wrong options and its working. Corrected: a survey in which worms were said to follow from low marks, place names that exist, an unclear request |
+| Banks and codes | The same tests as in 4a: 360 sets of each bank, 15 kept as prints |
+| Engine tests (`npm test`, with `WML_XSD` set) | 338 of 338 pass (6 new) |
+| Browser smoke tests | #RESEARCH-APP 872 of 872; #EPI-APP 76 of 76 (the new lessons and sets go through the same checks as those of 4a) |
+
+### Decisions
+
+- The lesson on outbreaks follows its tool: #EPI-APP has both, #RESEARCH-APP neither.
+- Where an example needs numbers (attack rates, a cohort, a score), they are invented and said to be so. Claims about the world carry a reference.
+
 ## 2026-12-26 · Phase 4a: Lessons and Practice Sets, the First Four
 
 Branch `feature/research-app-4a`, from `main` after pull request #38.
