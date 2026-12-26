@@ -2,6 +2,34 @@
 
 Newest entry first. Each entry records what changed, how it was checked, and anything left open.
 
+## 2026-12-26 · Phase 4a: Lessons and Practice Sets, the First Four
+
+Branch `feature/research-app-4a`, from `main` after pull request #38.
+
+### Built
+
+- **Lesson page** (`modules/learn/page.jsx`): one text at three depths, with a line that says what the next depth adds; the contents beside the text on a desktop and folded above it on a phone; figures to try with sliders; a question to check yourself from the practice bank; tables of words that become blocks on a phone; a tick for lessons read; a print layout.
+- **Practice page** (`modules/practice/page.jsx`, `engine/practice.js`): eight questions, marked with the working; usual slips named ("You divided by n. Divide by its square root"); a set left for a tool goes on where it stopped; a review at the end and a second round of the questions missed; the best score at each depth on the card. For a class: the code of the set (I1234: depth and number), a link that opens it, and a question paper in Word with the answers on a page of their own.
+- **Lessons and banks**: *Reading a p-Value* (rewritten: 8 sections, 24 templates), *Describing Data* (11 sections, 28 templates), *Choosing a Test* (10 sections, 30 templates), *Sample Size and Power* (8 sections, 26 templates).
+- **References**: 22 added, all checked in PubMed. Two papers stood in the list twice, under two names, and now stand once; a test keeps it so.
+
+### Checked
+
+| Check | Result |
+|---|---|
+| Answers | Every calculated template worked out again in Python from the numbers in the question (SciPy), 60 questions each |
+| Banks | 360 sets for each bank: eight different questions, options without repeats, the right answer marked right as the page shows it, no holes in the text |
+| Codes | 15 sets of each bank kept as prints, so that a code given to a class keeps its questions |
+| Question papers | Two opened in LibreOffice and looked at; both valid against the Word schema |
+| Engine tests (`npm test`, with `WML_XSD` set) | 332 of 332 pass (14 new) |
+| Browser smoke tests | #RESEARCH-APP 872 of 872; #EPI-APP 76 of 76 (new: every lesson at three depths and every practice set worked through, at 320 and 1280 px; one set in detail) |
+
+### Decisions
+
+- A set number shared before this change (only for p-values, and the app was not yet linked from the homepage) gives other questions now. From here on a code keeps its questions.
+- An intermediate or advanced set opens with two questions of the depth below.
+- The answers of the sample size bank use z = 1.96 and 0.84, as printed tables do; 4pq ÷ L² is accepted, with a note.
+
 ## 2026-12-26 · Phase 3i-4: Costs and Cost-Effectiveness
 
 Branch `feature/research-app-3i4`, from `main` after pull request #37.
