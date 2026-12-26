@@ -210,7 +210,7 @@ export const TOOLS = [
       ['5', 'Same measurement', 'Was it measured in the same way in cases and controls?'], ['6', 'Confounders identified', 'Do the authors name the likely confounders?'],
       ['7', 'Confounders dealt with', 'Do they say how the design or the analysis dealt with them?'], ['8', 'Assessment of the disease', 'Was the disease established by a standard, valid and reliable method in both groups?'],
       ['9', 'Period of exposure', 'Was the period of exposure long enough to matter?'], ['10', 'Statistics', 'Did the methods suit the data and the design?']]],
-    ['jbi-prev', 'prevalence studies', 'jbiPrev', 'Munn and colleagues 2015', [
+    ['jbi-prev', 'prevalence studies', 'munn2015', 'Munn and colleagues 2015', [
       ['1', 'Sampling frame', 'Did the frame cover the population that the study speaks about?'], ['2', 'Sampling', 'Were people chosen in a suitable way, best at random?'],
       ['3', 'Sample size', 'Was the sample large enough for a precise estimate?'], ['4', 'People and setting', 'Are the participants and the setting described in detail?'],
       ['5', 'Coverage', 'Did all parts of the sample respond well enough, or are some subgroups thin?'], ['6', 'Valid identification', 'Was the condition identified by a valid method?'],

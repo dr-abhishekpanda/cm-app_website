@@ -14,6 +14,7 @@ import { extname, join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { olderBrowser } from './older-browser.mjs';
 import { allTools } from './all-tools.mjs';
+import { allLessons } from './all-lessons.mjs';
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const args = process.argv.slice(2);
@@ -98,9 +99,9 @@ try {
     check(`${label}: no sideways scroll on lesson`, await noSideScroll(page));
 
     await page.goto(`${base}#/practice/p-values`);
-    await page.waitForSelector('.q .stem');
+    await page.waitForSelector('.question .stem');
     await page.getByRole('button', { name: 'Show the answer' }).click();
-    check(`${label}: practice shows a worked answer`, (await page.locator('.feedback').count()) === 1);
+    check(`${label}: practice shows a worked answer`, (await page.locator('.feedback .callout').count()) === 1);
     check(`${label}: no sideways scroll on practice`, await noSideScroll(page));
     for (const r of ['#/learn', '#/practice', '#/about']) {
       await page.goto(`${base}${r}`);
@@ -108,7 +109,7 @@ try {
       check(`${label}: no sideways scroll on ${r}`, await noSideScroll(page));
     }
     await page.goto(`${base}#/practice/p-values`);
-    await page.waitForSelector('.q .stem');
+    await page.waitForSelector('.question .stem');
     await shot(page, `${label}-practice`);
 
     // Phase 1: describe the example data, then choose and run a test on it.
@@ -1360,6 +1361,7 @@ try {
   check('offline: tools still compute', (await text(page, '.result .big')) === 'p = 0.050');
   await context.close();
   await allTools(browser, base, check);
+  await allLessons(browser, base, check, 'research');
   await olderBrowser(browser, base, check);
 } finally {
   await browser.close();

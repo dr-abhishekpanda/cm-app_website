@@ -14,8 +14,8 @@ function View({ config, stages, modules, route }) {
     case 'practice': return <PracticeIndex config={config} stages={stages} modules={modules} />;
     case 'about': return <About config={config} />;
     case 'tool': { const m = find(route.id, 'tool'); return m ? <m.tool key={route.key} config={config} preset={route.query} modules={modules} /> : <NotFound />; }
-    case 'lesson': { const m = find(route.id, 'lesson'); return m ? <m.lesson config={config} /> : <NotFound />; }
-    case 'drill': { const m = find(route.id, 'practice'); return m ? <m.practice config={config} /> : <NotFound />; }
+    case 'lesson': { const m = find(route.id, 'lesson'); return m ? <m.lesson key={route.key} config={config} modules={modules} /> : <NotFound />; }
+    case 'drill': { const m = find(route.id, 'practice'); return m ? <m.practice key={route.key} config={config} preset={route.query} modules={modules} /> : <NotFound />; }
     default: return <NotFound />;
   }
 }

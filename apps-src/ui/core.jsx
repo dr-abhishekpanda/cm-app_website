@@ -16,20 +16,18 @@ export const store = {
 /* ------------------------------------------------------------- routing --- */
 // Hash routes: #/ (tools home), #/learn, #/practice, #/tool/<id>, #/learn/<id>, #/practice/<id>, #/about.
 // A tool's address may carry a preset after '?', such as #/tool/measures?tab=two&design=case-control;
-// modules/presets.js lists the values each tool accepts.
+// modules/presets.js lists the values each tool accepts. A practice set's address may carry its code: #/practice/tests?set=I1234.
 export function parseRoute(hash) {
   const h = (hash || '').replace(/^#/, '') || '/';
   const [path, qs] = h.split('?');
   const parts = path.split('/').filter(Boolean);
   if (parts.length === 0) return { view: 'tools' };
   const [a, b] = parts;
-  if (a === 'learn') return b ? { view: 'lesson', id: b } : { view: 'learn' };
-  if (a === 'practice') return b ? { view: 'drill', id: b } : { view: 'practice' };
-  if (a === 'tool' && b) {
-    const query = {};
-    try { for (const [k, v] of new URLSearchParams(qs || '')) query[k] = v; } catch { /* a malformed address opens the tool as usual */ }
-    return { view: 'tool', id: b, query, key: h };
-  }
+  const query = {};
+  try { for (const [k, v] of new URLSearchParams(qs || '')) query[k] = v; } catch { /* a malformed address opens the page as usual */ }
+  if (a === 'learn') return b ? { view: 'lesson', id: b, query, key: h } : { view: 'learn' };
+  if (a === 'practice') return b ? { view: 'drill', id: b, query, key: h } : { view: 'practice' };
+  if (a === 'tool' && b) return { view: 'tool', id: b, query, key: h };
   if (a === 'about') return { view: 'about' };
   if (a === 'settings') return { view: 'settings' };
   return { view: 'notfound' };
@@ -128,6 +126,19 @@ export function TextField({ label, value, onInput, hint, error, placeholder, lon
     <Field label={label} hint={hint} error={error} id={id} long={long}>
       <input id={id} type="text" value={value} placeholder={placeholder} aria-invalid={error ? 'true' : undefined} aria-describedby={error ? `${id}-err` : hint ? `${id}-hint` : undefined} onInput={(e) => onInput(e.currentTarget.value)} />
     </Field>
+  );
+}
+
+/** A slider with its value beside the label, for the figures of a lesson. */
+export function RangeField({ label, value, onInput, min, max, step = 1, show = String, hint }) {
+  const id = useId('r');
+  return (
+    <div class="field range">
+      <label for={id}>{label}: <strong>{show(value)}</strong></label>
+      <input id={id} type="range" min={min} max={max} step={step} value={value} aria-valuetext={String(show(value))}
+        aria-describedby={hint ? `${id}-hint` : undefined} onInput={(e) => onInput(Number(e.currentTarget.value))} />
+      {hint ? <div class="hint" id={`${id}-hint`}>{hint}</div> : null}
+    </div>
   );
 }
 

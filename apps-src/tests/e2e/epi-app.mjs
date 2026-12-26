@@ -9,6 +9,7 @@ import { extname, join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { olderBrowser } from './older-browser.mjs';
 import { allTools } from './all-tools.mjs';
+import { allLessons } from './all-lessons.mjs';
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const args = process.argv.slice(2);
@@ -146,6 +147,7 @@ try {
   check('offline: tools still compute', (await text(page, '#ec-h')) === '44 cases over 9.0 days');
   await context.close();
   await allTools(browser, base, check);
+  await allLessons(browser, base, check, 'epi');
   await olderBrowser(browser, base, check);
 } finally {
   await browser.close();

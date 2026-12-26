@@ -3,8 +3,9 @@
  * apps: research, epi, biostats, cm-epi-bio, cm-app
  */
 import PValuesTool from './tools/p-values.jsx';
-import PValuesLesson from './learn/p-values.jsx';
-import PValuesPractice from './practice/p-values.jsx';
+import { LESSONS } from './learn/index.js';
+import { BANKS } from './practice/index.js';
+import { practiceOf } from './practice/page.jsx';
 import DescribeTool from './tools/describe.jsx';
 import TestsTool from './tools/tests.jsx';
 import SampleSizeTool from './tools/samplesize.jsx';
@@ -39,14 +40,7 @@ import SteppedTool from './tools/stepped.jsx';
 import ReportingTool from './tools/reporting.jsx';
 import QualitativeTool from './tools/qualitative.jsx';
 
-export const STAGES = [
-  { id: 'plan', label: 'Plan', blurb: 'Frame the question, search the literature, set objectives.' },
-  { id: 'design', label: 'Design', blurb: 'Choose the design, the sampling and the sample size.' },
-  { id: 'prepare', label: 'Prepare', blurb: 'Build the tools, the data plan, the ethics file and the protocol.' },
-  { id: 'analyse', label: 'Analyse', blurb: 'Describe the data, test, estimate and model.' },
-  { id: 'synthesise', label: 'Synthesise', blurb: 'Systematic reviews and meta-analysis.' },
-  { id: 'report', label: 'Report', blurb: 'Write it up, check it against the guidelines, publish.' },
-];
+export { STAGES } from './stages.js';
 
 const ALL = ['research', 'epi', 'biostats', 'cm-epi-bio'];
 const R = ['research'];
@@ -60,7 +54,7 @@ export const MODULES = [
     title: 'p-Values and Critical Values', tag: 'Statistics',
     summary: 'Exact p-values and critical values for z, t, chi-square and F; exact binomial and Poisson probabilities.',
     keywords: 'p value critical value significance alpha t z chi square F binomial poisson tables',
-    tool: PValuesTool, lesson: PValuesLesson, practice: PValuesPractice,
+    tool: PValuesTool,
   },
 
   // -------------------------------------------------------------- planned
@@ -270,6 +264,12 @@ export const MODULES = [
     tool: CodeTool,
   },
 ];
+
+/* Each module gets its lesson and its practice set, where they exist. */
+for (const m of MODULES) {
+  if (LESSONS[m.id]) m.lesson = LESSONS[m.id];
+  if (BANKS[m.id]) m.practice = practiceOf(BANKS[m.id]);
+}
 
 export function modulesFor(appId, { includePlanned }) {
   return MODULES.filter((m) => m.apps.includes(appId) && (includePlanned || m.status === 'ready'));

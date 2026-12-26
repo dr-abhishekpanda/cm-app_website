@@ -233,6 +233,41 @@ function BoxSvg({ groups, labels, label, width, height }) {
   );
 }
 
+/** Values as dots on a line, piled up where they repeat, with marked places such as the mean and the median: marks [{ x, label }]. */
+export function DotPlot(props) {
+  const [ref, w] = useWidth();
+  return <div class="plotbox" ref={ref}><DotSvg {...props} width={w} height={props.height || 96 + 15 * (props.marks || []).length} /></div>;
+}
+
+function DotSvg({ x, marks = [], label, xmin, xmax, unit = '', width, height }) {
+  const pad = { l: 14, r: 14, t: 8 + 15 * marks.length, b: 30 };
+  const W = width - pad.l - pad.r, H = height - pad.t - pad.b, base = pad.t + H;
+  const lo = xmin ?? Math.min(...x), hi = xmax ?? Math.max(...x);
+  const X = (v) => pad.l + ((v - lo) / (hi - lo || 1)) * W;
+  const piles = new Map();
+  const r = Math.min(5, W / 60);
+  // The label of one mark must not be crossed by the line of another: the outermost mark gets the top row.
+  const toRight = marks.every((m) => X(m.x) <= pad.l + W * 0.7);
+  const rows = [...marks].sort((a, b) => (toRight ? a.x - b.x : b.x - a.x));
+  return (
+    <svg class="plot" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}>
+      <title>{label}</title>
+      {x.map((v) => { const k = piles.get(v) || 0; piles.set(v, k + 1); return <circle class="pt" cx={X(v)} cy={base - r - 2 - k * (2 * r + 1.5)} r={r} />; })}
+      {rows.map((m, i) => {
+        const cx = X(m.x), right = !toRight && cx > pad.l + W * 0.45;
+        return (
+          <g>
+            <line class={m === marks[0] ? 'mark' : 'ref'} x1={cx} x2={cx} y1={4 + 15 * i} y2={base} />
+            <text class="lab" x={cx + (right ? -6 : 6)} y={14 + 15 * i} text-anchor={right ? 'end' : 'start'}>{m.label}</text>
+          </g>
+        );
+      })}
+      <line class="axis" x1={pad.l} x2={pad.l + W} y1={base} y2={base} />
+      {niceTicks(lo, hi, width < 420 ? 5 : 8).map((t) => <text class="tick" x={X(t)} y={base + 16} text-anchor="middle">{sig(t, 4)}{unit}</text>)}
+    </svg>
+  );
+}
+
 /** Normal Q-Q plot: sorted values against normal quantiles, with a line through the quartiles. */
 export function QQPlot(props) {
   const [ref, w] = useWidth();
@@ -560,7 +595,7 @@ function ForestSvg({ items, axis = 'linear', nullAt = 0, sides, label, fmt = (v)
   lo -= padX; hi += padX;
   const X = (v) => pad.l + ((Math.max(lo, Math.min(hi, tf(v))) - lo) / (hi - lo)) * W;
   const studyW = items.filter((r) => r.kind === 'study').map((r) => r.weight || 0);
-  const maxW = Math.max(...studyW, 1e-9);
+  const maxW = Math.max(...studyW, 1e-9), weighed = items.some((r) => r.weight !== undefined);
   const ticks = axis === 'log' ? ratioTicks(Math.exp(lo), Math.exp(hi)) : niceTicks(lo, hi, narrow ? 4 : 6);
   const yRow = (i) => pad.t + i * 21 + 10;
   const yAxis = pad.t + items.length * 21 + 4;
@@ -572,7 +607,7 @@ function ForestSvg({ items, axis = 'linear', nullAt = 0, sides, label, fmt = (v)
       <title>{label}</title>
       <text class="tick" x={4} y={14}>{head}</text>
       {!narrow ? <text class="tick" x={width - textW} y={14}>Estimate (95% CI)</text> : null}
-      {!narrow ? <text class="tick" x={width - 4} y={14} text-anchor="end">Weight</text> : null}
+      {!narrow && weighed ? <text class="tick" x={width - 4} y={14} text-anchor="end">Weight</text> : null}
       {nullAt !== null ? <line class="grid" x1={X(nullAt)} x2={X(nullAt)} y1={pad.t - 6} y2={yAxis} /> : null}
       {items.map((r, i) => {
         const y = yRow(i);

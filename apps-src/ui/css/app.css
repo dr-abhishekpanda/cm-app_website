@@ -433,3 +433,89 @@ mark.ins{background:var(--accent-tint);color:inherit;padding:0 2px;border-radius
 /* Long unbroken text (a pasted link, a DOI, a name without spaces) wraps instead of widening the page. */
 .checks li > span:last-child,.report .say,.varcard legend,.callout > div,.refs li,.ckrow p,.panel h2,.sofcard,.btn-row .btn,label.check,.verdict-line,.field .hint{min-width:0;max-width:100%;overflow-wrap:anywhere}
 .varcard legend{box-sizing:border-box}
+
+/* ------------------------------------------------ lessons and practice --- */
+/* Sliders and the box of a figure to try */
+.field.range{max-width:none}
+.field.range input[type="range"]{width:100%;min-height:44px;margin:0;accent-color:var(--primary);background:transparent;border:0;padding:0}
+.lfig{margin:0}
+.lfig .figcap{margin:6px 0 0}
+.explore{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:16px;margin:16px 0}
+.prose .explore h3{margin:0 0 10px}
+.explore .explore{border:0;padding:0}
+.explore p:last-child{margin-bottom:0}
+.prose .tablewrap{margin:12px 0 16px}
+.prose .working{margin:10px 0 14px}
+.prose .lfig + p,.prose .explore + p{margin-top:12px}
+.lesson section > h2{scroll-margin-top:84px}
+.lesson section > h2:focus,.qhead:focus{outline:none}
+/* The contents: beside the text on a wide screen, folded above it on a narrow one */
+.lessongrid{display:grid;grid-template-columns:minmax(0,1fr);gap:0 56px}
+.tocside{display:none}
+@media (min-width:1040px){
+  .lessongrid{grid-template-columns:minmax(0,72ch) minmax(0,1fr);align-items:start}
+  .tocsmall{display:none}
+  .tocside{display:block;position:sticky;top:92px;border-left:1px solid var(--line);padding:2px 0 2px 20px;margin-top:26px}
+  .tocside h2{font-size:1.05rem;margin:0 0 6px}
+  .tocside .linkbtn{text-decoration:none;font-size:.9rem;line-height:1.35}
+  .tocside .linkbtn:hover{text-decoration:underline}
+}
+/* A table of words on a phone: one block for each row */
+@media (max-width:600px){
+  .tablewrap.blocks table,.tablewrap.blocks tbody,.tablewrap.blocks tr{display:block}
+  .tablewrap.blocks thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .tablewrap.blocks tr{padding:10px 12px;border-bottom:1px solid var(--line-soft)}
+  .tablewrap.blocks tr:last-child{border-bottom:0}
+  .tablewrap.blocks tbody th{display:block;padding:0 0 4px;border:0}
+  .tablewrap.blocks tbody td{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:8px;padding:2px 0;border:0}
+  .tablewrap.blocks tbody td::before{content:attr(data-col);color:var(--ink-faint);font-size:.8rem}
+}
+ul.toc{list-style:none;padding:0!important;margin:0!important}
+ul.toc li{margin:0}
+ul.toc .linkbtn{min-height:40px;text-align:left}
+.deeper{margin-top:28px;border-top:1px solid var(--line-soft)}
+.lesson-end{margin:26px 0 18px}
+/* A question and its answers */
+.question .qtop{display:flex;justify-content:space-between;align-items:baseline;gap:6px 14px;flex-wrap:wrap;margin-bottom:10px}
+.question .qtop .qhead{margin:0;scroll-margin-top:84px}
+.question .stem{margin:0 0 12px;font-size:1.02rem}
+.question .ask{font-weight:600;margin:0 0 10px}
+.question .tablewrap{margin:0 0 14px}
+.question .ansbox{max-width:340px}
+.question > .btn-row{margin-top:14px}
+.question .feedback{scroll-margin-top:84px}
+.question .feedback:empty{margin:0}
+.question .feedback .callout p{margin:0 0 6px}
+.question .feedback .callout p:last-child{margin:0}
+fieldset.anslist{border:0;margin:0;padding:0;min-width:0;display:grid;gap:8px}
+fieldset.anslist legend{font-weight:600;color:var(--ink);padding:0;margin-bottom:10px}
+label.ans{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:11px 13px;border:1.5px solid var(--line);border-radius:var(--r-sm);background:var(--card);cursor:pointer;font-size:.97rem;line-height:1.4;overflow-wrap:anywhere}
+label.ans input{flex:none;width:18px;height:18px;min-height:0;margin:1px 0 0;accent-color:var(--primary)}
+label.ans > span{min-width:0}
+label.ans.right{border-color:var(--primary);background:var(--ok-tint)}
+label.ans.wrong{border-color:var(--accent);background:var(--accent-tint)}
+label.ans.right,label.ans.wrong,label.ans.off{cursor:default}
+label.ans.off{color:var(--ink-soft)}
+@media (hover:hover){ label.ans:hover{border-color:var(--primary)} label.ans.wrong:hover{border-color:var(--accent)} label.ans.off:hover{border-color:var(--line)} }
+.dots{display:inline-flex;gap:4px;vertical-align:middle;margin-right:4px}
+.dots i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--line);background:transparent}
+.dots i.now{border-color:var(--ink-soft)}
+.dots i.yes{background:var(--primary);border-color:var(--primary)}
+.dots i.no{background:var(--accent);border-color:var(--accent)}
+.split.practice{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
+@media (max-width:860px){ .split.practice{grid-template-columns:minmax(0,1fr)} }
+.codeform{display:grid;gap:10px;justify-items:start}
+.codeform .field{width:100%}
+ol.review{margin:0;padding:0;list-style:none;counter-reset:rv;display:grid;gap:8px}
+ol.review li{counter-increment:rv}
+ol.review .dhead > span::before{content:counter(rv) ". ";color:var(--ink-faint);font-weight:400}
+ol.review li.yes .disclose{border-left:3px solid var(--primary)}
+ol.review li.no .disclose{border-left:3px solid var(--accent)}
+ol.review .dhead{font-weight:400;text-align:left}
+.prose blockquote{margin:12px 0 16px;padding:10px 16px;border-left:3px solid var(--line);color:var(--ink-soft)}
+/* A lesson on paper */
+@media print{
+  .topbar,.foot,.levels,.lesson .disclose,.tocside,.deeper,.btn-row,label.check,.explore .field.range,.explore .seg{display:none!important}
+  .explore,.callout,.lfig,.tablewrap{break-inside:avoid}
+  .prose{max-width:none}
+}

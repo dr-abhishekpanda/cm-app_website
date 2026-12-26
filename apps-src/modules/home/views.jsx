@@ -1,6 +1,8 @@
 /* Index views: the Tools catalogue (home), the Learn and Practice indexes, About and Not found. */
 import { useState } from 'preact/hooks';
-import { Icon, PageHead, Callout } from '../../ui/core.jsx';
+import { Icon, PageHead, Callout, store, useSettings } from '../../ui/core.jsx';
+import { bestOf, DEPTH_NAME } from '../../engine/practice.js';
+import { readLessons } from '../learn/page.jsx';
 
 function matches(m, q) {
   if (!q) return true;
@@ -8,7 +10,7 @@ function matches(m, q) {
   return q.toLowerCase().split(/\s+/).filter(Boolean).every((w) => hay.includes(w));
 }
 
-function ModuleCard({ m, href, cta, phase }) {
+function ModuleCard({ m, href, cta, phase, done }) {
   if (m.status !== 'ready') {
     return (
       <div class="card planned" aria-disabled="true">
@@ -22,7 +24,7 @@ function ModuleCard({ m, href, cta, phase }) {
     <a class="card" href={href}>
       <h3>{m.title}</h3>
       <p>{m.summary}</p>
-      <div class="foot"><span class="meta"><span class="pill teal">{m.tag}</span></span><span class="go">{cta} <span class="arw">{'→'}</span></span></div>
+      <div class="foot"><span class="meta"><span class="pill teal">{m.tag}</span>{done ? <span class="pill ink">{done}</span> : null}</span><span class="go">{cta} <span class="arw">{'→'}</span></span></div>
     </a>
   );
 }
@@ -31,6 +33,13 @@ function Catalogue({ config, stages, modules, kind }) {
   const [q, setQ] = useState('');
   const hrefFor = (m) => (kind === 'tool' ? `#/tool/${m.id}` : kind === 'lesson' ? `#/learn/${m.id}` : `#/practice/${m.id}`);
   const cta = kind === 'tool' ? 'Open the tool' : kind === 'lesson' ? 'Read the lesson' : 'Practise';
+  // What this browser remembers: lessons marked as read, and the best score of a practice set.
+  const { appId } = useSettings(), read = kind === 'lesson' ? readLessons(appId) : {};
+  const doneFor = (m) => {
+    if (kind === 'lesson') return read[m.id] === true ? 'Read' : '';
+    const b = kind === 'practice' ? bestOf(store.get(`${appId}:practice:${m.id}`, null)) : null;
+    return b ? `${DEPTH_NAME[b.depth]}: ${b.score}%` : '';
+  };
   const shown = modules.filter((m) => matches(m, q) && (kind === 'tool' || m.status !== 'ready' || m[kind === 'lesson' ? 'lesson' : 'practice']));
   const ready = shown.filter((m) => m.status === 'ready').length;
   return (
@@ -48,7 +57,7 @@ function Catalogue({ config, stages, modules, kind }) {
           <section class="stage" aria-labelledby={`st-${st.id}`}>
             <h2 id={`st-${st.id}`}>{st.label}</h2>
             <p>{st.blurb}</p>
-            <div class="cards">{list.map((m) => <ModuleCard m={m} href={hrefFor(m)} cta={cta} phase={kind === 'tool' ? null : 4} />)}</div>
+            <div class="cards">{list.map((m) => <ModuleCard m={m} href={hrefFor(m)} cta={cta} phase={kind === 'tool' ? null : 4} done={doneFor(m)} />)}</div>
           </section>
         );
       })}
@@ -72,7 +81,7 @@ export function ToolsHome({ config, stages, modules }) {
 export function LearnIndex({ config, stages, modules }) {
   return (
     <div>
-      <PageHead title="Lessons" lede="Short lessons tied to each tool. Set the depth in Settings: Basic, Intermediate or Advanced." />
+      <PageHead title="Lessons" lede="Short lessons, one for each tool, with figures to try. Each has three depths: Basic, Intermediate and Advanced." />
       <Catalogue config={config} stages={stages} modules={modules} kind="lesson" />
     </div>
   );
@@ -81,7 +90,7 @@ export function LearnIndex({ config, stages, modules }) {
 export function PracticeIndex({ config, stages, modules }) {
   return (
     <div>
-      <PageHead title="Practice Sets" lede="Problems with fresh numbers every time, checked as you go, with the full working." />
+      <PageHead title="Practice Sets" lede="Eight questions with fresh numbers every time, marked as you go, with the full working. A set's code gives a whole class the same questions." />
       <Catalogue config={config} stages={stages} modules={modules} kind="practice" />
     </div>
   );
