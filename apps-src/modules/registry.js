@@ -16,6 +16,7 @@ import AppraisalTool from './tools/appraisal.jsx';
 import ProofTool from './tools/proof.jsx';
 import WritingTool from './tools/writing.jsx';
 import GrantTool from './tools/grant.jsx';
+import EconomicsTool from './tools/economics.jsx';
 import PublishingTool from './tools/publishing.jsx';
 import GradeTool from './tools/grade.jsx';
 import ResultsTool from './tools/results.jsx';
@@ -205,7 +206,12 @@ export const MODULES = [
     keywords: 'outbreak investigation epidemic curve epi curve line list case definition point source common source propagated exposure period attack rate secondary food poisoning food-borne foodborne food specific attack rate vehicle meal wedding feast incubation period sartwell idsp',
     tool: OutbreakTool,
   },
-  { id: 'economics', stage: 'analyse', phase: 3, apps: R, tag: 'Workflow', title: 'Health Economics Basics', summary: 'Costing, ICER, DALYs and QALYs.' },
+  {
+    id: 'economics', stage: 'analyse', status: 'ready', apps: R, tag: 'Workflow', title: 'Costs and Cost-Effectiveness',
+    summary: 'What a service costs, which option gives the most health for the money, the analysis of a trial with costs, and DALYs and QALYs.',
+    keywords: 'health economics economic evaluation costing unit cost bottom-up ingredients capital annualise depreciation discount rate inflation price index cost-effectiveness cost utility icer incremental ratio dominance extended dominance frontier net monetary benefit threshold willingness to pay gdp per capita acceptability curve ceac plane bootstrap fieller qaly daly yll yld disability weight eq-5d utility value set hta htain reference case budget impact burden of disease cost of illness out of pocket',
+    tool: EconomicsTool,
+  },
 
   { id: 'srma', stage: 'synthesise', phase: 3, apps: R, tag: 'Workflow', title: 'Systematic Review Workflow', summary: 'From protocol to manuscript in guided steps: search, screening, extraction and synthesis.' },
   {

@@ -288,6 +288,7 @@ const STEPS = [
   ['appraisal', { tab: 'all' }, 'Critical Appraisal and Risk of Bias', 'The judgements for each study, as PRISMA items 11 and 18 ask'],
   ['grade', { tab: 'table' }, 'Certainty of Evidence (GRADE)', 'The summary of findings table, for PRISMA items 15 and 22'],
   ['meta-analysis', {}, 'Meta-Analysis', 'Pooled estimates, heterogeneity, forest and funnel plots'],
+  ['economics', { tab: 'options' }, 'Costs and Cost-Effectiveness', 'The numbers that CHEERS asks for: costs, ratios and their uncertainty'],
 ];
 
 export default function ReportingTool({ preset, config, modules }) {

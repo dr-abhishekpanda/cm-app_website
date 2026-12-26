@@ -18,7 +18,7 @@ const RUPEES = '[&gt;=10000000]##\\,##\\,##\\,##0;[&gt;=100000]##\\,##\\,##0;#,#
 /* The styles: [name, font, fill, number format, how the text sits]. font: 0 plain, 1 bold, 2 large and bold, 3 grey. fill: 0 none, 2 light, 3 mid, 4 dark, 5 pale yellow. */
 const STYLES = [
   ['plain', 0, 0, 0, ''], ['wrap', 0, 0, 0, 'wrap'], ['bold', 1, 0, 0, ''], ['title', 2, 0, 0, ''], ['note', 3, 0, 0, ''], ['head', 1, 2, 0, 'head'],
-  ['money', 0, 0, 164, ''], ['moneyBold', 1, 0, 164, ''], ['percent', 0, 0, 10, ''], ['input', 0, 5, 164, ''], ['percentIn', 0, 5, 10, ''], ['number', 0, 5, 0, ''], ['bar', 0, 3, 0, ''], ['barDark', 0, 4, 0, ''], ['cell', 0, 0, 0, ''], ['total', 1, 2, 164, ''], ['totalText', 1, 2, 0, ''],
+  ['money', 0, 0, 164, ''], ['moneyBold', 1, 0, 164, ''], ['percent', 0, 0, 10, ''], ['input', 0, 5, 164, ''], ['percentIn', 0, 5, 10, ''], ['number', 0, 5, 0, ''], ['bar', 0, 3, 0, ''], ['barDark', 0, 4, 0, ''], ['cell', 0, 0, 0, ''], ['total', 1, 2, 164, ''], ['totalText', 1, 2, 0, ''], ['money2', 1, 0, 4, ''],
 ];
 const STYLE_OF = new Map(STYLES.map((s, i) => [s[0], i]));
 const SIT = { wrap: '<alignment vertical="top" wrapText="1"/>', head: '<alignment horizontal="center" vertical="center" wrapText="1"/>', '': '<alignment vertical="top"/>' };

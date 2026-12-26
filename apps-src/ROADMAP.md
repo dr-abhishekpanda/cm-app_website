@@ -46,7 +46,7 @@ Five apps from one shared source. #RESEARCH-APP leads; the other four are subset
 | 3i-3a | Numbers and style of a draft: percentages, p-values, intervals and tables checked against each other; points of style; length | Done |
 | 3i-3b | Writing and publishing: the manuscript from your study plan and results, authors and statements, the title page; choosing a journal, the cover letter, the reply to reviewers | Done |
 | 3i-3c | Grant and project tools: field work, timeline with its figure, budget by head and year with its justification, as Word and Excel files | Done |
-| 3i-4 | Health economics basics | Next |
+| 3i-4 | Health economics: the cost of a service with its workbook; options with dominance, ratios and net benefit; a trial's costs and effects with bootstrap and acceptability curve; DALYs and QALYs | Done |
 
 ## Inputs Needed From You
 

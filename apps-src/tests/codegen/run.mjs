@@ -9,7 +9,7 @@ import { join, dirname } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { scriptFor, dataFile, datasetCsv } from '../../engine/codegen.js';
-import { exampleCsv, exampleTbCsv, exampleAgreementCsv, exampleMeaslesCsv, exampleOutbreakCsv } from '../../engine/examples.js';
+import { exampleCsv, exampleTbCsv, exampleAgreementCsv, exampleMeaslesCsv, exampleOutbreakCsv, exampleCostCsv } from '../../engine/examples.js';
 import { readDataset, splitBy, completeRows, crossTab, isMissing } from '../../engine/data.js';
 import { mean, quantile, sortNum, shapiroWilk } from '../../engine/describe.js';
 import { tTwoSample, tTwoSampleSummary, tOneSample, tPaired, anova, welchAnova, rmAnova } from '../../engine/compare.js';
@@ -28,9 +28,10 @@ import { testAccuracy, atPrevalence, classifyValue, countTable, rocAnalysis, roc
 import { vaccineEffectiveness, screeningMethod } from '../../engine/vaccine.js';
 import { parseDateTime, epiCurve, attackRates, foodTable, foodCounts, readYesNo, incubation } from '../../engine/outbreak.js';
 import { planStepped } from '../../engine/stepped.js';
+import { trialCE } from '../../engine/economics.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const DS = { A: readDataset(exampleCsv()), T: readDataset(exampleTbCsv()), G: readDataset(exampleAgreementCsv()), M: readDataset(exampleMeaslesCsv()), O: readDataset(exampleOutbreakCsv()) };
+const DS = { A: readDataset(exampleCsv()), T: readDataset(exampleTbCsv()), G: readDataset(exampleAgreementCsv()), M: readDataset(exampleMeaslesCsv()), O: readDataset(exampleOutbreakCsv()), C: readDataset(exampleCostCsv()) };
 const col = (k, n) => DS[k].columns.find((c) => c.name === n);
 const nums = (k, n) => col(k, n).numbers.filter((v) => v !== null && Number.isFinite(v));
 const by = (k, y, g, lv) => { const sp = splitBy(col(k, y), col(k, g)); return sp.groups[sp.labels.indexOf(lv)]; };
@@ -454,9 +455,18 @@ const add = (name, data, spec, checks) => cases.push({ name, data, spec, checks 
   }
 }
 
+{
+  // Costs and effects of a trial: a number, and a yes or no; more and fewer is better.
+  const arm = (effect, level) => (g) => { const c = [], e = []; DS.C.columns[0].raw.forEach((_, i) => { const v = col('C', effect).raw[i]; if (col('C', 'Arm').raw[i] !== g || isMissing(v)) return; c.push(col('C', 'Cost_12_months').numbers[i]); e.push(level ? (v === level ? 1 : 0) : Number(v)); }); return { c, e }; };
+  for (const [name, effect, level, fewer, wtp] of [['QALYs', 'QALYs_12_months', null, false, 212307], ['a yes or no', 'BP_controlled', 'Yes', false, 15000], ['fewer is better', 'BP_controlled', 'No', true, 6000], ['the groups turned round', 'QALYs_12_months', null, false, 50000]]) {
+    const levels = name.startsWith('the groups') ? ['Usual care', 'Home visits'] : ['Home visits', 'Usual care'], read = arm(effect, level), r = trialCE(read(levels[0]), read(levels[1]), { fewer }), n = r.net(wtp);
+    add(`cost-effectiveness: ${name}`, 'C', { kind: 'costeff', g: 'Arm', levels, cost: 'Cost_12_months', effect, level, fewer, wtp }, [['dc', r.dc], ['de', r.de], ['icer', r.icer], ['net', n.d], ['net_lo', n.lo], ['net_hi', n.hi], ['prob', n.p, 1e-8], ['lower', r.limits[0], 1e-6, 1e-3], ['upper', r.limits[1], 1e-6, 1e-3]]);
+  }
+}
+
 /* ------------------------------------------- the same checks in R --- */
 // Each Python check has an R twin; null where the R script reports the number differently.
-const SAME_NAMES = new Set(['freqP', 'freqR', 'epi2x2', 'eptime', 'epmatch', 'mh', 'dsr', 'smr', 'diag', 'roc', 'roc2', 've', 'tests2', 'epicurve', 'attack', 'foodtable', 'incubation', 'stepped']);
+const SAME_NAMES = new Set(['freqP', 'freqR', 'epi2x2', 'eptime', 'epmatch', 'mh', 'dsr', 'smr', 'diag', 'roc', 'roc2', 've', 'tests2', 'epicurve', 'attack', 'foodtable', 'incubation', 'stepped', 'costeff']);
 function rExpr(spec, e) {
   if (SAME_NAMES.has(spec.kind)) return e;
   const k = spec.kind;

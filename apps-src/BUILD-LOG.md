@@ -2,6 +2,36 @@
 
 Newest entry first. Each entry records what changed, how it was checked, and anything left open.
 
+## 2026-12-26 · Phase 3i-4: Costs and Cost-Effectiveness
+
+Branch `feature/research-app-3i4`, from `main` after pull request #37.
+
+### Built
+
+- **Engine** (`engine/economics.js`), by the Indian reference case (Sharma 2023). *Cost of a service*: items by kind with the share used for the service; equipment, buildings and training spread over their years of use at 3% a year; the view of the health system, or of the health system and the patients; the cost of one person; one-way sensitivity analysis, widest range first; checks for what is usually forgotten (staff time, equipment that was a gift, overheads). Costs over several years and prices of an earlier year. *Options*: dominance, extended dominance, ratios along the frontier, net benefit at a threshold, the most a new option may cost, the bill for the district. *Trial*: differences by Welch's t, the ratio with Fieller's interval found as the thresholds at which the net benefit does not differ from zero, net benefit, bootstrap, the cost-effectiveness plane and the acceptability curve; from the data of the people or from the numbers of a paper. *DALYs*: whole years as in the GBD since 2010, with 3%, or with 3% and age weights; by new cases or by prevalence; WHO's standard for years lost (2026) and 73 disability weights to choose from. *QALYs*: the area under the utilities of two groups, with a warning when they begin apart.
+- **Tool**: *Costs and Cost-Effectiveness*, in #RESEARCH-APP, kept in the study plan (the data of a trial stay in memory). A costing workbook with a formula for every line; six figures in black, white and grey; R and Python code for the trial; an example trial (simulated). Links from the reporting checklists (CHEERS 2022) and the trials tool.
+- **Threshold**: India has not adopted an official figure. The page gives the base that the national study recommends (one GDP per head, about ₹ 2.44 lakh per QALY, Department of Health Research, 15 December 2026), the published estimate behind it (₹ 2,12,307, Chugh 2026) and 30% of GDP per head (de Carvalho 2023). It leaves the choice to the user, and asks for the source and the year.
+- **References**: 22 added, 329 in all; 20 checked in PubMed, one on the site of WHO and one of the Press Information Bureau.
+
+### Checked
+
+| Check | Result |
+|---|---|
+| Costs | 40 random services against exact fractions; the yearly cost of equipment against a loan paid back year by year; the formulas of 15 workbooks worked out by LibreOffice from files with wrong stored sums |
+| Frontier and ratios | 300 random sets of options, a third of them with ties and points in line, against the range of thresholds at which each option has the highest net benefit |
+| Trials | 24 random trials against SciPy's Welch test on the net benefit of each person, and against the same arms from their summary numbers; the interval of the ratio as the roots of its p-value; the bootstrap against 1,00,000 samples drawn by NumPy |
+| DALYs and QALYs | 105 and 30 cases against numerical integration |
+| Disability weights | Every number compared with the tables it was read from (2013 weights as printed by Nomura 2021; three of 2010 from Salomon 2012) |
+| Generated code (`npm run test:code`) | 128 Python and 128 R scripts, 1,350 checks, none failed (new: four for cost-effectiveness) |
+| Engine tests (`npm test`, with `WML_XSD` set) | 318 of 318 pass (22 new) |
+| Browser smoke tests | #RESEARCH-APP 854 of 854 (new: 26 checks at two widths; the damaged plan extended to it); #EPI-APP 58 of 58 |
+
+### Left open
+
+- No converter from EQ-5D-5L answers to Indian utilities: the coefficients of the value set (Jyani 2022) are in the journal only.
+- No decision trees or Markov models, and no probabilistic sensitivity analysis of a model.
+- The weights are those of 2013. WHO uses its own for vision, hearing, infertility, dementia, intellectual disability and low back pain; the page says so.
+
 ## 2026-12-26 · Phase 3i-3c: Timeline and Budget
 
 Branch `feature/research-app-3i3c`, from `main` after pull request #36.

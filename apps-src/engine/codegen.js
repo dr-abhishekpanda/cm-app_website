@@ -1364,6 +1364,36 @@ G.incubation = (s) => ({
     'print(f"n {n_inc}; median {med:.2f} h (IQR {q1:.2f} to {q3:.2f}); range {h_min:.2f} to {h_max:.2f}; geometric mean {gm:.2f}; dispersion factor {disp:.3f}")'],
 });
 
+/* Costs and effects of two groups. spec: { g, gNumeric, levels: [new, old], cost, effect, level (what counts, when the effect is a yes or no), fewer, wtp }. */
+G.costeff = (s) => {
+  const [a, b] = s.levels, k = s.wtp > 0 ? s.wtp : 0, yes = s.level !== undefined && s.level !== null;
+  return {
+    title: `Cost-effectiveness: ${pretty(a)} compared with ${pretty(b)}`,
+    r: [`x <- d[which(${rcol(s.g)} %in% ${rvec([a, b], (v) => rlit(v, s.gNumeric))}), ${rvec([s.g, s.cost, s.effect])}]`, 'x <- x[complete.cases(x), ]   # people with a cost and an effect',
+      `new <- x[[${str(s.g)}]] == ${rlit(a, s.gNumeric)}`, `cost <- x[[${str(s.cost)}]]`, `effect <- ${yes ? `as.numeric(x[[${str(s.effect)}]] == ${str(s.level)})` : `x[[${str(s.effect)}]]`}`,
+      `s <- ${s.fewer ? '-1   # fewer is better, so the effect changes its sign' : '1   # more is better; use -1 for an effect of which fewer is better'}`, 'dc <- mean(cost[new]) - mean(cost[!new])', 'de <- s * (mean(effect[new]) - mean(effect[!new]))', 'icer <- dc / de',
+      '', "# Net benefit at a threshold: each person's effect in rupees, less the cost", `wtp <- ${num(k)}   # rupees for one unit of effect`, 'nb <- function(k) t.test((k * s * effect - cost)[new], (k * s * effect - cost)[!new])', 'res <- nb(wtp)',
+      'net <- wtp * de - dc; net_lo <- res$conf.int[1]; net_hi <- res$conf.int[2]', 'prob <- pt(unname(res$statistic), unname(res$parameter))   # the probability of being cost-effective',
+      'c(extra_cost = dc, extra_effect = de, ratio = icer, net_benefit = net, lower = net_lo, upper = net_hi, probability = prob)',
+      '', '# The interval of the ratio holds every threshold at which the net benefit does not differ from zero (Fieller)', 'lower <- upper <- NA', 'if (t.test(effect[new], effect[!new])$p.value < 0.05) {', '  f <- function(k) nb(k)$p.value - 0.05', '  w <- abs(icer) + 1',
+      '  lower <- uniroot(f, c(icer - w, icer), extendInt = "upX", tol = 1e-10)$root', '  upper <- uniroot(f, c(icer, icer + w), extendInt = "downX", tol = 1e-10)$root', '}', 'c(lower = lower, upper = upper)   # NA when there may be no difference in effect',
+      '', '# Bootstrap: people drawn again within each group', 'set.seed(1)', 'boot <- replicate(2000, {', '  i <- sample(which(new), replace = TRUE); j <- sample(which(!new), replace = TRUE)', '  c(dc = mean(cost[i]) - mean(cost[j]), de = s * (mean(effect[i]) - mean(effect[j])))', '})', 'mean(wtp * boot["de", ] > boot["dc", ])   # the probability again',
+      'plot(boot["de", ], boot["dc", ], pch = 16, cex = 0.4, xlab = "Extra effect", ylab = "Extra cost"); abline(h = 0, v = 0); abline(0, wtp, lty = 2)', '',
+      '# Acceptability curve', 'k <- seq(0, 2 * max(wtp, abs(icer)), length.out = 101)', 'curve_p <- sapply(k, function(x) { t <- nb(x); pt(unname(t$statistic), unname(t$parameter)) })', 'plot(k, curve_p, type = "l", ylim = c(0, 1), xlab = "Threshold", ylab = "Probability of being cost-effective")'],
+    pyImports: ['from scipy.optimize import brentq'],
+    py: [`x = d.loc[${pcol(s.g)}.isin(${pvec([a, b], (v) => plit(v, s.gNumeric))}), ${pvec([s.g, s.cost, s.effect])}].dropna()  # people with a cost and an effect`,
+      `new = (x[${str(s.g)}] == ${plit(a, s.gNumeric)}).to_numpy()`, `cost = x[${str(s.cost)}].to_numpy(float)`, `effect = ${yes ? `(x[${str(s.effect)}] == ${str(s.level)}).to_numpy(float)` : `x[${str(s.effect)}].to_numpy(float)`}`,
+      `s = ${s.fewer ? '-1  # fewer is better, so the effect changes its sign' : '1  # more is better; use -1 for an effect of which fewer is better'}`, 'dc = cost[new].mean() - cost[~new].mean()', 'de = s * (effect[new].mean() - effect[~new].mean())', 'icer = dc / de',
+      '', "# Net benefit at a threshold: each person's effect in rupees, less the cost", `wtp = ${pnum(k)}  # rupees for one unit of effect`, 'def nb(k):', '    y = k * s * effect - cost', '    return stats.ttest_ind(y[new], y[~new], equal_var=False)', 'res = nb(wtp)',
+      'net = wtp * de - dc', 'net_lo, net_hi = res.confidence_interval(0.95)', 'prob = stats.t.cdf(res.statistic, res.df)  # the probability of being cost-effective',
+      'print(f"Extra cost {dc:.2f}, extra effect {de:.4f}, ratio {icer:.2f}; net benefit {net:.2f} (95% CI {net_lo:.2f} to {net_hi:.2f}), probability {prob:.3f}")',
+      '', '# The interval of the ratio holds every threshold at which the net benefit does not differ from zero (Fieller)', 'def edge(side):', '    w = abs(icer) + 1', '    while nb(icer + side * w).pvalue > 0.05:', '        w *= 2', '    return brentq(lambda k: nb(k).pvalue - 0.05, icer, icer + side * w, xtol=1e-9)',
+      'lower = upper = float("nan")', 'if stats.ttest_ind(effect[new], effect[~new], equal_var=False).pvalue < 0.05:', '    lower, upper = edge(-1), edge(1)', 'print("95% CI of the ratio:", lower, upper)  # nan when there may be no difference in effect',
+      '', '# Bootstrap: people drawn again within each group', 'rng = np.random.default_rng(1)', 'i, j = (rng.choice(np.flatnonzero(m), size=(2000, m.sum())) for m in (new, ~new))', 'boot_dc = cost[i].mean(axis=1) - cost[j].mean(axis=1)', 'boot_de = s * (effect[i].mean(axis=1) - effect[j].mean(axis=1))',
+      'print("Probability in 2000 bootstrap samples:", (wtp * boot_de > boot_dc).mean())', '', '# Acceptability curve: the probability at each threshold', 'curve = [(k, stats.t.cdf(nb(k).statistic, nb(k).df)) for k in np.linspace(0, 2 * max(wtp, abs(icer)), 21)]', 'print(pd.DataFrame(curve, columns=["threshold", "probability"]).round(3).to_string(index=False))'],
+  };
+};
+
 /* Power of a stepped-wedge trial, from its design matrix. spec: { outcome, rows, sizes, m, cac, iac, fade, alpha, test }. */
 G.stepped = (s) => {
   const o = s.outcome, rate = o.kind === 'rate', z = s.test === 'z', gee = s.test === 'gee', cohort = s.iac > 0;
