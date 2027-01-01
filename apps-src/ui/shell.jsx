@@ -12,8 +12,8 @@ export const CREDIT = {
 CREDIT.lines = [CREDIT.line1, CREDIT.line2, `Email: ${CREDIT.email}; WhatsApp: ${CREDIT.whatsapp}`];
 
 function TopBar({ config, route, onSettings }) {
-  const mode = route.view === 'learn' || route.view === 'lesson' ? 'learn'
-    : route.view === 'practice' || route.view === 'drill' ? 'practice'
+  const mode = route.view === 'learn' || route.view === 'lesson' || route.view === 'path' ? 'learn'
+    : route.view === 'practice' || route.view === 'drill' || route.view === 'test' ? 'practice'
     : route.view === 'tools' || route.view === 'tool' ? 'tools' : '';
   const link = (id, href, label) => <a href={href} aria-current={mode === id ? 'page' : undefined}>{label}</a>;
   return (

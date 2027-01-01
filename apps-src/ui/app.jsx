@@ -4,6 +4,9 @@ import { SettingsProvider, useRoute } from './core.jsx';
 import { Shell } from './shell.jsx';
 import { setCodeApp } from '../engine/codegen.js';
 import { ToolsHome, LearnIndex, PracticeIndex, About, NotFound } from '../modules/home/views.jsx';
+import { PathPage } from '../modules/learn/paths.jsx';
+import { PATHS } from '../modules/learn/paths.js';
+import { TestPage } from '../modules/practice/test.jsx';
 
 function View({ config, stages, modules, route }) {
   const ready = modules.filter((m) => m.status === 'ready');
@@ -11,10 +14,12 @@ function View({ config, stages, modules, route }) {
   switch (route.view) {
     case 'tools': return <ToolsHome config={config} stages={stages} modules={modules} />;
     case 'learn': return <LearnIndex config={config} stages={stages} modules={modules} />;
+    case 'test': return <TestPage key={route.key} config={config} preset={route.query} modules={modules} />;
+    case 'path': return <PathPage key={route.key} id={route.id} config={config} modules={modules} NotFound={NotFound} />;
     case 'practice': return <PracticeIndex config={config} stages={stages} modules={modules} />;
     case 'about': return <About config={config} />;
     case 'tool': { const m = find(route.id, 'tool'); return m ? <m.tool key={route.key} config={config} preset={route.query} modules={modules} /> : <NotFound />; }
-    case 'lesson': { const m = find(route.id, 'lesson'); return m ? <m.lesson key={route.key} config={config} modules={modules} /> : <NotFound />; }
+    case 'lesson': { const m = find(route.id, 'lesson'); return m ? <m.lesson key={route.key} config={config} preset={route.query} modules={modules} /> : <NotFound />; }
     case 'drill': { const m = find(route.id, 'practice'); return m ? <m.practice key={route.key} config={config} preset={route.query} modules={modules} /> : <NotFound />; }
     default: return <NotFound />;
   }
@@ -41,8 +46,8 @@ function Guard({ route, children }) {
 function Titled({ config, route, modules }) {
   // Keep the browser tab title in step with the page.
   useEffect(() => {
-    const m = modules.find((x) => x.id === route.id);
-    const part = route.view === 'learn' ? 'Learn' : route.view === 'practice' ? 'Practice' : route.view === 'about' ? 'About' : m ? m.title : '';
+    const m = (route.view === 'path' ? PATHS : modules).find((x) => x.id === route.id);
+    const part = route.view === 'learn' ? 'Learn' : route.view === 'practice' ? 'Practice' : route.view === 'test' ? 'Class Test' : route.view === 'about' ? 'About' : m ? m.title : '';
     document.title = part ? `${part} · ${config.name}` : `${config.name} · ${config.title}`;
   }, [route.view, route.id]);
   return null;

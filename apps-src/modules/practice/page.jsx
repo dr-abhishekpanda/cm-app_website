@@ -10,7 +10,7 @@ import { STAGES } from '../stages.js';
 /** "p = 0.03" stays on one line. */
 const plain = (t) => t.replace(/\b(p|n|r|R²) ([=<>]) (?=[\d.])/g, '$1\u00a0$2\u00a0');
 /** What stands between « and » is a piece of code. */
-const line = (t) => (String(t).includes('«') ? String(t).split(/«([^»]*)»/).map((x, i) => (i % 2 ? <code>{x}</code> : plain(x))) : plain(String(t)));
+export const line = (t) => (String(t).includes('«') ? String(t).split(/«([^»]*)»/).map((x, i) => (i % 2 ? <code>{x}</code> : plain(x))) : plain(String(t)));
 
 /** A small table inside a question. */
 export function QuestionTable({ columns, rows }) {
@@ -24,9 +24,43 @@ export function QuestionTable({ columns, rows }) {
   );
 }
 
+/** The question itself: the stem, its table, and the options or the box for a number. Once it is marked (`done`), the right answer shows. */
+export function QuestionBody({ q, given, onGive, done, err = '' }) {
+  const name = useId('ans');
+  const many = q.kind === 'multi', chosen = done ? done.given : given;
+  const isOn = (o) => (many ? Array.isArray(chosen) && chosen.includes(o) : chosen === o);
+  const isRight = (o) => (many ? q.answer.includes(o) : q.answer === o);
+  return (
+    <>
+      <p class="stem">{line(q.stem)}</p>
+      {q.table ? <QuestionTable {...q.table} /> : null}
+      {q.options ? (
+        <fieldset class="anslist">
+          <legend>{line(q.ask)}{many ? <span class="small"> Tick all that apply.</span> : null}</legend>
+          {q.options.map((o) => (
+            <label class={`ans${done ? (isRight(o) ? ' right' : isOn(o) ? ' wrong' : ' off') : ''}`}>
+              <input type={many ? 'checkbox' : 'radio'} name={name} value={o} checked={isOn(o)} disabled={!!done}
+                onChange={(e) => onGive(many ? (e.currentTarget.checked ? [...given, o] : given.filter((x) => x !== o)) : o)} />
+              <span>{line(o)}{done && isRight(o) ? <span class="vh"> (right answer)</span> : null}</span>
+            </label>
+          ))}
+          {err ? <p class="err" role="alert">{err}</p> : null}
+        </fieldset>
+      ) : (
+        <div>
+          <p class="ask">{line(q.ask)}</p>
+          {done ? (done.shown || done.given === null ? null : <p>Your answer: <strong>{givenText(q, done.given)}</strong></p>) : (
+            <div class="ansbox"><NumberField label={q.label || (q.kind === 'p' ? 'p-value' : `Your answer${q.unit ? ` (${q.unit})` : ''}`)} value={given}
+              onInput={onGive} error={err} hint={howTo(q)} inputMode={q.kind === 'p' ? 'text' : 'decimal'} /></div>
+          )}
+        </div>
+      )}
+    </>
+  );
+}
+
 /** One question with its answer box and, once answered, the marking and the working. `done` is its mark: { given, ok, note, shown }. */
 export function QuestionCard({ q, heading, done, onMark, children }) {
-  const name = useId('ans');
   const [given, setGiven] = useState(q.kind === 'multi' ? [] : '');
   const [err, setErr] = useState('');
   const form = useRef(null), box = useRef(null), wasDone = useRef(!!done);
@@ -45,36 +79,10 @@ export function QuestionCard({ q, heading, done, onMark, children }) {
     if (go) go.focus({ preventScroll: true }); else document.activeElement?.blur?.();
     box.current?.scrollIntoView({ block: 'nearest' });
   }, [!!done]);
-  const many = q.kind === 'multi';
-  const chosen = done ? done.given : given;
-  const isOn = (o) => (many ? Array.isArray(chosen) && chosen.includes(o) : chosen === o);
-  const isRight = (o) => (many ? q.answer.includes(o) : q.answer === o);
   return (
     <form class="question" onSubmit={submit} ref={form}>
       {heading}
-      <p class="stem">{line(q.stem)}</p>
-      {q.table ? <QuestionTable {...q.table} /> : null}
-      {q.options ? (
-        <fieldset class="anslist">
-          <legend>{line(q.ask)}{many ? <span class="small"> Tick all that apply.</span> : null}</legend>
-          {q.options.map((o) => (
-            <label class={`ans${done ? (isRight(o) ? ' right' : isOn(o) ? ' wrong' : ' off') : ''}`}>
-              <input type={many ? 'checkbox' : 'radio'} name={name} value={o} checked={isOn(o)} disabled={!!done}
-                onChange={(e) => { setErr(''); setGiven(many ? (e.currentTarget.checked ? [...given, o] : given.filter((x) => x !== o)) : o); }} />
-              <span>{line(o)}{done && isRight(o) ? <span class="vh"> (right answer)</span> : null}</span>
-            </label>
-          ))}
-          {err ? <p class="err" role="alert">{err}</p> : null}
-        </fieldset>
-      ) : (
-        <div>
-          <p class="ask">{line(q.ask)}</p>
-          {done ? (done.shown || done.given === null ? null : <p>Your answer: <strong>{givenText(q, done.given)}</strong></p>) : (
-            <div class="ansbox"><NumberField label={q.label || (q.kind === 'p' ? 'p-value' : `Your answer${q.unit ? ` (${q.unit})` : ''}`)} value={given}
-              onInput={(v) => { setGiven(v); setErr(''); }} error={err} hint={howTo(q)} inputMode={q.kind === 'p' ? 'text' : 'decimal'} /></div>
-          )}
-        </div>
-      )}
+      <QuestionBody q={q} given={given} onGive={(v) => { setErr(''); setGiven(v); }} done={done} err={err} />
       {!done ? (
         <div class="btn-row">
           <button type="submit" class="btn primary">Check</button>
@@ -122,6 +130,24 @@ function Round({ questions, marks, setMarks, title, onEnd }) {
   );
 }
 
+/** Questions to look at again, each behind its first words. With marks: what was answered; without: the options too, for the teacher. */
+export const QuestionList = ({ questions, marks = null }) => (
+  <ol class="review">
+    {questions.map((q, i) => (
+      <li class={marks ? (marks[i].ok ? 'yes' : 'no') : undefined}>
+        <Disclose title={<span>{marks ? <span class="vh">{marks[i].ok ? 'Right: ' : 'Wrong: '}</span> : null}{q.stem.length > 90 ? `${unmark(q.stem).slice(0, 88).replace(/\s+\S*$/, '')}…` : unmark(q.stem)}</span>}>
+          <p>{line(q.stem)}</p>
+          {q.table ? <QuestionTable {...q.table} /> : null}
+          <p><strong>{line(q.ask)}</strong></p>
+          {marks ? <p>Your answer: {givenText(q, marks[i].given)}. {marks[i].ok ? '' : <span>Right answer: <strong>{answerText(q)}</strong>.</span>}</p>
+            : q.options ? <ul>{q.options.map((o) => <li>{(Array.isArray(q.answer) ? q.answer.includes(o) : o === q.answer) ? <strong>{line(o)} (right)</strong> : line(o)}</li>)}</ul> : <p>Answer: <strong>{answerText(q)}</strong></p>}
+          {q.solution.map((t) => <p>{line(t)}</p>)}
+        </Disclose>
+      </li>
+    ))}
+  </ol>
+);
+
 /** The result of a finished round, with every question to look at again. */
 function Review({ questions, marks, children, best }) {
   const right = marks.filter((m) => m.ok).length, n = questions.length;
@@ -131,19 +157,7 @@ function Review({ questions, marks, children, best }) {
       <p class="verdict-line mono">{right} of {n} right ({scoreOf(marks, n)}%){best}</p>
       {children}
       <h3>The Questions Again</h3>
-      <ol class="review">
-        {questions.map((q, i) => (
-          <li class={marks[i].ok ? 'yes' : 'no'}>
-            <Disclose title={<span><span class="vh">{marks[i].ok ? 'Right: ' : 'Wrong: '}</span>{q.stem.length > 90 ? `${unmark(q.stem).slice(0, 88).replace(/\s+\S*$/, '')}…` : unmark(q.stem)}</span>}>
-              <p>{line(q.stem)}</p>
-              {q.table ? <QuestionTable {...q.table} /> : null}
-              <p><strong>{line(q.ask)}</strong></p>
-              <p>Your answer: {givenText(q, marks[i].given)}. {marks[i].ok ? '' : <span>Right answer: <strong>{answerText(q)}</strong>.</span>}</p>
-              {q.solution.map((t) => <p>{line(t)}</p>)}
-            </Disclose>
-          </li>
-        ))}
-      </ol>
+      <QuestionList questions={questions} marks={marks} />
     </div>
   );
 }
@@ -248,4 +262,4 @@ export function PracticePage({ bank, config, preset, modules = [] }) {
 }
 
 /** The practice page of a bank, for the registry. */
-export const practiceOf = (bank) => (props) => <PracticePage bank={bank} {...props} />;
+export const practiceOf = (bank) => { const Page = (props) => <PracticePage bank={bank} {...props} />; Page.bank = bank; return Page; };

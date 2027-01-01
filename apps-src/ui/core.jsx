@@ -26,6 +26,8 @@ export function parseRoute(hash) {
   const query = {};
   try { for (const [k, v] of new URLSearchParams(qs || '')) query[k] = v; } catch { /* a malformed address opens the page as usual */ }
   if (a === 'learn') return b ? { view: 'lesson', id: b, query, key: h } : { view: 'learn' };
+  if (a === 'test') return { view: 'test', query, key: h };
+  if (a === 'path' && b) return { view: 'path', id: b, query, key: h };
   if (a === 'practice') return b ? { view: 'drill', id: b, query, key: h } : { view: 'practice' };
   if (a === 'tool' && b) return { view: 'tool', id: b, query, key: h };
   if (a === 'about') return { view: 'about' };

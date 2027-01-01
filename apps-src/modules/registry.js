@@ -1,6 +1,7 @@
 /* Every module in the shared source. Each app picks modules by the `apps` list.
  * status: 'ready' (built and tested) or 'planned' (shown only in review builds, with its phase).
  * apps: research, epi, biostats, cm-epi-bio, cm-app
+ * topic: what its questions are about, where the title names the tool
  */
 import PValuesTool from './tools/p-values.jsx';
 import { LESSONS } from './learn/index.js';
@@ -59,7 +60,7 @@ export const MODULES = [
 
   // -------------------------------------------------------------- planned
   {
-    id: 'question', stage: 'plan', status: 'ready', apps: R, tag: 'Workflow', title: 'Research Question Builder',
+    id: 'question', stage: 'plan', status: 'ready', apps: R, tag: 'Workflow', title: 'Research Question Builder', topic: 'Research Questions',
     summary: 'PICO, PECO, test accuracy, CoCoPop and SPIDER frames, the FINER check, and a title that names the design.',
     keywords: 'research question pico picot peco spider cocopop finer feasible interesting novel ethical relevant title framing population intervention comparison outcome exposure synopsis thesis topic',
     tool: QuestionTool,
@@ -78,7 +79,7 @@ export const MODULES = [
   },
 
   {
-    id: 'design-chooser', stage: 'design', status: 'ready', apps: RE, tag: 'Epidemiology', title: 'Study Design Chooser',
+    id: 'design-chooser', stage: 'design', status: 'ready', apps: RE, tag: 'Epidemiology', title: 'Study Design Chooser', topic: 'Study Designs',
     summary: 'Plan a new study or name the design of one already done; each design with its measures, threats, sample size, analysis and reporting guideline.',
     keywords: 'study design choose design which design research design classification experimental observational analytical descriptive randomised controlled trial rct cluster stepped wedge crossover non inferiority quasi experimental before after interrupted time series cohort prospective retrospective case control matched nested case crossover test negative screening method cross sectional survey prevalence study ecological case report case series diagnostic accuracy two gate reliability agreement prediction model systematic review meta-analysis narrative review qualitative strobe consort stard prisma care grras tripod coreq srqr trend record grimes schulz',
     tool: DesignTool,
@@ -228,13 +229,13 @@ export const MODULES = [
   },
 
   {
-    id: 'results-text', stage: 'report', status: 'ready', apps: RB, tag: 'Statistics', title: 'Results to Text and Table 1',
+    id: 'results-text', stage: 'report', status: 'ready', apps: RB, tag: 'Statistics', title: 'Results to Text and Table 1', topic: 'Writing Up Results',
     summary: 'Table 1 of participant characteristics with a first-draft paragraph, and every sentence and table you add from the tools, gathered for Word.',
     keywords: 'table 1 baseline characteristics participants demographic table results section write up word copy report sentences my results thesis dissertation manuscript',
     tool: ResultsTool,
   },
   {
-    id: 'reporting', stage: 'report', status: 'ready', apps: R, tag: 'Workflow', title: 'Reporting Checklists',
+    id: 'reporting', stage: 'report', status: 'ready', apps: R, tag: 'Workflow', title: 'Reporting Checklists', topic: 'Reporting Guidelines',
     summary: 'The guideline for your study and its checklist (STROBE, PRISMA 2020, STARD, SPIRIT and more), a check of your draft for what it leaves out, and the PRISMA flow diagram.',
     keywords: 'reporting guideline checklist equator strobe record prisma prisma-p prisma-scr prisma-dta prisma-s scoping review systematic review protocol prospero stard diagnostic accuracy tripod ai prediction model grras spirit trial protocol trend squire quality improvement care case report cheers economic evaluation consort coreq srqr flow diagram study selection records screened draft manuscript check missing items journal submission peer review',
     tool: ReportingTool,
@@ -258,7 +259,7 @@ export const MODULES = [
     tool: PublishingTool,
   },
   {
-    id: 'code-export', stage: 'report', status: 'ready', apps: RB, tag: 'Statistics', title: 'Code Export',
+    id: 'code-export', stage: 'report', status: 'ready', apps: RB, tag: 'Statistics', title: 'Code Export', topic: 'R and Python Code',
     summary: 'Every analysis as an R or Python script that reproduces the result, with the data file it reads.',
     keywords: 'code export r python script reproducible syntax spss stata rerun download csv metafor survival statsmodels scipy',
     tool: CodeTool,

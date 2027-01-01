@@ -2,6 +2,8 @@
  * expressions and lacks functions added since. The home page and every tool, lesson and practice set
  * must open. Used by smoke.mjs and by each app's own checks. */
 
+import { testCode } from '../../engine/classtest.js';
+
 /** Runs in the page before the app starts: takes away what Safari 15.0 does not have. */
 function likeSafari15() {
   const Real = window.RegExp;
@@ -28,7 +30,9 @@ export async function olderBrowser(browser, base, check) {
   check('older iPhone (iOS 15): the app starts', started, errors[0]?.slice(0, 120));
   if (started) {
     const links = new Set();
-    for (const view of ['#/', '#/learn', '#/practice']) { await page.goto(`${base}${view}`); await page.waitForSelector('h1'); for (const h of await page.locator('main a[href^="#/tool/"], main a[href^="#/learn/"], main a[href^="#/practice/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')))) links.add(h); }
+    for (const view of ['#/', '#/learn', '#/practice']) { await page.goto(`${base}${view}`); await page.waitForSelector('h1'); for (const h of await page.locator('main a[href^="#/path/"], main a[href^="#/test"], main a[href^="#/tool/"], main a[href^="#/learn/"], main a[href^="#/practice/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')))) links.add(h); }
+    const code = testCode({ depths: ['basic'], n: 10, draw: 7, topics: ['sampling', 'sample-size'] });
+    for (const h of [`#/test?c=${code}`, `#/test?c=${code}&board=1`]) links.add(h);
     const failed = [];
     for (const h of links) {
       await page.goto(`${base}${h}`);
