@@ -60,7 +60,8 @@ export function readCode(text, { depth = 'intermediate', newest = 1 } = {}) {
 export const newNumber = (rand = Math.random) => 1000 + Math.floor(rand() * 9000);
 
 /* -------------------------------------------------------------- the set --- */
-function build(t, d) {
+/** One question from a template. The options come in an order by lot, unless their order means something. */
+export function buildQuestion(t, d) {
   const q = { ...t.make(d), id: t.id, depth: t.depth };
   if ((q.kind === 'choice' || q.kind === 'multi') && !q.keep) q.options = d.shuffle(q.options);
   return q;
@@ -79,8 +80,8 @@ export function makeSet(bank, { depth, seed, version = 1 }, n = PER_SET) {
   for (let k = 0; plan.length < n && again.length; k++) plan.push(again[k % again.length]);
   const seen = new Set();
   return plan.map((t) => {
-    let q = build(t, d);
-    for (let tries = 0; seen.has(`${q.stem}|${q.ask}`) && tries < 40; tries++) q = build(t, d);
+    let q = buildQuestion(t, d);
+    for (let tries = 0; seen.has(`${q.stem}|${q.ask}`) && tries < 40; tries++) q = buildQuestion(t, d);
     seen.add(`${q.stem}|${q.ask}`);
     return q;
   });
@@ -89,7 +90,7 @@ export function makeSet(bank, { depth, seed, version = 1 }, n = PER_SET) {
 /** One question by its template, for a lesson. */
 export function oneQuestion(bank, id, seed) {
   const t = bank.items.find((x) => x.id === id);
-  return t ? build(t, dice(seed)) : null;
+  return t ? buildQuestion(t, dice(seed)) : null;
 }
 
 /* ---------------------------------------------------------- the marking --- */
@@ -184,13 +185,10 @@ const LETTERS = 'abcdefgh';
 /** The text of a question without the marks « » around pieces of code. */
 export const unmark = (t) => String(t).replace(/[«»]/g, '');
 
-/** A question paper for a class, as blocks for engine/docx.js, with the answers and the working on a page of their own. */
-export function paperBlocks(questions, { title, code, depth, app, key = true }) {
-  const out = [
-    { kind: 'title', text: title },
-    { kind: 'p', text: `Set ${code}, ${DEPTH_NAME[depth].toLowerCase()} depth: ${questions.length} questions. The studies and their numbers are invented for practice.` },
-    { kind: 'sign', text: 'Name: ______________________________   Roll number: ____________   Date: ____________' },
-  ];
+export const NAME_LINE = { kind: 'sign', text: 'Name: ______________________________   Roll number: ____________   Date: ____________' };
+/** The questions as blocks for engine/docx.js, with room for the answers. */
+export function paperQuestions(questions) {
+  const out = [];
   questions.forEach((q, i) => {
     out.push({ kind: 'p', lead: `${i + 1}.  `, text: unmark(q.stem), keep: true });
     if (q.table) out.push({ kind: 'table', columns: q.table.columns, rows: q.table.rows });
@@ -199,13 +197,26 @@ export function paperBlocks(questions, { title, code, depth, app, key = true }) 
     else if (q.options) q.options.forEach((o, j) => out.push({ kind: 'p', text: `(${LETTERS[j]})  ${o}`, keep: j < q.options.length - 1 }));
     else out.push({ kind: 'p', text: `Answer: ______________ ${q.unit && q.unit !== '₹' ? q.unit : ''}   (${howTo(q)})` });
   });
-  if (!key) return out;
-  out.push({ kind: 'break' }, { kind: 'h1', text: `Answers and Working: Set ${code}` });
+  return out;
+}
+/** The answers with the working. */
+export function paperAnswers(questions) {
+  const out = [];
   questions.forEach((q, i) => {
     const letters = q.options ? q.options.map((o, j) => ((q.kind === 'multi' ? q.answer.includes(o) : o === q.answer) ? `(${LETTERS[j]})` : '')).filter(Boolean).join(', ') : '';
     out.push({ kind: 'p', lead: `${i + 1}.  ${letters ? `${letters} ` : ''}${answerText(q)}`, text: '', keep: true });
     out.push({ kind: 'p', text: unmark(q.solution.join(' ')) });
   });
-  out.push({ kind: 'p', text: `Made with ${app}. The same code gives the same questions in the app.` });
   return out;
+}
+export const madeWith = (app) => ({ kind: 'p', text: `Made with ${app}. The same code gives the same questions in the app.` });
+
+/** A question paper for a class, with the answers and the working on a page of their own. */
+export function paperBlocks(questions, { title, code, depth, app, key = true }) {
+  const out = [
+    { kind: 'title', text: title },
+    { kind: 'p', text: `Set ${code}, ${DEPTH_NAME[depth].toLowerCase()} depth: ${questions.length} questions. The studies and their numbers are invented for practice.` },
+    NAME_LINE, ...paperQuestions(questions),
+  ];
+  return key ? [...out, { kind: 'break' }, { kind: 'h1', text: `Answers and Working: Set ${code}` }, ...paperAnswers(questions), madeWith(app)] : out;
 }

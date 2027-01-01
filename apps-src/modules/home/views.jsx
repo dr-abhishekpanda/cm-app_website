@@ -3,6 +3,7 @@ import { useState } from 'preact/hooks';
 import { Icon, PageHead, Callout, store, useSettings } from '../../ui/core.jsx';
 import { bestOf, DEPTH_NAME } from '../../engine/practice.js';
 import { readLessons } from '../learn/page.jsx';
+import { PathList } from '../learn/paths.jsx';
 
 function matches(m, q) {
   if (!q) return true;
@@ -82,6 +83,7 @@ export function LearnIndex({ config, stages, modules }) {
   return (
     <div>
       <PageHead title="Lessons" lede="Short lessons, one for each tool, with figures to try. Each has three depths: Basic, Intermediate and Advanced." />
+      <PathList modules={modules} />
       <Catalogue config={config} stages={stages} modules={modules} kind="lesson" />
     </div>
   );
@@ -91,6 +93,15 @@ export function PracticeIndex({ config, stages, modules }) {
   return (
     <div>
       <PageHead title="Practice Sets" lede="Eight questions with fresh numbers every time, marked as you go, with the full working. A set's code gives a whole class the same questions." />
+      <section class="paths" aria-labelledby="ct-h">
+        <h2 id="ct-h">Class Test</h2>
+        <p>Questions from several topics under one code, with the answers at the end.</p>
+        <ul>
+          <li><a href="#/test"><span class="t">Take a test</span><span class="arw" aria-hidden="true">{'→'}</span></a></li>
+          <li><a href="#/test?make=1"><span class="t">Make a test for a class</span><span class="arw" aria-hidden="true">{'→'}</span></a></li>
+          <li><a href="#/test?results=1"><span class="t">Results of a class</span><span class="arw" aria-hidden="true">{'→'}</span></a></li>
+        </ul>
+      </section>
       <Catalogue config={config} stages={stages} modules={modules} kind="practice" />
     </div>
   );
@@ -103,8 +114,10 @@ export function About({ config }) {
       <div class="prose">
         <h2>How it works</h2>
         <p>Everything runs on your phone or computer. Nothing you type or upload leaves the device, and the app keeps working without internet once it has opened once.</p>
+        <h2>To learn and to teach</h2>
+        <p>Every topic has a <a href="#/learn">lesson</a> at three depths and a <a href="#/practice">practice set</a> with new numbers each time. Paths put the lessons in order for one purpose. A <a href="#/test">class test</a> gives everybody the same questions under one code, on phones or on paper, and its results show what to teach again.</p>
         <h2>Accuracy</h2>
-        <p>Every calculation is tested against independent reference values before each release: SciPy and 40-digit mpmath for the statistical distributions in this version. The test log is kept with the source.</p>
+        <p>Every calculation is tested against independent reference values before each release: R, Python or the worked example of a published paper. So are the answers of the practice questions. The test log is kept with the source.</p>
         <Callout mark="Your judgement">
           <p>The tools compute; they do not decide your study design or interpret your findings for you. Check the method against your protocol and a standard text before you report it.</p>
         </Callout>

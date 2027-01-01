@@ -12,6 +12,7 @@ import { toolHref } from '../presets.js';
 import { REFS } from '../refs.js';
 import { STAGES } from '../stages.js';
 import { QuestionCard } from '../practice/page.jsx';
+import { WayOn } from './paths.jsx';
 
 const Lesson = createContext({ modules: [], bank: null });
 
@@ -96,7 +97,7 @@ export function Check({ id, seed = 1, title = 'Check Yourself' }) {
 /** Lessons marked as read, by module: only true counts. */
 export const readLessons = (appId) => { const v = store.get(`${appId}:learn`, {}); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; };
 
-export function LessonPage({ lesson, modules = [] }) {
+export function LessonPage({ lesson, modules = [], preset = {} }) {
   const s = useSettings();
   const level = DEPTHS.includes(s.level) ? s.level : 'intermediate';
   const [read, setRead] = useState(() => readLessons(s.appId)[lesson.id] === true);
@@ -106,6 +107,7 @@ export function LessonPage({ lesson, modules = [] }) {
   const module = modules.find((m) => m.id === lesson.id);
   const go = (i) => { const el = marks.current[i]; if (el) { el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'start' }); } };
   const setDepth = (d) => s.update({ level: d });
+  const markRead = (v) => { setRead(v); store.set(`${s.appId}:learn`, { ...readLessons(s.appId), [lesson.id]: v }); };
   const contents = <ul class="toc">{shown.map((x, i) => <li><button type="button" class="linkbtn" onClick={() => go(i)}>{x.title}</button></li>)}</ul>;
   return (
     <Lesson.Provider value={{ modules, bank: lesson.bank }}>
@@ -128,14 +130,15 @@ export function LessonPage({ lesson, modules = [] }) {
         {more.length ? (
           <div class="deeper">
             <h2>Go Deeper</h2>
-            {more.map((x) => <p><button type="button" class="linkbtn" onClick={() => { setDepth(x.depth); window.scrollTo(0, 0); }}>{DEPTH_NAME[x.depth]}</button> adds: {x.titles.join('; ')}.</p>)}
+            {more.map((x) => <p><button type="button" class="linkbtn" onClick={() => { setDepth(x.depth); window.scrollTo(0, 0); }}>{DEPTH_NAME[x.depth]}</button> adds: {x.titles.join('; ')}{/[?!]$/.test(x.titles[x.titles.length - 1]) ? '' : '.'}</p>)}
           </div>
         ) : null}
         <div class="btn-row lesson-end">
-          {module?.tool ? <a class="btn primary" href={toolHref(lesson.id)}>Open the tool <span class="arw">{'→'}</span></a> : null}
+          {module?.tool ? <a class={`btn ${preset.path ? 'ghost' : 'primary'}`} href={toolHref(lesson.id)}>Open the tool <span class="arw">{'→'}</span></a> : null}
           {module?.practice ? <a class="btn ghost" href={`#/practice/${lesson.id}`}>Practise</a> : null}
         </div>
-        <Tick label="I have read this lesson" checked={read} onChange={(v) => { setRead(v); store.set(`${s.appId}:learn`, { ...readLessons(s.appId), [lesson.id]: v }); }} />
+        <Tick label="I have read this lesson" checked={read} onChange={markRead} />
+        <WayOn lesson={lesson.id} pathId={preset.path} modules={modules} onRead={() => markRead(true)} />
         <h2>Read More</h2>
         <Refs ids={lesson.refs} refs={REFS} />
       </article>

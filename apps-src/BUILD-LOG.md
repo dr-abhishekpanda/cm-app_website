@@ -2,6 +2,33 @@
 
 Newest entry first. Each entry records what changed, how it was checked, and anything left open.
 
+## 2027-01-02 · Phase 4g: Paths, Class Tests and the Results of a Class
+
+Branch `feature/research-app-4g`, from `main` after pull request #45. This wave closes Phase 4.
+
+### Built
+
+- **Paths** (`modules/learn/paths.js`, `paths.jsx`): eight orders of lessons, each for one purpose: epidemiology and biostatistics for MBBS, from an idea to a protocol, from data to a paper, systematic review, studies in health programmes, reading a paper, and, in #EPI-APP, called to an outbreak. A path shows what has been read, the best practice score and the next step; a lesson opened from a path leads on to the next one.
+- **Competencies**: the two MBBS paths show the 17 competencies of CM6 and CM7 of the NMC curriculum of 2024 in our own words, with their levels and the lessons that serve them. Three (CM7.1 to CM7.3) have no lesson yet, and the page says so. Each lesson names its competencies.
+- **Class tests** (`engine/classtest.js`, `modules/practice/test.jsx`): a teacher chooses topics or a path, the depths, 5 to 50 questions and a time. The code of 12 characters holds all of it. It finds every wrong character and every swap of two. The class gets it as a link, as a QR code for the projector (`engine/qr.js`), or as a Word paper in up to four orders, with the answers in a file of their own. On a phone everybody gets the same questions in an order of his or her own, without feedback until the end; a reload loses nothing, and when the time is over the test is handed in.
+- **Slip**: at the end a student can send the teacher six lines with the name, the roll number, the result and the answers.
+- **Results of a class** (`engine/itemanalysis.js`, `modules/practice/class-results.jsx`): reads slips from a chat export, a form or a file, and lines typed from paper in any of the four orders. It gives the marks, the topics to teach again, the most common wrong answer with the slip behind it, discrimination and KR-20, and a workbook. Names are not stored.
+- **Small changes**: the topics of a test have names of their own where a title named the tool; the About page says what there is to learn with; a lesson title that ends in a question mark no longer gets a full stop behind it.
+- **References**: 5 added, 525 in all.
+
+### Checked
+
+| Check | Result |
+|---|---|
+| Competencies | Numbers, levels and core status read in the curriculum (Volume II, 2024, from the copy of a medical college) and compared by a test |
+| QR codes | 120 codes (15 texts at 8 masks, versions 1 to 10) equal to those of python-qrcode, module by module; the code on the board read by OpenCV from pictures 360, 1280 and 1920 px wide, also at half size and in the dark theme. The segno library was no reference: it adds a byte of zeros before the filling |
+| Codes of tests | 60 tests by lot read back in six ways of typing; in 12 of them every wrong character and every swap of neighbours is refused |
+| Questions of a test | Topics and depths spread as evenly as can be, no question twice, the easier ones first; prints of 8 tests kept for this edition |
+| Results of a class | KR-20 and the correlation with the other questions as in R (psych), discrimination as worked out in R from ranks, 7 invented classes, largest difference below 1e-10; the workbook worked out again by LibreOffice |
+| Pictures | The pages for students and teachers looked at 360 and 1280 px wide, light and dark |
+| Engine tests (`npm test`, with `WML_XSD` set) | 386 of 386 pass (23 new) |
+| Browser smoke tests | #RESEARCH-APP 912 of 912; #EPI-APP 114 of 114 |
+
 ## 2027-01-01 · Phase 4f-2: Lessons and Practice Sets on Writing
 
 Branch `feature/research-app-4f2`, from `main` after pull request #44. With this wave every topic of both apps has its lesson and its practice set.
