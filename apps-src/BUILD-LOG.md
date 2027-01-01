@@ -2,6 +2,31 @@
 
 Newest entry first. Each entry records what changed, how it was checked, and anything left open.
 
+## 2027-01-01 · Phase 4e: Lessons and Practice Sets on Planning
+
+Branch `feature/research-app-4e`, from `main` after pull request #42.
+
+### Built
+
+- **Lessons and banks**: *Asking a Research Question* (10 sections, 26 templates), *Finding What Is Known* (12, 28), *Objectives, Hypotheses and Variables* (11, 26), *Questionnaires* (11, 26), *Data Management* (11, 26), *Ethics and Registration* (12, 27), *Timeline and Budget* (12, 26).
+- **Figures to try**: a question with a part left out; how many patients there will be, and the smallest fall that so many can show; one trial with four answers (estimands); two words and three operators; a search that grows; capture and recapture of papers; one pair of eyes or two; a verb and what it promises; one blood pressure and many definitions; what is wrong with an item; twelve arrows; a question of a knowledge test; a coin that keeps a secret; the same four people on two sheets; five mistakes to be found; gaps that add up, and gaps filled with the mean; 120 people without names, and who can still be recognised; an information sheet in two versions; the review to expect; a timeline that grows; patients who disappear; the longest chain; what is left of the power; one team or six.
+- **Single ethics review** (new in 2026): the ethics tool asks whether a study runs at more than one institution, and then says that one registered committee can review for all sites, with its conditions and its source. The sentence stands once (`SINGLE_REVIEW` in `engine/ethics.js`). The lesson and the practice set have it as well.
+- **Marking**: units with a raised figure are read ("22.4 kg/m²", "22.4 kg/m2").
+- **Lesson pages**: a table that shows a spreadsheet stays a table on a phone, and scrolls in its own box; "₹" and its number hold together in a calculation.
+- **References**: 50 added, 450 in all.
+
+### Checked
+
+| Check | Result |
+|---|---|
+| Answers | 47 calculated templates worked out again in Python from the numbers in the question, 60 questions each (binomial distribution, sets, products of arrays, values with a given SD whose gaps are filled) |
+| Reading | One question of every template read through with its answer, wrong options and working; twelve corrected |
+| Sources | Claims with a name and a year held against the abstract or the full text. Dropped before use: four statements that could not be confirmed. The ICMR website searched for newer rules: this is how the single ethics review was found |
+| Pictures | Every lesson looked at 1280 and 360 px wide, and 30 states of the figures after clicks. Corrected: two timelines redrawn with words at a readable size, labels that lay on each other, a class name that clashed, "Nobody are" |
+| A wrong number | The lesson on the research question estimated the smallest fall a study can show with a shortcut (9% where the tested formula gives 11%). It now uses the function of the sample size tool |
+| Engine tests (`npm test`, with `WML_XSD` set) | 354 of 354 pass (8 new) |
+| Browser smoke tests | #RESEARCH-APP 874 of 874; #EPI-APP 76 of 76 |
+
 ## 2027-01-01 · Phase 4d: Lessons and Practice Sets on Designs and Costs
 
 Branch `feature/research-app-4d`, from `main` after pull request #41.

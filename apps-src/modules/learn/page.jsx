@@ -35,13 +35,14 @@ export const Figure = ({ caption, children }) => <figure class="lfig">{children}
 export const Explore = ({ title, children }) => <div class="explore stack"><h3>{title}</h3>{children}</div>;
 
 /** The steps of a calculation, one line each. */
-export const Steps = ({ lines }) => <div class="working">{lines.map((l) => <div>{l}</div>)}</div>;
+export const Steps = ({ lines }) => <div class="working">{lines.map((l) => <div>{typeof l === 'string' ? l.replace(/₹ /g, '₹\u00a0') : l}</div>)}</div>;
 
-/** A table to read. On a phone a table of words becomes one block for each row, with the names of the columns beside the words. */
-export function LessonTable({ columns, rows, numeric = [], caption, blocks = !numeric.length && columns.length > 2 }) {
+/** A table to read. On a phone a table of words becomes one block for each row, with the names of the columns beside the words.
+    A table that shows what a spreadsheet looks like (sheet: its name) stays a table, and scrolls in its own box. */
+export function LessonTable({ columns, rows, numeric = [], caption, sheet = null, blocks = !sheet && !numeric.length && columns.length > 2 }) {
   return (
-    <div class={`tablewrap${blocks ? ' blocks' : ''}`}>
-      <table class={`table compact wrap1${numeric.length ? '' : ' wrapall'}`}>
+    <div class={`tablewrap${blocks ? ' blocks' : ''}`} tabIndex={sheet ? 0 : undefined} role={sheet ? 'region' : undefined} aria-label={sheet || undefined}>
+      <table class={`table compact ${sheet ? 'asgrid' : numeric.length ? 'wrap1' : 'wrap1 wrapall'}`}>
         {caption ? <caption>{caption}</caption> : null}
         <thead><tr>{columns.map((c, i) => <th scope="col" class={numeric.includes(i) ? 'num' : undefined}>{c}</th>)}</tr></thead>
         <tbody>{rows.map((r) => <tr>{r.map((c, i) => (i === 0 ? <th scope="row">{c}</th> : <td class={numeric.includes(i) ? 'num' : undefined} data-col={blocks ? columns[i] : undefined}><span>{c}</span></td>))}</tr>)}</tbody>
