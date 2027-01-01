@@ -1,14 +1,16 @@
 /* The page of a practice set, the same for every bank: a question at a time, marked with the full working, a review at the
  * end, and for teachers the code of the set, a link to it and a question paper. The questions come from engine/practice.js. */
 import { useState, useEffect, useMemo, useRef } from 'preact/hooks';
-import { DEPTHS, DEPTH_NAME, PER_SET, codeOf, readCode, newNumber, makeSet, mark, howTo, answerText, givenText, scoreOf, readRecord, paperBlocks } from '../../engine/practice.js';
+import { DEPTHS, DEPTH_NAME, PER_SET, codeOf, readCode, newNumber, makeSet, mark, howTo, answerText, givenText, scoreOf, readRecord, paperBlocks, unmark } from '../../engine/practice.js';
 import { docxBytes, DOCX_TYPE } from '../../engine/docx.js';
 import { PageHead, NumberField, TextField, Seg, Callout, CopyButton, store, useSettings, downloadText, useId } from '../../ui/core.jsx';
 import { Disclose } from '../../ui/results.jsx';
 import { STAGES } from '../stages.js';
 
 /** "p = 0.03" stays on one line. */
-const line = (t) => String(t).replace(/\b(p|n|r|R²) ([=<>]) (?=[\d.])/g, '$1\u00a0$2\u00a0');
+const plain = (t) => t.replace(/\b(p|n|r|R²) ([=<>]) (?=[\d.])/g, '$1\u00a0$2\u00a0');
+/** What stands between « and » is a piece of code. */
+const line = (t) => (String(t).includes('«') ? String(t).split(/«([^»]*)»/).map((x, i) => (i % 2 ? <code>{x}</code> : plain(x))) : plain(String(t)));
 
 /** A small table inside a question. */
 export function QuestionTable({ columns, rows }) {
@@ -132,7 +134,7 @@ function Review({ questions, marks, children, best }) {
       <ol class="review">
         {questions.map((q, i) => (
           <li class={marks[i].ok ? 'yes' : 'no'}>
-            <Disclose title={<span><span class="vh">{marks[i].ok ? 'Right: ' : 'Wrong: '}</span>{q.stem.length > 90 ? `${q.stem.slice(0, 88).replace(/\s+\S*$/, '')}…` : q.stem}</span>}>
+            <Disclose title={<span><span class="vh">{marks[i].ok ? 'Right: ' : 'Wrong: '}</span>{q.stem.length > 90 ? `${unmark(q.stem).slice(0, 88).replace(/\s+\S*$/, '')}…` : unmark(q.stem)}</span>}>
               <p>{line(q.stem)}</p>
               {q.table ? <QuestionTable {...q.table} /> : null}
               <p><strong>{line(q.ask)}</strong></p>

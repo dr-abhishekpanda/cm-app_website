@@ -181,6 +181,9 @@ export function bestOf(saved) {
 
 /* --------------------------------------------------- the printed paper --- */
 const LETTERS = 'abcdefgh';
+/** The text of a question without the marks « » around pieces of code. */
+export const unmark = (t) => String(t).replace(/[«»]/g, '');
+
 /** A question paper for a class, as blocks for engine/docx.js, with the answers and the working on a page of their own. */
 export function paperBlocks(questions, { title, code, depth, app, key = true }) {
   const out = [
@@ -189,9 +192,9 @@ export function paperBlocks(questions, { title, code, depth, app, key = true }) 
     { kind: 'sign', text: 'Name: ______________________________   Roll number: ____________   Date: ____________' },
   ];
   questions.forEach((q, i) => {
-    out.push({ kind: 'p', lead: `${i + 1}.  `, text: q.stem, keep: true });
+    out.push({ kind: 'p', lead: `${i + 1}.  `, text: unmark(q.stem), keep: true });
     if (q.table) out.push({ kind: 'table', columns: q.table.columns, rows: q.table.rows });
-    out.push({ kind: 'p', text: q.kind === 'multi' ? `${q.ask} (Tick all that apply.)` : q.ask, bold: true, keep: true });
+    out.push({ kind: 'p', text: unmark(q.kind === 'multi' ? `${q.ask} (Tick all that apply.)` : q.ask), bold: true, keep: true });
     if (q.options && q.options.join('').length < 76) out.push({ kind: 'p', text: q.options.map((o, j) => `(${LETTERS[j]}) ${o}`).join('      ') });
     else if (q.options) q.options.forEach((o, j) => out.push({ kind: 'p', text: `(${LETTERS[j]})  ${o}`, keep: j < q.options.length - 1 }));
     else out.push({ kind: 'p', text: `Answer: ______________ ${q.unit && q.unit !== '₹' ? q.unit : ''}   (${howTo(q)})` });
@@ -201,7 +204,7 @@ export function paperBlocks(questions, { title, code, depth, app, key = true }) 
   questions.forEach((q, i) => {
     const letters = q.options ? q.options.map((o, j) => ((q.kind === 'multi' ? q.answer.includes(o) : o === q.answer) ? `(${LETTERS[j]})` : '')).filter(Boolean).join(', ') : '';
     out.push({ kind: 'p', lead: `${i + 1}.  ${letters ? `${letters} ` : ''}${answerText(q)}`, text: '', keep: true });
-    out.push({ kind: 'p', text: q.solution.join(' ') });
+    out.push({ kind: 'p', text: unmark(q.solution.join(' ')) });
   });
   out.push({ kind: 'p', text: `Made with ${app}. The same code gives the same questions in the app.` });
   return out;

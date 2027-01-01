@@ -39,7 +39,7 @@ export function Clear({ label, yes, no = 'Keep them', onClear }) {
   if (!asked) return <div><button type="button" class="btn ghost small" onClick={() => setAsked(true)}>{label}</button></div>;
   return (
     <div class="btn-row" role="group" aria-label={`${label}?`}>
-      <button type="button" class="btn small" onClick={() => { setAsked(false); onClear(); }}>{yes}</button>
+      <button type="button" class="btn primary small" onClick={() => { setAsked(false); onClear(); }}>{yes}</button>
       <button type="button" class="btn ghost small" onClick={() => setAsked(false)}>{no}</button>
     </div>
   );

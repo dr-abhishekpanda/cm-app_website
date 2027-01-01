@@ -63,7 +63,7 @@ function BySize() {
     <Explore title="Four Villages of Eight, by Size">
       <p>{count(r.total)} people live in eight villages. Four villages are drawn: {count(r.total)} ÷ 4 = an interval of {count(r.si)}.</p>
       <RangeField label="Random start" value={start} min={1} max={r.si} onInput={setStart} show={(v) => count(v)} />
-      <LessonTable numeric={[1, 2, 3]} columns={['Village', 'People', 'Cumulated', 'Hit by']} rows={r.rows.map((x) => [x.hits ? <strong>{x.label}</strong> : <span>{x.label}</span>, count(x.size), count(x.cum), x.points.map((p) => count(p)).join(' and ') || '–'])} />
+      <LessonTable numeric={[1, 2, 3]} columns={['Village', 'People', 'Added up', 'Hit by']} rows={r.rows.map((x) => [x.hits ? <strong>{x.label}</strong> : <span>{x.label}</span>, count(x.size), count(x.cum), x.points.map((p) => count(p)).join(' and ') || '–'])} />
       <p>Enda, with 3,100 people, is larger than the interval. No start can miss it, and some hit it twice. A village that is hit twice gets two groups of people.</p>
     </Explore>
   );
