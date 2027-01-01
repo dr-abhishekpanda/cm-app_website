@@ -3,7 +3,7 @@
  * Box 6.6 the assent forms by age; the WHO Trial Registration Data Set (version 1.3.1) its 24 items. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ethicsReview, ethicsReport, consentBlocks, consentChecks, consentDefaults, withDefaults, ESSENTIAL, registrationAdvice, TRDS, trdsRows, trdsBlocks, filled, PROCEDURES, VULNERABLE, EXEMPT_KINDS } from '../../engine/ethics.js';
+import { ethicsReview, SINGLE_REVIEW, ethicsReport, consentBlocks, consentChecks, consentDefaults, withDefaults, ESSENTIAL, registrationAdvice, TRDS, trdsRows, trdsBlocks, filled, PROCEDURES, VULNERABLE, EXEMPT_KINDS } from '../../engine/ethics.js';
 import { docxBytes, blocksText } from '../../engine/docx.js';
 
 const rv = (a) => { const r = ethicsReview(a); return r.error ? r.error : `${r.risk}/${r.review}/${r.consentMode}`; };
@@ -55,6 +55,15 @@ test('exemption only for the Table 4.2 kinds, with no identifiers and no added r
     assert.ok(r.notes.some((n) => /does not qualify/.test(n)), JSON.stringify(extra));
   }
   assert.equal(rv(NEW({ exemptKind: 'none' })), 'minimal/expedited/written');
+});
+
+test('several institutions: the note on a single ethics review, for new data and for records, not for public data', () => {
+  for (const a of [NEW({ sites: true }), { source: 'records', sites: true }]) {
+    const without = ethicsReview({ ...a, sites: false }), r = ethicsReview(a);
+    assert.deepEqual(r.notes, [...without.notes, SINGLE_REVIEW]);
+    assert.equal(`${r.risk}/${r.review}/${r.consentMode}`, rv({ ...a, sites: false }), 'the category does not change');
+  }
+  assert.ok(!ethicsReview({ source: 'public', sites: true }).notes.includes(SINGLE_REVIEW));
 });
 
 test('consent requirements: assent by age, representatives, community permission, witness, language', () => {

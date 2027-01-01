@@ -550,6 +550,9 @@ try {
     check(`${label}: a blood sample from children expects full review`, (await text(page, '#err-h')) === 'Expect full committee review' && (await page.locator('.result-panel h3.sub').first().innerText()) === 'Risk: Minor increase over minimal risk (low risk)');
     check(`${label}: assent by age in the consent advice (Box 6.6)`, (await page.locator('.result-panel ul.tight').nth(1).innerText()).includes('12 to 17 years, written assent'));
     check(`${label}: no sideways scroll on the ethics review`, await noSideScroll(page));
+    await page.getByLabel('The study will run at more than one institution').check();
+    check(`${label}: several institutions bring the note on a single ethics review, with its source`, (await text(page, '.result-panel')).includes('one ethics committee can review for all of them') && (await text(page, '.result-panel')).includes('Operational guidelines for single ethics review of multicentre research in India'));
+    await page.getByLabel('The study will run at more than one institution').uncheck();
     await page.getByLabel('Children or adolescents (under 18 years)').uncheck();
     await page.getByLabel('A small blood sample, by finger-prick or venepuncture').uncheck();
     await page.getByLabel('Is the study one of these kinds?').selectOption('programme');

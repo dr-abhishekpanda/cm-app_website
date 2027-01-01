@@ -77,10 +77,13 @@ const LOW_PROCS = new Set(['talk', 'exam', 'education']);
 
 /* ------------------------------------------------------------ review --- */
 
+/** Several institutions (ICMR operational guidelines of 2026; figures and rules that age stand here once). */
+export const SINGLE_REVIEW = 'Several institutions: one ethics committee can review for all of them, if the sites agree on it and it is registered with the Department of Health Research or the CDSCO. It then reviews alone, and sites without a committee of their own can take part. Ask each institution whether it accepts this. Trials under the New Drugs and Clinical Trials Rules, 2019 are not covered yet (ICMR operational guidelines for single ethics review, 2026).';
+
 /**
  * The risk category, type of review and consent to expect, with the reasons (each citing ICMR 2017).
  * a = { source, identifiable, procedures[], withhold, pregnantDx, deception, sensitive, literacy,
- *       vulnerable[], exemptKind }.
+ *       vulnerable[], exemptKind, sites (more than one institution) }.
  * Returns { risk, review, why[], consent[], notes[], consentMode: 'written' | 'waiver' | 'ask', flags } or { error }.
  */
 export function ethicsReview(a = {}) {
@@ -88,7 +91,10 @@ export function ethicsReview(a = {}) {
   const why = [], consent = [], notes = [];
   let risk, review, consentMode = 'written';
   const flags = { children: false, lar: false, literacy: false, drug: false, samples: false, tribal: false };
-  const done = () => ({ risk, review, why, consent, notes, consentMode, flags });
+  const done = () => {
+    if (a.sites && a.source !== 'public') notes.push(SINGLE_REVIEW);
+    return { risk, review, why, consent, notes, consentMode, flags };
+  };
 
   if (a.source === 'public') {
     risk = 'less'; review = 'exempt'; consentMode = 'waiver';

@@ -123,7 +123,7 @@ export function mark(q, given) {
   // "2.5 lakh" is 2,50,000 when rupees are asked for, and 2.5 when the answer is wanted in lakh.
   const size = /\bcrore/i.test(text) ? 1e7 : /\bla(kh|c)/i.test(text) ? 1e5 : 1, money = size === 1 ? 1 : q.unit === '₹' ? size : /^lakh/.test(q.unit || '') ? size / 1e5 : 1;
   const scale = (per(text) && per(q.unit) ? per(q.unit) / per(text) : 1) * money;
-  const v = scale * parseNumber(text.replace(/\s*(?:[a-z]+\s+)*per\s.*$/i, '').replace(/^(p|n)\s*=\s*/i, '').replace(/^([-\u2212]?)\s*(?:rs\.?|₹|inr)\s*/i, '$1').replace(/\s*[a-z%₹][a-z%/₹ .-]*$/i, ''));
+  const v = scale * parseNumber(text.replace(/m2$/i, 'm²').replace(/\s*(?:[a-z]+\s+)*per\s.*$/i, '').replace(/^(p|n)\s*=\s*/i, '').replace(/^([-\u2212]?)\s*(?:rs\.?|₹|inr)\s*/i, '$1').replace(/\s*[a-z%₹][a-z%/₹ .²³-]*$/i, ''));
   if (!Number.isFinite(v)) return { error: q.exact ? 'Enter a whole number' : `Enter a number, such as ${q.kind === 'p' ? '0.034' : '12.5'}` };
   const off = Math.abs(v - q.answer), tol = toleranceOf(q);
   if (off <= tol + 1e-12) return { ok: true, note: '' };

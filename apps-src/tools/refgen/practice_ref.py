@@ -597,6 +597,127 @@ def budget(people, prev, take, c): return people / 1000 * prev * take / 100 * c 
 def stream(x): return np.polyval([x, x, x], 1 / 1.03)
 
 
+# ------------------------------------------------------ the research question
+d = answers('question')
+@d
+def join(n, p, q, m): return m * np.prod([n, p / 100, q / 100])
+@d
+def months(need, n, p, q):
+    k, had = 0, 0.0
+    while had < need - 1e-9: k += 1; had += n * p * q / 1e4
+    return k
+@d
+def events(n, r): return stats.binom(n, r / 100).mean()
+@d
+def interaction(n): return n * (math.hypot(1, 1) * 2 ** 0.5) ** 2   # half the people in each difference, and two differences
+
+# ------------------------------------------------- searching the literature
+d = answers('literature')
+@d
+def or_count(a, b, both): return len(set(range(a)) | set(range(a - both, a - both + b)))
+@d
+def sensitivity(all, got): return np.mean([1] * got + [0] * (all - got)) * 100
+@d
+def precision(n, rel): return 100 / (n / rel)
+@d
+def to_read(n, rel): return 1 / (rel / n)
+@d
+def duplicates(a, b, c, out): return sum([a, b, c]) - out
+@d
+def hours(n, s): return 2 * n * s / 60 / 60
+@d
+def capture(a, b, both): return a / (both / b)
+@d
+def missed_by_one(n, s): return stats.binom(n, 1 - s / 100).mean()
+@d
+def two_readers(s): return 100 * stats.binom(2, s / 100).sf(0)
+
+# ------------------------------------ objectives, hypotheses and variables
+d = answers('objectives')
+@d
+def bmi(w, h): return w * (100 / h) ** 2
+@d
+def cells(n, a, b, c): return n / np.zeros((a, b, c)).size
+@d
+def unit(mg): return mg / 18
+@d
+def both_needed(a, b): return 100 * np.prod([a / 100, b / 100])
+
+# --------------------------------------------------------- questionnaires
+d = answers('questionnaire')
+@d
+def hours(q, s, n): return n * (q * s / 60) / 60
+@d
+def icvi(N, A): return np.mean([1] * A + [0] * (N - A))
+@d
+def cvr(ne, N): return 2 * ne / N - 1
+@d
+def reverse(a, b, c): return sum([a, b, [5, 4, 3, 2, 1][c - 1]])
+@d
+def prorate(k, miss, got): return got + miss * got / (k - miss)
+@d
+def difficulty(n, h, l): return 100 * np.mean([h / n, l / n])
+@d
+def discrimination(n, h, l): return np.subtract(h / n, l / n)
+@d
+def coin(yes): return 100 * (1 - 2 * (1 - yes / 100))   # every "no" comes from tails and a true no
+
+# --------------------------------------------------------- data management
+d = answers('data-management')
+@d
+def entry_time(n, f, s): return n * (f * s / 60) / 60
+@d
+def double_entry(n, e): return 100 * e / n
+@d
+def complete_rows(p, k): return 100 * stats.binom(k, p / 100).pmf(0)
+@d
+def not_applicable(n, na, miss): return 100 * miss / (n - na)
+@d
+def mean_fill(obs, sd):
+    x = stats.norm.ppf((np.arange(obs) + 0.5) / obs); x = sd * (x - x.mean()) / x.std(ddof=1)
+    return np.concatenate([x, np.zeros(100 - obs)]).std(ddof=1)   # values with this SD, and the gaps filled with their mean
+@d
+def smallest_group(xs): return sorted(xs)[0]
+
+# ------------------------------------------------- ethics and registration
+d = answers('ethics')
+@d
+def harmed(n, r): return stats.binom(n, r / 100).mean()
+
+# ------------------------------------------------------ timeline and budget
+d = answers('grant')
+@d
+def staff_cost(p, n, m): return np.full((n, m), p).sum()
+@d
+def kits(n, w, box): return up(up(n + n * w / 100) / box)
+@d
+def last_month(b, n, f): return list(range(b, b + n + f))[-1]
+@d
+def approach(n, r): return up(100 * n / (100 - r))
+@d
+def field_months(n, teams, w, per, days): return n / per / w / teams / days
+@d
+def pace(N, m, got): return m / (got / N)
+@d
+def rise(p, r): return sum(p * (1 + r / 100) ** (i // 12) for i in range(24))
+@d
+def overheads(x, c, o): y = x + x * c / 100; return y + y * o / 100
+@d
+def per_person(x, n): return x / n
+@d
+def chain(a, b, c, e): return max(a + b + e, a + c + e)
+@d
+def slack(b, c): return b - c
+@d
+def three_point(a, m, b): return np.average([a, m, b], weights=[1, 4, 1])
+@d
+def sites(N, r, m): return up(N / r / m)
+@d
+def power_left(s): return 100 * stats.norm.cdf(2.8 * math.sqrt(s / 100) - 1.96)
+@d
+def one_or_two(f, t, m): return f * m / 2   # the work of the teams costs the same; half of the fixed costs are saved
+
+
 if __name__ == '__main__':
     out = []
     for c in json.load(sys.stdin):

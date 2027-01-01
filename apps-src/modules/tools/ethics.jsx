@@ -64,12 +64,14 @@ function Area({ id, label, value, onInput, rows = 3, placeholder, hint, reset })
 
 /* ------------------------------------------------------------ review --- */
 
+const SITES = 'The study will run at more than one institution';
 const FLAGS = [
   ['identifiable', 'Names or other identifiers will be recorded with the data'],
   ['literacy', 'Some participants may not be able to read'],
   ['sensitive', 'Questions on sensitive matters (sexual behaviour, substance use, violence, HIV or mental health)'],
   ['withhold', 'A control group gets a placebo, or a proven intervention is withheld or delayed'],
   ['deception', 'Participants will not be told the full purpose at the start'],
+  ['sites', SITES],
 ];
 
 function ReviewPanel({ a, set, plan, res }) {
@@ -86,7 +88,7 @@ function ReviewPanel({ a, set, plan, res }) {
             {SOURCES.map((o) => <button type="button" aria-pressed={a.source === o.value ? 'true' : 'false'} onClick={() => set({ source: o.value })}><span class="t">{o.label}</span></button>)}
           </div>
         </fieldset>
-        {a.source === 'records' ? <div class="checklist"><Check label="The records or samples carry names or other identifiers" checked={a.identifiable} onChange={(v) => set({ identifiable: v })} /></div> : null}
+        {a.source === 'records' ? <div class="checklist"><Check label="The records or samples carry names or other identifiers" checked={a.identifiable} onChange={(v) => set({ identifiable: v })} /><Check label={SITES} checked={a.sites} onChange={(v) => set({ sites: v })} /></div> : null}
         {a.source === 'new' ? (
           <>
             <fieldset class="q">
@@ -150,7 +152,7 @@ function ReviewResult({ res, a }) {
       <ul class="tight">{send.filter(Boolean).map((x) => <li class="small">{x.text}</li>)}</ul>
       <Report label="For your methods section, once approved" text={ethicsReport(res)} />
       <h3>References</h3>
-      <Refs ids={['icmr2017']} refs={REFS} />
+      <Refs ids={a.sites && a.source !== 'public' ? ['icmr2017', 'icmrSingle2026'] : ['icmr2017']} refs={REFS} />
     </section>
   );
 }
