@@ -151,8 +151,8 @@ export const guessFewer = (unit) => { const { ws, k, done } = unitWords(unit || 
 /* ------------------------------------------------------- the options --- */
 
 export const MOST_OPTIONS = 8;
-/** The base threshold that India's national study recommends, one GDP per head: about 2.44 lakh rupees per QALY (Department of Health Research, 15 December 2026). */
-export const WTP_INDIA = 244000;
+/** The base threshold that India's national study recommends, one GDP per head: about 2.44 lakh rupees per QALY (press release of 15 December 2026). */
+export const WTP_INDIA = 244000, WTP_SOURCE = 'Department of Health Research, December 2026';
 /** Options as saved, read safely; the first is the current practice. d: the decimals of the effects as typed. */
 export function readOptions(o) {
   const s = obj(o), w = numOf(s.wtp), people = numOf(s.people);

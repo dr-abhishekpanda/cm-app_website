@@ -46,8 +46,12 @@ test('marking: numbers with units, commas, percentages, slips and rounding', () 
   assert.equal(mark(q, '30').ok, false); assert.equal(mark(q, '30').note, '');
   assert.ok(mark(q, '').error); assert.ok(mark(q, 'forty').error);
   const n = { kind: 'number', dp: 0, answer: 125000, unit: '₹', rel: 0.001 };
-  for (const t of ['1,25,000', '₹1,25,000', 'Rs 125000', 'Rs. 1,25,000', '125000']) assert.equal(mark(n, t).ok, true, t);
-  assert.equal(answerText(n), '₹1,25,000'); assert.equal(howTo(n), 'A whole number');
+  for (const t of ['1,25,000', '₹1,25,000', 'Rs 125000', 'Rs. 1,25,000', '125000', '1.25 lakh', '₹ 1.25 lakh', 'Rs 0.0125 crore']) assert.equal(mark(n, t).ok, true, t);
+  for (const t of ['-1,25,000', '-₹ 1,25,000', '−₹ 1,25,000', '₹ -1,25,000', '- Rs 1.25 lakh']) assert.equal(mark({ ...n, answer: -125000 }, t).ok, true, t);
+  const lakh = { kind: 'number', dp: 1, answer: 12.5, unit: 'lakh rupees' };
+  for (const t of ['12.5', '12.5 lakh', '₹ 12.5 lakh', '0.125 crore']) assert.equal(mark(lakh, t).ok, true, t);
+  assert.equal(answerText(lakh), '12.5 lakh rupees');
+  assert.equal(answerText(n), '₹\u00a01,25,000'); assert.equal(answerText({ ...n, answer: -125000 }), '\u2212₹\u00a01,25,000'); assert.equal(howTo(n), 'A whole number');
   const e = { kind: 'number', exact: true, answer: 12, unit: 'percentage points' };
   assert.equal(mark(e, '12').ok, true); assert.equal(mark(e, '12.0').ok, true); assert.equal(mark(e, '12.2').ok, false); assert.equal(mark(e, '12 percentage points').ok, true);
   const r = { kind: 'number', dp: 1, unit: 'per 100', answer: 3.5 };

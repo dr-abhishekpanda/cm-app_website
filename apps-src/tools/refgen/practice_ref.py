@@ -11,6 +11,7 @@ import sys
 
 import numpy as np
 from scipy import stats
+from scipy.integrate import trapezoid
 
 ANSWER = {}
 
@@ -495,6 +496,105 @@ def sem(s, r): return math.sqrt(s * s - r * s * s)
 def smallest_change(e): return 1.96 * math.hypot(e, e)
 @d
 def limit_error(s, n): return math.sqrt(3 * s * s / n)
+
+
+# ---------------------------------------------------------------- sampling
+d = answers('sampling')
+@d
+def interval(N, n): return np.diff(np.linspace(0, N, n + 1)).mean()
+@d
+def next(k, s, i): return np.arange(s, s + i * k, k)[-1]
+del next   # the built-in one is used above
+@d
+def share(n, size, N): return stats.hypergeom(N, size, n).mean()
+@d
+def chance(n, N): return 100 * stats.hypergeom(N, 1, n).pmf(1)
+@d
+def size_interval(N, m): return np.diff(np.linspace(0, N, m + 1))[0]
+@d
+def response(n, e, t): return 100 / ((n - e) / t)
+@d
+def refusers(r, p, q): return np.average([p, q], weights=[r, 100 - r])
+@d
+def per_cluster(n, f, m): return up(n * f / m)
+@d
+def weight(m, M, h, H): return 1 / (np.divide(m, M) * np.divide(h, H))
+@d
+def weighted(w, p, q): return np.average([p, q], weights=[w, 100 - w])
+@d
+def total_error(n, p, b): return math.hypot(100 * stats.binom(n, p / 100).std() / n, b)
+
+# ------------------------------------------------- trials and operational research
+d = answers('trials')
+@d
+def difference(a, n1, c, n0): return -100 * np.subtract(a / n1, c / n0)
+@d
+def relative(p1, p0): return -100 * math.expm1(math.log(p1 / p0))
+@d
+def flow(all, x, r): return (all - (x + r)) // 2
+@d
+def as_randomised(n, x, a, b): return 100 * np.average([a / (n - x), b / x], weights=[n - x, x])
+@d
+def many_tests(k): return 100 * stats.binom(k, 0.05).sf(0)
+@d
+def subgroups(a, b, s, t): return (a - b) / math.hypot(s, t)
+@d
+def dilution(e, a, b): return e * ((100 - a) / 100 - b / 100)   # difference in the share treated, times the effect
+
+# ------------------------------------------------------- stepped-wedge trials
+d = answers('stepped-wedge')
+def stairs(s): return np.triu(np.ones((s, s + 1)), 1)   # steps down, periods across
+@d
+def periods(s): return stairs(s).shape[1]
+@d
+def first(s, k): return np.argmax(stairs(s)[k - 1]) + 1
+@d
+def cells(s, c): return np.repeat(stairs(s), c, axis=0).sum()
+@d
+def both(a1, a2, b1, b2): return np.linalg.solve([[1, 0, 0, 0], [1, 1, 0, 0], [1, 0, 1, 0], [1, 1, 1, 1]], [b1, b2, a1, a2])[3]
+@d
+def people(s, c, m): return np.full((s * c, s + 1), m).sum()
+@d
+def trend(s, g): x = stairs(s); y = g * np.tile(np.arange(s + 1), (s, 1)); return y[x == 1].mean() - y[x == 0].mean()
+
+# --------------------------------------------------------- qualitative research
+d = answers('qualitative')
+@d
+def hours(n, m, f): return sum(m * f for _ in range(n)) / 60
+@d
+def heard(p, n): return 100 * stats.binom(n, p / 100).sf(0)
+@d
+def new_information(b, x): return 100 * x / b
+@d
+def how_many(p):
+    n = 1
+    while stats.binom(n, p / 100).sf(0) < 0.95: n += 1
+    return n
+
+# ------------------------------------------------------- costs and effects
+d = answers('economics')
+@d
+def icer(c0, c1, n0, n1): return np.polyfit([n0, n1], [c0, c1], 1)[0]
+@d
+def unit_cost(f, v, n): return (f + n * v) / n
+@d
+def qaly_simple(y, u): return trapezoid([u, u], [0, y])
+@d
+def annual(p, n): return p / round(sum(1.03 ** -t for t in range(1, n + 1)), 2)   # the factor as printed in the question
+@d
+def discount(x, t): return x * math.exp(-t * math.log(1.03))
+@d
+def daly(n, dw, y, k, L): return np.dot([k, n], [L, dw * y])
+@d
+def net_benefit(q, wtp, c): return q * wtp - c
+@d
+def area(a, b, c): return trapezoid([a, b, c], [0, 0.5, 1])
+@d
+def chain(c1, c2, e1, e2): return np.polyfit([e1, e2], [c1, c2], 1)[0]
+@d
+def budget(people, prev, take, c): return people / 1000 * prev * take / 100 * c / 1e5
+@d
+def stream(x): return np.polyval([x, x, x], 1 / 1.03)
 
 
 if __name__ == '__main__':
