@@ -4,7 +4,7 @@
  * kept in the study plan (plan.writing). */
 import { useMemo, useState } from 'preact/hooks';
 import { PAPERS, guideName, placesFor, manuscriptBlocks, manuscriptChecks } from '../../engine/manuscript.js';
-import {
+import { PROMOTION,
   ROLES, CONDITIONS, AI_TASKS, AI_DATA, REGISTRY_NAMES, SHARING, readOrcid, emailOk, cleanName, initialsOf, authorChecks, byline,
   gamerRows, statementChecks, titlePageBlocks, statementBlocks,
 } from '../../engine/authors.js';
@@ -195,11 +195,11 @@ function AuthorsPanel({ W, setW, plan }) {
               </>
             ) : null}
             <Disclose title="If the paper is for promotion"><div class="stack">
-              <p class="flush">The regulations of the National Medical Commission of 2022 counted original papers, systematic reviews, meta-analyses and case series in journals of six indexes: MEDLINE, PubMed Central, Science Citation Index Expanded, Scopus, Embase and DOAJ. They named no place in the list of authors, where the rules of 2020 had asked for one of the first three or the corresponding author.</p>
-              <p class="flush">There were six versions of these rules from 2009 to 2022. Read the one in force before you choose the journal, and do not change the order of the authors to suit it.</p>
+              <p class="flush">{PROMOTION}</p>
+              <p class="flush">The regulations of 2022 had named no place in the list of authors. These rules have changed often: read the one in force before you choose the journal, and do not change the order of the authors to suit it.</p>
             </div></Disclose>
             <h3>References</h3>
-            <Refs ids={['icmje2026', 'alpi2021', 'mcnutt2018', 'mondal2022']} refs={REFS} />
+            <Refs ids={['icmje2026', 'alpi2021', 'mcnutt2018', 'nmcFaculty2025', 'mondal2022']} refs={REFS} />
           </section>
         </>
       ) : null}

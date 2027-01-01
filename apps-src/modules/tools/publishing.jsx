@@ -2,8 +2,8 @@
  * the signs of a predatory one; the cover letter; and the reply to the reviewers, point by point. Kept in
  * the study plan (plan.publishing); the statements come from the tool Writing the Paper. */
 import { useMemo, useState } from 'preact/hooks';
-import { INDEXES, SIGNS, LIMIT_KEYS, journalName, journalChecks, journalTable, journalBlocks, splitReview, replyChecks, replyBlocks, LETTER_EXAMPLE } from '../../engine/peer.js';
-import { letterBlocks, readIssn } from '../../engine/authors.js';
+import { INDEXES, SIGNS, LIMIT_KEYS, journalName, journalChecks, journalTable, journalBlocks, splitReview, replyChecks, replyBlocks, LETTER_EXAMPLE, CARE_LIST, OPEN_CHARGES } from '../../engine/peer.js';
+import { letterBlocks, readIssn, PROMOTION } from '../../engine/authors.js';
 import { checkStyle } from '../../engine/stylecheck.js';
 import { count } from '../../engine/format.js';
 import { PageHead, Seg, Callout, NumberField, TextField, Tick } from '../../ui/core.jsx';
@@ -70,6 +70,12 @@ function JournalPanel({ P, setP, plan, update }) {
         <p class="small flush">Two or three are enough. Start from the journals that you cite most.</p>
         {js.map((j, i) => <Disclose key={`${i}-${js.length}`} title={journalName(j, i)} open={added > 0 && i === js.length - 1}><JournalCard j={j} set={(patch) => set(i, patch)} remove={() => setP({ journals: js.filter((_, k) => k !== i) })} /></Disclose>)}
         {js.length < MOST ? <div class="btn-row"><button type="button" class="btn ghost small" onClick={() => { setP({ journals: [...js, { name: '', indexed: [], signs: [] }] }); setAdded(added + 1); }}>Add a journal</button></div> : null}
+        <Disclose title="In India: promotion, and who can pay the charge"><div class="stack">
+          <p class="flush">{PROMOTION}</p>
+          <p class="flush">{CARE_LIST}</p>
+          <p class="flush">{OPEN_CHARGES}</p>
+          <p class="small flush">Read on 1 January 2027. Such rules change: look them up before you choose.</p>
+        </div></Disclose>
       </section>
       {named.length ? (
         <section class="panel stack result-panel" aria-labelledby="jr-h" aria-live="polite">
@@ -87,7 +93,7 @@ function JournalPanel({ P, setP, plan, update }) {
           <SaveWord blocks={journalBlocks(js, { title: titleOf(plan), credit: `${REFS.shamseer2017.text} ${REFS.grudniewicz2019.text}` })} file="journals.docx" title="Choosing a journal" label="Download the comparison (.docx)" />
           {L ? null : <p class="small flush">Paste your draft in <a href={toolHref('proof', {})}>Numbers and Style of a Draft</a>, and its length is compared with these limits.</p>}
           <h3>References</h3>
-          <Refs ids={['shamseer2017', 'grudniewicz2019', 'mondal2022', 'icmje2026']} refs={REFS} />
+          <Refs ids={['shamseer2017', 'grudniewicz2019', 'nmcFaculty2025', 'ugcJournals2025', 'onosApc', 'icmje2026']} refs={REFS} />
         </section>
       ) : null}
     </>

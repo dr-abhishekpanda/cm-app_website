@@ -68,6 +68,13 @@ export const CONDITIONS = [
   ['approved', 'Approved it', 'Approved the final version to be published'],
   ['answers', 'Answers for it', 'Agrees to answer for the whole work, and to see that any question about it is looked into'],
 ];
+/** Papers that count for the promotion of a teacher in a medical college: clause 2(1)(j) and Table E of the regulations,
+ * read on 1 January 2027. They have changed often. Look here first when they change again. */
+export const PROMOTION = 'The regulations of the National Medical Commission of 30 June 2025 count original papers, meta-analyses, systematic reviews and case series, in journals that are indexed in MEDLINE, PubMed Central, the Science Citation Index, Embase, Scopus or DOAJ. The teacher must be among the first three authors. An associate professor needs two such papers from the time as assistant professor, and a professor two from the time as associate professor.';
+/** Matching text in a thesis by the UGC regulations of 23 July 2018: [share, what follows]. */
+export const MATCHING = [
+  ['Up to 10%', 'No penalty'], ['Above 10%, up to 40%', 'A new version within six months'], ['Above 40%, up to 60%', 'No new version for one year'], ['Above 60%', 'The registration is cancelled'],
+];
 /** Roles that do not make an author on their own (ICMJE). */
 const NOT_ENOUGH = ['funding', 'supervision', 'administration', 'resources'];
 

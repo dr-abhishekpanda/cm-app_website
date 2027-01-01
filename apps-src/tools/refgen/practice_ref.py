@@ -8,6 +8,7 @@ or from the definition, without a look at the app's own formula. The script stop
 import json
 import math
 import sys
+from fractions import Fraction
 
 import numpy as np
 from scipy import stats
@@ -809,6 +810,83 @@ def pays_off(c, w, r):
     k = 0
     while k * c < w + k * r: k += 1
     return k
+
+# ---------------------------------------------------------------- reporting
+d = answers('reporting')
+@d
+def flow_allocated(a, b, c, e): return len(set(range(a)) - set(range(b)) - set(range(b, b + c)) - set(range(b + c, b + c + e)))
+@d
+def flow_analysed(n, l1, l2): return 100 * np.mean([0] * (l1 + l2) + [1] * (2 * n - l1 - l2))
+@d
+def response(n, shut, no): return 100 * np.mean([0] * shut + [0] * no + [1] * (n - shut - no))
+@d
+def undeclared(p, rep, add):
+    protocol, paper = set(range(p)), set(range(rep)) | set(range(100, 100 + add))
+    return len(protocol ^ paper)
+@d
+def prisma_flow(**k): return k['all'] - sum(v for name, v in k.items() if name != 'all')
+@d
+def explain_gap(n, n1, n2): return 2 * n - (n1 + n2)
+@d
+def times_better(x1, n1, x0, n0): return float(Fraction(x1, n1) / Fraction(x0, n0))
+@d
+def prompt_effect(a, b, s): return a / s - b / s
+@d
+def chain(a, b, c): return 100 * np.prod([a / 100, b / 100, c / 100])
+
+# -------------------------------------------------------------------- proof
+d = answers('proof')
+@d
+def percent(x, n): return 100 * np.mean([1] * x + [0] * (n - x))
+@d
+def total(a, b, c): return int(np.sum([a, b, c]))
+@d
+def grim(shown, n):
+    sums = np.arange(0, 10 * n + 1)
+    return sums[np.argmin(np.abs(sums / n - shown))] / n
+@d
+def middle_difference(lo, hi): return np.mean([lo, hi])
+@d
+def middle_ratio(lo, hi): return np.exp(np.mean(np.log([lo, hi])))
+@d
+def chi_p(x): return stats.chi2.sf(x, 1)
+@d
+def largest_sd(lo, hi, m):
+    # All answers at the two ends, in the proportion that gives this mean.
+    w = (m - lo) / (hi - lo)
+    return np.sqrt(w * (hi - m) ** 2 + (1 - w) * (lo - m) ** 2)
+@d
+def t_p(t, df): return 2 * stats.t.sf(t, df)
+@d
+def df_missing(a, b, df): return a + b - (df + 2)
+@d
+def one_error(q, n): return 100 * stats.binom.sf(0, n, q / 100)
+
+# ------------------------------------------------------------------ writing
+d = answers('writing')
+@d
+def cut(**k): return 100 * (1 - k['max'] / k['now'])
+@d
+def sentence_length(xs): return np.mean(xs)
+@d
+def four_conditions(rows): return int(np.all(np.array(rows) == 1, axis=1).sum())
+@d
+def honorary(x, n):
+    v = np.array([1] * x + [0] * (n - x))
+    return 100 * (v.mean() - 1.96 * v.std() / math.sqrt(n))
+
+# --------------------------------------------------------------- publishing
+d = answers('publishing')
+@d
+def charge(usd, rate): return usd * rate + 0.18 * usd * rate
+@d
+def above_the_mean(xs): return int(np.sum(np.array(xs) >= np.sum(xs) / len(xs)))
+@d
+def impact_factor(n1, n2, c): return c / sum([n1, n2])
+@d
+def one_of_three(p, k): return 100 * stats.binom.sf(0, k, p / 100)
+@d
+def found_by_one(p, k): return 100 * stats.binom.pmf(0, k, p)
 
 
 if __name__ == '__main__':

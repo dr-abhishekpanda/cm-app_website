@@ -62,7 +62,7 @@ export default lessonOf({
           <LessonTable columns={['Idea', 'It means', 'In practice']} rows={[
             ['Respect', 'People decide for themselves', 'Consent, secrecy, and the right to leave'],
             ['Doing good, avoiding harm', 'The risk must be worth it, and as small as possible', 'A sound design, safety rules, care for those who are harmed'],
-            ['Justice', 'Burden and benefit are shared fairly', 'Nobody is chosen because he cannot refuse, or left out because he is inconvenient'],
+            ['Justice', 'Burden and benefit are shared fairly', 'Nobody is chosen for being unable to refuse, or left out for being inconvenient'],
           ]} />
           <Check id="principle" seed={4} />
         </>
@@ -103,7 +103,7 @@ export default lessonOf({
       body: () => (
         <>
           <p>A student and her examiner. An ASHA and her medical officer. A patient and the only doctor within 40 km. They can say no, and they will not. So let somebody else ask, and do not learn who refused.</p>
-          <p>Money can do the same. Pay for the fare and the lost day. Do not pay so much that somebody hides his illness in order to get in.</p>
+          <p>Money can do the same. Pay for the fare and the lost day. Do not pay so much that somebody hides an illness in order to get in.</p>
           <Check id="dependent" seed={1} />
         </>
       ),

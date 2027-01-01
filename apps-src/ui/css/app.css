@@ -458,7 +458,7 @@ mark.ins{background:var(--accent-tint);color:inherit;padding:0 2px;border-radius
 .prose .ladder{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:4px}
 .prose .ladder li{margin:0;padding:7px 12px;border:1px solid var(--line);border-radius:6px;color:var(--ink-faint);background:var(--card)}
 .prose .ladder li:nth-child(2){margin-left:6%}.prose .ladder li:nth-child(3){margin-left:12%}.prose .ladder li:nth-child(4){margin-left:18%}
-.prose .ladder li.here{background:var(--primary);border-color:var(--primary);color:var(--paper);font-weight:600}
+.prose .ladder.told li{color:var(--ink)}.prose .ladder li.here{background:var(--primary);border-color:var(--primary);color:var(--paper);font-weight:600}
 .prose .ladder li.here .small{color:inherit}
 .prose .codelines{list-style:none;margin:0 0 10px;padding:0;border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden;background:var(--paper-2)}
 .prose .codelines li{margin:0;border-bottom:1px solid var(--line-soft)}.prose .codelines li:last-child{border-bottom:0}
@@ -467,6 +467,29 @@ mark.ins{background:var(--accent-tint);color:inherit;padding:0 2px;border-radius
 .prose .codelines code{font-family:var(--font-mono);font-size:.8rem;line-height:1.5;padding:0;border:0;background:none;overflow-wrap:anywhere}
 pre.code.out{background:var(--card);margin:0 0 10px}
 .explore pre.code{margin-bottom:10px}
+.prose .taplines{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.prose .taplines li{margin:0;border:1px solid var(--line);border-left:3px solid var(--line);border-radius:var(--r-sm);background:var(--card);overflow:hidden}
+.prose .taplines li.bad{border-left-color:var(--accent);background:var(--accent-tint)}.prose .taplines li.fine{border-left-color:var(--primary)}
+.taplines button{display:block;width:100%;min-height:44px;padding:9px 12px;border:0;background:none;color:inherit;font:inherit;font-size:.95rem;line-height:1.45;text-align:left;cursor:pointer}
+.prose .taplines p{margin:0;padding:0 12px 10px;font-size:.9rem;color:var(--ink-soft)}
+.hundred{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;max-width:420px}
+.hundred i{aspect-ratio:1;border-radius:2px;background:var(--line);-webkit-print-color-adjust:exact;print-color-adjust:exact}.hundred i.yes{background:var(--primary)}.hundred i.no{background:var(--accent)}
+.cflow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;text-align:center}
+.cflow .cf{position:relative;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);padding:9px 10px;display:grid;gap:2px;font-size:.92rem;line-height:1.35}
+.cflow .cf.one{grid-column:1/-1;justify-self:center;width:min(100%,300px)}
+.cflow .cf span{font-size:.84rem;color:var(--ink-soft)}
+.cflow .cf:not(:first-child)::before{content:"";position:absolute;left:50%;top:-18px;height:17px;border-left:1.5px solid var(--line)}
+.cflow .split::after{content:"";position:absolute;left:50%;bottom:-10px;height:9px;border-left:1.5px solid var(--line)}
+.cflow .left::before,.cflow .right::before{top:-10px;height:9px}.cflow .left::after,.cflow .right::after{content:"";position:absolute;top:-10px;border-top:1.5px solid var(--line)}
+.cflow .left::after{left:50%;right:-7px}.cflow .right::after{left:-7px;right:50%}
+.prose .parts{display:flex;flex-wrap:wrap;gap:6px 4px}
+.parts button{min-height:36px;padding:4px 9px;border:1px solid var(--line);border-radius:8px;background:var(--paper-2);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.parts button[aria-pressed="true"]{background:var(--ok-tint);border-color:var(--primary)}
+.prose .found{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.prose .stack > * + .found{margin-top:14px}
+.prose .found li{margin:0;display:flex;justify-content:space-between;gap:12px;padding:6px 12px;border:1px solid var(--line);border-radius:var(--r-sm);font-size:.92rem;line-height:1.4;color:var(--ink-soft)}
+.prose .found li span{flex:none;font-size:.84rem}
+.prose .found li.yes{background:var(--ok-tint);border-color:var(--primary);color:var(--ink)}
 /* One part of a forest plot at a time */
 .fp-square .whisker,.fp-square .diamond,.fp-square .grid,.fp-line .bar,.fp-line .diamond,.fp-line .grid,.fp-diamond .bar,.fp-diamond .whisker,.fp-diamond .grid,.fp-middle .bar,.fp-middle .whisker,.fp-middle .diamond{opacity:.2}
 .fp-middle .grid{stroke:var(--accent);stroke-width:3}
