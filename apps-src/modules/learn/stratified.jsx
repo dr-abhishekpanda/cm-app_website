@@ -4,7 +4,7 @@ import { mhTables, directStandard, indirectStandard } from '../../engine/strat.j
 import { fixed, pValue } from '../../engine/format.js';
 import { MathView, Callout, RangeField } from '../../ui/core.jsx';
 import { texd } from '../../ui/tex.js';
-import { lessonOf, Explore, Figure, LessonTable, Steps, Check, ToolLink } from './page.jsx';
+import { lessonOf, Explore, Figure, LessonTable, Steps, Check, ToolLink, LessonLink } from './page.jsx';
 import { STRATIFIED } from '../practice/stratified.js';
 
 const SMOKERS = [[80, 40], [20, 10]], OTHERS = [[5, 25], [20, 100]];
@@ -175,7 +175,7 @@ export default lessonOf({
       body: () => (
         <>
           <p>A model is built to study smoking and tuberculosis, adjusted for age, diabetes and nutrition. Table 2 prints four adjusted odds ratios side by side, and the text calls each an "independent risk factor". Only the one for smoking was meant to be free of confounding. The others are left with whatever confounds them, and each shows only the part of its effect that does not run through the rest of the model (Westreich and Greenland, 2013).</p>
-          <p>State one exposure for each model. Put the covariates in a footnote.</p>
+          <p>State one exposure for each model. Put the covariates in a footnote. The lesson on <LessonLink id="regression">regression</LessonLink> goes on from here.</p>
         </>
       ),
     },

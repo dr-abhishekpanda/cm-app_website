@@ -13,11 +13,11 @@ const pct = (x, dp = 0) => `${fixed(100 * x, dp)}%`;
 /* Eight patients, worked by hand. */
 const T8 = [2, 3, 4, 5, 7, 8, 10, 12], E8 = [1, 0, 1, 1, 0, 1, 0, 0], K8 = kaplanMeier(T8, E8);
 function ByHand() {
-  const rows = K8.steps.slice(1).map((s) => [`Month ${s.t}`, String(s.nRisk), String(s.events), `${s.nRisk - s.events} ÷ ${s.nRisk} = ${fixed(1 - s.events / s.nRisk, 3)}`, pct(s.S, 1)]);
+  const rows = K8.steps.slice(1).map((s) => [`Month ${s.t}`, String(s.nRisk), `${s.nRisk - s.events} ÷ ${s.nRisk} = ${fixed(1 - s.events / s.nRisk, 3)}`, pct(s.S, 1)]);
   return (
     <>
       <p>Eight patients cured of an infection are followed for up to a year. Four have a relapse, in months 2, 4, 5 and 8. The others were last seen well in months 3, 7, 10 and 12. At each relapse ask: how many are still at risk, and what share of them passes this month?</p>
-      <LessonTable numeric={[1, 2, 3, 4]} columns={['When', 'At risk', 'Relapse', 'Passes', 'Still well']} rows={rows} />
+      <LessonTable numeric={[1, 2, 3]} columns={['Relapse', 'At risk', 'Share that passes', 'Still well']} rows={rows} />
       <p>Multiply down the column. After month 8, {pct(K8.steps[4].S)} are still well. The patient of month 3 counted for three months and then left, without pulling the curve down.</p>
     </>
   );
@@ -33,8 +33,8 @@ function ReadCurves() {
   const left = (x) => x.t.filter((t) => t >= m).length;
   return (
     <Explore title="Read Two Curves">
-      <Figure caption="Free of a relapse, by months since the cure (invented). Green: new treatment; orange: old. A tick marks a patient who was censored.">
-        <KMPlot series={[series(KA, A, 'New'), series(KB, B, 'Old')]} unit="months" label="Kaplan-Meier curves of two groups of twelve patients over 24 months; the new treatment lies above" />
+      <Figure caption="Free of a relapse, by months since the cure (invented). A tick marks a patient who was censored.">
+        <KMPlot series={[series(KA, A, 'New'), series(KB, B, 'Old')]} unit="months" names label="Kaplan-Meier curves of two groups of twelve patients over 24 months; the new treatment lies above" />
       </Figure>
       <RangeField label="Look at month" value={m} min={0} max={24} onInput={setM} />
       <LessonTable numeric={[1, 2]} columns={[`Month ${m}`, 'New', 'Old']} rows={[['Free of a relapse', pct(KA.at(m).S), pct(KB.at(m).S)], ['Still at risk', String(left(A)), String(left(B))]]} />
@@ -100,7 +100,7 @@ export default lessonOf({
             ['Moved away in month 7, well', '7 months', 'No: censored'],
             ['Well when the study closed', '24 months', 'No: censored'],
           ]} />
-          <p><strong>Censored</strong> means: it had not happened by then. We do not know more. Leaving such patients out, or counting them as well for ever, would both be wrong.</p>
+          <p><strong>Censored</strong> means: it had not happened by then. We do not know more. Leaving such patients out, or counting them as healthy for ever, would both be wrong.</p>
           <Check id="record" seed={4} />
         </>
       ),
@@ -177,7 +177,7 @@ export default lessonOf({
       title: 'What Else Than a Hazard Ratio?', depth: 'advanced',
       body: () => (
         <>
-          <p>A hazard ratio is hard to explain, and it has a flaw even in a perfect trial. The hazard in the third year is that of the survivors, and the two treatments have left different survivors (Hernán, 2010).</p>
+          <p>A hazard ratio is hard to explain, and it has a flaw even in a perfect trial. The hazard in the third year is that of the survivors, and the two treatments have left different survivors. In a large trial of hormones in women the hazard ratio for heart disease was 1.8 in the first year and 0.7 after the fifth (Hernán, 2010). The hormones had not begun to protect. The women most prone to heart disease had fallen ill early.</p>
           <p>The <strong>Restricted Mean Survival Time (RMST)</strong> is the area under the curve up to a chosen date: "in the first five years patients lived for 3.9 years on average with the drug, and for 3.4 without". It needs no proportional hazards, and patients understand it (Royston and Parmar, 2013).</p>
           <MathView block html={texd`\text{RMST}(\tau) = \int_0^{\tau} S(t)\,dt`} />
           <Callout mark="In the tool"><p>The <ToolLink id="survival">survival tool</ToolLink> draws the curves with the numbers at risk, runs the log-rank test and fits Cox models from a pasted table.</p></Callout>

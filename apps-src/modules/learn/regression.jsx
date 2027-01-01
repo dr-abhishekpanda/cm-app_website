@@ -6,7 +6,7 @@ import { fixed, count } from '../../engine/format.js';
 import { MathView, Callout, RangeField } from '../../ui/core.jsx';
 import { LinePlot } from '../../ui/plot.jsx';
 import { texd } from '../../ui/tex.js';
-import { lessonOf, Explore, Figure, LessonTable, Steps, Check, ToolLink, LessonLink } from './page.jsx';
+import { lessonOf, Explore, Figure, LessonTable, Check, ToolLink, LessonLink } from './page.jsx';
 import { REGRESSION } from '../practice/regression.js';
 
 const AGE = [12, 15, 18, 22, 26, 30, 34, 38, 42, 47, 52, 58], KG = [9.1, 9.9, 9.8, 11.3, 11.6, 12.9, 12.6, 14.2, 14.0, 15.9, 15.7, 17.4];
@@ -200,9 +200,10 @@ export default lessonOf({
       body: () => (
         <>
           <p>An <strong>Interaction</strong> term lets the effect of one variable depend on another:</p>
-          <MathView block html={texd`\ln(\text{odds}) = -4.0 + 0.5\,\text{smoker} + 0.4\,\text{diabetic} + 0.6\,\text{smoker} \times \text{diabetic}`} />
+          <MathView block html={texd`\begin{aligned} \ln(\text{odds}) = {} & -4.0 + 0.5\,\text{smoker} \\ & + 0.4\,\text{diabetic} + 0.6\,\text{both} \end{aligned}`} />
+          <p>"Both" is 1 for a diabetic who smokes, and 0 for everybody else.</p>
           <LessonTable numeric={[1, 2]} columns={['Odds ratio against neither', 'No diabetes', 'Diabetes']} rows={[['Does not smoke', '1', fixed(Math.exp(0.4), 2)], ['Smokes', fixed(Math.exp(0.5), 2), fixed(Math.exp(1.5), 2)]]} />
-          <p>Smoking multiplies the odds by {fixed(Math.exp(0.5), 1)} in people without diabetes and by {fixed(Math.exp(1.1), 1)} in those with it. In such a model the coefficient "0.5" is the effect in people <em>without</em> diabetes, and not a general effect. Show the four figures, and test the interaction itself.</p>
+          <p>Smoking multiplies the odds by {fixed(Math.exp(0.5), 2)} in people without diabetes and by {fixed(Math.exp(1.1), 2)} in those with it. In such a model the coefficient "0.5" is the effect in people <em>without</em> diabetes, and not a general effect. Show the four figures, and test the interaction itself.</p>
         </>
       ),
     },
@@ -225,7 +226,7 @@ export default lessonOf({
       title: 'People in Groups, People Seen Twice', depth: 'advanced',
       body: () => (
         <>
-          <p>Pupils of one school, eyes of one patient, visits of one mother: they resemble each other. An ordinary model takes every row for a new piece of evidence, and its intervals are too narrow. Bland and Altman (1994) show how repeated measurements of a few people can even turn a relation round. Use a <strong>Mixed Model</strong>, or generalised estimating equations when there are many groups.</p>
+          <p>Pupils of one school, eyes of one patient, visits of one mother: they resemble each other. An ordinary model takes every row for a new piece of evidence, and its intervals are too narrow. Bland and Altman (1994) warn that repeated measurements of a few people, thrown together, can look "significant" when there is no relation at all. Use a <strong>Mixed Model</strong>, or generalised estimating equations when there are many groups.</p>
           <Callout mark="In the tool"><p>The <ToolLink id="regression">regression tool</ToolLink> fits linear and logistic models, crude and adjusted, with their checks, and writes the results as sentences and a table. Cox models are in the <ToolLink id="survival">survival tool</ToolLink>.</p></Callout>
         </>
       ),

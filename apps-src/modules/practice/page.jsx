@@ -7,6 +7,9 @@ import { PageHead, NumberField, TextField, Seg, Callout, CopyButton, store, useS
 import { Disclose } from '../../ui/results.jsx';
 import { STAGES } from '../stages.js';
 
+/** "p = 0.03" stays on one line. */
+const line = (t) => String(t).replace(/\b(p|n|r|R²) ([=<>]) (?=[\d.])/g, '$1\u00a0$2\u00a0');
+
 /** A small table inside a question. */
 export function QuestionTable({ columns, rows }) {
   return (
@@ -47,23 +50,23 @@ export function QuestionCard({ q, heading, done, onMark, children }) {
   return (
     <form class="question" onSubmit={submit} ref={form}>
       {heading}
-      <p class="stem">{q.stem}</p>
+      <p class="stem">{line(q.stem)}</p>
       {q.table ? <QuestionTable {...q.table} /> : null}
       {q.options ? (
         <fieldset class="anslist">
-          <legend>{q.ask}{many ? <span class="small"> Tick all that apply.</span> : null}</legend>
+          <legend>{line(q.ask)}{many ? <span class="small"> Tick all that apply.</span> : null}</legend>
           {q.options.map((o) => (
             <label class={`ans${done ? (isRight(o) ? ' right' : isOn(o) ? ' wrong' : ' off') : ''}`}>
               <input type={many ? 'checkbox' : 'radio'} name={name} value={o} checked={isOn(o)} disabled={!!done}
                 onChange={(e) => { setErr(''); setGiven(many ? (e.currentTarget.checked ? [...given, o] : given.filter((x) => x !== o)) : o); }} />
-              <span>{o}{done && isRight(o) ? <span class="vh"> (right answer)</span> : null}</span>
+              <span>{line(o)}{done && isRight(o) ? <span class="vh"> (right answer)</span> : null}</span>
             </label>
           ))}
           {err ? <p class="err" role="alert">{err}</p> : null}
         </fieldset>
       ) : (
         <div>
-          <p class="ask">{q.ask}</p>
+          <p class="ask">{line(q.ask)}</p>
           {done ? (done.shown || done.given === null ? null : <p>Your answer: <strong>{givenText(q, done.given)}</strong></p>) : (
             <div class="ansbox"><NumberField label={q.label || (q.kind === 'p' ? 'p-value' : `Your answer${q.unit ? ` (${q.unit})` : ''}`)} value={given}
               onInput={(v) => { setGiven(v); setErr(''); }} error={err} hint={howTo(q)} inputMode={q.kind === 'p' ? 'text' : 'decimal'} /></div>
@@ -81,7 +84,7 @@ export function QuestionCard({ q, heading, done, onMark, children }) {
           <Callout kind={done.ok || done.shown ? 'info' : 'warn'} mark={done.ok ? 'Correct' : done.shown ? 'Answer' : 'Not quite'}>
             {done.note ? <p>{done.note}</p> : null}
             {done.ok && q.options ? null : <p><strong>{done.shown ? '' : 'Answer: '}{answerText(q)}</strong></p>}
-            {q.solution.map((line) => <p>{line}</p>)}
+            {q.solution.map((t) => <p>{line(t)}</p>)}
           </Callout>
         ) : null}
       </div>
@@ -130,11 +133,11 @@ function Review({ questions, marks, children, best }) {
         {questions.map((q, i) => (
           <li class={marks[i].ok ? 'yes' : 'no'}>
             <Disclose title={<span><span class="vh">{marks[i].ok ? 'Right: ' : 'Wrong: '}</span>{q.stem.length > 90 ? `${q.stem.slice(0, 88).replace(/\s+\S*$/, '')}…` : q.stem}</span>}>
-              <p>{q.stem}</p>
+              <p>{line(q.stem)}</p>
               {q.table ? <QuestionTable {...q.table} /> : null}
-              <p><strong>{q.ask}</strong></p>
+              <p><strong>{line(q.ask)}</strong></p>
               <p>Your answer: {givenText(q, marks[i].given)}. {marks[i].ok ? '' : <span>Right answer: <strong>{answerText(q)}</strong>.</span>}</p>
-              {q.solution.map((line) => <p>{line}</p>)}
+              {q.solution.map((t) => <p>{line(t)}</p>)}
             </Disclose>
           </li>
         ))}

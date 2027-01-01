@@ -189,7 +189,7 @@ export const SURVIVAL = {
     {
       id: 'competing', depth: 'advanced', make: (d) => {
         const a = d.int(34, 44), b = a - d.int(8, 14);
-        const O = ['The method treats the dead as people who could still have the event', 'Older patients have fewer relapses', 'The log-rank test was not used', 'The sample was too small for the method'];
+        const O = ['The method treats the dead as people who could still have the event', 'Older patients often refuse an operation', 'The log-rank test was not used', 'The sample was too small for the method'];
         return { kind: 'choice', stem: `Among patients over 75, 1 minus Kaplan-Meier gives a ten-year risk of hip replacement of ${a}%. In fact ${b}% had one within ten years. Many died before.`, ask: 'Why is the first figure too high?', options: O, answer: O[0], solution: ['Death is a competing risk: it makes the event impossible. Censoring the dead supposes that they would go on to have replacements like the living. Use the cumulative incidence function (Austin and colleagues, 2016).'] };
       },
     },
@@ -240,8 +240,8 @@ export const SURVIVAL = {
     {
       id: 'late-entry', depth: 'advanced', make: (d) => {
         const y = d.pick([2020, 2021, 2022]);
-        const O = [`Those who died before ${y} are missing: count each patient only from the day of entry`, 'Patients known for a long time are older', 'Nothing: the date of diagnosis is the right start for everyone', `The study should leave out everybody diagnosed after ${y}`];
-        return { kind: 'choice', stem: `A registry of dialysis patients opens in ${y} and enrols everyone then on dialysis, some since many years. Survival is counted from the first dialysis.`, ask: 'What goes wrong?', options: O, answer: O[0], solution: ['Whoever is enrolled after five years on dialysis has proved to survive five years. Counted from the start they add five years without a death. This is left truncation; the software takes a time of entry for each patient.'] };
+        const O = [`Those who died before ${y} are missing: count each patient only from the day of entry`, 'Patients who have had dialysis for long are older', 'Nothing: the first dialysis is the right start for everyone', `Patients who start dialysis after ${y} should be left out`];
+        return { kind: 'choice', stem: `A registry of dialysis patients opens in ${y} and enrols everyone who is then on dialysis, some of them for many years. Survival is counted from the first dialysis.`, ask: 'What goes wrong?', options: O, answer: O[0], solution: ['Someone enrolled after five years on dialysis has already survived them. Counted from the first dialysis, such patients add five years without a single death. This is left truncation; the software takes a time of entry for each patient.'] };
       },
     },
     {

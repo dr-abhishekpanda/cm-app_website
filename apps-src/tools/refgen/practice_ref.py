@@ -377,6 +377,126 @@ def lost(n, f): return 100 * (1 - f / n)
 def to_the_mean(m, hi, r): return m + r * (hi - m)
 
 
+# ---------------------------------------------------------------- regression
+d = answers('regression')
+
+
+@d
+def predict(a, b, x): return np.polyval([b, a], x)
+@d
+def change(b, g): return np.polyval([b, 0], g)
+@d
+def exp_b(b): return np.exp(b)
+@d
+def residual(o, p): return o - p
+@d
+def zero_one(a, b): return np.dot([1, 1], [a, b])
+@d
+def per_ten(r): return math.exp(10 * math.log(r))
+@d
+def probability(b0, b1, b2):
+    from scipy.special import expit
+    return 100 * expit(b0 + b1 + b2)
+@d
+def limits(b, se, low): return np.exp(np.add(b, np.multiply([-1.96, 1.96], se)))[0 if low else 1]
+@d
+def events(n, e): return min(e, n - e) // 10
+@d
+def dummies(k): return np.linalg.matrix_rank(np.column_stack([np.ones(k), np.eye(k)])) - 1
+@d
+def reference(a, b, g): return (1 if g else b) / a
+@d
+def units(b, k): return k * b * 1000
+@d
+def interaction(b1, b2, b3):
+    x = np.array([[1, 1, 1], [0, 1, 0]]) @ np.array([b1, b2, b3])   # smoker and non-smoker, both with diabetes
+    return math.exp(x[0] - x[1])
+@d
+def log_outcome(b): return 100 * math.expm1(b)
+@d
+def adjusted_r2(n, k, r2): return 1 - ((1 - r2) / (n - k - 1)) / (1 / (n - 1))
+@d
+def complete(k, m): return 100 * stats.binom(k, m / 100).pmf(0)
+
+
+# --------------------------------------------------------- survival analysis
+d = answers('survival')
+
+
+@d
+def product(n, d): return 100 * np.prod([1 - b / a for a, b in zip(n, d)])
+@d
+def at_risk(n, e, c): return n - (e + c)
+@d
+def median(t, s): return next(a for a, b in zip(t, s) if b <= 50)
+@d
+def expected(a, b, k): return stats.hypergeom(a + b, a, k).mean()
+@d
+def ratio(oa, ea, ob, eb): return (oa * eb) / (ob * ea)
+@d
+def years(b, k): return math.exp(b) ** k
+@d
+def from_hr(s, h): return 100 * math.exp(h * math.log(s))
+@d
+def constant(r, y): return 100 * stats.expon(scale=100 / r).sf(y)
+@d
+def medians(m, h): return stats.expon(scale=(m / math.log(2)) / h).median()
+@d
+def incidence(r, m, t):
+    from scipy.integrate import quad
+    return 100 * quad(lambda u: (r / 100) * math.exp(-(r + m) * u / 100), 0, t)[0]
+@d
+def events_needed(h): return up(4 * 2.8 ** 2 / math.log(h) ** 2)
+@d
+def restricted_mean(t1, t2, s1, s2, T):
+    from scipy.integrate import quad
+    return quad(lambda u: 1 if u < t1 else s1 if u < t2 else s2, 0, T, points=[t1, t2])[0]
+
+
+# ------------------------------------------------- agreement and reliability
+d = answers('agreement')
+
+
+def rated(a, b, c, d):
+    """The table as two lists of readings, 1 for yes."""
+    return [1] * (a + b) + [0] * (c + d), [1] * a + [0] * b + [1] * c + [0] * d
+
+
+@d
+def percent(a, b, c, d): x, y = rated(a, b, c, d); return 100 * np.mean(np.equal(x, y))
+@d
+def chance(a, b, c, d): x, y = rated(a, b, c, d); return 100 * (np.mean(x) * np.mean(y) + (1 - np.mean(x)) * (1 - np.mean(y)))
+@d
+def kappa(o, e): return (o - e) / (100 - e)
+@d
+def bias(a, b): return np.mean(np.subtract(b, a))
+@d
+def kappa_table(a, b, c, d):
+    from statsmodels.stats.inter_rater import cohens_kappa
+    return cohens_kappa([[a, b], [c, d]], return_results=False)
+@d
+def limits(m, s, hi): return m + (1.96 if hi else -1.96) * s
+@d
+def interval(k, se): return np.subtract(k, np.multiply(1.96, se))
+@d
+def positive(a, b, c, e, pos):
+    # The mean of the two conditional agreements, weighted by how often each reader says so (Dice)
+    from scipy.spatial.distance import dice
+    x, y = rated(a, b, c, e)
+    x, y = (x, y) if pos else ([1 - v for v in x], [1 - v for v in y])
+    return 100 * (1 - dice(np.array(x, bool), np.array(y, bool)))
+@d
+def pabak(o): return (o / 100 - 0.5) / 0.5
+@d
+def more_items(a, f): r = a / (5 - 4 * a); k = 5 * f; return k * r / (1 + (k - 1) * r)   # through the mean correlation of two items
+@d
+def sem(s, r): return math.sqrt(s * s - r * s * s)
+@d
+def smallest_change(e): return 1.96 * math.hypot(e, e)
+@d
+def limit_error(s, n): return math.sqrt(3 * s * s / n)
+
+
 if __name__ == '__main__':
     out = []
     for c in json.load(sys.stdin):

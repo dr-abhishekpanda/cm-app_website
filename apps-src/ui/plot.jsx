@@ -391,7 +391,7 @@ function LineSvg({ xs, ys, name, others = [], label, xLabel, yLabel, target, mar
       {target != null ? <line class="ref" x1={pad.l} x2={pad.l + W} y1={Y(target)} y2={Y(target)} /> : null}
       {others.map((o, i) => <path d={line(o.ys)} fill="none" stroke={seriesColour(i + 1)} stroke-width="2" stroke-dasharray={DASH[(i + 1) % 4]} />)}
       <path class="curve" d={line(ys)} />
-      {mark ? <g><line class="mark" x1={X(mark.x)} x2={X(mark.x)} y1={pad.t} y2={pad.t + H} /><circle class="pt" cx={X(mark.x)} cy={Y(mark.y)} r="4" /><text class="lab" x={X(mark.x) + (X(mark.x) > pad.l + W * 0.7 ? -6 : 6)} y={pad.t + 12} text-anchor={X(mark.x) > pad.l + W * 0.7 ? 'end' : 'start'}>{mark.label}</text></g> : null}
+      {mark ? <g><line class="mark" x1={X(mark.x)} x2={X(mark.x)} y1={pad.t} y2={pad.t + H} /><circle class="pt" cx={X(mark.x)} cy={Y(mark.y)} r="4" /><text class="lab" x={X(mark.x) + (X(mark.x) > pad.l + W * 0.7 ? -6 : 6)} y={others.length ? pad.t + H - 7 : pad.t + 12} text-anchor={X(mark.x) > pad.l + W * 0.7 ? 'end' : 'start'}>{mark.label}</text></g> : null}
       <line class="axis" x1={pad.l} x2={pad.l + W} y1={pad.t + H} y2={pad.t + H} />
       {niceTicks(x0, x1, width < 420 ? 4 : 7).map((t) => <text class="tick" x={X(t)} y={pad.t + H + 16} text-anchor="middle">{sig(t, 4)}</text>)}
       {xLabel ? <text class="lab" x={pad.l + W / 2} y={height - 4} text-anchor="middle">{xLabel}</text> : null}
@@ -409,7 +409,8 @@ export function KMPlot(props) {
   return <div class="plotbox" ref={ref}><KMSvg {...props} width={w} height={heightFor(w, 260)} /></div>;
 }
 
-function KMSvg({ series, label, unit = '', band, width, height }) {
+/* `names` writes each curve's name at its end, where no key stands beside the plot. */
+function KMSvg({ series, label, unit = '', band, names, width, height }) {
   const pad = { l: 44, r: 14, t: 12, b: 40 };
   const W = width - pad.l - pad.r, H = height - pad.t - pad.b;
   const tmax = Math.max(...series.map((s) => Math.max(s.tmax ?? 0, ...s.steps.map((x) => x.t))), 1e-9);
@@ -433,6 +434,7 @@ function KMSvg({ series, label, unit = '', band, width, height }) {
         <path d={stepPath(s.steps, 'S', s.tmax)} fill="none" stroke={seriesColour(i)} stroke-width="2" />
         {s.censored.map((t) => { const at = [...s.steps].reverse().find((x) => x.t <= t) || s.steps[0]; return <line x1={X(t)} x2={X(t)} y1={Y(at.S) - 4} y2={Y(at.S) + 4} stroke={seriesColour(i)} stroke-width="1.3" />; })}
       </g>)}
+      {names ? series.map((s, i) => <text class="lab" x={X(s.tmax) - 5} y={Y(s.steps[s.steps.length - 1].S) - 7} text-anchor="end" style={`fill:${seriesColour(i)}`}>{s.label}</text>) : null}
       <line class="axis" x1={pad.l} x2={pad.l + W} y1={pad.t + H} y2={pad.t + H} />
       {niceTicks(0, tmax, width < 420 ? 4 : 7).map((t) => <text class="tick" x={X(t)} y={pad.t + H + 16} text-anchor="middle">{sig(t, 4)}</text>)}
       <text class="lab" x={pad.l + W / 2} y={height - 4} text-anchor="middle">Time{unit ? ` (${unit})` : ''}</text>
@@ -538,15 +540,16 @@ function BASvg({ avg, diff, bias, loa, label, ref0 = 0, yLabel, width, height })
   x0 -= px; x1 += px; y0 -= py; y1 += py;
   const X = (v) => pad.l + ((v - x0) / (x1 - x0)) * W;
   const Y = (v) => pad.t + H - ((v - y0) / (y1 - y0)) * H;
+  const dp = loa[1] - loa[0] >= 10 ? 1 : loa[1] - loa[0] >= 1 ? 2 : 3, show = (v) => (Number(v.toFixed(dp)) < 0 ? `−${Math.abs(v).toFixed(dp)}` : Math.abs(v).toFixed(dp));
   const hline = (v, cls, text) => <g><line class={cls} x1={pad.l} x2={pad.l + W} y1={Y(v)} y2={Y(v)} /><text class="lab" x={pad.l + W + 4} y={Y(v) + 4}>{text}</text></g>;
   return (
     <svg class="plot" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}>
       <title>{label}</title>
       {niceTicks(y0, y1, 5).map((t) => <g><line class="grid" x1={pad.l} x2={pad.l + W} y1={Y(t)} y2={Y(t)} /><text class="tick" x={pad.l - 6} y={Y(t) + 4} text-anchor="end">{sig(t, 3)}</text></g>)}
       {avg.map((a, i) => <circle class="pt" cx={X(a)} cy={Y(diff[i])} r="2.6" />)}
-      {hline(bias, 'curve', sig(bias, 3))}
-      {hline(loa[0], 'ref', sig(loa[0], 3))}
-      {hline(loa[1], 'ref', sig(loa[1], 3))}
+      {hline(bias, 'curve', show(bias))}
+      {hline(loa[0], 'ref', show(loa[0]))}
+      {hline(loa[1], 'ref', show(loa[1]))}
       <line class="axis" x1={pad.l} x2={pad.l + W} y1={pad.t + H} y2={pad.t + H} />
       {niceTicks(x0, x1, width < 420 ? 4 : 6).map((t) => <text class="tick" x={X(t)} y={pad.t + H + 16} text-anchor="middle">{sig(t, 4)}</text>)}
       <line class="axis" x1={pad.l} x2={pad.l + W} y1={Y(ref0)} y2={Y(ref0)} opacity="0.5" />

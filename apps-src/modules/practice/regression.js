@@ -6,6 +6,8 @@ const LINES = [
   { who: 'adults of 30 to 70 years', y: 'systolic blood pressure', yu: 'mmHg', x: 'age in years', one: 'year of age', xu: 'years', a: (d) => d.int(94, 104), b: (d) => d.num(0.5, 0.9, 1), at: (d) => d.step(35, 65, 5), gap: (d) => d.pick([10, 15, 20]), dp: 1 },
   { who: 'pregnant women with a haemoglobin of 7 to 13 g/dL', y: 'birth weight', yu: 'g', x: 'haemoglobin in g/dL', one: 'g/dL of haemoglobin', xu: 'g/dL', a: (d) => d.step(1850, 2150, 50), b: (d) => d.step(50, 90, 5), at: (d) => d.int(8, 12), gap: (d) => d.pick([2, 3, 4]), dp: 0 },
 ];
+/** 2100 as 2,100; smaller numbers as they are. */
+const big = (v, dp = 0) => (Math.abs(v) >= 1000 ? count(Math.round(v)) : fixed(v, dp));
 const MODELS = ['Linear regression', 'Logistic regression', 'Cox regression', 'Poisson regression'];
 const OUTCOMES = [
   ['the birth weight in grams', 0, 'The outcome is a measurement. The slope is a difference between means.'],
@@ -27,9 +29,9 @@ export const REGRESSION = {
       id: 'predict', depth: 'basic', make: (d) => {
         const L = d.pick(LINES), a = L.a(d), b = L.b(d), x = L.at(d), out = a + b * x;
         return {
-          kind: 'number', dp: L.dp, unit: L.yu, stem: `In ${L.who}, ${L.y} (${L.yu}) = ${a} + ${b} × ${L.x}.`, ask: `Which ${L.y} does the line predict at ${x} ${L.xu}?`, answer: out, given: { a, b, x },
+          kind: 'number', dp: L.dp, unit: L.yu, stem: `In ${L.who}, ${L.y} (${L.yu}) = ${a >= 1000 ? count(a) : a} + ${b} × ${L.x}.`, ask: `Which ${L.y} does the line predict at ${x} ${L.xu}?`, answer: out, given: { a, b, x },
           slips: [{ value: b * x, say: 'You left out the first number, the intercept.' }, { value: (a + b) * x, say: 'Multiply first, then add.' }],
-          solution: [`${a} + ${b} × ${x} = ${fixed(out, L.dp)} ${L.yu}: the mean of people with this value. Single persons lie above and below it.`],
+          solution: [`${a >= 1000 ? count(a) : a} + ${b} × ${x} = ${big(out, L.dp)} ${L.yu}: the mean of people with this value. Single persons lie above and below it.`],
         };
       },
     },
@@ -37,7 +39,7 @@ export const REGRESSION = {
       id: 'change', depth: 'basic', make: (d) => {
         const L = d.pick(LINES), a = L.a(d), b = L.b(d), g = L.gap(d);
         return {
-          kind: 'number', dp: L.dp, unit: L.yu, stem: `In ${L.who}, ${L.y} (${L.yu}) = ${a} + ${b} × ${L.x}.`, ask: `By how much does the predicted ${L.y} differ between two of them who are ${g} ${L.xu} apart?`, answer: b * g, given: { b, g },
+          kind: 'number', dp: L.dp, unit: L.yu, stem: `In ${L.who}, ${L.y} (${L.yu}) = ${a >= 1000 ? count(a) : a} + ${b} × ${L.x}.`, ask: `By how much does the predicted ${L.y} differ between two of them who are ${g} ${L.xu} apart?`, answer: b * g, given: { b, g },
           slips: [{ value: a + b * g, say: 'The intercept is the same for both, so it drops out of the difference.' }, { value: b, say: 'That is the difference for one unit.' }],
           solution: [`${b} × ${g} = ${fixed(b * g, L.dp)} ${L.yu}. The slope is the difference for one ${L.one}.`],
         };
@@ -47,7 +49,7 @@ export const REGRESSION = {
       id: 'slope', depth: 'basic', make: (d) => {
         const L = d.pick(LINES), b = L.b(d), a = L.a(d), Y = L.y[0].toUpperCase() + L.y.slice(1);
         const O = [`${Y} is higher by ${b} ${L.yu} for every ${L.one}`, `${Y} is ${b} ${L.yu} when the other variable is 0`, `The line explains ${b} of the variation in ${L.y}`, `One in ${fixed(1 / b, b > 1 ? 3 : 1)} people lies on the line`];
-        return { kind: 'choice', stem: `In ${L.who}, ${L.y} (${L.yu}) = ${a} + ${b} × ${L.x}.`, ask: `What does the ${b} mean?`, options: O, answer: O[0], solution: [`It is the slope: the difference in mean ${L.y} between people who are one unit apart. The ${a} is the intercept, the value at 0, which often lies outside the data and means nothing.`] };
+        return { kind: 'choice', stem: `In ${L.who}, ${L.y} (${L.yu}) = ${a >= 1000 ? count(a) : a} + ${b} × ${L.x}.`, ask: `What does the ${b} mean?`, options: O, answer: O[0], solution: [`It is the slope: the difference in mean ${L.y} between people who are one unit apart. The ${a >= 1000 ? count(a) : a} is the intercept, the value at 0, which often lies outside the data and means nothing.`] };
       },
     },
     {
