@@ -2,6 +2,29 @@
 
 Newest entry first. Each entry records what changed, how it was checked, and anything left open.
 
+## 2027-01-01 · Phase 4c: Lessons and Practice Sets on Statistics
+
+Branch `feature/research-app-4c`, from `main` after pull request #40.
+
+### Built
+
+- **Lessons and banks**, in both apps: *Regression* (12 sections, 31 templates), *Time to an Event* (11, 31), *Do They Agree?* (9, 27).
+- **Figures to try**: a line to be drawn through twelve children, with its residuals; one odds ratio and many risks; the price of cutting a measurement in two; two Kaplan-Meier curves read month by month; what a hazard ratio does to a curve; events against patients; competing risks; a device that is spoilt by a slider while the correlation stays at 0.99; kappa when the disease becomes rare; alpha by the number of items.
+- **The same data twice**: the lesson on regression adjusts for smoking in the data that the lesson on confounding stratifies, and the two lessons lead to each other.
+- **Plots**: survival curves can carry their names at the end of the line (for readers who do not see the colours); the limits on a Bland-Altman plot have the same number of decimals; the label of a marked point stands clear of a second line.
+- **Questions**: "p = 0.03" stays on one line.
+- **References**: 14 added, all checked in PubMed, 386 in all.
+
+### Checked
+
+| Check | Result |
+|---|---|
+| Answers | 41 calculated templates worked out again in Python from the numbers in the question, 60 questions each (SciPy, NumPy, statsmodels for kappa; areas by integration) |
+| Reading | One question of every template read through with its answer, wrong options and working. Corrected: two questions whose wrong options belonged to another disease |
+| Abstracts and texts | Claims with a name and a year held against the abstract, or the full text where PubMed Central has it. One sentence on repeated measurements said more than could be confirmed, and was cut back |
+| Engine tests (`npm test`, with `WML_XSD` set) | 341 of 341 pass (3 new) |
+| Browser smoke tests | #RESEARCH-APP 872 of 872; #EPI-APP 76 of 76 (every lesson at three depths and every practice set worked through, at 320 and 1280 px) |
+
 ## 2026-12-26 · Phase 4b: Lessons and Practice Sets on Epidemiology
 
 Branch `feature/research-app-4b`, from `main` after pull request #39.

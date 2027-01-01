@@ -52,7 +52,7 @@ export async function allLessons(browser, base, check, store) {
       await page.goto('about:blank'); await page.goto(`${base}#/practice/${id}?set=${depth[0].toUpperCase()}1234`); await page.waitForSelector('.question');
       const want = makeSet(BANKS[id], { depth, seed: 1234 });
       for (let i = 0; i < want.length; i++) {
-        if (!(await page.locator('.question .stem').innerText()).startsWith(want[i].stem.slice(0, 40))) odd.push(`${id} ${depth} ${i + 1}: another question than its code gives`);
+        if (!(await page.locator('.question .stem').innerText()).replace(/\u00a0/g, ' ').startsWith(want[i].stem.slice(0, 40))) odd.push(`${id} ${depth} ${i + 1}: another question than its code gives`);
         await page.getByRole('button', { name: 'Show the answer' }).click();
         if (!(await page.locator('.feedback').innerText()).includes(answerText(want[i]))) odd.push(`${id} ${depth} ${i + 1}: another answer than its code gives`);
         if (i === 0 || i === 5) { const seen = await look(page); if (seen.wide) wide.push(`${id} set ${depth}`); touching.push(...seen.touching.map((x) => `${id} set ${depth}: ${x}`)); }
