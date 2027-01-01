@@ -109,7 +109,7 @@ export default lessonOf({
   lede: 'Many small voices, one chorus. First find out whether they sing the same song.',
   refs: ['lewis2001', 'cochraneHandbook', 'borensteinI2', 'rucker2008', 'higginsI2', 'riley2011', 'intHoutPI', 'inthout', 'borensteinHiggins', 'gotzsche2007', 'sterne11', 'sterneEgger2001', 'turner2008', 'bradburn', 'lau1992', 'dersimonian'],
   sections: [
-    { title: 'Why Not Simply Add Up?', body: () => (<><AddUp /><p>So each trial first compares like with like. Only the comparisons are put together, and each patient stays with the trial that he belongs to.</p><Check id="add-up" seed={2} /></>) },
+    { title: 'Why Not Simply Add Up?', body: () => (<><AddUp /><p>So each trial first compares like with like. Only the comparisons are put together. No patient is ever compared with one from another trial.</p><Check id="add-up" seed={2} /></>) },
     { title: 'How to Read a Forest Plot', body: () => (<><Reading /><Check id="on-its-own" seed={3} /></>) },
     {
       title: 'Heavy and Light',

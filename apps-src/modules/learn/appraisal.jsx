@@ -135,7 +135,7 @@ export default lessonOf({
         <>
           <LessonTable columns={['Domain of RoB 2', 'Ask']} rows={[
             ['The randomisation', 'Could anybody know or change what came next?'],
-            ['The treatment as given', 'Did knowing it change the care? Was everybody analysed in his own group?'],
+            ['The treatment as given', 'Did knowing it change the care? Was everybody analysed in the group as randomised?'],
             ['Missing data', 'Would the result be the same with those who are missing?'],
             ['The measurement', 'Could knowing the treatment have changed what was written down?'],
             ['The choice of the result', 'Was this outcome, at this time, planned?'],

@@ -51,6 +51,31 @@ export function LessonTable({ columns, rows, numeric = [], caption, sheet = null
   );
 }
 
+/** Lines to tap, some with a fault. items: [text, why, has a fault]. The verdict opens below the line; `all` is said when every fault is found. */
+export function TapLines({ items, ask, all }) {
+  const [seen, setSeen] = useState([]);
+  const faults = items.map((x, i) => (x[2] ? i : -1)).filter((i) => i >= 0), found = faults.filter((i) => seen.includes(i)).length;
+  return (
+    <>
+      <p>{ask}</p>
+      <ol class="taplines">
+        {items.map(([text, why, bad], i) => {
+          const open = seen.includes(i);
+          return <li class={open ? (bad ? 'bad' : 'fine') : undefined}><button type="button" aria-expanded={open ? 'true' : 'false'} onClick={() => setSeen(open ? seen.filter((x) => x !== i) : [...seen, i])}>{text}</button>{open ? <p><strong>{bad ? 'Found.' : 'This is fine.'}</strong> {why}</p> : null}</li>;
+        })}
+      </ol>
+      <p aria-live="polite">{found === faults.length ? all : `${found} of ${faults.length} found.`}</p>
+      <div class="btn-row">{found < faults.length ? <button type="button" class="btn ghost small" onClick={() => setSeen([...new Set([...seen, ...faults])])}>Show them</button> : <button type="button" class="btn ghost small" onClick={() => setSeen([])}>Start again</button>}</div>
+    </>
+  );
+}
+
+/** A field of 100 squares. parts: [[how many, class], ...]; the rest stays empty. The label says it in words. */
+export const Hundred = ({ parts, label }) => {
+  const cls = parts.flatMap(([n, c]) => Array.from({ length: Math.max(0, n) }, () => c)).slice(0, 100);
+  return <div class="hundred" role="img" aria-label={label}>{Array.from({ length: 100 }, (_, i) => <i class={cls[i]} />)}</div>;
+};
+
 /** One question from the practice bank of the lesson, always the same one. */
 export function Check({ id, seed = 1, title = 'Check Yourself' }) {
   const { bank } = useContext(Lesson);

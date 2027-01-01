@@ -14,7 +14,7 @@ const whole = (v) => { const t = str(v).replace(/[,\s]/g, ''); return /^\d{1,7}$
 
 /* ------------------------------------------------------------ journals --- */
 
-/** The indexes to look a journal up in: [id, name, where]. The regulations of the NMC of 2022 counted papers in journals of these six. */
+/** The indexes to look a journal up in: [id, name, where]. The regulations of the NMC of 2025 count papers in journals of these six (PROMOTION in authors.js). */
 export const INDEXES = [
   ['medline', 'MEDLINE', 'NLM Catalog'], ['pmc', 'PubMed Central', 'PMC journal list'], ['scie', 'Science Citation Index Expanded', 'Master Journal List'],
   ['scopus', 'Scopus', 'Scopus source list'], ['embase', 'Embase', 'Embase journal list'], ['doaj', 'DOAJ', 'doaj.org'],
@@ -36,6 +36,9 @@ export const SIGNS = [
   ['copyright', 'It calls itself open access, but keeps the copyright or says nothing about it'],
   ['contact', 'Its contact address is a free one, such as Gmail or Yahoo'],
 ];
+/** Two rules on journals in India, each with its dates; both read on 1 January 2027. */
+export const CARE_LIST = 'The UGC ended its CARE list on 11 February 2025, and on 16 July 2025 published criteria for choosing a journal instead.';
+export const OPEN_CHARGES = 'The scheme One Nation One Subscription can pay the charge for a few leading open access journals. It publishes their list every year. The first or the corresponding author applies, through a public institute that belongs to the scheme, after the paper has been accepted and if no other fund pays.';
 export const LIMIT_KEYS = [['abstract', 'Words in the abstract'], ['text', 'Words in the text'], ['items', 'Tables and figures'], ['references', 'References']];
 export const journalName = (j, i = 0) => str(j?.name) || `Journal ${i + 1}`;
 

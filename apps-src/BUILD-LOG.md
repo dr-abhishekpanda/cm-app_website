@@ -2,6 +2,31 @@
 
 Newest entry first. Each entry records what changed, how it was checked, and anything left open.
 
+## 2027-01-01 · Phase 4f-2: Lessons and Practice Sets on Writing
+
+Branch `feature/research-app-4f2`, from `main` after pull request #44. With this wave every topic of both apps has its lesson and its practice set.
+
+### Built
+
+- **Lessons and banks**: *So That Others Can Use It* (reporting guidelines; 13 sections, 26 templates), *Before You Send It* (the check of a draft; 13, 26), *Writing the Paper* (12, 26), *From the Journal to the Reply* (13, 26). 34 lessons and 913 templates in all.
+- **Figures to try**: a programme described so that a stranger could repeat it; a flow diagram; 100 studies and what is left of them; eight sentences with five mistakes; whether a mean is possible; the middle of an interval; the widest spread; one mistake is enough; a sentence of 45 words that says the same in 15; the three steps of an introduction; author or not; an invitation with six warnings; twenty papers and the mean of their journal; one journal after the other; nine faults and up to eight reviewers.
+- **Two parts for all lessons**: `TapLines` (lines to tap, some with a fault, the reason below) and `Hundred` (a field of 100 squares).
+- **Promotion rules brought up to date**: the writing tool still gave the NMC regulations of 2022, which named no place in the list of authors. Those of 30 June 2025 ask for one of the first three. The rule now stands once (`PROMOTION` in `engine/authors.js`), for two tools, the lesson and a question.
+- **Other rules for India**, each once, with its dates: levels of matching text in a thesis (UGC, 2018), the end of the CARE list (UGC, 2025), and who can pay the charge of an open journal (ONOS). The journal tab of the publishing tool shows them.
+- **Wording**: in the lessons and the new questions a reader, a patient or a reviewer is no longer "he". Questions of earlier waves keep their words, since their codes may be in use.
+- **References**: 32 added, 520 in all.
+
+### Checked
+
+| Check | Result |
+|---|---|
+| Answers | 28 calculated templates worked out again in Python from the numbers in the question, 60 questions each (sets for the flow diagrams, all possible sums for the GRIM test, the two-point distribution for the largest SD, binomial distribution) |
+| Reading | One question of every template read through with its answer, wrong options and working; ten corrected, among them a working that named options by their order although the order changes |
+| Sources | Claims with a name and a year held against the abstract. The regulations of the NMC (2025) and the guidelines of ONOS read, those of the UGC (2018, 2025) from copies of their text |
+| Pictures | Every lesson looked at 1280 and 360 px wide, and 36 states of the figures after clicks |
+| Engine tests (`npm test`, with `WML_XSD` set) | 363 of 363 pass (4 new) |
+| Browser smoke tests | #RESEARCH-APP 874 of 874; #EPI-APP 76 of 76. The first run found one list too close to the slider above it, put right before the last |
+
 ## 2027-01-01 · Phase 4f-1: Lessons and Practice Sets on Evidence and Results
 
 Branch `feature/research-app-4f`, from `main` after pull request #43. Phase 4f is done in two halves: this one, and then reporting, final check, writing and publishing.
