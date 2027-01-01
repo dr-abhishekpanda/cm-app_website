@@ -718,6 +718,99 @@ def power_left(s): return 100 * stats.norm.cdf(2.8 * math.sqrt(s / 100) - 1.96)
 def one_or_two(f, t, m): return f * m / 2   # the work of the teams costs the same; half of the fixed costs are saved
 
 
+# ------------------------------------------------------ critical appraisal
+d = answers('appraisal')
+@d
+def nnt(p0, p1): return up(1 / (p0 / 1000 - p1 / 1000))
+@d
+def worst_case(n, e, lost): return 100 * np.mean([1] * (e + lost) + [0] * (n - e - lost))
+@d
+def lost_and_events(n, analysed): return 100 - 100 * analysed / n
+@d
+def immortal_sum(n, early, late): w = n - early; return late / w / ((2 * early + late) / (2 * n - w))
+@d
+def correct_for(**k): return math.exp(math.log(k['or']) - math.log(0.9))
+
+# ---------------------------------------------------------- meta-analysis
+d = answers('meta-analysis')
+@d
+def add_up(e1, n1, c1, m1, e2, n2, c2, m2): return np.divide(*(np.array([e1 + e2, c1 + c2]) / np.array([n1 + n2, m1 + m2])))
+@d
+def per_thousand(rr, b): return b - rr * b
+@d
+def se_from_ci(lo, hi): return math.log(hi / lo) / (2 * 1.96)
+@d
+def weight(a, b): return 100 * b ** 2 / (a ** 2 + b ** 2)
+@d
+def pool_two(y1, y2, s1, s2): return np.average([y1, y2], weights=[s1 ** -2, s2 ** -2])
+@d
+def i2(k, q): return 100 * (1 - (k - 1) / q)
+@d
+def prediction(m, se, tau, t): return m - t * math.hypot(tau, se)
+@d
+def drawer(pos, turned, **k): return 100 * (1 - k['as'] / (pos + turned + k['as']))
+
+# ----------------------------------------------------- certainty of evidence
+d = answers('grade')
+@d
+def absolute(rr, b): return 1000 * (b / 1000 - rr * b / 1000)
+@d
+def two_risks(rr, lo, hi): return (hi - rr * hi) - (lo - rr * lo)
+@d
+def upper_limit(b, hi): return hi * b - b
+@d
+def table_row(b, w): return b - w
+@d
+def odds_to_risk(p, **k): o = p / (1 - p) * k['or']; return 1000 * (p - o / (1 + o))
+
+# ------------------------------------------------ results in words and tables
+d = answers('results-text')
+@d
+def percent(x, n): return 100 * np.mean([1] * x + [0] * (n - x))
+@d
+def points(a, b): return b - a
+@d
+def denominator(n, miss, x): return 100 / ((n - miss) / x)
+@d
+def sd_from_se(n, se): return se * n ** 0.5
+@d
+def ci_limit(m, se): return m - 1.96 * se
+@d
+def recount(x, n): return x / n * 100
+@d
+def smd(a, b, s1, s2): return (b - a) / np.sqrt(np.mean([s1 ** 2, s2 ** 2]))
+@d
+def z_from_ci(m, lo, hi): return 2 * 1.96 * m / (hi - lo)
+@d
+def round_late(a, b): return math.exp(math.log(a) - math.log(b))
+
+# ------------------------------------------------------ reading code (run here in Python)
+d = answers('code-export')
+@d
+def count_below(xs, c): return int((np.array(xs) < c).sum())
+@d
+def mean_narm(xs): return np.nanmean(xs + [np.nan])
+@d
+def steps(a, b): x = a; y = x + b; x = -1; return y
+@d
+def merge(v): return sum(1 for i, k in enumerate(v) for _ in range(k))
+@d
+def filter_rows(age, sex): return sum(a >= 18 and s == 'F' for a, s in zip(age, sex))
+@d
+def mean_of_ones(xs): return round(100 * float(np.mean(xs)), 10)
+@d
+def reference(**k): return k['or'] ** -1
+@d
+def by_hand(a, b, c, d): return (a / b) / (c / d)
+@d
+def obtained(g, r): return 100 * (r / 100) / (g / 100)
+@d
+def pays_off(c, w, r):
+    k = 0
+    while k * c < w + k * r: k += 1
+    return k
+
+
 if __name__ == '__main__':
     out = []
     for c in json.load(sys.stdin):

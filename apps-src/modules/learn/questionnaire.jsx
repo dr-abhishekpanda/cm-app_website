@@ -23,7 +23,7 @@ function WhatIsWrong() {
     <Explore title="What Is Wrong With It?">
       <p class="asked">"{q}"</p>
       {seen ? <><p><strong>{fault}</strong></p><p>Better: {good}</p></> : <p class="small">Say it aloud before you look.</p>}
-      <div class="btn-row">{seen ? null : <button type="button" class="btn small" onClick={() => setSeen(true)}>Show</button>}<button type="button" class="btn ghost small" onClick={() => go(k + 1)}>Next question ({k + 1} of {BAD.length})</button></div>
+      <div class="btn-row">{seen ? null : <button type="button" class="btn primary small" onClick={() => setSeen(true)}>Show</button>}<button type="button" class="btn ghost small" onClick={() => go(k + 1)}>Next question ({k + 1} of {BAD.length})</button></div>
     </Explore>
   );
 }

@@ -7,6 +7,11 @@ import { DIAGNOSTIC } from './diagnostic.js';
 import { ECONOMICS } from './economics.js';
 import { ETHICS } from './ethics.js';
 import { GRANT } from './grant.js';
+import { APPRAISAL_BANK } from './appraisal.js';
+import { META_BANK } from './meta-analysis.js';
+import { GRADE_BANK } from './grade.js';
+import { RESULTS_BANK } from './results-text.js';
+import { CODE_BANK } from './code-export.js';
 import { LITERATURE } from './literature.js';
 import { MEASURES } from './measures.js';
 import { OBJECTIVES } from './objectives.js';
@@ -30,4 +35,5 @@ export const BANKS = Object.fromEntries([
   MEASURES, STRATIFIED, DIAGNOSTIC, VACCINES, OUTBREAK, DESIGNS_BANK,
   SAMPLING_BANK, TRIALS_BANK, STEPPED_BANK, QUALITATIVE, ECONOMICS,
   QUESTION, LITERATURE, OBJECTIVES, QUESTIONNAIRE, DATA_MANAGEMENT, ETHICS, GRANT,
+  APPRAISAL_BANK, META_BANK, GRADE_BANK, RESULTS_BANK, CODE_BANK,
 ].map((b) => [b.id, b]));

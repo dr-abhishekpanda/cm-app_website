@@ -3,10 +3,10 @@
  * Then one set in detail: marking, a set left and taken up again, the code, the link, the paper, the best score.
  * The right answers come from the same generator (engine/practice.js), so the page is held to them. Used by smoke.mjs and epi-app.mjs. */
 import { readFile } from 'node:fs/promises';
-import { DEPTHS, makeSet, readCode, answerText } from '../../engine/practice.js';
+import { DEPTHS, makeSet, readCode, answerText, unmark } from '../../engine/practice.js';
 import { BANKS } from '../../modules/practice/index.js';
 
-const plain = (t) => t.replace(/\u00a0/g, ' '); // the page and the questions use non-breaking spaces
+const plain = (t) => unmark(t).replace(/\u00a0/g, ' '); // the page uses non-breaking spaces, and shows marked text as code
 
 /** What stands too close together or runs over the edge, and the links on the page. */
 const look = (page) => page.evaluate(() => {
@@ -56,10 +56,11 @@ export async function allLessons(browser, base, check, store) {
       for (let i = 0; i < want.length; i++) {
         if (!plain(await page.locator('.question .stem').innerText()).startsWith(plain(want[i].stem).slice(0, 40))) odd.push(`${id} ${depth} ${i + 1}: another question than its code gives`);
         await page.getByRole('button', { name: 'Show the answer' }).click();
-        if (!(await page.locator('.feedback').innerText()).includes(answerText(want[i]))) odd.push(`${id} ${depth} ${i + 1}: another answer than its code gives`);
-        if (i === 0 || i === 5) { const seen = await look(page); if (seen.wide) wide.push(`${id} set ${depth}`); touching.push(...seen.touching.map((x) => `${id} set ${depth}: ${x}`)); }
+        if (!plain(await page.locator('.feedback').innerText()).includes(plain(answerText(want[i])))) odd.push(`${id} ${depth} ${i + 1}: another answer than its code gives`);
+        if (width < 400 || i === 0) { const seen = await look(page); if (seen.wide) wide.push(`${id} set ${depth}`); touching.push(...seen.touching.map((x) => `${id} set ${depth}: ${x}`)); }
         await page.locator('.question .go').click();
       }
+      if (width < 400) for (const d of await page.locator('ol.review .dhead').all()) await d.click();
       const seen = await look(page); if (seen.wide) wide.push(`${id} result`); touching.push(...seen.touching.map((x) => `${id} result: ${x}`));
       if (!/^0 of 8/.test(await page.locator('.verdict-line').innerText())) odd.push(`${id} ${depth}: no result`);
     }

@@ -31,7 +31,7 @@ function Guard({ route, children }) {
       <h1>This page could not be shown</h1>
       <p>Something in it failed. Try again; if it fails again, go back to the tools and open the page afresh.</p>
       <div class="btn-row">
-        <button type="button" class="btn" onClick={reset}>Try again</button>
+        <button type="button" class="btn primary" onClick={reset}>Try again</button>
         <a class="btn ghost" href="#/">Back to the tools</a>
       </div>
     </div>

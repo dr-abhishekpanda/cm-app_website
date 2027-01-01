@@ -2,6 +2,32 @@
 
 Newest entry first. Each entry records what changed, how it was checked, and anything left open.
 
+## 2027-01-01 · Phase 4f-1: Lessons and Practice Sets on Evidence and Results
+
+Branch `feature/research-app-4f`, from `main` after pull request #43. Phase 4f is done in two halves: this one, and then reporting, final check, writing and publishing.
+
+### Built
+
+- **Lessons and banks**: *Critical Appraisal* (12 sections, 26 templates), *Meta-Analysis* (14, 26), *How Sure Are We? GRADE* (12, 26), *Saying What You Found* (11, 26), *An Analysis That Runs Again* (11, 26). 30 lessons and 809 templates in all.
+- **Figures to try**: a drug that does nothing and three small flaws; a quality scale of one's own, which chooses another best trial each time; patients who are missing; a tablet that seems to prevent deaths because of the day on which the clock starts; two trials in one pot; a forest plot part by part; one trial after the other; I² that climbs while the effects lie no further apart; five small trials and a large one under two models; trials that stay in a drawer; an effect and how sure one is of it, in one sentence; the GRADE ladder; one risk ratio and three people; where an interval ends; one result with parts left out; six faults in a first table; SD and SE; a p-value worked out again from its interval; five lines of R and Python, line by line; what is wrong with a line; a seed.
+- **Code in questions**: text between « and » is shown as code. The Word paper leaves the marks out.
+- **Funnel plot on a phone**: the name of the axis was cut at both ends, in the meta-analysis tool as well. It now stands on two lines.
+- **Plain buttons** had the grey of the browser in four places. They now have the colour of the other buttons.
+- **Result of a practice set**: a long word without a space (the path of a file) no longer widens the page.
+- **References**: 38 added, 488 in all.
+
+### Checked
+
+| Check | Result |
+|---|---|
+| Answers | 37 calculated templates worked out again in Python from the numbers in the question, 60 questions each (inverse-variance weights, t and normal distributions, merges and filters as sets, rounding by the rule of four) |
+| Reading | One question of every template read through with its answer, wrong options and working |
+| Sources | Claims with a name and a year held against the abstract or the full text. The table on digits follows the full text of Cole (2015) line by line |
+| Code | The five lines of the lesson were run in R and in Python on the same made-up file, and the page shows what they printed. The error messages are those of R |
+| Pictures | Every lesson looked at 1280 and 360 px wide, and 50 states of the figures after clicks. Corrected: six tables whose most important column was out of sight on a phone, a picture with tiny numbers, a funnel plot whose hidden trials hardly changed the result (now a drug that does nothing, which seems to work once half of the disappointing small trials are hidden) |
+| Engine tests (`npm test`, with `WML_XSD` set) | 359 of 359 pass (5 new) |
+| Browser smoke tests | #RESEARCH-APP 874 of 874 (two of them on a second run: the check itself had compared two kinds of space); #EPI-APP 76 of 76 |
+
 ## 2027-01-01 · Phase 4e: Lessons and Practice Sets on Planning
 
 Branch `feature/research-app-4e`, from `main` after pull request #42.

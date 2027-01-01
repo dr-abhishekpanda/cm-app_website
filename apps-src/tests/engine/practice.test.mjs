@@ -5,7 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { DEPTHS, PER_SET, dice, codeOf, readCode, makeSet, mark, answerText, givenText, howTo, readRecord, bestOf, scoreOf, paperBlocks, toleranceOf } from '../../engine/practice.js';
+import { DEPTHS, PER_SET, dice, codeOf, readCode, makeSet, mark, answerText, givenText, howTo, readRecord, bestOf, scoreOf, paperBlocks, toleranceOf, unmark } from '../../engine/practice.js';
 import { crc32, docxBytes, BLOCK_KINDS } from '../../engine/docx.js';
 import { BANKS } from '../../modules/practice/index.js';
 import { REFS } from '../../modules/refs.js';
@@ -104,7 +104,7 @@ for (const b of banks) {
       for (const q of set) {
         const where = `${b.id}:${q.id} (${codeOf({ depth, seed })})`;
         for (const t of texts(q)) { assert.equal(typeof String(t), 'string'); assert.ok(!/undefined|NaN|Infinity|\[object|\bnull\b(?! hyp)/.test(t), `${where}: ${t}`); assert.ok(!/[ ]{2}|\s[.,;]/.test(String(t)), `${where}: spacing in "${t}"`); }
-        assert.match(q.stem, /[.?!:")]$/, `${where}: ${q.stem}`); assert.match(q.ask, /[?.:]$/, `${where}: ${q.ask}`);
+        assert.match(unmark(q.stem), /[.?!:")]$/, `${where}: ${q.stem}`); assert.match(q.ask, /[?.:]$/, `${where}: ${q.ask}`);
         assert.ok(q.solution.length >= 1 && q.solution.every((l) => l.length > 5), where);
         if (q.kind === 'choice') {
           assert.ok(q.options.length >= 3 && new Set(q.options).size === q.options.length, `${where}: options`); assert.ok(q.options.includes(q.answer), `${where}: answer missing`);
@@ -155,7 +155,7 @@ test('the printed paper: every question, the key on its own page, blocks that Wo
     const qs = makeSet(b, { depth, seed: 2468 }), blocks = paperBlocks(qs, { title: b.title, code: 'X2468', depth, app: '#TEST-APP' });
     assert.ok(blocks.every((x) => BLOCK_KINDS.includes(x.kind)));
     const cut = blocks.findIndex((x) => x.kind === 'break'), before = JSON.stringify(blocks.slice(0, cut)), after = JSON.stringify(blocks.slice(cut));
-    for (const q of qs) { assert.ok(before.includes(JSON.stringify(q.stem).slice(1, -1))); assert.ok(!before.includes(JSON.stringify(q.solution[0]).slice(1, -1)), `${b.id}:${q.id}: the working stands beside the question`); assert.ok(after.includes(JSON.stringify(q.solution[0]).slice(1, -1))); }
+    for (const q of qs) { assert.ok(before.includes(JSON.stringify(unmark(q.stem)).slice(1, -1))); assert.ok(!before.includes(JSON.stringify(unmark(q.solution[0])).slice(1, -1)), `${b.id}:${q.id}: the working stands beside the question`); assert.ok(after.includes(JSON.stringify(unmark(q.solution[0])).slice(1, -1))); }
     assert.ok(docxBytes(blocks, { title: b.title }).length > 1000);
   }
   assert.ok(!paperBlocks(makeSet(banks[0], { depth: 'basic', seed: 1 }), { title: 't', code: 'B1', depth: 'basic', app: 'a', key: false }).some((x) => x.kind === 'break'));

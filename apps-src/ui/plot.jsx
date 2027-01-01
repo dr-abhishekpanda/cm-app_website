@@ -3,7 +3,8 @@
 import { useRef, useState, useLayoutEffect } from 'preact/hooks';
 import { count, sig } from '../engine/format.js';
 
-function useWidth(fallback = 640) {
+/** The width of a box in px, for a picture whose text keeps its size. */
+export function useWidth(fallback = 640) {
   const ref = useRef(null);
   const [w, setW] = useState(fallback);
   useLayoutEffect(() => {
@@ -589,7 +590,7 @@ export function ForestPlot(props) {
   return <div class="plotbox" ref={ref}><ForestSvg {...props} width={w} height={30 + props.items.length * 21 + 34} /></div>;
 }
 
-function ForestSvg({ items, axis = 'linear', nullAt = 0, sides, label, fmt = (v) => sig(v, 3), tickFmt = (v) => sig(v, 3), width, height, head = 'Study' }) {
+function ForestSvg({ items, axis = 'linear', nullAt = 0, sides, label, fmt = (v) => sig(v, 3), tickFmt = (v) => sig(v, 3), width, height, head = 'Study', col = 'Estimate (95% CI)' }) {
   const narrow = width < 600;
   const labelW = Math.round(Math.min(190, width * (narrow ? 0.36 : 0.26)));
   const textW = narrow ? 0 : 200;
@@ -614,7 +615,7 @@ function ForestSvg({ items, axis = 'linear', nullAt = 0, sides, label, fmt = (v)
     <svg class="plot forest" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}>
       <title>{label}</title>
       <text class="tick" x={4} y={14}>{head}</text>
-      {!narrow ? <text class="tick" x={width - textW} y={14}>Estimate (95% CI)</text> : null}
+      {!narrow ? <text class="tick" x={width - textW} y={14}>{col}</text> : null}
       {!narrow && weighed ? <text class="tick" x={width - 4} y={14} text-anchor="end">Weight</text> : null}
       {nullAt !== null ? <line class="grid" x1={X(nullAt)} x2={X(nullAt)} y1={pad.t - 6} y2={yAxis} /> : null}
       {items.map((r, i) => {
@@ -660,11 +661,12 @@ function ForestSvg({ items, axis = 'linear', nullAt = 0, sides, label, fmt = (v)
  */
 export function FunnelPlot(props) {
   const [ref, w] = useWidth();
-  return <div class="plotbox" ref={ref}><FunnelSvg {...props} width={w} height={heightFor(w, 260)} /></div>;
+  return <div class="plotbox" ref={ref}><FunnelSvg {...props} width={w} height={heightFor(w, 260) + (w < 480 ? 16 : 0)} /></div>;
 }
 
 function FunnelSvg({ y, se, centre, xLabel = 'Effect', scale = 'linear', label, width, height }) {
-  const pad = { l: 46, r: 14, t: 12, b: 40 };
+  const narrow = width < 480, up = 'standard error, inverted';
+  const pad = { l: 46, r: 14, t: 12, b: narrow ? 56 : 40 };
   const W = width - pad.l - pad.r, H = height - pad.t - pad.b;
   const smax = Math.max(...se) * 1.1;
   const xs = [...y, centre - 1.96 * smax, centre + 1.96 * smax];
@@ -680,7 +682,8 @@ function FunnelSvg({ y, se, centre, xLabel = 'Effect', scale = 'linear', label, 
       {y.map((v, i) => <circle class="pt" cx={X(v)} cy={Y(se[i])} r="3" />)}
       <line class="axis" x1={pad.l} x2={pad.l + W} y1={pad.t + H} y2={pad.t + H} />
       {scaleTicks(scale, lo, hi, width < 420 ? 4 : 7).map(([t, txt]) => <text class="tick" x={X(t)} y={pad.t + H + 16} text-anchor="middle">{txt}</text>)}
-      <text class="lab" x={pad.l + W / 2} y={height - 4} text-anchor="middle">{xLabel}; standard error, inverted, on the vertical axis</text>
+      {narrow ? [<text class="lab" x={width / 2} y={height - 20} text-anchor="middle">{xLabel}</text>, <text class="lab" x={width / 2} y={height - 4} text-anchor="middle">Vertical: {up}</text>]
+        : <text class="lab" x={pad.l + W / 2} y={height - 4} text-anchor="middle">{xLabel}; {up}, on the vertical axis</text>}
     </svg>
   );
 }
