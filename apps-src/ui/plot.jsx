@@ -1,7 +1,7 @@
 /* Small SVG plots drawn in EWS colours (classes in app.css). No chart library: offline and light.
  * Each plot measures its box and draws at that width, so labels keep their size on a phone. */
 import { useRef, useState, useLayoutEffect } from 'preact/hooks';
-import { sig } from '../engine/format.js';
+import { count, sig } from '../engine/format.js';
 
 function useWidth(fallback = 640) {
   const ref = useRef(null);
@@ -383,6 +383,8 @@ function LineSvg({ xs, ys, name, others = [], label, xLabel, yLabel, target, mar
   const x0 = xs[0], x1 = xs[xs.length - 1];
   const X = (v) => pad.l + ((v - x0) / (x1 - x0 || 1)) * W;
   const Y = (v) => pad.t + H - (Math.max(0, Math.min(yMax, v)) / yMax) * H;
+  // Labels under the axis: as many as fit beside each other.
+  const ticks = niceTicks(x0, x1, width < 420 ? 4 : 7), say = (t) => (x1 >= 10000 ? count(t) : sig(t, 4)), every = ticks.length < 2 ? 1 : Math.ceil((6.8 * Math.max(...ticks.map((t) => say(t).length)) + 8) / (X(ticks[1]) - X(ticks[0])));
   const line = (v) => xs.map((x, i) => (v[i] == null ? '' : `${i && v[i - 1] != null ? 'L' : 'M'}${X(x).toFixed(1)},${Y(v[i]).toFixed(1)}`)).join('');
   return (
     <svg class="plot" viewBox={`0 0 ${width} ${height + (key.length ? 18 * key.length + 8 : 0)}`} role="img" aria-label={label}>
@@ -391,9 +393,9 @@ function LineSvg({ xs, ys, name, others = [], label, xLabel, yLabel, target, mar
       {target != null ? <line class="ref" x1={pad.l} x2={pad.l + W} y1={Y(target)} y2={Y(target)} /> : null}
       {others.map((o, i) => <path d={line(o.ys)} fill="none" stroke={seriesColour(i + 1)} stroke-width="2" stroke-dasharray={DASH[(i + 1) % 4]} />)}
       <path class="curve" d={line(ys)} />
-      {mark ? <g><line class="mark" x1={X(mark.x)} x2={X(mark.x)} y1={pad.t} y2={pad.t + H} /><circle class="pt" cx={X(mark.x)} cy={Y(mark.y)} r="4" /><text class="lab" x={X(mark.x) + (X(mark.x) > pad.l + W * 0.7 ? -6 : 6)} y={others.length ? pad.t + H - 7 : pad.t + 12} text-anchor={X(mark.x) > pad.l + W * 0.7 ? 'end' : 'start'}>{mark.label}</text></g> : null}
+      {mark ? <g><line class="mark" x1={X(mark.x)} x2={X(mark.x)} y1={pad.t} y2={pad.t + H} /><circle class="pt" cx={X(mark.x)} cy={Y(mark.y)} r="4" /><text class="lab" x={X(mark.x) + (X(mark.x) > pad.l + W * 0.7 ? -6 : 6)} y={others.length || mark.y > 0.6 * yMax ? pad.t + H - 7 : pad.t + 12} text-anchor={X(mark.x) > pad.l + W * 0.7 ? 'end' : 'start'}>{mark.label}</text></g> : null}
       <line class="axis" x1={pad.l} x2={pad.l + W} y1={pad.t + H} y2={pad.t + H} />
-      {niceTicks(x0, x1, width < 420 ? 4 : 7).map((t) => <text class="tick" x={X(t)} y={pad.t + H + 16} text-anchor="middle">{sig(t, 4)}</text>)}
+      {ticks.map((t, i) => (i % every ? null : <text class="tick" x={Math.min(X(t), width - 3.4 * say(t).length - 1)} y={pad.t + H + 16} text-anchor="middle">{say(t)}</text>))}
       {xLabel ? <text class="lab" x={pad.l + W / 2} y={height - 4} text-anchor="middle">{xLabel}</text> : null}
       {key.map((o, i) => <g><line x1={pad.l} x2={pad.l + 26} y1={height + 12 + 18 * i} y2={height + 12 + 18 * i} stroke={seriesColour(i)} stroke-width="2.5" stroke-dasharray={DASH[i % 4]} /><text class="lab" x={pad.l + 34} y={height + 16 + 18 * i}>{o.label}</text></g>)}
     </svg>

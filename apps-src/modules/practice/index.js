@@ -3,17 +3,23 @@ import { AGREEMENT } from './agreement.js';
 import { DESCRIBE } from './describe.js';
 import { DESIGNS_BANK } from './designs.js';
 import { DIAGNOSTIC } from './diagnostic.js';
+import { ECONOMICS } from './economics.js';
 import { MEASURES } from './measures.js';
 import { OUTBREAK } from './outbreak.js';
 import { P_VALUES } from './p-values.js';
+import { QUALITATIVE } from './qualitative.js';
 import { REGRESSION } from './regression.js';
 import { SAMPLE_SIZE } from './sample-size.js';
+import { SAMPLING_BANK } from './sampling.js';
+import { STEPPED_BANK } from './stepped.js';
 import { STRATIFIED } from './stratified.js';
 import { SURVIVAL } from './survival.js';
 import { TESTS } from './tests.js';
+import { TRIALS_BANK } from './trials.js';
 import { VACCINES } from './vaccines.js';
 
 export const BANKS = Object.fromEntries([
   DESCRIBE, P_VALUES, TESTS, SAMPLE_SIZE, REGRESSION, SURVIVAL, AGREEMENT,
   MEASURES, STRATIFIED, DIAGNOSTIC, VACCINES, OUTBREAK, DESIGNS_BANK,
+  SAMPLING_BANK, TRIALS_BANK, STEPPED_BANK, QUALITATIVE, ECONOMICS,
 ].map((b) => [b.id, b]));

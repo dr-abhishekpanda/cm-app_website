@@ -2,6 +2,30 @@
 
 Newest entry first. Each entry records what changed, how it was checked, and anything left open.
 
+## 2027-01-01 · Phase 4d: Lessons and Practice Sets on Designs and Costs
+
+Branch `feature/research-app-4d`, from `main` after pull request #41.
+
+### Built
+
+- **Lessons and banks**: *Sampling and Randomisation* (12 sections, 28 templates; in both apps), *Trials and Operational Research* (10, 27), *Stepped-Wedge Trials* (10, 26), *Qualitative and Mixed Methods* (11, 26), *Costs and Cost-Effectiveness* (12, 26).
+- **Figures to try**: 24 houses drawn from 120 in four ways, with 400 such samples below; villages drawn by size; a large sample that leans; an allocation list that can be guessed; an operation that does nothing, analysed in three ways; the margin of a non-inferiority trial; how often a useless drug "works" when one looks five times; a roll-out period by period; what the calendar does to a plain comparison; a growing effect that a simple model turns into harm; one topic asked in three ways; the chance of hearing a view; six quotations sorted into themes; a quiet clinic and a busy one; the cost-effectiveness plane; money now or later; the area under a year; snakebite against back pain; extended dominance; an acceptability curve.
+- **Marking**: answers in rupees may be typed in lakh or crore ("1.25 lakh", "₹ 0.0125 crore"), with the minus sign on either side of the rupee sign.
+- **Plots**: the label of a marked point moves to the foot of the plot when the curve is high; numbers under the axis are grouped from 10,000 and never run into each other.
+- **The threshold for a QALY** and its source stand once (`WTP_INDIA`, `WTP_SOURCE` in `engine/economics.js`), for the tool and the lesson.
+- **References**: 14 added, all checked in PubMed, 400 in all.
+
+### Checked
+
+| Check | Result |
+|---|---|
+| Answers | 39 calculated templates worked out again in Python from the numbers in the question, 60 questions each (binomial and hypergeometric distributions, least squares, the roll-out as a matrix, areas by integration). The estimate of the simple stepped-wedge model for a growing effect, and its weights, by generalised least squares in NumPy |
+| Reading | One question of every template read through with its answer, wrong options and working. Corrected: a wrong option that was true, a question about neighbours that no committee would like, two sentences with a wrong verb |
+| Abstracts | Claims with a name and a year held against the abstract or the full text. Two sentences said more than the source and were cut back |
+| Pictures | Every lesson looked at 1280 and 360 px wide. Corrected: a colour that did not exist (black boxes), labels on a curve, blocks of an allocation list that broke across lines, lists that touched the control above them |
+| Engine tests (`npm test`, with `WML_XSD` set) | 346 of 346 pass (5 new) |
+| Browser smoke tests | #RESEARCH-APP 872 of 872 (two of them after the test itself had learnt that "₹ 5,000" holds together); #EPI-APP 76 of 76 |
+
 ## 2027-01-01 · Phase 4c: Lessons and Practice Sets on Statistics
 
 Branch `feature/research-app-4c`, from `main` after pull request #40.
