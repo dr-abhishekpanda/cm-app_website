@@ -349,7 +349,7 @@ export default function TrialsTool({ preset, config, modules }) {
   const props = { T, setT, plan };
   return (
     <div>
-      <PageHead crumbs={[{ label: 'Tools', href: '#/' }, { label: 'Design' }]} title="Trials and Operational Research"
+      <PageHead tool title="Trials and Operational Research"
         lede="Plan a trial or an operational study: describe the intervention, see how close the design is to usual care, and choose the outcomes of implementation. Then report it, with the participant flow diagram and the CONSORT 2025 checklist." />
       <div class="stack">
         <div><Seg wide value={tab} onChange={setTab} options={TABS} /></div>

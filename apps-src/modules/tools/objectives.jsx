@@ -166,7 +166,7 @@ export default function ObjectivesTool({ preset, config }) {
   const d = plan.design?.id ? designById[plan.design.id] : null;
   return (
     <div>
-      <PageHead crumbs={[{ label: 'Tools', href: '#/' }, { label: 'Plan' }]} title="Objectives, Hypotheses and Variables"
+      <PageHead tool title="Objectives, Hypotheses and Variables"
         lede="Draft the primary and secondary objectives, the null and alternative hypotheses, and the list of variables with their definitions, from your research question." />
       <div class="stack">
         {d ? <p class="small flush">Design in your plan: <strong>{designName(d, plan.design.variant)}</strong>.</p> : null}

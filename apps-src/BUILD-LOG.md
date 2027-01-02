@@ -2,6 +2,31 @@
 
 Newest entry first. Each entry records what changed, how it was checked, and anything left open.
 
+## 2027-01-02 · Phase 6a: #BIOSTATS-APP, and a File of Its Own for Each App
+
+Branch `feature/biostats-app`, from `main` after pull request #46. Phase 6 comes before Phase 5, which waits for the spend cap and the list of code holders.
+
+### Built
+
+- **#BIOSTATS-APP** (`/biostats-app/`): 16 tools with their lessons and practice sets, under seven headings of its own, from *Describe* to *Check and Share*. To the statistics of #RESEARCH-APP it adds measures of association, confounding and standardisation, diagnostic accuracy, meta-analysis and stepped-wedge trials.
+- **One file per app, with only its own modules**: #EPI-APP falls from 3.3 MB to 1.4 MB. The registry is plain data now; the files of a module carry its id, and the build finds them by it. One start file (`apps/start.jsx`) serves every app.
+- **Headings of its own**: an app can list its tools, lessons and practice sets under headings that suit it (`stages` in its settings). #EPI-APP has *Measure*, *Investigate*, *Test and Protect* and *Study*.
+- **Two paths**: *Statistics for a Thesis* and *Beyond the t-Test*. A path now names its lessons that only another app has, with a link.
+- **Home page**: on a wide screen a heading stands beside its cards; on a phone a card is its title, an arrow and two or three lines, which makes the page a fifth shorter.
+- **Wide tables**: a table that is wider than a phone keeps its first column and its caption in view while the rest moves, and the keyboard can scroll it.
+- **Lists of lessons and practice sets** show the title and the first words of the lesson or the set, no longer those of the tool.
+- **Put right**: the search found nothing for "t-test" with a hyphen, and its examples were the same in every app; the line above the title of a tool named the headings of #RESEARCH-APP in the other apps too; the invented class on the page of results stayed empty where the app lacked its topics; the About page of #EPI-APP named the app itself among the others; #EPI-APP spoke of cards "in build" although it has none.
+
+### Checked
+
+| Check | Result |
+|---|---|
+| Engine tests (`npm test`, with `WML_XSD` set) | 387 of 387 pass (1 new) |
+| Every module in its app | Each app lists each of its modules once; every lesson named as being in another app is there under that title; no link in a tool or lesson leads to a module that the app does not have |
+| Wide tables | Every result table drawn twice at five widths from 330 to 540 px keeps its layout. The check found two tables of the meta-analysis that changed it from one drawing to the next, put right before the last runs |
+| Pictures | Home, Learn, Practice, path and About pages and Table 1 looked at 360 and 1280 px wide, light and dark |
+| Browser smoke tests | #RESEARCH-APP 916 of 916; #EPI-APP 118 of 118; #BIOSTATS-APP 104 of 104 |
+
 ## 2027-01-02 · Phase 4g: Paths, Class Tests and the Results of a Class
 
 Branch `feature/research-app-4g`, from `main` after pull request #45. This wave closes Phase 4.

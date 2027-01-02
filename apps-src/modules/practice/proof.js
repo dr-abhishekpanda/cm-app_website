@@ -228,3 +228,5 @@ export const PROOF_BANK = {
     },
   ],
 };
+
+export default PROOF_BANK;

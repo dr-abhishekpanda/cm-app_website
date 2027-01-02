@@ -252,3 +252,5 @@ export const SAMPLING_BANK = {
     },
   ],
 };
+
+export default SAMPLING_BANK;

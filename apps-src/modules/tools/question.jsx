@@ -142,7 +142,7 @@ export default function QuestionTool({ preset, config }) {
   const [plan, update, clear] = usePlan(config?.id);
   return (
     <div>
-      <PageHead crumbs={[{ label: 'Tools', href: '#/' }, { label: 'Plan' }]} title="Research Question Builder"
+      <PageHead tool title="Research Question Builder"
         lede="Turn an idea into a research question with the frame that fits it (PICO, PECO, test accuracy, CoCoPop or SPIDER), check it against the FINER criteria, and draft a title that names the design." />
       <div class="stack">
         <Disclose title="Which frame fits my question?">

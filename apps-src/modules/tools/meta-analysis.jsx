@@ -306,7 +306,7 @@ export default function MetaTool({ config, modules }) {
   const loadExample = () => setRows(toRows(EX[exKey(type, measure)]));
   return (
     <div>
-      <PageHead crumbs={[{ label: 'Tools', href: '#/' }, { label: 'Synthesise' }]} title="Meta-Analysis"
+      <PageHead tool title="Meta-Analysis"
         lede="Pool the results of several studies: odds and risk ratios, risk and mean differences, standardised mean differences, single proportions, or estimates reported with a CI. Fixed and random effects, heterogeneity, subgroups, forest and funnel plots, and a sentence for your paper." />
       <div class="stack">
         <section class="panel stack" aria-labelledby="mi-h">

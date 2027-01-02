@@ -267,3 +267,5 @@ export const SURVIVAL = {
     },
   ],
 };
+
+export default SURVIVAL;

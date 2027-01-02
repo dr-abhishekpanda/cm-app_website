@@ -233,3 +233,5 @@ export const VACCINES = {
     },
   ],
 };
+
+export default VACCINES;

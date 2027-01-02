@@ -238,3 +238,5 @@ export const OBJECTIVES = {
     },
   ],
 };
+
+export default OBJECTIVES;

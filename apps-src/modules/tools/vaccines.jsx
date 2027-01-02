@@ -391,7 +391,7 @@ export default function VaccinesTool({ preset }) {
   const [tab, setTab] = useState(() => pick(preset, 'vaccines', 'tab', 've'));
   return (
     <div>
-      <PageHead crumbs={[{ label: 'Tools', href: '#/' }, { label: 'Analyse' }]} title="Vaccines and Screening"
+      <PageHead tool title="Vaccines and Screening"
         lede="Vaccine efficacy and effectiveness from a cohort or outbreak, person-time, a case-control or test-negative study, matched pairs, the screening method or a published ratio; and what a screening programme finds with one test, or two in series or in parallel." />
       <div class="stack">
         <DataPanel examples={[{ label: 'Load example measles outbreak', csv: exampleMeaslesCsv, source: 'example-measles' }, { label: 'Load example antenatal data', csv: exampleCsv, source: 'example' }]} />

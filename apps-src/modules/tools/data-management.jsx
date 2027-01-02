@@ -198,7 +198,7 @@ export default function DataManagementTool({ preset, config }) {
   const [plan, update] = usePlan(config?.id || 'research');
   return (
     <div>
-      <PageHead crumbs={[{ label: 'Tools', href: '#/' }, { label: 'Prepare' }]} title="Data Management"
+      <PageHead tool title="Data Management"
         lede="Write the codebook once, turn it into a REDCap data dictionary, an XLSForm for ODK or KoboToolbox, a data entry sheet and a paper form, and check the collected data against it." />
       <div class="stack">
         <div><Seg wide value={tab} onChange={setTab} options={TABS} /></div>

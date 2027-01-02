@@ -1,8 +1,27 @@
 /* Result building blocks: tables that copy cleanly into Word or Excel, report sentences,
  * and the method note every result carries. */
-import { useState } from 'preact/hooks';
+import { useState, useLayoutEffect, useRef } from 'preact/hooks';
 import { Icon, CopyButton } from './core.jsx';
 import { AddToResults, notebookHtml } from './notebook.jsx';
+
+/** Marks a frame whose table is wider than it is: the first column then stays in view (app.css), and the arrow keys can scroll it. */
+function useScrolls() {
+  const frame = useRef(null);
+  useLayoutEffect(() => {
+    const look = () => {
+      const el = frame.current;
+      if (!el) return;
+      el.classList.remove('scrolls'); // measured without it: it makes the first column narrower, and the table would be marked every other time
+      const on = el.scrollWidth > el.clientWidth + 1;
+      el.classList.toggle('scrolls', on);
+      if (on) el.setAttribute('tabindex', '0'); else el.removeAttribute('tabindex');
+    };
+    look();
+    window.addEventListener('resize', look);
+    return () => window.removeEventListener('resize', look);
+  });
+  return frame;
+}
 
 /** A results table with a "Copy table" button that puts tab-separated text on the clipboard.
  * wrap: let the row labels and headings wrap, so a narrow table fits a phone without scrolling;
@@ -10,12 +29,12 @@ import { AddToResults, notebookHtml } from './notebook.jsx';
 export function DataTable({ columns, rows, caption, note, numeric = [], add = true, wrap = false }) {
   const plain = rows.map((r) => r.map((c) => String(typeof c === 'object' && c?.text !== undefined ? c.text : c ?? '')));
   const tsv = [columns.join('\t'), ...plain.map((r) => r.join('\t'))].join('\n');
-  const item = { kind: 'table', title: caption || '', columns, rows: plain, note: note || '' };
+  const item = { kind: 'table', title: caption || '', columns, rows: plain, note: note || '' }, frame = useScrolls();
   return (
     <div class="restable">
-      <div class="tablewrap">
+      <div class="tablewrap" ref={frame}>
         <table class={`table compact${wrap ? ' wrap1' : ''}${wrap === 'all' ? ' wrapall' : ''}`}>
-          {caption ? <caption>{caption}</caption> : null}
+          {caption ? <caption><span>{caption}</span></caption> : null}
           <thead><tr>{columns.map((c, i) => <th scope="col" class={numeric.includes(i) ? 'num' : undefined}>{c}</th>)}</tr></thead>
           <tbody>
             {rows.map((r) => <tr>{r.map((c, i) => {

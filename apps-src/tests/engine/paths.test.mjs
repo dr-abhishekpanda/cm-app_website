@@ -4,14 +4,18 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { COMPETENCIES, CURRICULUM, PATHS, pathsOf, progressOf, servedBy } from '../../modules/learn/paths.js';
 import { REFS } from '../../modules/refs.js';
+import { MODULES, finds, modulesFor } from '../../modules/registry.js';
+import { headingOf } from '../../modules/stages.js';
 import research from '../../apps/research-app/app.config.js';
 import epi from '../../apps/epi-app/app.config.js';
+import biostats from '../../apps/biostats-app/app.config.js';
+import { SERIES } from '../../apps/series.js';
 
+const APPS = [research, epi, biostats];
 const dir = new URL('../../modules/learn/', import.meta.url);
-const TITLES = Object.fromEntries(readdirSync(dir).filter((f) => f.endsWith('.jsx')).map((f) => /\bid: '([^']+)', stage: '[^']+', bank: \w+, title: '((?:[^'\\]|\\.)+)'/.exec(readFileSync(new URL(f, dir), 'utf8'))).filter(Boolean).map((m) => [m[1], m[2]]));
-const registry = readFileSync(new URL('../../modules/registry.js', import.meta.url), 'utf8');
-const GROUPS = { ALL: ['research', 'epi', 'biostats', 'cm-epi-bio'], R: ['research'], RB: ['research', 'biostats', 'cm-epi-bio'], RE: ['research', 'epi', 'cm-epi-bio'] };
-const inApp = (app) => [...registry.matchAll(/id: '([^']+)', stage: '[^']+', status: 'ready', apps: (\[[^\]]*\]|\w+)/g)].filter((m) => (GROUPS[m[2]] || JSON.parse(m[2].replace(/'/g, '"'))).includes(app)).map((m) => m[1]).filter((id) => TITLES[id]);
+const TITLES = Object.fromEntries(readdirSync(dir).filter((f) => f.endsWith('.jsx')).map((f) => [f, /\bid: '([^']+)', stage: '[^']+', bank: \w+, title: '((?:[^'\\]|\\.)+)'/.exec(readFileSync(new URL(f, dir), 'utf8'))]).filter(([, m]) => m)
+  .map(([f, m]) => { assert.equal(f, `${m[1]}.jsx`, 'a file carries the id of its module'); return [m[1], m[2]]; }));
+const inApp = (config) => modulesFor(config.id, config).map((m) => m.id).filter((id) => TITLES[id]);
 
 test('every lesson is found in the source, and every step leads to one', () => {
   assert.equal(Object.keys(TITLES).length, 34);
@@ -36,8 +40,10 @@ test('the competencies are those of the curriculum, with their levels', () => {
 });
 
 test('each app shows the paths of which it has most lessons', () => {
-  const r = pathsOf(inApp('research')), e = pathsOf(inApp('epi'));
-  assert.deepEqual(r.map((p) => p.id), ['mbbs-epidemiology', 'mbbs-statistics', 'protocol', 'paper', 'review', 'programme', 'journal-club']);
+  const r = pathsOf(inApp(research)), e = pathsOf(inApp(epi)), b = pathsOf(inApp(biostats));
+  assert.deepEqual(r.map((p) => p.id), ['mbbs-epidemiology', 'mbbs-statistics', 'protocol', 'paper', 'thesis', 'models', 'review', 'programme', 'journal-club']);
+  assert.deepEqual(b.map((p) => p.id), ['mbbs-statistics', 'paper', 'thesis', 'models', 'journal-club']);
+  assert.deepEqual(b.filter((p) => ['thesis', 'models'].includes(p.id)).map((p) => p.missing.length), [0, 0]);
   assert.deepEqual(r.filter((p) => p.missing.length).map((p) => [p.id, p.missing.map((s) => s.id)]), [['mbbs-epidemiology', ['outbreak']]]);
   assert.deepEqual(e.map((p) => p.id), ['mbbs-epidemiology', 'outbreak']);
   assert.deepEqual(e[0].missing.map((s) => s.id), ['appraisal']);
@@ -45,12 +51,36 @@ test('each app shows the paths of which it has most lessons', () => {
 });
 
 test('a lesson of another app is named and linked as it is there', () => {
-  for (const [config, app, other] of [[research, 'research', 'epi'], [epi, 'epi', 'research']]) {
-    const own = inApp(app), there = inApp(other), named = Object.assign({}, ...config.elsewhere.map((x) => x.lessons));
-    for (const [id, title] of Object.entries(named)) { assert.equal(title, TITLES[id]); assert.ok(there.includes(id) && !own.includes(id), id); }
-    // Every lesson that serves a competency is either here or named as being elsewhere.
-    for (const c of COMPETENCIES.filter((x) => pathsOf(own).some((p) => p.topic && x.id.startsWith(`${p.topic}.`)))) for (const l of c.lessons) assert.ok(own.includes(l) || named[l], `${app}: ${c.id} ${l}`);
+  for (const config of APPS) {
+    const own = inApp(config), named = {};
+    for (const x of config.elsewhere) {
+      const other = APPS.find((a) => a.name === x.name), there = inApp(other);
+      assert.equal(x.href, `/${other.path}/`);
+      for (const [id, title] of Object.entries(x.lessons)) { assert.equal(title, TITLES[id]); assert.ok(there.includes(id) && !own.includes(id), id); named[id] = title; }
+    }
+    // Every lesson that serves a competency, and every step of a path, is either here or named as being elsewhere.
+    for (const c of COMPETENCIES.filter((x) => pathsOf(own).some((p) => p.topic && x.id.startsWith(`${p.topic}.`)))) for (const l of c.lessons) assert.ok(own.includes(l) || named[l], `${config.name}: ${c.id} ${l}`);
+    for (const p of pathsOf(own)) for (const x of p.missing) assert.ok(named[x.id], `${config.name}: ${p.id} ${x.id}`);
   }
+});
+
+test('an app with headings of its own lists each of its modules once, in their order', () => {
+  for (const config of APPS) {
+    const shown = modulesFor(config.id, config), own = MODULES.filter((m) => m.apps.includes(config.id) && m.status === 'ready').map((m) => m.id);
+    assert.deepEqual(shown.filter((m) => m.status === 'ready').map((m) => m.id).sort(), [...own].sort(), config.name);
+    if (config.stages) {
+      const listed = config.stages.flatMap((s) => s.modules);
+      assert.deepEqual(shown.map((m) => m.id), listed, config.name); assert.equal(new Set(listed).size, listed.length);
+      for (const s of config.stages) { assert.match(s.blurb, /^[A-Z].*[.?]$/); assert.equal(headingOf(config, shown, s.modules[0]), s.label); }
+    } else assert.deepEqual(shown.filter((m) => m.status === 'ready').map((m) => m.id), own);
+  }
+  assert.equal(headingOf(research, modulesFor('research', research), 'tests'), 'Analyse');
+  // What the search box offers as an example is found, and the About page knows every app.
+  for (const config of APPS) for (const w of config.search) assert.ok(modulesFor(config.id, config).some((m) => finds(m, w)), `${config.name}: ${w}`);
+  const found = (q) => MODULES.filter((m) => m.status === 'ready' && finds(m, q)).map((m) => m.id);
+  assert.deepEqual(found('Chi-Square test'), found('chi square test')); assert.ok(found('t-test').includes('tests')); assert.equal(found('').length, 34); assert.deepEqual(found('xyzzy'), []);
+  assert.deepEqual(SERIES.map((a) => [a.name, a.href]), APPS.map((c) => [c.name, `/${c.path}/`]));
+  assert.equal(headingOf(epi, modulesFor('epi', epi), 'tests'), '');
 });
 
 test('progress counts only what is marked as read', () => {

@@ -217,3 +217,5 @@ export const CODE_BANK = {
     },
   ],
 };
+
+export default CODE_BANK;

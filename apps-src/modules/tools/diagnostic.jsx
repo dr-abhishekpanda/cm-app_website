@@ -651,7 +651,7 @@ export default function DiagnosticTool({ preset }) {
   const examine = (s) => { setSeed({ ...s, id: Date.now() }); setTab('test'); };
   return (
     <div>
-      <PageHead crumbs={[{ label: 'Tools', href: '#/' }, { label: 'Analyse' }]} title="Diagnostic Accuracy and ROC"
+      <PageHead tool title="Diagnostic Accuracy and ROC"
         lede="How well a test finds a condition: sensitivity, specificity and likelihood ratios against a reference standard, predictive values at the prevalence where the test will be used, ROC curves and cut-offs, and two ROC curves compared." />
       <div class="stack">
         <DataPanel examples={[{ label: 'Load example screening-camp data', csv: exampleAgreementCsv, source: 'example-agree' }, { label: 'Load example antenatal data', csv: exampleCsv, source: 'example' }]} />

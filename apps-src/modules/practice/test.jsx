@@ -10,7 +10,7 @@ import { docxBytes, DOCX_TYPE } from '../../engine/docx.js';
 import { andList } from '../../engine/format.js';
 import { Callout, CopyButton, PageHead, Seg, SelectField, TextField, Tick, downloadText, store, useSettings } from '../../ui/core.jsx';
 import { Disclose } from '../../ui/results.jsx';
-import { STAGES } from '../stages.js';
+import { stagesOf } from '../stages.js';
 import { pathsOf } from '../learn/paths.js';
 import { QuestionBody, QuestionList } from './page.jsx';
 import { ClassResults } from './class-results.jsx';
@@ -80,7 +80,7 @@ function MakeTest({ config, kept, save, banks, titles, modules, path }) {
   const [msg, setMsg] = useState('');
   useEffect(() => { if (path && M.topics.length) save({ make: M }); }, []); // so that the way back from the board leads to the same test
   const set = (patch) => { const next = { ...M, ...patch }; setM(next); setMsg(''); save({ make: next }); };
-  const stages = STAGES.map((s) => ({ ...s, ids: all.filter((t) => banks[t].stage === s.id) })).filter((s) => s.ids.length);
+  const stages = stagesOf(config).map((s) => ({ ...s, ids: modules.filter((m) => m.stage === s.id && all.includes(m.id)).map((m) => m.id) })).filter((s) => s.ids.length);
   const same = paths.find((p) => { const t = from(p.id); return t.length === M.topics.length && t.every((x) => M.topics.includes(x)); });
   const test = { edition: NEWEST, topics: M.topics, depths: M.depths, n: M.n, draw: M.draw }, ok = M.topics.length > 0 && M.depths.length > 0;
   const code = ok ? testCode(test) : '', questions = useMemo(() => (ok ? makeTest(banks, test) : null), [code]);

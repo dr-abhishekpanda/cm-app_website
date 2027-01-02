@@ -5,7 +5,7 @@ import { DEPTHS, DEPTH_NAME, PER_SET, codeOf, readCode, newNumber, makeSet, mark
 import { docxBytes, DOCX_TYPE } from '../../engine/docx.js';
 import { PageHead, NumberField, TextField, Seg, Callout, CopyButton, store, useSettings, downloadText, useId } from '../../ui/core.jsx';
 import { Disclose } from '../../ui/results.jsx';
-import { STAGES } from '../stages.js';
+import { headingOf } from '../stages.js';
 
 /** "p = 0.03" stays on one line. */
 const plain = (t) => t.replace(/\b(p|n|r|R²) ([=<>]) (?=[\d.])/g, '$1\u00a0$2\u00a0');
@@ -217,7 +217,7 @@ export function PracticePage({ bank, config, preset, modules = [] }) {
 
   return (
     <div>
-      <PageHead crumbs={[{ label: 'Practice', href: '#/practice' }, { label: STAGES.find((s) => s.id === bank.stage)?.label || '' }]} title={bank.title} lede={bank.lede} />
+      <PageHead crumbs={[{ label: 'Practice', href: '#/practice' }, { label: headingOf(config, modules, bank.id) }]} title={bank.title} lede={bank.lede} />
       <div class="levels">
         <Seg label="Depth" value={set.depth} onChange={(d) => { if (d !== set.depth) { settings.update({ level: d }); begin(fresh(d)); } }} options={DEPTHS.map((d) => ({ value: d, label: DEPTH_NAME[d] }))} />
       </div>

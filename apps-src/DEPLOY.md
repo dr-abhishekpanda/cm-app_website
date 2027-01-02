@@ -6,18 +6,18 @@ The site is a Cloudflare Worker that serves the repository as static files (`wra
 
 1. On the phase branch, from `apps-src/`:
    - `npm test` (engine; must be all pass)
-   - `npm run build -- research-app`
-   - `npm run e2e -- research-app` (must be all pass)
-2. Commit the source and the built folder (`research-app/`, plus the `_headers` line the build adds the first time).
+   - `npm run build` (all apps)
+   - `npm run e2e -- <app>` for each app (must be all pass), on the build that will be committed
+2. Commit the source and the built folders (`research-app/`, `epi-app/`, `biostats-app/`, plus the `_headers` line the build adds the first time).
 3. `git fetch origin main`, then push the branch and open a pull request.
-4. The owner reviews the preview and merges. Cloudflare deploys `main` within a few minutes.
-5. Open `https://dr-abhishekpanda-cm.app/research-app/` and confirm the footer shows the new build id.
+4. Merge as agreed in CLAUDE.md (Git). Cloudflare deploys `main` within a few minutes; the check "Workers Builds" on the merge commit says so.
+5. Compare the built files on `main` with the tested build, or open the app and look for the new build id in the footer.
 
 ## What Gets Published
 
 | Path | Published | Why |
 |---|---|---|
-| `/research-app/` and later app folders | Yes | Built output |
+| `/research-app/`, `/epi-app/`, `/biostats-app/` and later app folders | Yes | Built output |
 | `/_headers` | Read by Cloudflare | `no-cache` for each app folder, so browsers re-check on every visit |
 | `/apps-src/` | No | Listed in `/.assetsignore`; source, tests and notes stay in the repository only |
 

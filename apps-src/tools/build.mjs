@@ -7,6 +7,7 @@
  * Nothing here runs on the host: the output is committed and Cloudflare serves it as plain files.
  */
 import { build } from 'esbuild';
+import { existsSync } from 'node:fs';
 import { readFile, writeFile, mkdir, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { dirname, join, resolve } from 'node:path';
@@ -14,10 +15,11 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import temml from 'temml';
 import { fontCss } from './fonts.mjs';
 import { renderIcons } from './icons.mjs';
+import { MODULES } from '../modules/registry.js';
 
 const SRC = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = resolve(SRC, '..');
-const APPS = ['research-app', 'epi-app'];
+const APPS = ['research-app', 'epi-app', 'biostats-app'];
 
 /* --------------------------------------------- tex`...` -> MathML at build */
 const texPlugin = {
@@ -41,6 +43,25 @@ const texPlugin = {
     });
   },
 };
+
+/* -------------------------- the settings of an app, and the pages of its own modules --- */
+const appPlugin = (config, dir) => ({
+  name: 'app-parts',
+  setup(b) {
+    b.onResolve({ filter: /^app:/ }, (a) => ({ path: a.path, namespace: 'app' }));
+    b.onLoad({ filter: /.*/, namespace: 'app' }, (a) => {
+      const from = (f) => JSON.stringify(join(SRC, f));
+      if (a.path === 'app:config') return { contents: `export { default } from ${JSON.stringify(join(dir, 'app.config.js'))};`, resolveDir: SRC };
+      const lines = [`import { practiceOf } from ${from('modules/practice/page.jsx')};`], parts = [];
+      MODULES.filter((m) => m.status === 'ready' && m.apps.includes(config.id)).forEach((m, i) => {
+        const has = [['tool', `modules/tools/${m.id}.jsx`], ['lesson', `modules/learn/${m.id}.jsx`], ['practice', `modules/practice/${m.id}.js`]].filter(([, f]) => existsSync(join(SRC, f)));
+        for (const [k, f] of has) lines.push(`import ${k}${i} from ${from(f)};`);
+        parts.push(`${JSON.stringify(m.id)}: { ${has.map(([k]) => `${k}: ${k === 'practice' ? `practiceOf(practice${i})` : `${k}${i}`}`).join(', ')} }`);
+      });
+      return { contents: `${lines.join('\n')}\nexport const PARTS = { ${parts.join(', ')} };`, resolveDir: SRC };
+    });
+  },
+});
 
 function minifyCss(css) {
   return css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{}:;,>])\s*/g, '$1').replace(/;}/g, '}').trim();
@@ -121,10 +142,10 @@ async function buildApp(name) {
   await mkdir(out, { recursive: true });
 
   const res = await build({
-    entryPoints: [join(dir, 'main.jsx')],
+    entryPoints: [join(SRC, 'apps/start.jsx')],
     bundle: true, minify: true, format: 'iife', target: ['es2020', 'chrome87', 'firefox78', 'safari15'],
     jsx: 'automatic', jsxImportSource: 'preact', charset: 'utf8',
-    write: false, legalComments: 'none', plugins: [texPlugin], logLevel: 'warning',
+    write: false, legalComments: 'none', plugins: [appPlugin(config, dir), texPlugin], logLevel: 'warning',
   });
   const js = res.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
 

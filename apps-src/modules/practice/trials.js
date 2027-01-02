@@ -230,3 +230,5 @@ export const TRIALS_BANK = {
     },
   ],
 };
+
+export default TRIALS_BANK;

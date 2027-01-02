@@ -2,44 +2,13 @@
  * At phone (360 px) and desktop (1280 px) widths: the home page, the outbreak tools on the example
  * wedding-lunch outbreak and on typed counts, a shared tool and the design chooser, no sideways
  * scroll, tables that fit, the dark theme, and the app reopening offline. */
-import { createServer } from 'node:http';
-import { readFile, stat, mkdir } from 'node:fs/promises';
-import { createRequire } from 'node:module';
-import { extname, join, resolve, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { start, offline } from './harness.mjs';
 import { olderBrowser } from './older-browser.mjs';
 import { allTools } from './all-tools.mjs';
 import { allLessons } from './all-lessons.mjs';
 import { classTests } from './class-test.mjs';
 
-const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
-const args = process.argv.slice(2);
-const shotsAt = args.indexOf('--shots');
-const SHOTS = shotsAt >= 0 ? resolve(args[shotsAt + 1]) : null;
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.json': 'application/json' };
-const server = createServer(async (req, res) => {
-  try {
-    let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-    if (path.endsWith('/')) path += 'index.html';
-    const file = join(SITE, path);
-    if (!file.startsWith(SITE)) throw new Error('outside');
-    if ((await stat(file)).isDirectory()) { res.writeHead(301, { Location: path + '/' }); res.end(); return; }
-    res.writeHead(200, { 'Content-Type': TYPES[extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
-    res.end(await readFile(file));
-  } catch { res.writeHead(404); res.end('not found'); }
-});
-await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
-const base = `http://localhost:${server.address().port}/epi-app/`;
-if (SHOTS) await mkdir(SHOTS, { recursive: true });
-
-const results = [];
-const check = (name, pass, detail = '') => { results.push({ pass: !!pass }); console.log(`${pass ? 'ok  ' : 'FAIL'} ${name}${detail ? ` (${detail})` : ''}`); };
-const { chromium } = createRequire(import.meta.url)('playwright');
-const browser = await chromium.launch();
-const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: join(SHOTS, `epi-${name}.png`), fullPage: true }); };
-const text = (page, sel) => page.locator(sel).first().innerText();
-const noSideScroll = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
-const tablesFit = (page) => page.evaluate(() => [...document.querySelectorAll('.result-panel .tablewrap')].every((w) => w.scrollWidth <= w.clientWidth + 1));
+const app = await start('epi-app'), { base, browser, check, shot, text, noSideScroll, tablesFit } = app;
 
 try {
   for (const [label, width, height] of [['phone', 360, 780], ['desktop', 1280, 900]]) {
@@ -52,7 +21,7 @@ try {
     await page.goto(base);
     await page.waitForSelector('h1');
     check(`${label}: home renders`, (await text(page, 'h1')).includes('public health action'));
-    check(`${label}: the outbreak tool is listed`, (await page.getByRole('link', { name: /Outbreak Investigation/ }).count()) === 1);
+    check(`${label}: eight tools under the headings of this app, and nothing in build`, (await page.locator('main a[href^="#/tool/"]').count()) === 8 && (await page.locator('.stage h2').allInnerTexts()).join() === 'Measure,Investigate,Test and Protect,Study' && !/in build/i.test(await page.locator('main').innerText()), (await page.locator('.stage h2').allInnerTexts()).join());
     check(`${label}: no sideways scroll on home`, await noSideScroll(page));
     await shot(page, `${label}-home`);
 
@@ -132,29 +101,16 @@ try {
     await context.close();
   }
 
-  const context = await browser.newContext({ viewport: { width: 390, height: 800 } });
-  const page = await context.newPage();
-  await page.goto(base);
-  await page.waitForSelector('h1');
-  await page.evaluate(() => navigator.serviceWorker.ready);
-  await page.reload();
-  await page.waitForFunction(() => !!navigator.serviceWorker.controller);
-  await context.setOffline(true);
-  await page.reload();
-  await page.waitForSelector('h1', { timeout: 10000 });
-  check('offline: app reopens from its saved copy', (await text(page, 'h1')).includes('public health action'));
-  await page.goto(`${base}#/tool/outbreak`);
-  await page.waitForSelector('#ec-h');
-  check('offline: tools still compute', (await text(page, '#ec-h')) === '44 cases over 9.0 days');
-  await context.close();
+  await offline(app, 'public health action', async (page) => {
+    await page.goto(`${base}#/tool/outbreak`);
+    await page.waitForSelector('#ec-h');
+    check('offline: tools still compute', (await text(page, '#ec-h')) === '44 cases over 9.0 days');
+  });
   await allTools(browser, base, check);
   await classTests(browser, base, check, 'epi');
   await allLessons(browser, base, check, 'epi');
   await olderBrowser(browser, base, check);
 } finally {
-  await browser.close();
-  server.close();
+  await app.close();
 }
-const failed = results.filter((r) => !r.pass).length;
-console.log(`\n${results.length - failed} passed, ${failed} failed`);
-process.exit(failed ? 1 : 0);
+app.done();

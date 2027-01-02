@@ -249,3 +249,5 @@ export const DIAGNOSTIC = {
     },
   ],
 };
+
+export default DIAGNOSTIC;

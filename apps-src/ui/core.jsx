@@ -246,9 +246,13 @@ export function CopyButton({ text, html, label = 'Copy sentence' }) {
 }
 
 /* -------------------------------------------------------------- headers --- */
-/** Page header: breadcrumb, the title (h1), an optional subheading and the lede. No eyebrow labels:
- * the owner prefers proper headings and subheadings (November 2026). */
-export function PageHead({ crumbs = [], title, subhead, lede }) {
+/** The heading under which the app lists the module on the page (ui/app.jsx sets it). */
+export const Place = createContext('');
+
+/** Page header: breadcrumb, the title (h1), an optional subheading and the lede. tool: the page of a tool, whose breadcrumb is its place in
+ * this app. No eyebrow labels: the owner prefers proper headings and subheadings (November 2026). */
+export function PageHead({ tool = false, crumbs: given = [], title, subhead, lede }) {
+  const place = useContext(Place), crumbs = tool ? [{ label: 'Tools', href: '#/' }, ...(place ? [{ label: place }] : [])] : given;
   return (
     <header class="head">
       {crumbs.length ? (

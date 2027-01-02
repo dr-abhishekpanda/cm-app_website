@@ -202,3 +202,5 @@ export const GRADE_BANK = {
     },
   ],
 };
+
+export default GRADE_BANK;

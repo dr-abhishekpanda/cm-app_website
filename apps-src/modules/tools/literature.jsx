@@ -336,7 +336,7 @@ export default function LiteratureTool({ preset, config, modules }) {
   const [plan, update] = usePlan(config?.id || 'research');
   return (
     <div>
-      <PageHead crumbs={[{ label: 'Tools', href: '#/' }, { label: 'Plan' }]} title="Literature Search and References"
+      <PageHead tool title="Literature Search and References"
         lede="Build a PubMed search from your question, with MeSH headings, free-text words in both spellings and the Cochrane trial filters, and turn exported references into a Vancouver list. Everything works offline; the search goes to PubMed only when you open it there." />
       <div class="stack">
         <div><Seg wide value={tab} onChange={setTab} options={TABS} /></div>

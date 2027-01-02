@@ -212,3 +212,5 @@ export const QUALITATIVE = {
     },
   ],
 };
+
+export default QUALITATIVE;

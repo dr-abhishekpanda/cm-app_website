@@ -266,3 +266,5 @@ export const P_VALUES = {
     },
   ],
 };
+
+export default P_VALUES;

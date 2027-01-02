@@ -245,3 +245,5 @@ export const AGREEMENT = {
     },
   ],
 };
+
+export default AGREEMENT;

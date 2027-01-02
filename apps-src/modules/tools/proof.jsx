@@ -60,7 +60,7 @@ export default function ProofTool({ config, modules }) {
   const head = !wrong.length && !look.length ? 'No contradictions were found' : [wrong.length ? some(wrong.length, 'number to correct', 'numbers to correct') : '', look.length ? `${count(look.length)} to look at again` : ''].filter(Boolean).join(', ');
   return (
     <article class="tool">
-      <PageHead crumbs={[{ label: 'Tools', href: '#/tools' }]} title="Numbers and Style of a Draft" lede="Paste a paper, a thesis chapter or a report. The app checks its numbers against each other and lists the points that editors and statistical reviewers raise." />
+      <PageHead tool title="Numbers and Style of a Draft" lede="Paste a paper, a thesis chapter or a report. The app checks its numbers against each other and lists the points that editors and statistical reviewers raise." />
       <section class="panel stack" aria-labelledby="pd-h">
         <h2 id="pd-h">Paste your draft</h2>
         <p class="small flush">Copy everything from Word: the title, the abstract, the headings, the tables with their captions, and the references. The draft stays on this device and is not saved.</p>

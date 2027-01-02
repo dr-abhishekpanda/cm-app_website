@@ -16,9 +16,10 @@ const pct = (p) => `${fixed(100 * p, 0)}%`;
 const FLAG = { look: ['Look again', 'amber'], teach: ['Teach again', 'amber'], easy: ['Most know it', 'ink'], fine: ['Works well', 'teal'] };
 const NAMES = 'Asha Bikash Chandini Deepak Esha Farhan Gitanjali Harish Ipsita Jyoti Kabir Lipika Manas Nisha Omkar Pooja Rahul Sujata Tanmay Usha Varun Yasmin Abhilash Bharati Dinesh Himani Kiran Laxmi Mohit Rekha Sagar Tulasi'.split(' ');
 
-/** An invented class of 32, to see what the page shows. */
+/** An invented class of 32, to see what the page shows: a test of four topics that this app has. */
 function exampleText(banks) {
-  const test = { depths: ['basic', 'intermediate'], n: 20, draw: 77, topics: ['measures', 'stratified', 'diagnostic', 'design-chooser'] }, code = testCode(test), qs = makeTest(banks, test), d = dice(2027);
+  const topics = ['measures', 'stratified', 'diagnostic', 'design-chooser', 'describe', 'tests'].filter((t) => banks[t]).slice(0, 4);
+  const test = { depths: ['basic', 'intermediate'], n: 20, draw: 77, topics }, code = testCode(test), qs = makeTest(banks, test), d = dice(2027);
   if (!qs) return '';
   const hard = qs.map(() => d.num(0.15, 0.95, 2)), trap = qs.map((q) => (q.options ? d.pick(q.options.filter((o) => !q.answer.includes(o))) : ''));
   return NAMES.map((name, i) => {

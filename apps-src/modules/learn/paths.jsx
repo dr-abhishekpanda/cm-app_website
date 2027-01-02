@@ -48,6 +48,7 @@ export function PathPage({ id, config, modules, NotFound }) {
     const other = (config.elsewhere || []).find((a) => a.lessons[x]);
     return other ? <a href={`${other.href}#/learn/${x}`}>{other.lessons[x]} ({other.name})</a> : null;
   };
+  const more = (config.elsewhere || []).map((a) => ({ ...a, steps: path.missing.filter((s) => a.lessons[s.id]) })).filter((a) => a.steps.length);
   return (
     <div>
       <PageHead crumbs={[{ label: 'Learn', href: '#/learn' }, { label: 'Paths' }]} title={path.title} lede={path.lede} />
@@ -79,6 +80,7 @@ export function PathPage({ id, config, modules, NotFound }) {
           })}
         </ol>
       </div>
+      {more.map((a) => <p class="small away">Also on this path, in {a.name}: {a.steps.map((s, i) => [i ? '; ' : null, <a href={`${a.href}#/learn/${s.id}`}>{a.lessons[s.id]}</a>])}{/[?!]$/.test(a.lessons[a.steps[a.steps.length - 1].id]) ? '' : '.'}</p>)}
       {competencies.length ? (
         <section class="serves stack" aria-labelledby="comp-h">
           <h2 id="comp-h">The Competencies</h2>

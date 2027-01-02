@@ -228,3 +228,5 @@ export const QUESTIONNAIRE = {
     },
   ],
 };
+
+export default QUESTIONNAIRE;

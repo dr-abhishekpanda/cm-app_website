@@ -217,3 +217,5 @@ export const RESULTS_BANK = {
     },
   ],
 };
+
+export default RESULTS_BANK;

@@ -1,12 +1,13 @@
 /* The app: routes to views. Each app entry passes its config and module list. */
 import { useEffect, useErrorBoundary } from 'preact/hooks';
-import { SettingsProvider, useRoute } from './core.jsx';
+import { Place, SettingsProvider, useRoute } from './core.jsx';
 import { Shell } from './shell.jsx';
 import { setCodeApp } from '../engine/codegen.js';
 import { ToolsHome, LearnIndex, PracticeIndex, About, NotFound } from '../modules/home/views.jsx';
 import { PathPage } from '../modules/learn/paths.jsx';
 import { PATHS } from '../modules/learn/paths.js';
 import { TestPage } from '../modules/practice/test.jsx';
+import { headingOf } from '../modules/stages.js';
 
 function View({ config, stages, modules, route }) {
   const ready = modules.filter((m) => m.status === 'ready');
@@ -60,7 +61,7 @@ export function App({ config, stages, modules }) {
     <SettingsProvider appId={config.id}>
       <Titled config={config} route={route} modules={modules} />
       <Shell config={config} route={route}>
-        <Guard route={route}><View config={config} stages={stages} modules={modules} route={route} /></Guard>
+        <Place.Provider value={headingOf(config, modules, route.id)}><Guard route={route}><View config={config} stages={stages} modules={modules} route={route} /></Guard></Place.Provider>
       </Shell>
     </SettingsProvider>
   );

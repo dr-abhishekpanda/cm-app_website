@@ -270,7 +270,7 @@ export default function AppraisalTool({ preset, config, modules }) {
   const props = { A, setA, tool, setTool: (id) => setA({ tool: id }), S, setS, studies, at, plan, open, blank, onExample };
   return (
     <div>
-      <PageHead crumbs={[{ label: 'Tools', href: '#/' }, { label: 'Synthesise' }]} title="Critical Appraisal and Risk of Bias"
+      <PageHead tool title="Critical Appraisal and Risk of Bias"
         lede="Judge each study with the tool made for its design, show all of them in one figure with the text for your review, and settle the differences between two reviewers." />
       <div class="stack">
         <div><Seg wide value={tab} onChange={setTab} options={TABS} /></div>

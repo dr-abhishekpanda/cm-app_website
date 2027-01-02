@@ -169,7 +169,7 @@ export default function ResultsTool({ preset, modules }) {
   const [tab, setTab] = useState(() => pick(preset, 'results-text', 'tab', 'table1'));
   return (
     <div>
-      <PageHead crumbs={[{ label: 'Tools', href: '#/' }, { label: 'Report' }]} title="Results to Text and Table 1"
+      <PageHead tool title="Results to Text and Table 1"
         lede="Build the participants table from your data, with a first-draft paragraph, and gather the sentences and tables you add from every tool into one list to edit and copy into Word." />
       <div class="stack">
         <div><Seg wide value={tab} onChange={setTab} options={[{ value: 'table1', label: 'Table 1' }, { value: 'mine', label: `My results (${nb.items.length})` }]} /></div>

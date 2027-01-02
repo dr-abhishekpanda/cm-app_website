@@ -307,7 +307,7 @@ export default function ReportingTool({ preset, config, modules }) {
   const props = { R, setR, plan, modules, open };
   return (
     <div>
-      <PageHead crumbs={[{ label: 'Tools', href: '#/' }, { label: 'Report' }]} title="Reporting Checklists"
+      <PageHead tool title="Reporting Checklists"
         lede="Find the guideline for your study, fill in its checklist, see what a draft leaves out, and draw the PRISMA flow diagram of a review." />
       <div class="stack">
         <div><Seg wide value={tab} onChange={setTab} options={TABS} /></div>

@@ -236,3 +236,5 @@ export const DESIGNS_BANK = {
     },
   ],
 };
+
+export default DESIGNS_BANK;

@@ -394,7 +394,7 @@ export default function StratifiedTool({ preset }) {
   const [tab, setTab] = useState(() => pick(preset, 'stratified', 'tab', 'strat'));
   return (
     <div>
-      <PageHead crumbs={[{ label: 'Tools', href: '#/' }, { label: 'Analyse' }]} title="Confounding and Standardisation"
+      <PageHead tool title="Confounding and Standardisation"
         lede="Adjust a 2 × 2 or person-time comparison for a third variable with Mantel-Haenszel methods, check whether the effect differs across strata, and standardise rates directly or indirectly." />
       <div class="stack">
         <DataPanel examples={[{ label: 'Load example antenatal data', csv: exampleCsv, source: 'example' }, { label: 'Load example TB cohort', csv: exampleTbCsv, source: 'example-tb' }]} />

@@ -122,7 +122,7 @@ export default function SurvivalTool() {
   }
   return (
     <div>
-      <PageHead crumbs={[{ label: 'Tools', href: '#/' }, { label: 'Analyse' }]} title="Survival Analysis"
+      <PageHead tool title="Survival Analysis"
         lede="Kaplan-Meier curves with numbers at risk, median survival and survival at chosen times, the log-rank test, and hazard ratios from a Cox model." />
       <div class="stack">
         <DataPanel examples={[{ label: 'Load example TB cohort', csv: exampleTbCsv, source: 'example-tb' }, { label: 'Load anaemia example', csv: exampleCsv, source: 'example' }]} />

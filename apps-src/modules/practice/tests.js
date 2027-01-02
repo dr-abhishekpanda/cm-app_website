@@ -342,3 +342,5 @@ export const TESTS = {
     },
   ],
 };
+
+export default TESTS;
