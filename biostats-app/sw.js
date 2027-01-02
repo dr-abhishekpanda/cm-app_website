@@ -1,7 +1,7 @@
-/* biostats-app service worker (build 934a7112ea). Pages come from the network first, so updates reach
+/* biostats-app service worker (build 2c23abdf57). Pages come from the network first, so updates reach
  * users as soon as they are online; when the network fails or hangs for SLOW_MS, the saved copy opens.
  * Saved responses are never redirects (Safari refuses a redirected response for a page load). */
-const CACHE = 'biostats-app-934a7112ea';
+const CACHE = 'biostats-app-2c23abdf57';
 const ROOT = new URL('./', self.location).href;
 const ASSETS = ["./","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./apple-touch-icon.png"];
 const SLOW_MS = 4000;

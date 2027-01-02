@@ -9,15 +9,14 @@ import { andList } from './format.js';
 
 /** An edition fixes the topics behind the bits and the version of each bank, so that an old code keeps its questions.
  * Topics are only ever added, at the end. When a bank gets a new version, add an edition that names it. */
+const FIRST = [
+  'describe', 'p-values', 'tests', 'sample-size', 'regression', 'survival', 'agreement', 'measures', 'stratified', 'diagnostic', 'vaccines', 'outbreak',
+  'design-chooser', 'sampling', 'trials', 'stepped-wedge', 'qualitative', 'economics', 'question', 'literature', 'objectives', 'questionnaire',
+  'data-management', 'ethics', 'grant', 'appraisal', 'meta-analysis', 'grade', 'results-text', 'code-export', 'reporting', 'proof', 'writing', 'publishing',
+];
 export const EDITIONS = [
-  {
-    topics: [
-      'describe', 'p-values', 'tests', 'sample-size', 'regression', 'survival', 'agreement', 'measures', 'stratified', 'diagnostic', 'vaccines', 'outbreak',
-      'design-chooser', 'sampling', 'trials', 'stepped-wedge', 'qualitative', 'economics', 'question', 'literature', 'objectives', 'questionnaire',
-      'data-management', 'ethics', 'grant', 'appraisal', 'meta-analysis', 'grade', 'results-text', 'code-export', 'reporting', 'proof', 'writing', 'publishing',
-    ],
-    versions: {}, // { bank: version }; those not named are at version 1
-  },
+  { topics: FIRST, versions: {} }, // versions: { bank: version }; those not named are at version 1
+  { topics: [...FIRST, 'epidemiology', 'transmission', 'data-sources'], versions: {} },
 ];
 export const NEWEST = EDITIONS.length - 1;
 export const COUNTS = [5, 10, 15, 20, 25, 30, 40, 50];

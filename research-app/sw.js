@@ -1,7 +1,7 @@
-/* research-app service worker (build 23a1535137). Pages come from the network first, so updates reach
+/* research-app service worker (build f659fa18df). Pages come from the network first, so updates reach
  * users as soon as they are online; when the network fails or hangs for SLOW_MS, the saved copy opens.
  * Saved responses are never redirects (Safari refuses a redirected response for a page load). */
-const CACHE = 'research-app-23a1535137';
+const CACHE = 'research-app-f659fa18df';
 const ROOT = new URL('./', self.location).href;
 const ASSETS = ["./","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./apple-touch-icon.png"];
 const SLOW_MS = 4000;

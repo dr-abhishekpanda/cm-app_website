@@ -2,6 +2,49 @@
 
 Newest entry first. Each entry records what changed, how it was checked, and anything left open.
 
+## 2027-01-02 · Phase 6b: What Epidemiology Is For, Transmission, and Sources of Health Data in India
+
+Branch `feature/epidemiology-7`, from `main` after pull request #47. With this wave every competency of CM6 and CM7 has a lesson.
+
+### Built
+
+- **What Epidemiology Is For** (lesson of 11 sections, 27 kinds of question; CM7.1): the patient and the population, time, place and person, the uses of epidemiology, the iceberg, the levels of prevention; then the two strategies of Rose, from a pattern to a cause, counterfactuals and component causes. A figure to try works out what a high-risk strategy and a shift of the whole population each prevent (`engine/prevention.js`).
+- **How Infections Spread, and What Stops Them** (lesson of 11 sections, 27 kinds of question; CM7.2), with the tool **Transmission and Control**:
+  - herd immunity: the threshold, and the coverage it takes with the immunity that is there and a vaccine that does not protect everybody;
+  - an epidemic with and without a measure (SEIR), its peak, its size, the beds it fills, and the chance that a case brought in starts nothing;
+  - growth: rate, doubling time and reproduction number from daily or weekly counts;
+  - contacts: secondary attack rates by group, and the risk ratios between the groups;
+  - 23 diseases with their incubation period, the last day to watch a contact, and R₀, each with its source.
+- **Sources of Health Data in India** (lesson of 10 sections, 25 kinds of question; CM7.3), with a tool of the same name:
+  - which of 22 sources has a figure for a country, a State, a district or a block, in which edition, what to watch out for and how to cite it;
+  - the births, pregnancies, infants and deaths to expect in a population, at the SRS 2024 rates of India and 36 States and Union Territories or at the user's own, held against what the records show;
+  - two lists of the same people: how many there are altogether, and how complete each list is (Chapman's estimate).
+- **Paths**: *MBBS: Epidemiology* has ten lessons and begins with the first of these; the page of #EPI-APP has a new first heading, *Begin*.
+- **Class tests**: 37 topics, in a second edition of the codes. Codes given to a class before keep their questions.
+- **R and Python** for the epidemic, the growth, the contacts and the two lists.
+- **Cards**: the link at the foot of a card stands at the right also when a long tag pushes it into a second line.
+- **References**: 72 added, 597 in all.
+
+### Checked
+
+| Check | Result |
+|---|---|
+| Engine tests (`npm test`, with `WML_XSD` set) | 404 of 404 pass (17 new) |
+| Transmission | The epidemic against SciPy's LSODA at tight tolerances; final size and the chance of no outbreak by bisection and by simulation; growth against the Poisson model of statsmodels |
+| Two strategies, two lists | The strategies by numerical integration over the distribution of blood pressure; the lists from exact fractions. In simulations the interval of the two lists held the true number in 94 to 95% of samples, and in 87% with only 30 people, which the page says |
+| Rates of the States | Read in the SRS Statistical Report 2024 itself, and compared with the natural growth rates in the press (all within 0.1) and with the infant mortality rates of the SRS Bulletin |
+| Practice sets | 400 questions of every kind drawn and read by a program: no answer missing, no slip equal to the answer, and the right answer not given away by its length; every calculated answer worked out again in Python from the numbers in the question |
+| R and Python scripts | 143 in each language run against the app, 744 and 738 values compared, none different |
+| Codes given before | 8 class tests and the practice sets of 34 topics give the same questions as before |
+| Pictures | Both tools on every tab and the three lessons at full depth looked at 360 and 1280 px wide, in part in the dark theme |
+| Browser smoke tests | #RESEARCH-APP 916 of 916; #EPI-APP 154 of 154; #BIOSTATS-APP 104 of 104 |
+
+### Decisions
+
+- R₀ and incubation periods come from reviews or official pages. Where sources disagree the table shows the range; nobody's favourite number stands alone.
+- The sources are described as they were on 2 January 2027, with the date on the page. NFHS-6 has no haemoglobin test and no infant mortality, and the tool says where to find these figures instead.
+- Expected numbers are given to one decimal below 10 and as whole numbers above, and the page shows what a birth rate a tenth lower or higher would do.
+
 ## 2027-01-02 · Phase 6a: #BIOSTATS-APP, and a File of Its Own for Each App
 
 Branch `feature/biostats-app`, from `main` after pull request #46. Phase 6 comes before Phase 5, which waits for the spend cap and the list of code holders.

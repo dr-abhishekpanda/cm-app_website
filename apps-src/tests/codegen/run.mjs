@@ -29,6 +29,8 @@ import { vaccineEffectiveness, screeningMethod } from '../../engine/vaccine.js';
 import { parseDateTime, epiCurve, attackRates, foodTable, foodCounts, readYesNo, incubation } from '../../engine/outbreak.js';
 import { planStepped } from '../../engine/stepped.js';
 import { trialCE } from '../../engine/economics.js';
+import { twoLists } from '../../engine/sources.js';
+import { chanceOfNone, contactRates, coverageNeeded, doublingTime, epidemic, finalSize, growthRate, herdThreshold, numberFromGrowth, shareImmune } from '../../engine/transmission.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const DS = { A: readDataset(exampleCsv()), T: readDataset(exampleTbCsv()), G: readDataset(exampleAgreementCsv()), M: readDataset(exampleMeaslesCsv()), O: readDataset(exampleOutbreakCsv()), C: readDataset(exampleCostCsv()) };
@@ -466,8 +468,9 @@ const add = (name, data, spec, checks) => cases.push({ name, data, spec, checks 
 
 /* ------------------------------------------- the same checks in R --- */
 // Each Python check has an R twin; null where the R script reports the number differently.
-const SAME_NAMES = new Set(['freqP', 'freqR', 'epi2x2', 'eptime', 'epmatch', 'mh', 'dsr', 'smr', 'diag', 'roc', 'roc2', 've', 'tests2', 'epicurve', 'attack', 'foodtable', 'incubation', 'stepped', 'costeff']);
+const SAME_NAMES = new Set(['freqP', 'freqR', 'epi2x2', 'eptime', 'epmatch', 'mh', 'dsr', 'smr', 'diag', 'roc', 'roc2', 've', 'tests2', 'epicurve', 'attack', 'foodtable', 'incubation', 'stepped', 'costeff', 'herd', 'seir', 'growth', 'contacts', 'lists']);
 function rExpr(spec, e) {
+  if (e === 'rate.sum()') return 'sum(rate)';
   if (SAME_NAMES.has(spec.kind)) return e;
   const k = spec.kind;
   const direct = {
@@ -551,6 +554,30 @@ const rTol = (spec, e, rel) => (spec.kind === 'meta' && spec.method !== 'DL' && 
   ]) {
     const q = { ...base, ...x }, r = planStepped(q);
     add(`stepped wedge: ${name}`, null, { kind: 'stepped', outcome: q.outcome, rows: r.shape.rows, sizes: r.sizes, m: r.m, cac: q.cac, iac: q.same ? q.iac : 0, fade: q.fade, alpha: q.alpha, test: q.test }, [['se', r.se], ['power', r.power], ...(r.df === null ? [] : [['df', r.df]])]);
+  }
+}
+
+/* The spread of an infection (Phase 6b). */
+{
+  for (const [r0, prior, ve, coverage] of [[12, 0, 0.95, 0.9], [18, 0.1, 0.97, 0.99], [1.28, 0.3, 0.5, 0.4]]) {
+    const R = r0 * (1 - shareImmune({ prior, coverage, ve }));
+    add(`herd immunity at an R0 of ${r0}`, null, { kind: 'herd', r0, prior, ve, coverage }, [['threshold', herdThreshold(r0)], ['R', R], ['needed', coverageNeeded({ r0, prior, ve })], ['size', finalSize(R), 1e-8], ['takes_off', 1 - chanceOfNone(R)]]);
+  }
+  for (const c of [{ n: 20000, r0: 2.4, latent: 3, infectious: 5, immune: 0.1, seeds: 2 }, { n: 20000, r0: 2.4, latent: 3, infectious: 5, immune: 0, seeds: 2, measure: { from: 25, to: 60, cut: 0.4 } }, { n: 500, r0: 4, latent: 0, infectious: 6, immune: 0.3, seeds: 1, measure: { from: 7, cut: 0.5 } }]) {
+    const r = epidemic(c);
+    add(`epidemic model, ${c.latent ? 'SEIR' : 'SIR'}${c.measure ? ' with a measure' : ''}`, null, { kind: 'seir', ...c, days: r.days }, [['infected', r.infected, 2e-5], ['peak', r.peak.n, 2e-5], ['peak_day', r.peak.day], ['ill', r.peakIll.n, 2e-5]]);
+  }
+  for (const [counts, step] of [[[2, 3, 5, 8, 12, 20, 31], 1], [[40, 33, 18, 31, 12, 11, 14], 7], [[1, 0, 9, 2, 14, 6, 40], 1]]) {
+    const g = growthRate(counts, { step });
+    add(`growth of ${counts.join(' ')}`, null, { kind: 'growth', counts, step, latent: 2, infectious: 3 }, [['r', g.r, 1e-5], ['lo', g.ci[0], 3e-5], ['hi', g.ci[1], 3e-5], ['double', doublingTime(g.r), 1e-6], ['R', numberFromGrowth(g.r, 2, 3), 1e-6]]);
+  }
+  for (const [a, b, both] of [[9, 21, 6], [120, 95, 60], [40, 40, 40]]) {
+    const r = twoLists({ a, b, both });
+    add(`two lists of ${a} and ${b}`, null, { kind: 'lists', a, b, both }, [['total', r.total], ['se', r.se], ['missed', r.missed], ['k', r.missed > 0 ? r.missed / (r.ci[0] - r.known) : 1]]);
+  }
+  for (const groups of [[{ name: 'Spouses', cases: 8, contacts: 56 }, { name: 'Other close family', cases: 7, contacts: 547 }, { name: 'Other contacts', cases: 18, contacts: 1996 }], [{ name: 'Not vaccinated', cases: 21, contacts: 60 }, { name: 'Vaccinated', cases: 3, contacts: 75 }], [{ name: 'Household', cases: 5, contacts: 41 }]]) {
+    const r = contactRates(groups);
+    add(`secondary attack rates, ${groups.length} groups`, null, { kind: 'contacts', groups }, [['rate.sum()', r.reduce((t, g) => t + g.rate, 0)], ...r.slice(1).flatMap((g) => [[`ratio["${g.name}"]`, g.ratio.est], [`ratio_lo["${g.name}"]`, g.ratio.ci[0], 1e-8], [`ratio_hi["${g.name}"]`, g.ratio.ci[1], 1e-8]])]);
   }
 }
 

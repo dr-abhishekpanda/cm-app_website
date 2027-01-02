@@ -10,13 +10,14 @@ export default {
   markLetter: 'E',
   tagline: 'Epidemiology for Public Health Practice',
   headline: ['From field data to', 'public health action'],
-  lede: 'Measure disease and its causes, adjust for confounding, judge tests, vaccines and screening, choose a study design, and investigate an outbreak: tested tools that work offline.',
-  description: 'Epidemiology tools for public health practice: frequency and association, confounding and standardisation, diagnostic tests, vaccines and screening, study designs, sample size and outbreak investigation. Works offline. #CM-APP',
-  search: ['odds ratio', 'outbreak', 'screening'],
+  lede: 'Find the figures that India already has, measure disease and its causes, judge tests, vaccines and screening, choose a study design, investigate an outbreak, and see what stops an infection: tested tools that work offline.',
+  description: 'Epidemiology tools for public health practice: sources of health data in India, frequency and association, confounding and standardisation, diagnostic tests, vaccines and screening, outbreaks and transmission, study designs and sample size. Works offline. #CM-APP',
+  search: ['odds ratio', 'outbreak', 'NFHS'],
   // Its own headings; the order here is the order on the page.
   stages: [
+    { id: 'begin', label: 'Begin', blurb: 'What epidemiology is for, and where its data come from.', modules: ['epidemiology', 'data-sources'] },
     { id: 'measure', label: 'Measure', blurb: 'How often, how much more often, and compared fairly.', modules: ['measures', 'stratified'] },
-    { id: 'investigate', label: 'Investigate', blurb: 'From the first report to the cause.', modules: ['outbreak'] },
+    { id: 'investigate', label: 'Investigate', blurb: 'From the first report to the cause, and how to stop it.', modules: ['outbreak', 'transmission'] },
     { id: 'protect', label: 'Test and Protect', blurb: 'What a test, a vaccine or a screening programme is worth.', modules: ['diagnostic', 'vaccines'] },
     { id: 'study', label: 'Study', blurb: 'The design, the sample and its size.', modules: ['design-chooser', 'sampling', 'sample-size'] },
   ],
