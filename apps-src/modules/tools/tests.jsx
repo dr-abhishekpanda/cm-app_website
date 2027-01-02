@@ -795,7 +795,7 @@ export default function TestsTool({ preset }) {
   const run = (id) => { setTestId(id); setTab('run'); window.scrollTo(0, 0); };
   return (
     <div>
-      <PageHead crumbs={[{ label: 'Tools', href: '#/' }, { label: 'Analyse' }]}
+      <PageHead tool
         title="Choose and Run a Test"
         lede="Answer four questions to find the right test, then run it on your data or on summary figures. Every result gives the estimate with its 95% CI, the test, an effect size, the checks, and a sentence for your paper." />
       <div style="margin-bottom:18px">

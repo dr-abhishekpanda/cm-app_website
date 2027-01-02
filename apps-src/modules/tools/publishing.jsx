@@ -211,7 +211,7 @@ export default function PublishingTool({ preset, config, modules }) {
   const props = { P, setP, plan, update };
   return (
     <div>
-      <PageHead crumbs={[{ label: 'Tools', href: '#/' }, { label: 'Report' }]} title="Journal and Peer Review"
+      <PageHead tool title="Journal and Peer Review"
         lede="Choose a journal with open eyes, write the letter that goes with the paper, and answer the reviewers so that no point is missed." />
       <div class="stack">
         <div><Seg wide value={tab} onChange={setTab} options={TABS} /></div>

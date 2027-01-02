@@ -235,7 +235,7 @@ export default function QuestionnaireTool({ preset, modules = [] }) {
   const ready = new Set(modules.filter((m) => m.status === 'ready').map((m) => m.id));
   return (
     <div>
-      <PageHead crumbs={[{ label: 'Tools', href: '#/' }, { label: 'Prepare' }]} title="Questionnaire Design and Validation"
+      <PageHead tool title="Questionnaire Design and Validation"
         lede="Look again at the wording of each question, measure content validity from expert ratings (CVI with the modified kappa, or Lawshe's CVR with exact critical values), plan the translation, and test reliability." />
       <div class="stack">
         <div><Seg wide value={tab} onChange={setTab} options={TABS} /></div>

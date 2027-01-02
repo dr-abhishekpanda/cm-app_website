@@ -216,3 +216,5 @@ export const DATA_MANAGEMENT = {
     },
   ],
 };
+
+export default DATA_MANAGEMENT;

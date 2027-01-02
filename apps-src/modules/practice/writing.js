@@ -214,3 +214,5 @@ export const WRITING_BANK = {
     },
   ],
 };
+
+export default WRITING_BANK;

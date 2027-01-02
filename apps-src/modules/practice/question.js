@@ -236,3 +236,5 @@ export const QUESTION = {
     },
   ],
 };
+
+export default QUESTION;

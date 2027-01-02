@@ -259,3 +259,5 @@ export const OUTBREAK = {
     },
   ],
 };
+
+export default OUTBREAK;

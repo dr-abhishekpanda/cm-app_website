@@ -215,3 +215,5 @@ export const META_BANK = {
     },
   ],
 };
+
+export default META_BANK;

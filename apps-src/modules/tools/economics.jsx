@@ -472,7 +472,7 @@ export default function EconomicsTool({ preset, config, modules }) {
   const setPart = (k, v, more = {}) => update({ economics: { ...P, [k]: v, ...more } }), key = tab === 'trial' ? 'table' : tab === 'years' ? y : tab, used = { cost: 'the costs', options: 'the options', table: 'the numbers of the table', burden: 'the groups', qaly: 'the utilities' }[key], own = obj(P[key]);
   return (
     <div>
-      <PageHead crumbs={[{ label: 'Tools', href: '#/' }, { label: 'Analyse' }]} title="Costs and Cost-Effectiveness"
+      <PageHead tool title="Costs and Cost-Effectiveness"
         lede="What a service costs, which option gives the most health for the money, and the DALYs and QALYs to count it in, by the Indian reference case." />
       <div class="stack">
         <div><Seg wide name="What to work out" value={tab} onChange={setTab} options={TABS} /></div>

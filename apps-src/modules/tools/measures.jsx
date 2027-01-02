@@ -665,7 +665,7 @@ export default function MeasuresTool({ preset }) {
   const Body = { freq: FrequencyPanel, two: TwoByTwoPanel, pt: PersonTimePanel, matched: MatchedPanel, impact: ImpactPanel }[tab];
   return (
     <div>
-      <PageHead crumbs={[{ label: 'Tools', href: '#/' }, { label: 'Analyse' }]} title="Frequency, Association and Impact"
+      <PageHead tool title="Frequency, Association and Impact"
         lede="Prevalence, risks and rates with their CIs; the risk, odds, prevalence or rate ratio your design supports; attributable and prevented fractions, and the number needed to treat." />
       <div class="stack">
         <DataPanel examples={[{ label: 'Load example antenatal data', csv: exampleCsv, source: 'example' }, { label: 'Load example TB cohort', csv: exampleTbCsv, source: 'example-tb' }]} />

@@ -289,3 +289,5 @@ export const REGRESSION = {
     },
   ],
 };
+
+export default REGRESSION;

@@ -490,7 +490,7 @@ export default function OutbreakTool({ preset }) {
   const line = useLineList(ds, setup);
   return (
     <div>
-      <PageHead crumbs={[{ label: 'Tools', href: '#/' }, { label: 'Analyse' }]} title="Outbreak Investigation"
+      <PageHead tool title="Outbreak Investigation"
         lede="From the line list to the epidemic curve, the probable period of exposure, attack rates with the source of their denominators, food-specific attack rates and the incubation period." />
       <div class="stack">
         <DataPanel examples={[{ label: 'Load example outbreak (wedding lunch)', csv: exampleOutbreakCsv, source: 'example-outbreak' }]} />

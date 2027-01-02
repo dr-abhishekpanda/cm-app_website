@@ -260,7 +260,7 @@ export default function GrantTool({ preset, config, modules }) {
   const props = { plan, F, setPart, title, goto: () => { setTab('timeline'); window.scrollTo(0, 0); } }, used = { field: 'the field work', timeline: 'the timeline', budget: 'the budget' }[tab], key = tab === 'timeline' ? 'time' : tab;
   return (
     <div>
-      <PageHead crumbs={[{ label: 'Tools', href: '#/' }, { label: 'Prepare' }]} title="Timeline and Budget"
+      <PageHead tool title="Timeline and Budget"
         lede="How long the field work takes, what happens in which month, and what it costs, with a reason for every line: for a grant, a thesis or a district survey." />
       <div class="stack">
         <div><Seg wide value={tab} onChange={setTab} options={TABS} /></div>

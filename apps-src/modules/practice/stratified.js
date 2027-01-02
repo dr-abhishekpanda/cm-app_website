@@ -268,3 +268,5 @@ export const STRATIFIED = {
     },
   ],
 };
+
+export default STRATIFIED;

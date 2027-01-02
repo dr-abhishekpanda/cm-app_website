@@ -1,5 +1,5 @@
 /* Paths through the lessons and class tests, in a real browser. What the pages show is held to the functions behind them
- * (modules/learn/paths.js, engine/classtest.js). Used by smoke.mjs and epi-app.mjs. */
+ * (modules/learn/paths.js, engine/classtest.js). Used by the checks of every app. */
 import { readFile } from 'node:fs/promises';
 import { answerText, unmark } from '../../engine/practice.js';
 import { EDITIONS, NEWEST, arrange, makeTest, readSlips, readTestCode, testCode, testResult } from '../../engine/classtest.js';

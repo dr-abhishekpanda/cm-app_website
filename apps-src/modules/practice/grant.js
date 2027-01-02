@@ -228,3 +228,5 @@ export const GRANT = {
     },
   ],
 };
+
+export default GRANT;

@@ -5,7 +5,7 @@ import { invSPD, solveSPD, zeros } from '../../engine/linalg.js';
 import { fixed, count } from '../../engine/format.js';
 import { Callout, RangeField } from '../../ui/core.jsx';
 import { lessonOf, Explore, Figure, LessonTable, Check, ToolLink, LessonLink } from './page.jsx';
-import { STEPPED_BANK } from '../practice/stepped.js';
+import { STEPPED_BANK } from '../practice/stepped-wedge.js';
 
 const neg = (x, dp = 1) => `${x < -0.5 * 10 ** -dp ? '−' : ''}${fixed(Math.abs(x), dp)}`;
 

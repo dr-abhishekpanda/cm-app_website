@@ -3,7 +3,7 @@ import { useState } from 'preact/hooks';
 import { fixed } from '../../engine/format.js';
 import { Callout, RangeField, Seg } from '../../ui/core.jsx';
 import { lessonOf, Explore, Figure, LessonTable, Check, ToolLink, LessonLink } from './page.jsx';
-import { DESIGNS_BANK } from '../practice/designs.js';
+import { DESIGNS_BANK } from '../practice/design-chooser.js';
 
 const NAMES = {
   rct: ['Randomised controlled trial', 'Chance makes the groups alike, in what you know and in what you do not.'],

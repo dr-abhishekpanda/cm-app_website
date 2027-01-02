@@ -301,7 +301,7 @@ export default function SteppedTool({ preset, config, modules }) {
   const props = { s, set, f, q, p, words, periods, title, app };
   return (
     <div>
-      <PageHead crumbs={[{ label: 'Tools', href: '#/' }, { label: 'Design' }]} title="Stepped-Wedge Trials"
+      <PageHead tool title="Stepped-Wedge Trials"
         lede="For a programme that reaches every cluster in steps, in a random order: how many clusters and people it takes, the schedule of the roll-out with its figure, and the order itself." />
       <div class="stack">
         <div><Seg wide value={tab} onChange={setTab} options={TABS} /></div>

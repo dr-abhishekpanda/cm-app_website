@@ -238,3 +238,5 @@ export const LITERATURE = {
     },
   ],
 };
+
+export default LITERATURE;

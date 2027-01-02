@@ -352,7 +352,7 @@ export default function WritingTool({ preset, config, modules }) {
   const props = { W, setW, plan, update, modules, config };
   return (
     <div>
-      <PageHead crumbs={[{ label: 'Tools', href: '#/' }, { label: 'Report' }]} title="Writing the Paper"
+      <PageHead tool title="Writing the Paper"
         lede="Start from what you already have. The question, the methods and the results you collected go to their places in the paper, and every item of the reporting guideline that is still missing becomes a prompt." />
       <div class="stack">
         <div><Seg wide value={tab} onChange={setTab} options={TABS} /></div>

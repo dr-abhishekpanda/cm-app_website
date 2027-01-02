@@ -204,7 +204,7 @@ export default function RegressionTool({ preset }) {
   }
   return (
     <div>
-      <PageHead crumbs={[{ label: 'Tools', href: '#/' }, { label: 'Analyse' }]} title="Regression"
+      <PageHead tool title="Regression"
         lede="Linear regression for a numeric outcome and logistic regression for a yes/no outcome, with categorical predictors, an optional interaction, adjusted estimates and the model checks reviewers ask for." />
       <div class="stack">
         <DataPanel />

@@ -229,7 +229,7 @@ export default function GradeTool({ preset, config, modules }) {
   const props = { Q, setQ, outcomes, at, setO, plan, blank: !outcomes.length && !['population', 'intervention', 'comparator'].some((k) => has(Q[k])), open };
   return (
     <div>
-      <PageHead crumbs={[{ label: 'Tools', href: '#/' }, { label: 'Synthesise' }]} title="Certainty of Evidence (GRADE)"
+      <PageHead tool title="Certainty of Evidence (GRADE)"
         lede="Turn a pooled result into the number of people it affects, judge how certain it is, say it in plain words, and make the summary of findings table." />
       <div class="stack">
         <div><Seg wide value={tab} onChange={setTab} options={TABS} /></div>

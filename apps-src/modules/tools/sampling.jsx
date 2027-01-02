@@ -296,7 +296,7 @@ export default function SamplingTool({ preset, config, modules = [] }) {
   const ready = new Set(modules.filter((m) => m.status === 'ready').map((m) => m.id));
   return (
     <div>
-      <PageHead crumbs={[{ label: 'Tools', href: '#/' }, { label: 'Design' }]} title="Sampling and Randomisation"
+      <PageHead tool title="Sampling and Randomisation"
         lede="Draw a simple random, systematic, stratified or PPS cluster sample from your sampling frame, and make allocation lists for a trial. Each list comes from a seed that rebuilds it exactly." />
       <div class="stack">
         <Disclose title="Which method fits my study?">

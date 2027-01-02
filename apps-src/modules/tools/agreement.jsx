@@ -479,7 +479,7 @@ export default function AgreementTool({ preset }) {
   const Body = { kappa: KappaPanel, fleiss: FleissPanel, icc: ICCPanel, ba: BAPanel, alpha: AlphaPanel }[tab];
   return (
     <div>
-      <PageHead crumbs={[{ label: 'Tools', href: '#/' }, { label: 'Analyse' }]} title="Agreement and Reliability"
+      <PageHead tool title="Agreement and Reliability"
         lede="How far raters, methods or occasions agree, and how consistent the items of a scale are: kappa, weighted kappa, Fleiss' kappa, the intraclass correlation, Bland-Altman limits and Cronbach's alpha." />
       <div class="stack">
         <DataPanel examples={[{ label: 'Load example screening-camp data', csv: exampleAgreementCsv, source: 'example-agree' }]} />

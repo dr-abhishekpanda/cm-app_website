@@ -485,7 +485,7 @@ export default function QualitativeTool({ preset, config, modules }) {
   const props = { Q, setQ, plan };
   return (
     <div>
-      <PageHead crumbs={[{ label: 'Tools', href: '#/' }, { label: 'Design' }]} title="Qualitative and Mixed Methods"
+      <PageHead tool title="Qualitative and Mixed Methods"
         lede="Plan interviews and group discussions: the approach, whom to ask and how many, and the guide. Then follow saturation, set out themes with their quotations, join them with a survey or a trial, and check the report." />
       <div class="stack">
         <div><Seg wide value={tab} onChange={setTab} options={TABS} /></div>

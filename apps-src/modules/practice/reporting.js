@@ -211,3 +211,5 @@ export const REPORTING_BANK = {
     },
   ],
 };
+
+export default REPORTING_BANK;

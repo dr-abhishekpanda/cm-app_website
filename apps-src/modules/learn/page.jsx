@@ -10,7 +10,7 @@ import { PageHead, Seg, Tick, store, useSettings } from '../../ui/core.jsx';
 import { Disclose, Refs } from '../../ui/results.jsx';
 import { toolHref } from '../presets.js';
 import { REFS } from '../refs.js';
-import { STAGES } from '../stages.js';
+import { headingOf } from '../stages.js';
 import { QuestionCard } from '../practice/page.jsx';
 import { WayOn } from './paths.jsx';
 
@@ -97,7 +97,7 @@ export function Check({ id, seed = 1, title = 'Check Yourself' }) {
 /** Lessons marked as read, by module: only true counts. */
 export const readLessons = (appId) => { const v = store.get(`${appId}:learn`, {}); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; };
 
-export function LessonPage({ lesson, modules = [], preset = {} }) {
+export function LessonPage({ lesson, config, modules = [], preset = {} }) {
   const s = useSettings();
   const level = DEPTHS.includes(s.level) ? s.level : 'intermediate';
   const [read, setRead] = useState(() => readLessons(s.appId)[lesson.id] === true);
@@ -111,7 +111,7 @@ export function LessonPage({ lesson, modules = [], preset = {} }) {
   const contents = <ul class="toc">{shown.map((x, i) => <li><button type="button" class="linkbtn" onClick={() => go(i)}>{x.title}</button></li>)}</ul>;
   return (
     <Lesson.Provider value={{ modules, bank: lesson.bank }}>
-      <PageHead crumbs={[{ label: 'Learn', href: '#/learn' }, { label: STAGES.find((x) => x.id === lesson.stage)?.label || '' }]} title={lesson.title} lede={lesson.lede} />
+      <PageHead crumbs={[{ label: 'Learn', href: '#/learn' }, { label: headingOf(config, modules, lesson.id) }]} title={lesson.title} lede={lesson.lede} />
       <div class="levels">
         <Seg label="Depth" value={level} onChange={setDepth} options={DEPTHS.map((d) => ({ value: d, label: DEPTH_NAME[d] }))} />
       </div>

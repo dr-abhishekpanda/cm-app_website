@@ -1,7 +1,7 @@
 /* Every lesson and every practice set of an app at its three depths, on a small phone (320 px) and on a desktop: no page errors,
  * no sideways scroll, no blocks that touch, links that lead somewhere, and a set that can be worked through to its result.
  * Then one set in detail: marking, a set left and taken up again, the code, the link, the paper, the best score.
- * The right answers come from the same generator (engine/practice.js), so the page is held to them. Used by smoke.mjs and epi-app.mjs. */
+ * The right answers come from the same generator (engine/practice.js), so the page is held to them. Used by the checks of every app. */
 import { readFile } from 'node:fs/promises';
 import { DEPTHS, makeSet, readCode, answerText, unmark } from '../../engine/practice.js';
 import { BANKS } from '../../modules/practice/index.js';

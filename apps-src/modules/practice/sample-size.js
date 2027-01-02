@@ -267,3 +267,5 @@ export const SAMPLE_SIZE = {
     },
   ],
 };
+
+export default SAMPLE_SIZE;

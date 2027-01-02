@@ -211,3 +211,5 @@ export const APPRAISAL_BANK = {
     },
   ],
 };
+
+export default APPRAISAL_BANK;

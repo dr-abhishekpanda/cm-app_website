@@ -2,7 +2,7 @@
 import { AGREEMENT } from './agreement.js';
 import { DATA_MANAGEMENT } from './data-management.js';
 import { DESCRIBE } from './describe.js';
-import { DESIGNS_BANK } from './designs.js';
+import { DESIGNS_BANK } from './design-chooser.js';
 import { DIAGNOSTIC } from './diagnostic.js';
 import { ECONOMICS } from './economics.js';
 import { ETHICS } from './ethics.js';
@@ -26,7 +26,7 @@ import { QUESTIONNAIRE } from './questionnaire.js';
 import { REGRESSION } from './regression.js';
 import { SAMPLE_SIZE } from './sample-size.js';
 import { SAMPLING_BANK } from './sampling.js';
-import { STEPPED_BANK } from './stepped.js';
+import { STEPPED_BANK } from './stepped-wedge.js';
 import { STRATIFIED } from './stratified.js';
 import { SURVIVAL } from './survival.js';
 import { TESTS } from './tests.js';

@@ -220,3 +220,5 @@ export const ETHICS = {
     },
   ],
 };
+
+export default ETHICS;

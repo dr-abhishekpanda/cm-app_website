@@ -193,3 +193,5 @@ export const PUBLISHING_BANK = {
     },
   ],
 };
+
+export default PUBLISHING_BANK;

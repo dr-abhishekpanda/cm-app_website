@@ -214,3 +214,5 @@ export const STEPPED_BANK = {
     },
   ],
 };
+
+export default STEPPED_BANK;

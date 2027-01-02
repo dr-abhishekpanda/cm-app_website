@@ -305,3 +305,5 @@ export const MEASURES = {
     },
   ],
 };
+
+export default MEASURES;

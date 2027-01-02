@@ -88,6 +88,35 @@ export const PATHS = [
     ],
   },
   {
+    id: 'thesis', title: 'Statistics for a Thesis',
+    lede: 'For MD, MS, DNB and MPH students: from the sample size in the synopsis to the tables of the results chapter.',
+    steps: [
+      ['sample-size', 'How many, and the sentence for the synopsis.'],
+      ['describe', 'The first table, and the shape of your data.'],
+      ['p-values', 'What the examiners will ask you about.'],
+      ['tests', 'The test that fits each objective.'],
+      ['measures', 'The size of an effect, with its interval.'],
+      ['agreement', 'If two people or two instruments measure the same thing.'],
+      ['diagnostic', 'If your thesis is about a test.'],
+      ['regression', 'When one factor does not explain it.'],
+      ['results-text', 'The results chapter, in sentences that carry the numbers.'],
+      ['proof', 'The numbers, checked once more before you print.'],
+    ],
+  },
+  {
+    id: 'models', title: 'Beyond the t-Test',
+    lede: 'For those who know the common tests, and now meet confounders, follow-up and clusters.',
+    steps: [
+      ['stratified', 'One confounder, seen stratum by stratum.'],
+      ['regression', 'Several of them at once.'],
+      ['survival', 'People followed for different lengths of time.'],
+      ['agreement', 'When the measurement itself is in question.'],
+      ['diagnostic', 'ROC curves, and where to draw the line.'],
+      ['meta-analysis', 'Many studies, one estimate.'],
+      ['stepped-wedge', 'Clusters that change over one after the other.'],
+    ],
+  },
+  {
     id: 'review', title: 'Systematic Review',
     lede: 'Putting together what others have found, so that somebody else would come to the same answer.',
     steps: [

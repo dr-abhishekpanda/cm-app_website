@@ -271,7 +271,7 @@ export default function DesignTool({ preset, modules = [], config }) {
 
   return (
     <div>
-      <PageHead crumbs={[{ label: 'Tools', href: '#/' }, { label: 'Design' }]} title="Study Design Chooser"
+      <PageHead tool title="Study Design Chooser"
         lede="Choose the design for a new study from what it must find out, or name the design of one already done. Each design comes with the measures it gives, its main threats, links to analyse it and work out its sample size here, and the guideline for reporting it." />
       <div class="stack">
         <Disclose title="How the chooser decides">

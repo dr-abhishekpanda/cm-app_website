@@ -338,7 +338,7 @@ export default function EthicsTool({ preset, config }) {
   const res = ethicsReview(a);
   return (
     <div>
-      <PageHead crumbs={[{ label: 'Tools', href: '#/' }, { label: 'Prepare' }]} title="Ethics and Registration"
+      <PageHead tool title="Ethics and Registration"
         lede="What to expect from the ethics committee under the ICMR 2017 guidelines, the participant information sheet and consent forms as a Word file, and trial registration in CTRI with the WHO data set filled in from your study plan." />
       <div class="stack">
         <div><Seg wide value={tab} onChange={setTab} options={TABS} /></div>

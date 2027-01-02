@@ -232,3 +232,5 @@ export const ECONOMICS = {
     },
   ],
 };
+
+export default ECONOMICS;
