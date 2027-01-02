@@ -1,7 +1,7 @@
 {
   "name": "#EPI-APP · Epidemiology Toolkit",
   "short_name": "EPI-APP",
-  "description": "Epidemiology tools for public health practice: frequency and association, confounding and standardisation, diagnostic tests, vaccines and screening, study designs, sample size and outbreak investigation. Works offline. #CM-APP",
+  "description": "Epidemiology tools for public health practice: sources of health data in India, frequency and association, confounding and standardisation, diagnostic tests, vaccines and screening, outbreaks and transmission, study designs and sample size. Works offline. #CM-APP",
   "lang": "en-IN",
   "start_url": "./",
   "scope": "./",

@@ -28,9 +28,19 @@ export const MODULES = [
     keywords: 'literature search pubmed medline mesh headings free text keywords boolean and or not truncation wildcard phrase proximity search filter cochrane highly sensitive search strategy randomised trials search strategy press prisma-s references reference list citation vancouver icmje nlm citing medicine ris bibtex nbib zotero mendeley endnote doi pmid duplicates british american spelling',
   },
   {
+    id: 'data-sources', stage: 'plan', status: 'ready', apps: RE, tag: 'Epidemiology', title: 'Sources of Health Data in India', topic: 'Sources of Health Data',
+    summary: 'Which survey, register or report has the figure you need for your area, its latest edition, its limits and its citation; the births and deaths to expect; and how complete a register is, from two lists.',
+    keywords: 'sources of data health data india census srs sample registration system crs civil registration vital statistics mccd cause of death nfhs nfhs-6 nfhs-5 national family health survey nss nnms lasi gats cnns hmis idsp ihip surveillance ni-kshay nikshay ncvbdc naco hiv sentinel surveillance cancer registry ncrp poshan tracker national health accounts rural health statistics health dynamics gbd global burden of disease population projections denominator birth rate infant mortality rate maternal mortality expected pregnancies expected births estimated beneficiaries coverage above 100% citation secondary data capture recapture two lists completeness under-registration chapman lincoln petersen dual record',
+  },
+  {
     id: 'objectives', stage: 'plan', status: 'ready', apps: R, tag: 'Workflow', title: 'Objectives, Hypotheses and Variables',
     summary: 'Primary and secondary objectives, null and alternative hypotheses, and the list of variables with their definitions, from your question.',
     keywords: 'objectives primary secondary aim hypothesis null alternative h0 h1 one sided two sided non inferiority variables outcome exposure confounder effect modifier operational definition codebook',
+  },
+  {
+    id: 'epidemiology', stage: 'plan', status: 'ready', apps: RE, tag: 'Epidemiology', title: 'What Epidemiology Is For',
+    summary: 'Numerator and denominator, time, place and person, the seven uses, levels of prevention, high risk or everybody, and the way from a pattern to a cause.',
+    keywords: 'epidemiology definition uses morris numerator denominator descriptive time place person iceberg natural history levels of prevention primordial primary secondary tertiary health promotion high risk population strategy rose prevention paradox causation bradford hill criteria viewpoints counterfactual community diagnosis',
   },
 
   {
@@ -130,6 +140,11 @@ export const MODULES = [
     id: 'vaccines', stage: 'analyse', status: 'ready', apps: RE, tag: 'Epidemiology', title: 'Vaccines and Screening',
     summary: 'Vaccine efficacy and effectiveness by design, the screening method and published ratios; what a screening programme finds with one test, or two in series or in parallel.',
     keywords: 'vaccine efficacy effectiveness ve attack rate outbreak cohort case control test negative tnd matched screening method farrington orenstein proportion of cases vaccinated coverage ppv pcv hazard ratio odds ratio screening programme yield serial parallel sequential simultaneous testing net sensitivity specificity number screened cost per case',
+  },
+  {
+    id: 'transmission', stage: 'analyse', status: 'ready', apps: RE, tag: 'Epidemiology', title: 'Transmission and Control',
+    summary: 'Herd immunity and the coverage it needs, an epidemic with and without a measure, doubling times, secondary attack rates, and the incubation periods and R₀ of common diseases.',
+    keywords: 'transmission control herd immunity threshold coverage vaccination r0 r nought basic reproduction number effective reproduction number rt sir seir model epidemic curve flatten peak lockdown isolation quarantine beds doubling time halving growth rate secondary attack rate household contacts contact tracing incubation period serial interval generation time infectious period superspreading measles rubella mumps diphtheria pertussis chickenpox influenza covid cholera typhoid hepatitis dengue chikungunya leptospirosis scrub typhus rabies nipah tuberculosis communicable disease',
   },
   {
     id: 'outbreak', stage: 'analyse', status: 'ready', apps: ['epi', 'cm'], tag: 'Epidemiology', title: 'Outbreak Investigation',

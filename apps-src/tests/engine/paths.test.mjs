@@ -18,7 +18,7 @@ const TITLES = Object.fromEntries(readdirSync(dir).filter((f) => f.endsWith('.js
 const inApp = (config) => modulesFor(config.id, config).map((m) => m.id).filter((id) => TITLES[id]);
 
 test('every lesson is found in the source, and every step leads to one', () => {
-  assert.equal(Object.keys(TITLES).length, 34);
+  assert.equal(Object.keys(TITLES).length, 37);
   for (const p of PATHS) {
     assert.ok(p.steps.length >= 6, p.id);
     assert.equal(new Set(p.steps.map((s) => s.id)).size, p.steps.length, `${p.id}: a lesson twice`);
@@ -78,7 +78,7 @@ test('an app with headings of its own lists each of its modules once, in their o
   // What the search box offers as an example is found, and the About page knows every app.
   for (const config of APPS) for (const w of config.search) assert.ok(modulesFor(config.id, config).some((m) => finds(m, w)), `${config.name}: ${w}`);
   const found = (q) => MODULES.filter((m) => m.status === 'ready' && finds(m, q)).map((m) => m.id);
-  assert.deepEqual(found('Chi-Square test'), found('chi square test')); assert.ok(found('t-test').includes('tests')); assert.equal(found('').length, 34); assert.deepEqual(found('xyzzy'), []);
+  assert.deepEqual(found('Chi-Square test'), found('chi square test')); assert.ok(found('t-test').includes('tests')); assert.equal(found('').length, 37); assert.deepEqual(found('xyzzy'), []);
   assert.deepEqual(SERIES.map((a) => [a.name, a.href]), APPS.map((c) => [c.name, `/${c.path}/`]));
   assert.equal(headingOf(epi, modulesFor('epi', epi), 'tests'), '');
 });

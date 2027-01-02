@@ -239,6 +239,18 @@ p.err{color:var(--danger);font-size:.86rem;margin:0}
 .table.compact caption{caption-side:top;text-align:left;font-weight:600;padding:10px 12px 4px;color:var(--ink)}
 .table.compact tr:last-child th,.table.compact tr:last-child td{border-bottom:0}
 .table.compact .hl{color:var(--primary);font-weight:600}
+/* One source of data: a list of facts, what to watch out for, the citation. */
+.srcard{display:grid;gap:12px;border:1px solid var(--line-soft);border-radius:var(--r-sm);background:var(--paper);padding:16px 18px;min-width:0}
+.disclose .srcard{border:0;background:transparent;padding:0}
+.srcard p,.srcard ul{margin:0}
+.srcard h4{font-family:var(--font-body);font-size:.95rem;font-weight:600;margin:4px 0 -6px}
+.srcard ul{padding-left:1.15em;display:grid;gap:6px}
+.srcard dl{margin:0;display:grid;gap:8px}
+.srcard dl > div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 14px}
+.srcard dt{color:var(--ink-soft);font-size:.92em}
+.srcard dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.srcard .cite{color:var(--ink-soft);font-size:.92em;overflow-wrap:anywhere}
+@media (max-width:480px){ .srcard{padding:14px} .srcard dl > div{grid-template-columns:minmax(0,1fr)} }
 /* A table wider than its frame: its caption and first column stay in view while the rest moves. */
 .restable caption > span{display:inline-block;position:sticky;left:12px;max-width:calc(100vw - 104px)}
 .tablewrap.scrolls .table.compact tr > th:first-child{position:sticky;left:0;z-index:1;background:var(--card);box-shadow:1px 0 0 var(--line)}
@@ -289,6 +301,7 @@ table.entry input:focus{border-color:var(--primary);outline:none}
 .orderlist .btn{min-width:36px;justify-content:center}
 table.entry td.rm{width:1%;white-space:nowrap}
 table.entry input.name{min-width:120px}
+@media (max-width:480px){ .table.compact.entry td,.table.compact.entry th{padding:7px 4px} .table.compact.entry tr > :first-child{padding-left:8px} table.entry input{min-width:60px;padding-inline:7px} table.entry input.name{min-width:92px} table.entry td.rm .btn{padding-inline:9px} }
 .sumrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .sumrow span{min-width:150px;font-size:.92rem}
 .sumrow select{max-width:100%}
@@ -308,7 +321,7 @@ h2.qhead{font-size:1.25rem;margin:0 0 10px}
 h2.qhead .small{font-weight:400;color:var(--ink-faint)}
 .card h3{margin:0 0 6px}
 .card .foot{margin-top:auto;padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.card .foot .go{margin-top:0}
+.card .foot .go{margin:0 0 0 auto}
 .card .pill{font-family:var(--font-body);font-size:.78rem;letter-spacing:0;text-transform:none}
 .card .go{font-family:var(--font-body);font-size:.9rem;letter-spacing:0;text-transform:none}
 .field > label{font-family:var(--font-body);font-size:.92rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink)}
@@ -361,6 +374,7 @@ h3.dsec{margin-top:4px}
 .plot .band{fill:var(--accent);opacity:.13}
 .plot .tick.acc{fill:var(--accent)}
 .plotlegend{list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 0;padding:0;font-size:.84rem;color:var(--ink-soft)}
+.prose .plotlegend{padding:0;margin:10px 0 0}.prose .plotlegend li{margin:0}
 .plotlegend .key{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 
 /* Planning tools */
@@ -492,8 +506,15 @@ pre.code.out{background:var(--card);margin:0 0 10px}
 .prose .taplines li.bad{border-left-color:var(--accent);background:var(--accent-tint)}.prose .taplines li.fine{border-left-color:var(--primary)}
 .taplines button{display:block;width:100%;min-height:44px;padding:9px 12px;border:0;background:none;color:inherit;font:inherit;font-size:.95rem;line-height:1.45;text-align:left;cursor:pointer}
 .prose .taplines p{margin:0;padding:0 12px 10px;font-size:.9rem;color:var(--ink-soft)}
+.explore ol.chain{margin:16px 0 0;padding:0}.chain{list-style:none;padding:0;display:grid;gap:10px}
+@media(min-width:1000px){.chain{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.chain li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.92rem;line-height:1.45;overflow-wrap:anywhere;margin:0}
+.chain strong{display:block;font-size:.84rem;margin-bottom:3px}.chain li.weak{border:2px solid var(--accent);padding:9px 11px}
+.chain em{display:block;font-style:normal;font-weight:600;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.gens{display:grid;gap:7px}.gens>div{display:grid;grid-template-columns:5.7rem minmax(0,1fr) 4.7rem;gap:8px;align-items:center;font-size:.84rem}
+.gens .dots{display:flex;flex-wrap:wrap;gap:3px;align-items:center}.gens .dots i{width:7px;height:7px;border-radius:50%;background:var(--primary);-webkit-print-color-adjust:exact;print-color-adjust:exact}.gens .num{text-align:right;font-family:var(--font-mono);font-size:.84rem}
 .hundred{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;max-width:420px}
-.hundred i{aspect-ratio:1;border-radius:2px;background:var(--line);-webkit-print-color-adjust:exact;print-color-adjust:exact}.hundred i.yes{background:var(--primary)}.hundred i.no{background:var(--accent)}
+.hundred i{aspect-ratio:1;border-radius:2px;background:var(--line);-webkit-print-color-adjust:exact;print-color-adjust:exact}.hundred i.yes{background:var(--primary)}.hundred i.no{background:var(--accent)}.hundred i.part{background:var(--info)}
 .cflow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;text-align:center}
 .cflow .cf{position:relative;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);padding:9px 10px;display:grid;gap:2px;font-size:.92rem;line-height:1.35}
 .cflow .cf.one{grid-column:1/-1;justify-self:center;width:min(100%,300px)}

@@ -13,6 +13,7 @@ from fractions import Fraction
 import numpy as np
 from scipy import stats
 from scipy.integrate import trapezoid
+from scipy.optimize import brentq
 
 ANSWER = {}
 
@@ -310,6 +311,101 @@ def chain(p, l1, l2): p /= 100; return 100 * p * l1 * l2 / (p * l1 * l2 + 1 - p)
 def net_benefit(n, tp, fp, pt): return (tp - fp * (pt / 100) / (1 - pt / 100)) / n
 @d
 def threshold(r): return round(100 / (1 + r))
+
+
+# ------------------------------------------------ what epidemiology is for
+d = answers('epidemiology')
+
+
+@d
+def times(a, na, b, nb): return stats.contingency.relative_risk(b, nb, a, na).relative_risk
+@d
+def hidden(n, known): return float(Fraction(n - known, known))
+@d
+def cut_deaths(s): return -100 * math.expm1(-s * math.log(2) / 20)
+@d
+def low_risk_share(hi, r1, lo, r0): return 100 * float(Fraction(lo * r0, lo * r0 + hi * r1))
+@d
+def high_risk_gain(hi, r1, reach, rrr): return float(Fraction(hi * r1 * reach * rrr, 1000 * 100 * 100))
+@d
+def controlled(n, ctl): return 100 * ctl / n
+@d
+def did(a0, a1, b0, b1): return np.diff(np.diff([[a1, a0], [b1, b0]], axis=1), axis=0)[0, 0] * -1
+@d
+def two_causes(n, a, b): return n - (n - a) - (n - b)
+@d
+def shift_or_treat(h, reach, s): return -100 * math.expm1(-s * math.log(2) / 20) + h * reach / 100 * math.expm1(-math.log(2) / 2)
+
+
+# ------------------------------------------------- the spread of infections
+d = answers('transmission')
+
+
+@d
+def watch(day, hi): return sum([day, hi])
+@d
+def sar(n, index, immune, ill): return 100 * float(Fraction(ill, n - index - immune))
+@d
+def r(r0, im): return r0 * (100 - im) / 100
+@d
+def generations(r, g): return int(np.prod([r] * g))
+@d
+def target(pop, cases): return float(Fraction(cases * 10000, pop))
+@d
+def coverage(r0, prior, e): return 100 * brentq(lambda c: r0 * (1 - prior / 100 - (1 - prior / 100) * c * e / 100) - 1, 0, 5)
+@d
+def doubling(g): return brentq(lambda t: (1 + g / 100) ** t - 2, 0.1, 100)
+@d
+def project(n, t, T): return n * 2 ** (t / T)
+@d
+def cut(r): return 100 * brentq(lambda c: r * (1 - c) - 1, 0, 1)
+@d
+def ve_contacts(a1, n1, a0, n0): return 100 * (1 - stats.contingency.relative_risk(a1, n1, a0, n0).relative_risk)
+@d
+def dogs(n, have, e): return brentq(lambda x: have / 100 * n + x * e / 100 - 0.7 * n, 0, n)
+@d
+def growth_r(T, L, D):
+    """The R at which the fastest growing solution of the linear SEIR model grows at ln 2 / T."""
+    def rate(R): return max(np.linalg.eigvals(np.array([[-1 / L, R / D], [1 / L, -1 / D]])).real)
+    return brentq(lambda R: rate(R) - math.log(2) / T, 1, 200)
+@d
+def final_r(z): return brentq(lambda R: 1 - math.exp(-R * z / 100) - z / 100, 1e-6, 50)
+@d
+def takes_off(r, n): return 100 * (1 - stats.binom.pmf(n, n, 1 / r))
+@d
+def hamlet(r0, c, e): return r0 * (1 - c * e / 1e4)
+
+
+# ------------------------------------------- sources of health data in India
+d = answers('data-sources')
+
+
+@d
+def expected(people, cbr, half): return float(Fraction(people * cbr, 1000) * Fraction(11, 10) * (Fraction(1, 2) if half else 1))
+@d
+def coverage(people, cbr, got): return 100 * float(Fraction(got * 1000, people * cbr))
+@d
+def gates(n, a, b, c): return float(np.prod([n, a / 100, b / 100, c / 100]))
+@d
+def back(seen, a, b): return brentq(lambda x: x * a / 100 * b / 100 - seen, 0, 1e6)
+@d
+def units(u0, c0, u1, c1): return 100 * (float(Fraction(c1 * u0, u1 * c0)) - 1)
+@d
+def bill(x, mean): return float(np.mean(x) if mean else np.median(x))
+@d
+def sentinel(N, p1, p0): return N * p1 / 100 - N * p0 / 100
+@d
+def swing(p, n, deff): return 100 * 1.96 * np.sqrt(deff) * stats.binom(n, p / 100).std() / n
+@d
+def chance(n): return 2 * stats.poisson(n).std()
+@d
+def infants(people, cbr, imr): return float(Fraction(people * cbr * (1000 - imr), 10 ** 6))
+@d
+def two_lists(a, b, both): return float(Fraction(a * b, both))
+@d
+def complete(b, both): return 100 * both / b
+@d
+def projected(old, g, cases): return 1e5 * cases / (old * (100 + g) / 100)
 
 
 # ---------------------------------------------------- vaccines and screening

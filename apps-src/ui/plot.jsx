@@ -303,29 +303,53 @@ function QQSvg({ x, label, ppf, width, height }) {
   );
 }
 
-/** Horizontal bars of percentages with 95% CI whiskers, for categories or proportions by group. */
+/** Bars of counts, one for each day or week, with a fitted curve over them. */
+export function CountsPlot(props) {
+  const [ref, w] = useWidth();
+  return <div class="plotbox" ref={ref}><CountsSvg {...props} width={w} height={heightFor(w, 230)} /></div>;
+}
+
+function CountsSvg({ counts, fitted, step = 1, label, xLabel, yLabel, width, height }) {
+  const pad = { l: 44, r: 14, t: 12, b: 40 }, W = width - pad.l - pad.r, H = height - pad.t - pad.b, n = counts.length, bw = W / n;
+  const yt = niceTicks(0, Math.max(1, ...counts, ...fitted), 4).filter((t) => Number.isInteger(t)), top = Math.max(1, ...counts, ...fitted, yt[yt.length - 1] || 1);
+  const X = (i) => pad.l + (i + 0.5) * bw, Y = (v) => pad.t + H - (v / top) * H, every = Math.max(1, Math.ceil(n / Math.max(1, Math.floor(W / 34))));
+  return (
+    <svg class="plot" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}>
+      <title>{label}</title>
+      {yt.map((t) => <g><line class="grid" x1={pad.l} x2={pad.l + W} y1={Y(t)} y2={Y(t)} /><text class="tick" x={pad.l - 6} y={Y(t) + 4} text-anchor="end">{count(t)}</text></g>)}
+      {counts.map((c, i) => (c > 0 ? <rect class="bar" x={pad.l + i * bw + bw * 0.1} y={Y(c)} width={Math.max(1, bw * 0.8)} height={pad.t + H - Y(c)} /> : null))}
+      <path d={fitted.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join('')} fill="none" stroke="var(--accent)" stroke-width="2.5" />
+      <line class="axis" x1={pad.l} x2={pad.l + W} y1={pad.t + H} y2={pad.t + H} />
+      {counts.map((c, i) => (i % every ? null : <text class="tick" x={X(i)} y={pad.t + H + 16} text-anchor="middle">{i * step}</text>))}
+      <text class="lab" x={pad.l + W / 2} y={height - 4} text-anchor="middle">{xLabel}</text>
+      <text class="lab" x={12} y={pad.t + H / 2} text-anchor="middle" transform={`rotate(-90 12 ${pad.t + H / 2})`}>{yLabel}</text>
+    </svg>
+  );
+}
+
+/** Horizontal bars of percentages with 95% CI whiskers, for categories or proportions by group. max: the end of the axis, in per cent. */
 export function PercentBars(props) {
   const [ref, w] = useWidth();
   const k = props.items.length;
   return <div class="plotbox" ref={ref}><PctSvg {...props} width={w} height={24 + k * 30} /></div>;
 }
 
-function PctSvg({ items, label, width, height }) {
-  const pad = { l: Math.min(150, width * 0.36), r: 54, t: 6, b: 18 };
-  const W = width - pad.l - pad.r;
-  const X = (p) => pad.l + (p / 100) * W;
+function PctSvg({ items, label, max = 100, width, height }) {
+  const pad = { l: Math.min(150, width * 0.4), r: 54, t: 6, b: 18 };
+  const W = width - pad.l - pad.r, room = Math.max(6, Math.floor((pad.l - 8) / 6.95)), name = (t) => (String(t).length > room ? `${String(t).slice(0, room - 1).trimEnd()}\u2026` : String(t));
+  const X = (p) => pad.l + (Math.min(p, max) / max) * W;
   return (
     <svg class="plot" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}>
       <title>{label}</title>
-      {[0, 25, 50, 75, 100].map((t) => <g><line class="grid" x1={X(t)} x2={X(t)} y1={pad.t} y2={height - pad.b} /><text class="tick" x={X(t)} y={height - 4} text-anchor="middle">{t}%</text></g>)}
+      {[0, max / 4, max / 2, (3 * max) / 4, max].map((t) => <g><line class="grid" x1={X(t)} x2={X(t)} y1={pad.t} y2={height - pad.b} /><text class="tick" x={X(t)} y={height - 4} text-anchor="middle">{t}%</text></g>)}
       {items.map((it, i) => {
         const y = pad.t + i * 30 + 6;
         return (
           <g>
-            <text class="lab" x={pad.l - 8} y={y + 12} text-anchor="end">{String(it.label).slice(0, 22)}</text>
+            <text class="lab" x={pad.l - 8} y={y + 12} text-anchor="end">{name(it.label)}</text>
             <rect class="bar hot" x={X(0)} y={y} width={Math.max(1, X(it.pct) - X(0))} height="18" />
             {it.ci ? <line class="whisker" x1={X(it.ci[0])} x2={X(it.ci[1])} y1={y + 9} y2={y + 9} /> : null}
-            <text class="lab" x={X(100) + 6} y={y + 13}>{it.pct.toFixed(1)}%</text>
+            <text class="lab" x={X(max) + 6} y={y + 13}>{it.pct.toFixed(1)}%</text>
           </g>
         );
       })}
@@ -370,6 +394,9 @@ function ScatterSvg({ x, y, label, xLabel, yLabel, line, width, height }) {
     </svg>
   );
 }
+
+/** The top of an axis whose quarters are round numbers. */
+export const axisTop = (v) => { const m = 10 ** Math.floor(Math.log10(v)); return m * [1, 1.2, 1.6, 2, 2.4, 3.2, 4, 6, 8, 10].find((f) => f * m >= v * 0.9999); };
 
 /** A single curve y(x) with an optional horizontal target line and a marked point. */
 export function LinePlot(props) {

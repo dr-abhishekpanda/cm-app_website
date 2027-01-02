@@ -16,6 +16,11 @@ export const PRESETS = {
   regression: { kind: ['linear', 'logistic'] },
   tests: { tab: ['choose', 'run'] },
   outbreak: { tab: ['curve', 'attack', 'food', 'incubation'] },
+  'data-sources': {
+    tab: ['find', 'all', 'expected', 'lists'], area: ['india', 'state', 'district', 'local'],
+    need: 'people births sexratio infants mothers deaths causes pregnancy vaccines growth anaemia planning outbreaks tb insects hiv pressure tobacco cancer old illness costs staff burden'.split(' '),
+  },
+  transmission: { tab: ['herd', 'epidemic', 'growth', 'contacts', 'diseases'], disease: 'chickenpox chikungunya cholera covid dengue diphtheria hepa hepe influenza leptospirosis measles mumps nipah norovirus pertussis rabies rsv rotavirus rubella scrub smallpox tb typhoid'.split(' ') },
   question: { tab: ['frame', 'finer', 'title'] },
   objectives: { tab: ['objectives', 'hypotheses', 'variables'] },
   sampling: { tab: ['sample', 'randomise'], method: ['srs', 'sys', 'strat', 'pps'] },

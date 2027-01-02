@@ -1,10 +1,12 @@
 /* The practice banks, by module. Plain functions without a page, so that the tests can read them all. */
 import { AGREEMENT } from './agreement.js';
 import { DATA_MANAGEMENT } from './data-management.js';
+import { DATA_SOURCES } from './data-sources.js';
 import { DESCRIBE } from './describe.js';
 import { DESIGNS_BANK } from './design-chooser.js';
 import { DIAGNOSTIC } from './diagnostic.js';
 import { ECONOMICS } from './economics.js';
+import { EPIDEMIOLOGY } from './epidemiology.js';
 import { ETHICS } from './ethics.js';
 import { GRANT } from './grant.js';
 import { APPRAISAL_BANK } from './appraisal.js';
@@ -30,6 +32,7 @@ import { STEPPED_BANK } from './stepped-wedge.js';
 import { STRATIFIED } from './stratified.js';
 import { SURVIVAL } from './survival.js';
 import { TESTS } from './tests.js';
+import { TRANSMISSION } from './transmission.js';
 import { TRIALS_BANK } from './trials.js';
 import { VACCINES } from './vaccines.js';
 import { WRITING_BANK } from './writing.js';
@@ -41,4 +44,5 @@ export const BANKS = Object.fromEntries([
   QUESTION, LITERATURE, OBJECTIVES, QUESTIONNAIRE, DATA_MANAGEMENT, ETHICS, GRANT,
   APPRAISAL_BANK, META_BANK, GRADE_BANK, RESULTS_BANK, CODE_BANK,
   REPORTING_BANK, PROOF_BANK, WRITING_BANK, PUBLISHING_BANK,
+  EPIDEMIOLOGY, TRANSMISSION, DATA_SOURCES,
 ].map((b) => [b.id, b]));

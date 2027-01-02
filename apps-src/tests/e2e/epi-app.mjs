@@ -21,7 +21,7 @@ try {
     await page.goto(base);
     await page.waitForSelector('h1');
     check(`${label}: home renders`, (await text(page, 'h1')).includes('public health action'));
-    check(`${label}: eight tools under the headings of this app, and nothing in build`, (await page.locator('main a[href^="#/tool/"]').count()) === 8 && (await page.locator('.stage h2').allInnerTexts()).join() === 'Measure,Investigate,Test and Protect,Study' && !/in build/i.test(await page.locator('main').innerText()), (await page.locator('.stage h2').allInnerTexts()).join());
+    check(`${label}: ten tools under the headings of this app, and nothing in build`, (await page.locator('main a[href^="#/tool/"]').count()) === 10 && (await page.locator('.stage h2').allInnerTexts()).join() === 'Begin,Measure,Investigate,Test and Protect,Study' && !/in build/i.test(await page.locator('main').innerText()), (await page.locator('.stage h2').allInnerTexts()).join());
     check(`${label}: no sideways scroll on home`, await noSideScroll(page));
     await shot(page, `${label}-home`);
 
@@ -90,6 +90,50 @@ try {
     await page.getByLabel('Seed').fill('48213');
     await page.waitForSelector('.unitgrid');
     check(`${label}: sampling names this app in the methods sentence`, (await text(page, '.report .say')).endsWith('(#EPI-APP, seed 48213).'), await text(page, '.report .say'));
+
+    await page.goto(`${base}#/tool/data-sources`);
+    await page.waitForSelector('#fr-h');
+    check(`${label}: a figure leads to its sources`, (await text(page, '#fr-h')) === 'Immunisation coverage' && (await text(page, '.verdict-line')) === 'Two sources reach the district.', await text(page, '.verdict-line'));
+    await page.getByLabel('The figure').selectOption('infants');
+    await page.getByRole('button', { name: 'Block or village', exact: true }).click();
+    check(`${label}: where no source reaches, it says so`, (await text(page, '.verdict-line')) === 'No source reaches the block, the health centre or the village.', await text(page, '.verdict-line'));
+    await page.getByRole('button', { name: 'All sources', exact: true }).click();
+    check(`${label}: the table of sources fits`, (await noSideScroll(page)) && (await tablesFit(page)));
+    await page.getByRole('button', { name: 'Expected numbers', exact: true }).click();
+    await page.getByLabel('Rates of').selectOption('Odisha');
+    await page.getByRole('button', { name: 'Rural', exact: true }).click();
+    await page.getByLabel('How many?').fill('61');
+    check(`${label}: births to expect, and the register held against them`, (await text(page, '#xr-h')) === 'About 84 births a year' && (await page.locator('.report .say').last().innerText()).startsWith('In a year, 61 pregnant women were registered, 66.4% of the 92 expected'), await page.locator('.report .say').last().innerText());
+    check(`${label}: expected numbers fit`, (await noSideScroll(page)) && (await tablesFit(page)));
+    await shot(page, `${label}-expected`);
+    await page.getByRole('button', { name: 'Two lists', exact: true }).click();
+    check(`${label}: two lists give the whole`, (await text(page, '#lr-h')) === 'About 30 altogether' && (await text(page, '.verdict-line')) === '95% CI 26 to 49. 24 are known, and about 6 are in neither list.', await text(page, '.verdict-line'));
+    await page.getByLabel('In both').fill('0');
+    check(`${label}: without a match there is no estimate`, (await page.locator('#lr-h').count()) === 0 && (await page.locator('.callout').first().innerText()).includes('Without a single name in both lists'));
+
+    await page.goto(`${base}#/tool/transmission`);
+    await page.waitForSelector('#hr-h');
+    check(`${label}: herd immunity for measles`, (await text(page, '#hr-h')) === 'Each case infects 2.9 others' && (await text(page, '.report .say')).includes('93.3% of the population must be immune'), await text(page, '#hr-h'));
+    for (const [tab, id, want, line] of [
+      ['epidemic', '#er-h', '89% infected, or 72% with the measure', 'Of the 50,000 people not immune at the start. The peak comes on day 57, with the measure on day 72.'],
+      ['growth', '#gr-h', 'Cases double every 2.3 days', '95% CI 1.8 to 3.2 days'], ['contacts', '#cr-h', 'Highest among spouses: 14.3%', 'All contacts: 1.3% (33 of 2,599), 95% CI 0.91% to 1.78%'],
+    ]) {
+      await page.goto(`${base}#/tool/transmission?tab=${tab}`);
+      await page.waitForSelector(id);
+      check(`${label}: transmission, ${tab}`, (await text(page, id)) === want && (await text(page, '.verdict-line')) === line, `${await text(page, id)} | ${await text(page, '.verdict-line')}`);
+      check(`${label}: transmission, ${tab}: fits its width`, (await noSideScroll(page)) && (await tablesFit(page)));
+      await shot(page, `${label}-${tab}`);
+    }
+    await page.goto(`${base}#/tool/transmission?tab=diseases&disease=nipah`);
+    await page.waitForSelector('#ds-h');
+    check(`${label}: a disease opens from a link, with its source`, (await text(page, '#ds-h')) === 'Nipah' && (await page.locator('main').innerText()).includes('Arunkumar G'), await text(page, '#ds-h'));
+    check(`${label}: the table of diseases fits`, (await noSideScroll(page)) && (await tablesFit(page)));
+    await page.goto(`${base}#/learn`);
+    await page.waitForSelector('.stage h2');
+    check(`${label}: eleven lessons, one of them without a tool`, (await page.locator('main .stage a[href^="#/learn/"]').count()) === 11 && (await page.locator('main a[href="#/learn/epidemiology"]').count()) >= 1, String(await page.locator('main .stage a[href^="#/learn/"]').count()));
+    await page.goto(`${base}#/tool/epidemiology`);
+    await page.waitForSelector('h1');
+    check(`${label}: a lesson without a tool offers none`, !/undefined/.test(await page.locator('main').innerText()) && (await page.locator('#fr-h, .panel').count()) === 0, await text(page, 'h1'));
 
     await page.goto(`${base}#/`);
     await page.getByRole('button', { name: 'Settings' }).click();

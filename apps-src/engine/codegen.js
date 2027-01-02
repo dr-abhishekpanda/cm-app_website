@@ -1364,6 +1364,78 @@ G.incubation = (s) => ({
     'print(f"n {n_inc}; median {med:.2f} h (IQR {q1:.2f} to {q3:.2f}); range {h_min:.2f} to {h_max:.2f}; geometric mean {gm:.2f}; dispersion factor {disp:.3f}")'],
 });
 
+/* Two incomplete lists of the same people (capture and recapture). spec: { a, b, both }. */
+G.lists = (s) => ({
+  title: 'How many altogether, from two incomplete lists (Chapman\'s estimate)', data: false, pyImports: ['from scipy import stats'],
+  r: [`a <- ${s.a}      # names in the first list`, `b <- ${s.b}      # names in the second list`, `both <- ${s.both}   # names in both`,
+    'known <- a + b - both', 'total <- (a + 1) * (b + 1) / (both + 1) - 1', 'se <- sqrt((a + 1) * (b + 1) * (a - both) * (b - both) / ((both + 1)^2 * (both + 2)))',
+    '# 95% CI: the number missed by both lists is taken as log-normal, so that the interval never falls below the number known', 'missed <- total - known', 'k <- if (missed > 0) exp(qnorm(0.975) * sqrt(log(1 + (se / missed)^2))) else 1', 'ci <- known + c(missed / k, missed * k)',
+    'round(c(known = known, total = total, lower = ci[1], upper = ci[2]), 1)', 'round(100 * c(first = a, second = b, either = known) / total, 1)   # completeness, %'],
+  py: [`a = ${s.a}  # names in the first list`, `b = ${s.b}  # names in the second list`, `both = ${s.both}  # names in both`,
+    'known = a + b - both', 'total = (a + 1) * (b + 1) / (both + 1) - 1', 'se = np.sqrt((a + 1) * (b + 1) * (a - both) * (b - both) / ((both + 1) ** 2 * (both + 2)))',
+    '# 95% CI: the number missed by both lists is taken as log-normal, so that the interval never falls below the number known', 'missed = total - known', 'k = np.exp(stats.norm.ppf(0.975) * np.sqrt(np.log(1 + (se / missed) ** 2))) if missed > 0 else 1', 'ci = [known + missed / k, known + missed * k]',
+    'print(f"{known} known, {total:.1f} altogether (95% CI {ci[0]:.1f} to {ci[1]:.1f})")', 'print(f"Completeness: first list {a / total:.1%}, second list {b / total:.1%}, either {known / total:.1%}")'],
+});
+
+/* The spread of an infection. spec: { r0, prior, ve, coverage }, shares from 0 to 1. */
+G.herd = (s) => ({
+  title: 'Herd immunity: who has to be immune, and what a coverage reaches', data: false, pyImports: ['from scipy.optimize import brentq'],
+  r: [`r0 <- ${num(s.r0)}   # people infected by one case when nobody is immune`, `prior <- ${num(s.prior)}   # share immune already`, `ve <- ${num(s.ve)}   # share of the vaccinated whom the vaccine protects`, `coverage <- ${num(s.coverage)}`,
+    'threshold <- max(0, 1 - 1 / r0)', 'immune <- prior + (1 - prior) * coverage * ve', 'R <- r0 * (1 - immune)   # people infected by one case now', 'needed <- max(0, threshold - prior) / ((1 - prior) * ve)   # coverage for R = 1; above 1 it is out of reach',
+    '# Share of the susceptible who are infected if an epidemic runs its course: z = 1 - exp(-R z)', 'size <- if (R > 1) uniroot(function(z) z - 1 + exp(-R * z), c(1 - 1 / R, 1), tol = 1e-12)$root else 0',
+    'takes_off <- if (R > 1) 1 - 1 / R else 0   # chance that one imported case starts a large outbreak', 'round(c(threshold = threshold, immune = immune, R = R, coverage_needed = needed, size = size, takes_off = takes_off), 4)'],
+  py: [`r0 = ${pnum(s.r0)}  # people infected by one case when nobody is immune`, `prior = ${pnum(s.prior)}  # share immune already`, `ve = ${pnum(s.ve)}  # share of the vaccinated whom the vaccine protects`, `coverage = ${pnum(s.coverage)}`,
+    'threshold = max(0, 1 - 1 / r0)', 'immune = prior + (1 - prior) * coverage * ve', 'R = r0 * (1 - immune)  # people infected by one case now', 'needed = max(0, threshold - prior) / ((1 - prior) * ve)  # coverage for R = 1; above 1 it is out of reach',
+    '# Share of the susceptible who are infected if an epidemic runs its course: z = 1 - exp(-R z)', 'size = brentq(lambda z: z - 1 + np.exp(-R * z), 1 - 1 / R, 1, xtol=1e-12) if R > 1 else 0',
+    'takes_off = 1 - 1 / R if R > 1 else 0  # chance that one imported case starts a large outbreak', 'print(f"threshold {threshold:.3f}, immune {immune:.3f}, R {R:.3f}, coverage needed {needed:.3f}, size {size:.3f}, takes off {takes_off:.3f}")'],
+});
+
+/* The SEIR model. spec: { n, r0, latent, infectious, immune, seeds, measure: { from, to, cut } or null, days }. */
+G.seir = (s) => {
+  const m = s.measure, on = m ? `day >= ${m.from}${m.to != null ? ` & day < ${m.to}` : ''}` : '', pon = m ? (m.to != null ? `${m.from} <= day < ${m.to}` : `day >= ${m.from}`) : '', two = !(s.latent > 0);
+  const head = (r) => { const e = r ? ' <- ' : ' = ', h = r ? '   # ' : '  # '; return [`n${e}${s.n}${h}people`, `r0${e}${s.r0}${h}people infected by one case when nobody is immune`, ...(two ? [] : [`latent${e}${s.latent}${h}mean days from infection until a person infects others`]), `infectious${e}${s.infectious}${h}mean days of infecting others`, `immune${e}${s.immune}${h}share immune at the start`, `seeds${e}${s.seeds}${h}infectious people on day 0`, `days${e}${s.days}`, ...(m ? [`cut${e}${m.cut}${h}share of the contacts that the measure takes away`] : [])]; };
+  return {
+    title: `Model of an epidemic (${two ? 'SIR' : 'SEIR'})${m ? ' with a control measure' : ''}`, data: false, rPkgs: ['deSolve'], pyImports: ['from scipy.integrate import solve_ivp'],
+    r: ['library(deSolve)', ...head(true),
+      `model <- function(t, y, beta) {   # susceptible, ${two ? '' : 'infected but not yet infectious, '}infectious`, '  new <- beta * y[["S"]] * y[["I"]] / n', two ? '  list(c(-new, new - y[["I"]] / infectious))' : '  list(c(-new, new - y[["E"]] / latent, y[["E"]] / latent - y[["I"]] / infectious))', '}',
+      `y <- c(S = n * (1 - immune) - seeds, ${two ? '' : 'E = 0, '}I = seeds)`, 'start <- n * (1 - immune)', 'out <- rbind(y)', `for (day in 0:(days - 1)) {   # one day at a time${m ? ', so that the measure begins exactly on its day' : ''}`,
+      `  beta <- r0 / infectious${m ? ` * (if (${on}) 1 - cut else 1)` : ''}`, '  y <- ode(y, c(0, 1), model, beta, rtol = 1e-10, atol = 1e-8)[2, -1]', '  out <- rbind(out, y)', '}',
+      'cases <- -diff(out[, "S"])   # new infections each day', 'infected <- start - unname(out[nrow(out), "S"])', 'peak <- max(cases); peak_day <- which.max(cases); ill <- max(out[, "I"])', 'round(c(infected = infected, peak = peak, peak_day = peak_day, infectious_at_once = ill), 1)',
+      'plot(seq_along(cases), cases, type = "l", xlab = "Day", ylab = "New infections")'],
+    py: [...head(false), '', `def model(t, y, beta):  # susceptible, ${two ? '' : 'infected but not yet infectious, '}infectious`, ...(two ? ['    S, I = y', '    new = beta * S * I / n', '    return [-new, new - I / infectious]'] : ['    S, E, I = y', '    new = beta * S * I / n', '    return [-new, new - E / latent, E / latent - I / infectious]']), '',
+      'start = n * (1 - immune)', `out = [[start - seeds, ${two ? '' : '0, '}seeds]]`, `for day in range(days):  # one day at a time${m ? ', so that the measure begins exactly on its day' : ''}`, `    beta = r0 / infectious${m ? ` * (1 - cut if ${pon} else 1)` : ''}`,
+      '    out.append(solve_ivp(model, (0, 1), out[-1], args=(beta,), method="LSODA", rtol=1e-10, atol=1e-8).y[:, -1])', 'out = np.array(out)', 'cases = -np.diff(out[:, 0])  # new infections each day', 'infected = start - out[-1, 0]',
+      'peak, peak_day, ill = cases.max(), cases.argmax() + 1, out[:, -1].max()', 'print(f"{infected:.0f} infected; at most {peak:.0f} new infections a day, on day {peak_day}; at most {ill:.0f} infectious at once")'],
+  };
+};
+
+/* Growth of a series of counts. spec: { counts, step, latent, infectious }. */
+G.growth = (s) => ({
+  title: 'Growth of an outbreak, and the number behind it', data: false, pyImports: ['import statsmodels.api as sm'], pyPkgs: ['statsmodels'],
+  r: [`cases <- ${rvec(s.counts, num)}`, `day <- (seq_along(cases) - 1) * ${s.step}`, 'fit <- glm(cases ~ day, family = poisson)', 'phi <- max(1, sum(residuals(fit, type = "pearson")^2) / fit$df.residual)   # counts that scatter more than a Poisson\'s widen the interval',
+    'r <- unname(coef(fit)[2]); se <- sqrt(phi * vcov(fit)[2, 2]); q <- qt(0.975, fit$df.residual)', 'lo <- r - q * se; hi <- r + q * se', 'double <- log(2) / r   # days; a minus sign means halving', `latent <- ${num(s.latent)}; infectious <- ${num(s.infectious)}   # mean days`,
+    'R <- (1 + r * latent) * (1 + r * infectious)   # Wallinga and Lipsitch 2007, for the SEIR model', 'round(c(per_day = r, lower = lo, upper = hi, double = double, R = R), 4)', 'plot(day, cases, pch = 16, xlab = "Day", ylab = "Cases"); lines(day, fitted(fit))'],
+  py: [`cases = np.array(${pvec(s.counts, pnum)})`, `day = np.arange(len(cases)) * ${s.step}`, 'fit = sm.GLM(cases, sm.add_constant(day), family=sm.families.Poisson()).fit()', 'phi = max(1, fit.pearson_chi2 / fit.df_resid)  # counts that scatter more than a Poisson\'s widen the interval',
+    'r = fit.params[1]', 'se = np.sqrt(phi * fit.cov_params()[1, 1])', 'q = stats.t.ppf(0.975, fit.df_resid)', 'lo, hi = r - q * se, r + q * se', 'double = np.log(2) / r  # days; a minus sign means halving', `latent, infectious = ${pnum(s.latent)}, ${pnum(s.infectious)}  # mean days`,
+    'R = (1 + r * latent) * (1 + r * infectious)  # Wallinga and Lipsitch 2007, for the SEIR model', 'print(f"r {r:.4f} per day (95% CI {lo:.4f} to {hi:.4f}); doubling time {double:.2f} days; R {R:.2f}")'],
+});
+
+/* Secondary attack rates. spec: { groups: [{ name, cases, contacts }] }; the first group is the one compared with. */
+G.contacts = (s) => {
+  const g = s.groups, more = g.length > 1;
+  return {
+    title: 'Secondary attack rates', data: false, pyPkgs: ['statsmodels'], pyImports: ['from statsmodels.stats.proportion import proportion_confint', ...(more ? ['from scipy.optimize import brentq'] : [])],
+    r: [`group <- ${rvec(g.map((x) => x.name))}`, `cases <- ${rvec(g.map((x) => x.cases), num)}   # new cases among the contacts`, `contacts <- ${rvec(g.map((x) => x.contacts), num)}   # susceptible contacts, without the first cases`,
+      'rate <- cases / contacts', 'ci <- t(mapply(function(x, n) suppressWarnings(prop.test(x, n, correct = FALSE)$conf.int), cases, contacts))   # Wilson score interval', 'data.frame(group, cases, contacts, rate = round(100 * rate, 1), lower = round(100 * ci[, 1], 1), upper = round(100 * ci[, 2], 1))',
+      ...(more ? ['', '# Against the first group: risk ratio, with the interval of Katz, or of Koopman when a cell is below 5', 'z <- qnorm(0.975)', ...R_KOOPMAN, 'against_first <- function(i) {', '  a <- cases[i]; n1 <- contacts[i]; c <- cases[1]; n0 <- contacts[1]; ratio <- (a / n1) / (c / n0)',
+        '  ci <- if (min(a, n1 - a, c, n0 - c) < 5) koopman_ci(a, n1, c, n0) else ratio * exp(c(-1, 1) * z * sqrt(1 / a - 1 / n1 + 1 / c - 1 / n0))', '  c(ratio = ratio, lower = ci[1], upper = ci[2])', '}', `ratios <- t(sapply(2:${g.length}, against_first)); rownames(ratios) <- group[-1]`, 'round(ratios, 3)', 'ratio <- setNames(ratios[, 1], group[-1]); ratio_lo <- setNames(ratios[, 2], group[-1]); ratio_hi <- setNames(ratios[, 3], group[-1])'] : [])],
+    py: [`group = ${pvec(g.map((x) => x.name))}`, `cases = np.array(${pvec(g.map((x) => x.cases), pnum)})  # new cases among the contacts`, `contacts = np.array(${pvec(g.map((x) => x.contacts), pnum)})  # susceptible contacts, without the first cases`,
+      'rate = cases / contacts', 'lower, upper = proportion_confint(cases, contacts, alpha=0.05, method="wilson")', 'for row in zip(group, cases, contacts, rate, lower, upper):', '    print("{}: {} of {}, {:.1%} (95% CI {:.1%} to {:.1%})".format(*row))',
+      ...(more ? ['', '# Against the first group: risk ratio, with the interval of Katz, or of Koopman when a cell is below 5', 'z = stats.norm.ppf(0.975)', ...PY_KOOPMAN, 'def against_first(i):', '    a, n1, c, n0 = cases[i], contacts[i], cases[0], contacts[0]', '    ratio = (a / n1) / (c / n0) if c else np.inf',
+        '    if min(a, n1 - a, c, n0 - c) < 5:', '        return (ratio, *koopman_ci(a, n1, c, n0))', '    h = z * np.sqrt(1 / a - 1 / n1 + 1 / c - 1 / n0)', '    return ratio, ratio * np.exp(-h), ratio * np.exp(h)', '', 'ratios = np.array([against_first(i) for i in range(1, len(group))])', 'ratio, ratio_lo, ratio_hi = (dict(zip(group[1:], ratios[:, k])) for k in range(3))', 'for name in group[1:]:', '    print(f"{name}: {ratio[name]:.3f} times the first group (95% CI {ratio_lo[name]:.3f} to {ratio_hi[name]:.3f})")'] : [])],
+  };
+};
+
 /* Costs and effects of two groups. spec: { g, gNumeric, levels: [new, old], cost, effect, level (what counts, when the effect is a yes or no), fewer, wtp }. */
 G.costeff = (s) => {
   const [a, b] = s.levels, k = s.wtp > 0 ? s.wtp : 0, yes = s.level !== undefined && s.level !== null;
